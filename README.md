@@ -1,5 +1,7 @@
 # Executing the doubt: an agent pipeline that audits SWE-bench Pro V2 for over-strict tests
 
+**Write-up: [Running the doubt: auditing SWE-bench Pro V2 with a four-agent pipeline](ARTICLE.md)** (design, results, what went wrong, earlier work)
+
 A coding benchmark task is unfair when its hidden tests reject a patch that does
 everything the task description asks for. Earlier audits of SWE-bench Pro flagged
 such tasks by having a language model *read* them. This project goes one step
