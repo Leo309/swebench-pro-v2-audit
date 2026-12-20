@@ -23,7 +23,8 @@ A strict reviewer then re-runs the three evaluations and tries to refute the fin
 The two benchmarks come out very differently. Pro V2 rewrote its task descriptions, and
 almost nothing is left. In Multilingual, 9% of tasks are flagged, including 3 where the
 graded test or its data ships inside the gold patch, and 15 of the 27 flagged tasks are
-resolved by none of the 14 leaderboard submissions.
+resolved by none of the 14 public leaderboard runs (mini-SWE-agent, single attempt, models
+released August 2025 to May 2026; newer models are not on that leaderboard).
 
 Both numbers are lower bounds: only tasks a first-pass reader flagged were executed. The
 per-benchmark pages give the funnel, the limits and how to reproduce one finding.
