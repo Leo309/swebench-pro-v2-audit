@@ -1,0 +1,12 @@
+{
+  "tests": [
+    {
+      "name": "TestECRCredential",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestCredentialFunc",
+      "status": "PASSED"
+    }
+  ]
+}

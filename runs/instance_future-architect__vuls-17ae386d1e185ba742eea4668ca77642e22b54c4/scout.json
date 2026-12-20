@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-17ae386d1e185ba742eea4668ca77642e22b54c4",
+ "summary": "Make isOvalDefAffected return an error for empty arch on Oracle/Amazon and propagate it in both callers; messages ('OVAL DB for oracle is old', 'Failed to exec isOvalAffected', 'Failed to detect OVAL') are stated.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

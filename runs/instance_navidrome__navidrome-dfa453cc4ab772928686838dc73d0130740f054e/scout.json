@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-dfa453cc4ab772928686838dc73d0130740f054e",
+ "summary": "Add InPlaylist/NotInPlaylist criteria operators; exact SQL strings, args and JSON are given verbatim in the instruction.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

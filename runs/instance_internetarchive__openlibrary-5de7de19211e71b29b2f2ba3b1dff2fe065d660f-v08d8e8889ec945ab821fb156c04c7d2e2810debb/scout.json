@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-5de7de19211e71b29b2f2ba3b1dff2fe065d660f-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+ "summary": "Add Edition.get_isbn_or_asin / is_valid_identifier / get_identifier_forms and make from_isbn accept ASINs.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_get_isbn_or_asin[B06XYHVXVJ] / test_get_identifier_forms",
+   "test_evidence": "assert got == (\"\", \"B06XYHVXVJ\"); get_identifier_forms(\"1111111111\",\"\") == [\"1111111111\",\"9781111111113\"]",
+   "unstated_detail": "Mostly stated; only gap is that an ASIN is detected by a leading 'B' (instruction says 'begin with B' in description) and tuple/list orders.",
+   "instruction_check": "Orders, uppercase, empty handling all stated in Requirements.",
+   "alternative": "None realistic.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

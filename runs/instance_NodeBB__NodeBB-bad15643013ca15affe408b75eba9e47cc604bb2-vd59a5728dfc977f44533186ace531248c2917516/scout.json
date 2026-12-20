@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-bad15643013ca15affe408b75eba9e47cc604bb2-vd59a5728dfc977f44533186ace531248c2917516",
+ "summary": "meta.userOrGroupExists accepts an array of slugs and returns an aligned boolean array, rejecting with invalid-data on any falsy element.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-630221ab686c64e75a2ce253c893c033e4814b2e-v93c53c13d5f9b383ebb411ee7750b49dcd1a34c6",
+ "summary": "Add Bestbook model, Bookshelves.user_has_read_work and bestbook_award / bestbook_count JSON endpoints with read-prerequisite validation.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_bestbook_add_unread_award, test_bestbook_award_not_authenticated, test_bestbook_award_limit",
+   "test_evidence": "assert \"Only books which have been marked as read may be given awards\" in result.get(\"errors\", []); assert \"Authentication failed\" in result.get(\"errors\", [])",
+   "unstated_detail": "`in` works only if errors is a plain string containing the text or a list whose element equals the message exactly; message text must not be prefixed/suffixed when errors is a list.",
+   "instruction_check": "Instruction says the `errors` value 'contains the message' and that the AwardConditionsError message 'includes' the user-facing text, but does not fix errors to a string vs list.",
+   "alternative": "Raise AwardConditionsError('Cannot nominate: Only books which ... awards') and respond {'errors': [str(e)]}; the list-membership assertion fails.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

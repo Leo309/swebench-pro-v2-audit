@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-e010b2a13697de70170033902ba2e27a1e1acbe9-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+ "summary": "Add id_project_runeberg to work search docs and a ProjectRunebergProvider (short name runeberg, substring ocaid match, single open-access web acquisition).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_runeberg_acquisition_url_derives_from_best_identifier",
+   "test_evidence": "with patch.object(provider, 'get_best_identifier', return_value=identifier): acquisitions = provider.get_acquisitions(edition=object()); assert acq.url == f'https://runeberg.org/{identifier}/' ; assert acq.ebook_access is EbookAccess.PUBLIC",
+   "unstated_detail": "Test patches provider.get_best_identifier and passes a bare object() as edition, so get_acquisitions must obtain the identifier solely via self.get_best_identifier(edition) and not read edition attributes directly.",
+   "instruction_check": "Instruction says 'URL built from the edition's best identifier as https://runeberg.org/{identifier}/' and 'same shape as other external web-reading providers'; get_best_identifier already exists in AbstractBookProvider so it is the natural helper.",
+   "alternative": "Build the URL from edition.get('identifiers') or edition.ocaid directly; would raise on object() but contradicts the 'best identifier' wording.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

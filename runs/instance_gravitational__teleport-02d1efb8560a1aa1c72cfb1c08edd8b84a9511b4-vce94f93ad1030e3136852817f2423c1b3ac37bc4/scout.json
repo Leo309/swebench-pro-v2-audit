@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-02d1efb8560a1aa1c72cfb1c08edd8b84a9511b4-vce94f93ad1030e3136852817f2423c1b3ac37bc4",
+ "summary": "Make newlocalSite take only (srv, domainName, authServers) and reuse the server's existing access point/clients instead of building a new cache.",
+ "hypotheses": [
+  {
+   "test": "TestLocalSiteOverlap",
+   "test_evidence": "srv := &server{ctx: ctx, localAuthClient: &mockLocalSiteClient{}}; site, err := newlocalSite(srv, \"clustername\", nil)",
+   "unstated_detail": "The test supplies the auth client only via the unexported server.localAuthClient field (srv.Config is zero-valued, no access point set). The localSite must take its client from that field; the instruction never names which server field is the source.",
+   "instruction_check": "Searched for localAuthClient, Config, LocalAuthClient, field names: absent. Instruction says only 'derive its auth client... from the originating server instance' and 'server provides a usable local auth client'.",
+   "alternative": "Use srv.Config.LocalAuthClient (also populated from cfg in NewServer) as the client; in the test it is nil so the site's client is nil and later calls on the site panic or fail.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

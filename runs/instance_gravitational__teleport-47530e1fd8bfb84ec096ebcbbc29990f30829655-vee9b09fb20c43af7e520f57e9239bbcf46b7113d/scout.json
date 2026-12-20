@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-47530e1fd8bfb84ec096ebcbbc29990f30829655-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "summary": "Make KubeResourceMatchesRegex honor kind:namespace rules for contained resources and grant read-only namespace access from resource grants.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

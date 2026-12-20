@@ -1,0 +1,18 @@
+Resetting test-space to base state (full test-code surface)...
+Applying test patch...
+/tests/test_patch.patch:8: trailing whitespace.
+ ports ethe 1/1/3 ethe 1/1/5 to 1/1/8 
+/tests/test_patch.patch:9: trailing whitespace.
+ disable ethe 1/1/3 ethe 1/1/5 to 1/1/8 
+/tests/test_patch.patch:12: trailing whitespace.
+ ports ethe 1/1/11 ethe 1/1/13 ethe 1/1/15 
+Checking patch test/units/modules/network/icx/fixtures/lag_running_config.txt...
+Checking patch test/units/modules/network/icx/test_icx_linkagg.py...
+Applied patch test/units/modules/network/icx/fixtures/lag_running_config.txt cleanly.
+Applied patch test/units/modules/network/icx/test_icx_linkagg.py cleanly.
+warning: 3 lines add whitespace errors.
+Required tests: 5
+Passed tests: 5
+Required tests that passed: 5
+
+RESULT: PASSED

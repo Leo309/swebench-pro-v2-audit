@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-4c6b0d35add7ae8d58f71ea1711587e31081444b-vnan",
+ "summary": "Refactor PosthogAnalytics to use an Anonymity enum with DNT override, enabled/initialised state, setAnonymity/getAnonymity/logout.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-518ec324b66a07fdd95464a5e9ca5fe7681ad8f9",
+ "summary": "Replace comma-based string-to-[]string decode hook with whitespace (strings.Fields) splitting.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

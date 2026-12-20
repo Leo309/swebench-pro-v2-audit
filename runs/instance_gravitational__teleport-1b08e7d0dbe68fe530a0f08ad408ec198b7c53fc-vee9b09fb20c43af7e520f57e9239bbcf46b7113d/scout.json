@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-1b08e7d0dbe68fe530a0f08ad408ec198b7c53fc-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "summary": "Fix X11 forwarding on macOS XQuartz by letting unixSocket() resolve a full-path HostName '<path>:<display>' and having tcpSocket() error for '/' hostnames.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestDisplay/unix_socket_full_path",
+   "test_evidence": "_, err := os.Create(unixSocket) ... require.Equal(t, unixSocket, unixSock.String())",
+   "unstated_detail": "The path is created as a regular file (not a socket), so any existence check that also demands socket file mode would fail.",
+   "instruction_check": "Searched for 'exists'/'socket' in instruction.md; it says 'check whether the path <HostName>:<display_number> exists on the filesystem', which matches an os.Stat existence check.",
+   "alternative": "Check that the file mode is os.ModeSocket before returning the address.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-233cb1cc48635130e5602549856a6fa4ab4c087f-v35616345bb8052ea303186706cec663146f0f184",
+ "summary": "Add an 'overlay' value to scrolling.bar, migrate False to it, and pass --enable-features=OverlayScrollbar on QtWebEngine with Qt>=5.11 off macOS.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

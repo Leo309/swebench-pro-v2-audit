@@ -1,0 +1,20 @@
+{
+ "instance_id": "instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the PNG-resize spec (size 15) re-reads the resized output through the internal helper asImageReader, which does br.Peek(512) and errors on io.EOF. A 15x15 PNG is under 512 bytes, so the helper must be changed to accept short reads. The instruction never mentions asImageReader, short inputs, or the 512-byte sniff.",
+ "alt_design": "Implements every stated requirement: EncodeArtworkID (id claim only), DecodeArtworkID (TokenAuth.Decode -> nil check -> jwt.Validate WithRequiredClaim(id) -> token.Get(id) -> string check -> model.ParseArtworkID). The public /img/{id} endpoint decodes the token and reads size from the ?size= query param. Subsonic helper publicImageURL appends ?size= when size>0, instead of gold's change to the AbsoluteURL signature. Resizing is left as it was, because it already keeps PNG as PNG (16x16 fixture -> 15x15 PNG). Differences from gold that the instruction does not cover: asImageReader is unchanged; no no-upscale shortcut; browsing.go ArtistInfo URLs are unchanged. None of these contradicts the instruction.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["TestArtwork"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "The internal helper asImageReader (bufio Peek(512)) must accept inputs shorter than 512 bytes (io.EOF with a partial buffer) and still sniff the content type. The test uses this helper to inspect the resized output.",
+   "failing_tests": ["TestArtwork: Artwork resizedArtworkReader [It] returns a PNG if original image is a PNG"],
+   "failing_assertion": "artwork_internal_test.go:185 Expect(format).To(Equal(\"image/png\")): got \"\" because asImageReader(r) returned io.EOF on the small (<512 B) 15x15 PNG",
+   "minimal_fix": "In asImageReader, after br.Peek(512): if err == io.EOF && len(buf) > 0 { return br, http.DetectContentType(buf), nil }  (4 added lines in core/artwork/reader_resized.go; nothing else changed)"
+  }
+ ],
+ "notes": "The fix touches only how the test helper reads the resized bytes. It does not change the bytes that alt's resizer produces (resizeImage's input is the 3949-byte original, so its own call to asImageReader is unaffected). So alt's output was already a valid 15x15 PNG; it failed only because the test reads it back through a helper with a 512-byte minimum. The fixture front.png is 16x16, which is why upstream also changed the spec size from 300 to 15 (gold stops upscaling). Possible objection: an engineer who reruns the existing spec at size 15 would find the problem, but the spec's size change is part of the hidden test patch. The test patch also changes core/agents tests and tests/mock_mediafile_repo.go for unrelated features; these are not required tests (only TestArtwork is f2p). The work dir could not be built on the host (taglib missing), so all checks ran in the task image. 3 evals used."
+}

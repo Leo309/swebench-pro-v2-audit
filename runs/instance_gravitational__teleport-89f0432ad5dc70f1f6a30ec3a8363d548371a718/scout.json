@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-89f0432ad5dc70f1f6a30ec3a8363d548371a718",
+ "summary": "Add utils.ReadAtMost returning data and ErrLimitReached at the limit.",
+ "hypotheses": [
+  {
+   "test": "TestReadAtMost",
+   "test_evidence": "require.Equal(t, tc.err, err) with tc.err = ErrLimitReached (unqualified, package utils)",
+   "unstated_detail": "ErrLimitReached must be an exported package-level var in lib/utils, returned unwrapped (identity/DeepEqual).",
+   "instruction_check": "Instruction names ErrLimitReached and says ReadAtMost returns 'the error ErrLimitReached'; it is not in New Interfaces and the package is only implied by lib/utils/utils.go.",
+   "alternative": "Returning trace.Wrap(ErrLimitReached) or a fresh error instance would fail require.Equal.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

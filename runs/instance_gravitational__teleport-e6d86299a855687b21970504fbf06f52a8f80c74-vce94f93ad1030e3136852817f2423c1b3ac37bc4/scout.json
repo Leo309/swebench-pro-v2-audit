@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-e6d86299a855687b21970504fbf06f52a8f80c74-vce94f93ad1030e3136852817f2423c1b3ac37bc4",
+ "summary": "Add ReloadUser to WebSessionReq so ExtendWebSession refetches the user from the backend and embeds updated traits in the new cert.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-eebfbc5381a1e506ff17b5f1371d1ad83d5fd642",
+ "summary": "Make scanner walkDirTree and helpers use native os/filepath paths instead of io/fs.FS.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

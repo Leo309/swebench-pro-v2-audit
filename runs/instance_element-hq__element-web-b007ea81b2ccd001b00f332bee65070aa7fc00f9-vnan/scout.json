@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-b007ea81b2ccd001b00f332bee65070aa7fc00f9-vnan",
+ "summary": "Add arraySmoothingResample (neighbour-average smoothing then fast resample) and arrayRescale (linear min-max) to src/utils/arrays.ts.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "arraySmoothingResample should downsample",
+   "test_evidence": "{input: [2, 2, 0, 2, 2, 0, 2, 2, 0], output: [1, 1, 2, 1]} and {input: [2, 2, 0, 2, 2, 0, 2, 2], output: [1, 2]}",
+   "unstated_detail": "The smoothing pass must average input[i-1] and input[i+1] for i = 1,3,5,... (first interior index is 1, stride 2). Starting at i=2 would give [2,1,1] for the first case.",
+   "instruction_check": "Instruction says 'averaging neighbor pairs around alternating interior positions and excluding endpoints; each value is the average of its two immediate neighbors'. It never says whether alternating positions start at index 1 or 2. Index 1 is the most natural reading of 'first interior position', which keeps this weak.",
+   "alternative": "Smooth over interior indices 2,4,6,... (also 'alternating interior positions, endpoints excluded'), then fast-resample; produces different values than the expected [1,1,2,1].",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

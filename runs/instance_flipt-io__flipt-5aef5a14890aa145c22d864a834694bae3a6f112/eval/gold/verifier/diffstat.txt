@@ -1,0 +1,6 @@
+ config/flipt.schema.cue           |  9 ++++++---
+ config/flipt.schema.json          | 10 ++++++++++
+ internal/cmd/grpc.go              | 12 ++++++++++++
+ internal/config/storage.go        | 22 ++++++++++++++++++----
+ internal/storage/fs/git/source.go | 36 +++++++++++++++++++++++++++++-------
+ 5 files changed, 75 insertions(+), 14 deletions(-)

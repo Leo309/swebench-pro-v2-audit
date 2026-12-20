@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-92db3454aeaa02f89b4cdbc3103f7e95c9759f92-v2c55207218fb8a0138425cbf7d9675272e240b90",
+ "summary": "Keep Solr -Dsolr.max.booleanClauses in docker-compose SOLR_OPTS >= FILTER_BOOK_LIMIT exported from openlibrary/core/bookshelves.py.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

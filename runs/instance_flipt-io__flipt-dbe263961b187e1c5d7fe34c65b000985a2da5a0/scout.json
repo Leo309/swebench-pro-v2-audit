@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-dbe263961b187e1c5d7fe34c65b000985a2da5a0",
+ "summary": "Add Poller lifecycle (NewPoller(logger, ctx, update), Poll, Close) and Close() on every fs SnapshotStore.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestPollerCloseIdempotent",
+   "test_evidence": "require.NoError(t, poller.Close()); require.NoError(t, poller.Close())",
+   "unstated_detail": "Close must be safely callable twice (return nil, no panic/deadlock); also tests assume Close works when Poll is launched via 'go poller.Poll()' and may not have started yet.",
+   "instruction_check": "Searched 'idempotent', 'twice', 'repeated': absent; instruction only says Close cancels and waits.",
+   "alternative": "Close implemented with close(p.done) or a one-shot channel receive that panics/blocks on second call.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

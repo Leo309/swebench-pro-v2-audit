@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+ "summary": "Add affiliate_server.process_google_book normalizing a Google Books volumes response into an OL edition record (None unless exactly one item).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

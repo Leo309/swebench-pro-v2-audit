@@ -1,0 +1,70 @@
+diff --git a/models/scanresults.go b/models/scanresults.go
+index 9b30b55..59517f2 100644
+--- a/models/scanresults.go
++++ b/models/scanresults.go
+@@ -416,6 +416,10 @@ func (r ScanResult) FormatAlertSummary() string {
+ }
+ 
+ func (r ScanResult) isDisplayUpdatableNum() bool {
++	if r.Family == config.FreeBSD {
++		return false
++	}
++
+ 	var mode config.ScanMode
+ 	s, _ := config.Conf.Servers[r.ServerName]
+ 	mode = s.Mode
+diff --git a/scan/freebsd.go b/scan/freebsd.go
+index fe4745c..c8f3fe8 100644
+--- a/scan/freebsd.go
++++ b/scan/freebsd.go
+@@ -163,12 +163,48 @@ func (o *bsd) rebootRequired() (bool, error) {
+ }
+ 
+ func (o *bsd) scanInstalledPackages() (models.Packages, error) {
+-	cmd := util.PrependProxyEnv("pkg version -v")
++	// `pkg version -v` does not list every installed package, so build the
++	// inventory from `pkg info` first.
++	cmd := util.PrependProxyEnv("pkg info")
+ 	r := o.exec(cmd, noSudo)
+ 	if !r.isSuccess() {
+ 		return nil, xerrors.Errorf("Failed to SSH: %s", r)
+ 	}
+-	return o.parsePkgVersion(r.Stdout), nil
++	pkgs := o.parsePkgInfo(r.Stdout)
++
++	cmd = util.PrependProxyEnv("pkg version -v")
++	r = o.exec(cmd, noSudo)
++	if !r.isSuccess() {
++		return nil, xerrors.Errorf("Failed to SSH: %s", r)
++	}
++	// `pkg version -v` also carries the new version; prefer its entries.
++	for name, p := range o.parsePkgVersion(r.Stdout) {
++		pkgs[name] = p
++	}
++	return pkgs, nil
++}
++
++// parsePkgInfo parses the stdout of `pkg info`.
++// Each line looks like "<name>-<version>   <comment>".
++func (o *bsd) parsePkgInfo(stdout string) models.Packages {
++	packs := models.Packages{}
++	for _, line := range strings.Split(stdout, "\n") {
++		fields := strings.Fields(line)
++		if len(fields) < 2 {
++			continue
++		}
++		nameVer := fields[0]
++		idx := strings.LastIndex(nameVer, "-")
++		if idx < 0 {
++			continue
++		}
++		name, ver := nameVer[:idx], nameVer[idx+1:]
++		packs[name] = models.Package{
++			Name:    name,
++			Version: ver,
++		}
++	}
++	return packs
+ }
+ 
+ func (o *bsd) scanUnsecurePackages() (models.VulnInfos, error) {

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-15b76cada1ef29cfa56b0fba36754be36243dded",
+ "summary": "Add a cached GetEvaluationRollouts to the cache Store with key s:ero:<ns>:<flag> and omitempty JSON tags on rollout structs.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

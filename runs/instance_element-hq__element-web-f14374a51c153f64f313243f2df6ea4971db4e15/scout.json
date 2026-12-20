@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-f14374a51c153f64f313243f2df6ea4971db4e15",
+ "summary": "Render the tombstoned-room notice in MessageComposer inside a semantic <p> instead of class-based span.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "MessageComposer-test tombstoned room test",
+   "test_evidence": "expect(wrapper.find(\"p\").text()).toContain(\"room has been replaced\");",
+   "unstated_detail": "Enzyme .text() on find('p') requires exactly one <p> in the whole mounted composer; the notice and the 'The conversation continues here.' link must live in a single <p>",
+   "instruction_check": "Searched for 'single'/'one paragraph'/'exactly': instruction says 'inside a semantic paragraph (<p>) element' and that rendered text must contain 'room has been replaced', but never that there is only one <p> in the composer",
+   "alternative": "Render the notice in one <p> and the continuation link in a second <p> (or any other <p> elsewhere in the tombstone render); find('p') then matches 2 nodes and .text() throws",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

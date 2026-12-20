@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-86b60e1478e44d28b1aff6b9ac7e95ceb05bc5fc",
+ "summary": "Add CIDR expansion and ignore-list handling (isCIDRNotation, enumerateHosts, hosts) to the config package.",
+ "hypotheses": [
+  {
+   "test": "TestHosts (error cases: '192.168.1.1/30' with ignore ['ignore'], and '2001:4860:4860::8888/32')",
+   "test_evidence": "actual, err := hosts(tt.in, tt.ignore) ... if !reflect.DeepEqual(actual, tt.expected) with expected left nil in the err:true cases",
+   "unstated_detail": "On error hosts must return a nil slice (reflect.DeepEqual against nil expected); returning an empty []string{} together with the error fails.",
+   "instruction_check": "Instruction says an empty result must be '[]string{}', never nil, 'and must not return an error', and that errors must be returned, but never states what the slice value must be on error.",
+   "alternative": "On error paths return []string{} (or a partially built slice) alongside the error, e.g. keep the initialised empty result from the empty-set rule; test fails DeepEqual vs nil.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

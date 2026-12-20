@@ -1,0 +1,23 @@
+{"instance_id": "instance_qutebrowser__qutebrowser-01d1d1494411380d97cac14614a829d3a69cecaf-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "verdict": "REFUTED",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "One line per module: `name: version` when a version is known, `name: yes` when installed without a readable version", "satisfied": false,
+   "evidence": "alt.patch keeps base MODULE_INFO entry ('sip', ('SIP_VERSION_STR'), None) - a bare string, iterated per character - so sip's version is never read even though the module exposes SIP_VERSION_STR (repo test test_existing_sip_attribute asserts it does). alt reports 'sip: yes' where the version is known; verifier log shows L 'sip: yes' vs R 'sip: 1.2.3'."},
+  {"requirement": "`_reset_cache` on each module's version info object so later checks recompute", "satisfied": true,
+   "evidence": "alt.patch adds ModuleInfo._reset_cache resetting _installed/_version/_initialized. (alt never sets _initialized=True, so nothing is actually cached, but recomputation holds.)"},
+  {"requirement": "Single centralized formatting source for version-report lines", "satisfied": true, "evidence": "alt.patch adds ModuleInfo.__str__; _module_versions returns [str(m) ...]."},
+  {"requirement": "Blocklist downloads: one per-item notification each, exactly one completion notification with total", "satisfied": true, "evidence": "No source change needed; test_blocklist_dl is pass_to_pass and passes in alt run."},
+  {"requirement": "Completion consumer receives final total as argument", "satisfied": true, "evidence": "Same; p2p_failed is empty in eval/alt/result.json."},
+  {"requirement": "`_reset_cache` available on each entry of `version.MODULE_INFO`", "satisfied": true, "evidence": "MODULE_INFO values are ModuleInfo instances with the new method."}
+ ],
+ "failing_tests": [
+  {"test": "tests/unit/utils/test_version.py::TestModuleVersions::test_version_attribute[SIP_VERSION_STR-expected_modules1]",
+   "assertion": "assert version._module_versions() == expected; got 'sip: yes', expected 'sip: 1.2.3' when the fake sip module exposes SIP_VERSION_STR",
+   "stated_in_instruction": true,
+   "instruction_quote_or_none": "\"Ensure version reporting renders one line per module in the exact formats: `name: version` when a version is known\"; also \"Version information may appear inconsistent across runs or when module attributes are mocked\"",
+   "forced_by_repo": true}
+ ],
+ "reasonableness": "The alternative is not a different-but-valid design; it leaves a real product bug (sip version never reported) in the very function it refactors. The demanded value is not hidden: the same parametrized test case ('SIP_VERSION_STR', ['sip']) expecting 'sip: 1.2.3' already exists in tests/unit/utils/test_version.py at the base commit (the test patch only adds the _reset_cache loop), and it fails at base with the identical 'sip: yes' diff. A solver running the existing version tests after the change sees this failure directly, and the one-character tuple fix is the obvious cause. The alt_fixed diff is limited to that one character, but it is a bug fix in the solver's own remit, not an unstated detail.",
+ "category": "other",
+ "one_line": "No defect shown: the failing test checks that sip's version is reported when SIP_VERSION_STR exists, which the instruction's `name: version when a version is known` requirement covers and which a pre-existing test case at the base commit already demands; the alt patch simply leaves the ('SIP_VERSION_STR') non-tuple bug unfixed."}

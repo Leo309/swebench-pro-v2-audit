@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-d576b6c6c15e56c47cc3e26f5878867677d4a9ea",
+ "summary": "Fix oval major('') and split report pipeline into DetectPkgCves/DetectGitHubCves/DetectWordPressCves/FillCveInfo(db, r) with error-only DetectLibsCves/DetectCpeURIsCves.",
+ "hypotheses": [
+  {
+   "test": "TestDetectPkgCves_NonEmptyReleaseAttemptsOval",
+   "test_evidence": "r := &models.ScanResult{Family: config.RedHat, Release: \"7\"}; if err := DetectPkgCves(DBClient{}, r); err == nil { t.Fatal(\"non-empty release must attempt OVAL detection and error without a configured OVAL DB\") }",
+   "unstated_detail": "The test requires DetectPkgCves with a set Release and a zero-value DBClient (nil OvalDB) to return an error. The instruction only says 'When r.Release is set, runs OVAL and gost package detection'; it never states that a missing/unconfigured OVAL DB must produce an error rather than be skipped.",
+   "instruction_check": "Searched for 'OVAL', 'error', 'Release'. Errors are only specified for the empty-release/no-reusable-scan case. Whether nil OVAL DB errors depends on the pre-existing OVAL code the agent reuses.",
+   "alternative": "Guard the OVAL/gost step with `if dbclient.OvalDB == nil { skip }` (or a wrapper that tolerates a nil driver), which satisfies the stated behaviour but returns nil here.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-507170da0f7f4da330f6732bffdf11c4df7fc192",
+ "summary": "Add a flipt.is_auth_method(input, label) Rego built-in mapping labels to auth method codes, registered when the rego and bundle engines load; unsupported label yields non-allowed without error.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_navidrome__navidrome-e12a14a87d392ac70ee4cc8079e3c3e0103dbcb2",
+ "summary": "Expose audio channel count: ffmpeg parser emits \"channels\" (stereo->2), TagLib wrapper emits \"channels\", and Tags gets a Channels() int method.",
+ "hypotheses": [
+  {
+   "test": "TestFFMpeg (parse channels from the stream without bitrate / with lang / with lang 2)",
+   "test_evidence": "\"Stream #0:0: Audio: flac, 44100 Hz, stereo, fltp, s32 (24 bit)\" and \"Stream #0:0(eng): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 262 kb/s (default)\" must both yield channels=[\"2\"]",
+   "unstated_detail": "Channel detection must work on audio stream lines that carry no \"N kb/s\" suffix and on lines with a language tag \"Stream #0:0(eng):\"; the instruction only says \"the audio stream line\" and the stereo->2 mapping.",
+   "instruction_check": "Searched instruction for \"lang\", \"(eng)\", \"bitrate\", \"kb/s\", \"without\": none. It only says parser must detect channel description \"in the audio stream line of the decoder output\".",
+   "alternative": "Reuse the existing bitRateRx style (`^\\s{2,4}Stream #\\d+:\\d+: (Audio):.*, (\\d+) kb/s`) and add the channel capture to it: it fails for flac lines without kb/s and for \"Stream #0:0(eng)\" lines.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

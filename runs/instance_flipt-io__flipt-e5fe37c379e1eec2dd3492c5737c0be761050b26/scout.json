@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-e5fe37c379e1eec2dd3492c5737c0be761050b26",
+ "summary": "Add oci.Source SnapshotSource (NewSource, WithPollInterval, Get/Subscribe with IfNoMatch) and make SnapshotSource.Get take a context.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

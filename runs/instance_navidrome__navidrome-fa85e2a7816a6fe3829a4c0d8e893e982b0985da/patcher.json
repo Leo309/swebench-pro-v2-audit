@@ -1,0 +1,20 @@
+{
+ "instance_id": "instance_navidrome__navidrome-fa85e2a7816a6fe3829a4c0d8e893e982b0985da",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the DB column backing Player.IP must be named exactly 'ip' (tests call repo.Update(id, &clone, \"ip\")); the instruction only names the Go field IP.",
+ "alt_design": "Full implementation from the instruction: UserId (structs user_id) + non-persisted Username populated via LEFT JOIN on user, FindMatch/Read/ReadAll/Count/Delete/Save/Update scoped by user ID, Save rejects empty UserId, Register uses request.UserFrom(ctx).ID, migration rebuilding player table with user_id FK. Difference from gold: the Go field is renamed IPAddress->IP (json 'ip') but the existing DB column ip_address is kept (structs:\"ip_address\" db:\"ip_address\"), avoiding a column rename. Caveat: the repo has no prior db:\"...\" tags (dbx maps IP to 'ip' by default), so keeping the old column requires an explicit db tag, a slightly less conventional choice.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["TestPersistence"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "DB column (structs tag) for Player.IP must be 'ip', not the pre-existing 'ip_address'",
+   "failing_tests": ["TestPersistence: PlayerRepository per context admin context Update item type same user", "... admin context Update other item", "... regular context Update same user"],
+   "failing_assertion": "player_repository_test.go:224 Expect(err).To(BeNil()) after repo.Update(clone.ID, &clone, \"ip\") -> 'update statements must have at least one Set clause' (column name 'ip' matches no column)",
+   "minimal_fix": "model/player.go tag structs:\"ip\" (drop db tag); migration creates column ip and copies ip_address into it"
+  }
+ ],
+ "notes": "All other 170 persistence specs and core Players specs pass with alt. Update's cols argument is a column-name list; instruction states only the Go field name IP, never the column name, and never mentions a migration/column rename. Legitimacy is moderate: renaming the column to match the field is also natural, and keeping ip_address needed a db tag not used elsewhere in the repo."
+}

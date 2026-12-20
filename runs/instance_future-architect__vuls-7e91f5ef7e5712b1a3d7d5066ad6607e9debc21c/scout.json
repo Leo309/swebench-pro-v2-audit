@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-7e91f5ef7e5712b1a3d7d5066ad6607e9debc21c",
+ "summary": "contrib/trivy Convert should keep version-release, arch, and always create SrcPackages with deduped BinaryNames.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

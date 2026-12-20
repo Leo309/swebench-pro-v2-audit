@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-cba6ebbd0707caa524ffee51c62b197f6122c902",
+ "summary": "Make useDevicesListingProvider resolve empty device names via useLink().getLink on the root link.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "useDevicesListing.test.tsx (all, esp. getLink should be call to get root link)",
+   "test_evidence": "const DEVICE_2: Device = {..., name: '', haveLegacyName: false}; DEVICE_0 has haveLegacyName: true",
+   "unstated_detail": "Device objects carry a haveLegacyName field; the Device interface must include it if the test is type-checked.",
+   "instruction_check": "Searched for haveLegacyName/legacy: absent from instruction; only names/empty-name behaviour stated.",
+   "alternative": "Solution leaves Device interface unchanged; fails only if jest type-checks (ts-jest) the excess property, otherwise runtime is fine since fields are preserved.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-582a1b093fc0b77538052f45cbb9c7295f991b51-vnan",
+ "summary": "Limit DecryptionFailureTracker to visible events via addVisibleEvent; tests use errcode, constructor args and public API all stated in instruction.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

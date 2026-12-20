@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-815695401137dac2975400fc610149a16db8214b",
+ "summary": "Extract chunk() into packages/util/chunk.ts as default export.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "packages/util/chunk.test.ts",
+   "test_evidence": "import chunk from './chunk'; chunk(); chunk(input)",
+   "unstated_detail": "None: default export at @proton/util/chunk, size default 1, undefined list -> [] all stated.",
+   "instruction_check": "Path packages/util/chunk.ts and default export are in New Interfaces/Requirements.",
+   "alternative": "None realistic.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

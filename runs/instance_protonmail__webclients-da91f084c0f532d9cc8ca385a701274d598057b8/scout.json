@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-da91f084c0f532d9cc8ca385a701274d598057b8",
+ "summary": "Render HTML in notifications as sanitized React element with safe links and deduplicate non-success notifications by key.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "manager.test.tsx | should allow to create notifications with raw html text and deduplicate it",
+   "test_evidence": "__html: 'Foo <a href=\"https://foo.bar\" rel=\"noopener noreferrer\" target=\"_blank\">text</a>' and key equals raw string",
+   "unstated_detail": "Attribute order href, rel, target in serialized HTML depends on sanitizer/attribute-setting order.",
+   "instruction_check": "Instruction gives literal example output with exactly that attribute order and the key rule, so it is stated.",
+   "alternative": "Setting target before rel would yield a different serialization, but the stated example forbids it.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

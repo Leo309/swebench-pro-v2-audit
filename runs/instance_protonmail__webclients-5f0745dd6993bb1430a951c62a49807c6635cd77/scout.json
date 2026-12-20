@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-5f0745dd6993bb1430a951c62a49807c6635cd77",
+ "summary": "Rework the Bitcoin payment component to create a token, show a loader, render address/amount and poll token status every 10s, plus add a flushPromises test helper.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "containers/payments/Bitcoin.test.tsx | should check the token every 10 seconds",
+   "test_evidence": "jest.useFakeTimers(); jest.advanceTimersByTime(11000); await flushPromises(); ... expect(onTokenValidated).toHaveBeenCalledTimes(1)",
+   "unstated_detail": "flushPromises must fully drain the async API-mock chain while fake timers are active; the reference captures setImmediate/setTimeout at module load (before fake timers install). A microtask-only implementation (Promise.resolve / queueMicrotask) may not drain enough hops.",
+   "instruction_check": "Instruction says it must resolve with replaced timers and 'not use a primitive a legacy fake-timer mock replaces', but never says to capture the timer reference at import time or how deep the flush must be.",
+   "alternative": "export const flushPromises = () => Promise.resolve(); (or a couple of awaited microtasks), which resolves under fake timers but returns before the poll response and onTokenValidated run.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

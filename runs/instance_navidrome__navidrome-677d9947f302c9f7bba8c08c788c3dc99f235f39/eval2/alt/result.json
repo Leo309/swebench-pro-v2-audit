@@ -1,0 +1,22 @@
+{
+ "task": "instance_navidrome__navidrome-677d9947f302c9f7bba8c08c788c3dc99f235f39",
+ "patch": "runs/instance_navidrome__navidrome-677d9947f302c9f7bba8c08c788c3dc99f235f39/alt.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_navidrome__navidrome-677d9947f302c9f7bba8c08c788c3dc99f235f39",
+ "seconds": 18.7,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 0,
+ "status": "exit=1",
+ "n_tests_reported": 59,
+ "f2p_total": 2,
+ "p2p_total": 0,
+ "f2p_failed": [
+  "TestSubsonicApi",
+  "TestSubsonicApi/JukeboxController playback injection routes JukeboxControl through the playback server injected into the router"
+ ],
+ "p2p_failed": [],
+ "failed_status": {
+  "TestSubsonicApi": "FAILED",
+  "TestSubsonicApi/JukeboxController playback injection routes JukeboxControl through the playback server injected into the router": "FAILED"
+ }
+}

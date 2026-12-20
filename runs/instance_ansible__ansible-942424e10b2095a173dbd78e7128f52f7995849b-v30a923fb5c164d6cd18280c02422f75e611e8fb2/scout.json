@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-942424e10b2095a173dbd78e7128f52f7995849b-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+ "summary": "Fix WinRM hang: fetch command output via low-level send_message with try_once after stdin write failure; _winrm_exec returns (rc, stdout, stderr).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

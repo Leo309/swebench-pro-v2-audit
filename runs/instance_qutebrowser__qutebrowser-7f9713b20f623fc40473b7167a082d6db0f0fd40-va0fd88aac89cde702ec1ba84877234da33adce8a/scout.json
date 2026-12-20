@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-7f9713b20f623fc40473b7167a082d6db0f0fd40-va0fd88aac89cde702ec1ba84877234da33adce8a",
+ "summary": "Add extra_suffixes_workaround and merge its output into WebEnginePage.chooseFiles for Qt 6.2.3 to <6.7.0.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

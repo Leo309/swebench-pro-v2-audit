@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-27139ca68eb075a4438c18fca184887002a4ffbc-vnan",
+ "summary": "Extract selection restoration in the WYSIWYG composer into a reusable setSelection util in wysiwyg_composer/utils/selection.ts.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

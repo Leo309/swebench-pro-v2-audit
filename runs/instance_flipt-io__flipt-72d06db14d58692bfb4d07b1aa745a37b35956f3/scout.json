@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-72d06db14d58692bfb4d07b1aa745a37b35956f3",
+ "summary": "Make audit logfile sink create missing parent dir via injectable filesystem/file abstractions with specific error prefixes.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

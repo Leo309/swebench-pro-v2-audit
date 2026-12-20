@@ -1,0 +1,4 @@
+ qutebrowser/config/configfiles.py |  2 +-
+ qutebrowser/config/configtypes.py | 13 +++++------
+ qutebrowser/config/configutils.py | 47 +++++++++++++++++++++++++++++----------
+ 3 files changed, 42 insertions(+), 20 deletions(-)

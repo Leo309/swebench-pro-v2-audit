@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-cd9c4eb5a6b2bfaf4a6709f001ce3d0c92c1eed2-v0f01c69f1e2528b935359cfe578530722bca2c59",
+ "summary": "Add LinuxHardware.get_sysinfo_facts reading /proc/sysinfo on s390 to return vendor/name/serial facts.",
+ "hypotheses": [
+  {
+   "test": "test_get_sysinfo_facts",
+   "test_evidence": "monkeypatch.setattr(os.path, 'exists', lambda x: True); monkeypatch.setattr(linux, 'get_file_content', lambda x: sysinfo)",
+   "unstated_detail": "The test fakes the file's existence only by patching os.path.exists (and content via linux.get_file_content). The instruction says 'when /proc/sysinfo does not exist' but not that existence must be checked with os.path.exists.",
+   "instruction_check": "Searched for 'exist', 'os.path', 'isfile'. Instruction says returns {} when the file does not exist and contents are obtained with get_file_content; the existence-check API is not named (neighbouring get_dmi_facts code in the repo uses os.path.exists, which is a convention).",
+   "alternative": "Guard with os.path.isfile('/proc/sysinfo') or pathlib.Path(...).exists() / os.access; on the test host /proc/sysinfo is absent so the first test would get {} instead of the facts.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,16 @@
+{
+ "task": "instance_NodeBB__NodeBB-00c70ce7b0541cfc94afe567921d7668cdc8f4ac-vnan",
+ "patch": "gold",
+ "image": "jefzda/sweap-images:nodebb.nodebb-NodeBB__NodeBB-00c70ce7b0541cfc94afe567921d7668cdc8f4ac",
+ "seconds": 45.8,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 681,
+ "f2p_total": 2,
+ "p2p_total": 0,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

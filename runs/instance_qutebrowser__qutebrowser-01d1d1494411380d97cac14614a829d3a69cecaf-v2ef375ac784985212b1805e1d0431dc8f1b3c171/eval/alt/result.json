@@ -1,0 +1,20 @@
+{
+ "task": "instance_qutebrowser__qutebrowser-01d1d1494411380d97cac14614a829d3a69cecaf-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "patch": "runs/instance_qutebrowser__qutebrowser-01d1d1494411380d97cac14614a829d3a69cecaf-v2ef375ac784985212b1805e1d0431dc8f1b3c171/alt.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_qutebrowser__qutebrowser-01d1d1494411380d97cac14614a829d3a69cecaf-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "seconds": 12.7,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 0,
+ "status": "exit=1",
+ "n_tests_reported": 55,
+ "f2p_total": 3,
+ "p2p_total": 46,
+ "f2p_failed": [
+  "tests/unit/utils/test_version.py::TestModuleVersions::test_version_attribute[SIP_VERSION_STR-expected_modules1]"
+ ],
+ "p2p_failed": [],
+ "failed_status": {
+  "tests/unit/utils/test_version.py::TestModuleVersions::test_version_attribute[SIP_VERSION_STR-expected_modules1]": "FAILED"
+ }
+}

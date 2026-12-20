@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-09fcf0dbdb87fa4f4a27700800ee4a3caed8b413",
+ "summary": "Add isFromProton(element) helper returning whether IsProton is set.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-f63160f38459fb552d00fcc60d4064977a9095a6-vnan",
+ "summary": "Rewrite MKeyVerificationRequest as a static functional component using client context and event sender/room, throwing when client/sender/room is missing.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "displays a request from me / from someone else",
+   "test_evidence": "client = { getSafeUserId, getRoom } only; expect 'You sent a verification request' and 'other:s.uk wants to verify'",
+   "unstated_detail": "Exact text for the sent-by-me title and that only getSafeUserId/getRoom may be called on the client (subtitle must not use e.g. client.getUser).",
+   "instruction_check": "Instruction says title 'indicating that the current user sent' without exact text; existing i18n key you_started ('You sent a verification request') exists in repo and the old test used the same text. getSafeUserId and getNameForEventRoom are named.",
+   "alternative": "Reword the title (e.g. 'You requested verification') or build subtitle via client.getUser/getUserId which the minimal mock lacks.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

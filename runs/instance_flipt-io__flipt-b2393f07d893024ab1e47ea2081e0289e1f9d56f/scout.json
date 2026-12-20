@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b2393f07d893024ab1e47ea2081e0289e1f9d56f",
+ "summary": "Block deletion of a segment still referenced by rules or rollouts across SQL backends, returning error `segment \"<ns>/<key>\" is in use`.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestDBTestSuite (TestDeleteSegment_ExistingRule, variant and boolean subtests)",
+   "test_evidence": "require.EqualError(t, err, fmt.Sprintf(\"segment \\\"%s/%s\\\" is in use\", s.namespace, t.Name()))",
+   "unstated_detail": "Only that the check must hold for rollouts and rules on every backend; the schema-level FK RESTRICT migration is an implementation route not required.",
+   "instruction_check": "Exact message format and namespace/key interpolation are given verbatim in Requirements; both rule_segments and rollout_segment_references named.",
+   "alternative": "An app-level reference check before delete produces the same message and passes; no realistic failing alternative found.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

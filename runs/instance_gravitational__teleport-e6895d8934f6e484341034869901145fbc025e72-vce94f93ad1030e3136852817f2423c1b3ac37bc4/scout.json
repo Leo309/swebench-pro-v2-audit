@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-e6895d8934f6e484341034869901145fbc025e72-vce94f93ad1030e3136852817f2423c1b3ac37bc4",
+ "summary": "Add AWS/AD/GCP/TLS flags to teleport db configure create and render them in YAML.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

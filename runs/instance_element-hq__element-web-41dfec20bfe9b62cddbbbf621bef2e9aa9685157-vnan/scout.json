@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-41dfec20bfe9b62cddbbbf621bef2e9aa9685157-vnan",
+ "summary": "Expose optional delegatedAuthentication (five keys only) in ValidatedServerConfig when m.authentication discovery succeeds.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

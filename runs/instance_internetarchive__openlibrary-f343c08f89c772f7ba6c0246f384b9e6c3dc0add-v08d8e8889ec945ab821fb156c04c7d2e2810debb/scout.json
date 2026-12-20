@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-f343c08f89c772f7ba6c0246f384b9e6c3dc0add-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+ "summary": "Make author surname+dates matching compare four-digit years and make remove_author_honorifics(name:str)->str return the original name when only an honorific.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestImportAuthor::test_birth_and_death_date_match_is_on_year_strings",
+   "test_evidence": "existing birth_date 'September 14th, 1829', death_date '11/2/1910'; searched birth_date '1829-09-14', death_date 'November 1910'; assert found.key == author['key']",
+   "unstated_detail": "The exact wildcard form of the year query (mock_site must match a year embedded anywhere in the stored date string, i.e. '*YYYY*').",
+   "instruction_check": "Instruction says 'wildcard pattern matching for the year fields, using the extracted year or \"-1\"' and 'compared by the four-digit year each date contains'. It does not give the pattern shape, but 'contains' strongly implies *YYYY*.",
+   "alternative": "Query birth_date~ with 'YYYY*' or '*YYYY' (prefix/suffix wildcard); would miss 'September 14th, 1829' or '1829-09-14'.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

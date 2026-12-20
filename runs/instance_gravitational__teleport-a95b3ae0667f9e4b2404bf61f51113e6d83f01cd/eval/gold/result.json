@@ -1,0 +1,16 @@
+{
+ "task": "instance_gravitational__teleport-a95b3ae0667f9e4b2404bf61f51113e6d83f01cd",
+ "patch": "gold",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_gravitational__teleport-a95b3ae0667f9e4b2404bf61f51113e6d83f01cd",
+ "seconds": 124.8,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 53,
+ "f2p_total": 53,
+ "p2p_total": 0,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

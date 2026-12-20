@@ -1,0 +1,5 @@
+ conf/openlibrary.yml                   |   3 -
+ openlibrary/core/observations.py       | 281 +++++++++++++++++++++++++++++++--
+ openlibrary/core/schema.sql            |  11 ++
+ openlibrary/plugins/openlibrary/api.py |  39 +++--
+ 4 files changed, 301 insertions(+), 33 deletions(-)

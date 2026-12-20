@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-33e8edb3d508d6eefb354819ca693b7accc695e7",
+ "summary": "Add exported KeyCombo type and isKeyComboMatch(ev, combo, onMac) in KeyBindingsManager.ts with exact modifier matching.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

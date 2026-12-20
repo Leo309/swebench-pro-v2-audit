@@ -1,0 +1,5 @@
+ doc/changelog.asciidoc            |  2 ++
+ qutebrowser/config/configdata.yml | 38 ++++++++++++++++++++++++++------------
+ qutebrowser/config/configinit.py  | 21 ++++++++++++++-------
+ qutebrowser/config/configtypes.py | 39 ++++++++++++++++++++++++++++++++-------
+ 4 files changed, 74 insertions(+), 26 deletions(-)

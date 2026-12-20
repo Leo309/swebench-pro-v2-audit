@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-aebaecd026f752b187f11328b0d464761b15d2ab",
+ "summary": "Add SnapshotCache.Delete(ref) that refuses fixed refs (\"cannot be deleted\") and removes non-fixed refs.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

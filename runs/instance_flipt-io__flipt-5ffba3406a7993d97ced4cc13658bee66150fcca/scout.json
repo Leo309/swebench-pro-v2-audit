@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-5ffba3406a7993d97ced4cc13658bee66150fcca",
+ "summary": "Config loader must read db.max_idle_conn/max_open_conn/conn_max_lifetime and meta.check_for_updates when present.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

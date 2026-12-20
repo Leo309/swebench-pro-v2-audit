@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-2923cbc645fbc7a37d50398eb2ab8febda8c3264",
+ "summary": "Rename/normalize RHEL rebuild version strings (strip _minor and centos/rocky/alma markers) and apply in lessThan for CentOS/Alma/Rocky.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

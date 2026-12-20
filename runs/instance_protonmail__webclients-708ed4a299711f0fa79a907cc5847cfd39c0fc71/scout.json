@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-708ed4a299711f0fa79a907cc5847cfd39c0fc71",
+ "summary": "Fix summer-2023 offer isEligible so free users whose lastSubscriptionEnd (unix seconds) is less than one month ago are not eligible.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "summer-2023 offer: should be available in Proton Mail; should be available in Proton Calendar (both fail_to_pass)",
+   "test_evidence": "user = { isFree: true, canPay: true }; isEligible({ user, protonConfig }) with NO lastSubscriptionEnd and no subscription -> expect(...).toBe(true)",
+   "unstated_detail": "A free user who never had a paid subscription (lastSubscriptionEnd omitted / defaults to 0) must be eligible. The base code (user.isFree && lastSubscriptionEnd > 0) made such users ineligible, which is why these two pre-existing tests are fail_to_pass; the fix must flip that behaviour, but the instruction never says it.",
+   "instruction_check": "Searched for 'never', 'no previous', 'no subscription', 'default', '0', 'undefined' in instruction.md. It only says a free user whose lastSubscriptionEnd is 'the current moment' is ineligible and that this concerns 'the computation and interpretation of the free since at least one month condition'. Nothing says what happens when lastSubscriptionEnd is absent or 0; the existing repo guard `lastSubscriptionEnd > 0` points the other way.",
+   "alternative": "Minimal fix keeping the existing guard: isFreeSinceAtLeastOneMonth = user.isFree && lastSubscriptionEnd > 0 && isBefore(fromUnixTime(lastSubscriptionEnd), oneMonthAgo). Satisfies every stated requirement (recent cancel -> false) but returns false for the never-subscribed free user, failing both 'available in Proton Mail/Calendar' tests.",
+   "confidence": 3
+  }
+ ],
+ "best_confidence": 3
+}

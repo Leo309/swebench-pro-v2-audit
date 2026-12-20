@@ -1,0 +1,4 @@
+ scanner/metadata/ffmpeg/ffmpeg.go          | 21 +++++++++++++++++++++
+ scanner/metadata/metadata.go               |  1 +
+ scanner/metadata/taglib/taglib_wrapper.cpp |  1 +
+ 3 files changed, 23 insertions(+)

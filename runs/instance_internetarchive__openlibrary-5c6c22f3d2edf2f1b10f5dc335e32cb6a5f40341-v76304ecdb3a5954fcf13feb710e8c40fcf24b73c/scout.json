@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-5c6c22f3d2edf2f1b10f5dc335e32cb6a5f40341-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+ "summary": "Split IA metadata isbn into isbn_10/isbn_13 and publisher into publishers/publish_places via two new util functions used by get_ia_record.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

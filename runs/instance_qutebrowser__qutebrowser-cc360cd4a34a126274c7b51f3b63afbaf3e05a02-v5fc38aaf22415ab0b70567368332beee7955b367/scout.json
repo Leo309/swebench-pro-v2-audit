@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-cc360cd4a34a126274c7b51f3b63afbaf3e05a02-v5fc38aaf22415ab0b70567368332beee7955b367",
+ "summary": "Change qutebrowser utils.parse_duration to accept fractional h/m/s, whitespace between components, plain digits as milliseconds, and raise ValueError('Invalid duration...') on bad input.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+ "summary": "Extract MARC 880 alternate-script titles, authors, publishers via linkage, unify binary/XML field objects, and fix series/[s.n.]/subtitle/[from old catalog] normalization.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestParseMARCBinary::test_binary[880_publisher_unlinked.mrc], [880_Nihon_no_chasho.mrc], [880_alternate_script.mrc], TestParseMARCXML::test_xml[nybc200247]",
+   "test_evidence": "expected JSON e.g. \"title\": \"זה גדול!\" and \"title\": \"日本 の 茶書\" (title taken from the linked 880 $a)",
+   "unstated_detail": "Exactly which trailing cataloging punctuation is stripped from the 880-derived title/subtitle (gold: title_from_list strips ' /,;:=' then a trailing dot, but keeps '!' and '?'-like terminal marks).",
+   "instruction_check": "Instruction says the original-script title 'uses only its $a' and that title_from_list strips 'typical trailing cataloging punctuation'; the exact character set is not listed (it exists in the pre-change read_title code, so partly forced by the repo).",
+   "alternative": "Strip a broader set (e.g. also '!' or '.') or a narrower set (only ' /') from the 880 $a, producing a title differing from the expected JSON.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,6 @@
+ lib/ai/chat.go           | 13 ++++---
+ lib/ai/model/agent.go    | 88 +++++++++++++++++++++++++++---------------------
+ lib/ai/model/messages.go | 62 ----------------------------------
+ lib/assist/assist.go     | 10 ++----
+ lib/web/assistant.go     | 10 +++---
+ 5 files changed, 65 insertions(+), 118 deletions(-)

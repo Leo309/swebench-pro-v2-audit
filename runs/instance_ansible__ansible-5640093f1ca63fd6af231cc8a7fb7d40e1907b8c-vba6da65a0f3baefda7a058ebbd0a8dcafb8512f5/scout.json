@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-5640093f1ca63fd6af231cc8a7fb7d40e1907b8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "summary": "gather_facts must apply module_defaults of the facts module using that module's own redirect list, and must not mutate FACTS_MODULES in smart mode.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_gather_facts.py::TestNetworkFacts::test_network_gather_facts_smart_facts_module and ..._fqcn",
+   "test_evidence": "self.assertEqual(get_module_args.call_args.args, ('ansible.legacy.ios_facts', {'ansible_network_os': 'ios'},)); self.assertEqual(get_module_args.call_count, 1)",
+   "unstated_detail": "plugin._get_module_args must be called exactly once, with both arguments passed POSITIONALLY as (fact_module, task_vars). Passing task_vars= by keyword, or a task_vars dict that differs from the original, fails. The exact module names ('ansible.legacy.ios_facts' for 'ios', 'cisco.ios.ios_facts' for FQCN) come from existing repo mapping.",
+   "instruction_check": "Searched 'positional', '_get_module_args', 'task_vars'. Instruction says 'processed exactly once using the original task variables' and 'select the appropriate facts module'; it does not say how the call is made. Module names follow pre-existing behaviour (old test asserted ansible.legacy.ios_facts).",
+   "alternative": "Call self._get_module_args(fact_module, task_vars=task_vars) with a keyword, or pass a copy with extra keys; args tuple would differ.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-c6a7b1fd933e763b1675281b30077e161fa115a1",
+ "summary": "Add version/namespace metadata to ext Document, export it, and make Importer use functional options and validate version and namespace.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

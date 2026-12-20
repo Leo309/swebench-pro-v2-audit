@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-0b621cb0ce2b54d3f93d8d41d8ff4257888a87e5-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Change GUIProcess startup error message to \"<What> '<cmd>' failed to start: <detail>\" with a non-Windows hint suffix.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

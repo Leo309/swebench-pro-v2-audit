@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-d2f80991180337e2be23d6883064a67dcbaeb662-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "summary": "Add MANIFEST.in-style manifest support (ManifestControl, HAS_DISTLIB, 5th arg to _build_files_manifest) to ansible-galaxy collection build.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

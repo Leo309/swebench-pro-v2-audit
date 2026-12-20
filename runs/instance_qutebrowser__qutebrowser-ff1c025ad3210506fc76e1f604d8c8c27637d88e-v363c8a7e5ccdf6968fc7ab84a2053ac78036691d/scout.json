@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-ff1c025ad3210506fc76e1f604d8c8c27637d88e-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Add fonts.default_size setting, String regex param, and Font.set_defaults(family, size) with default_size token expansion.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_configtypes.py TestString::test_to_py_invalid (regex case) and test_to_py_valid",
+   "test_evidence": "({'regex': '[aA]'}, 'abc') in test_to_py_invalid must raise ValidationError; ({'regex': '[aA]'}, 'a') valid",
+   "unstated_detail": "Regex must be matched against the WHOLE value (fullmatch semantics). 'abc' starts with a match for '[aA]', so re.match/re.search would accept it and the test fails.",
+   "instruction_check": "Searched 'regex': says only 'validate the value against the regex and raise ValidationError if the value does not match'. Does not say full match vs prefix match.",
+   "alternative": "Implement with re.match(self.regex, value) (anchored at start only) or re.search; satisfies the wording but accepts 'abc'.",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "all tests in test_configinit.py using init_patch fixture (TestEarlyInit/TestLateInit etc.)",
+   "test_evidence": "monkeypatch.setattr(configtypes.Font, 'default_size', '10pt')  # in init_patch (raising=True by default)",
+   "unstated_detail": "The size must be stored in a class attribute literally named Font.default_size (monkeypatch.setattr raises AttributeError if absent).",
+   "instruction_check": "Searched 'default_size': only the setting name fonts.default_size, token default_size and set_defaults(default_family, default_size) param appear; no class attribute name stated (default_family attribute pre-exists in repo, which makes default_size a likely analog).",
+   "alternative": "Store size in a private attribute such as Font._default_size or in a module global, with set_defaults still working; the fixture then raises AttributeError.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 2
+}

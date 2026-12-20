@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+ "summary": "Make find_author/find_entity match authors case-insensitively by name, then alternate_names, then surname with birth/death dates, and make the mock site's ~ operator behave like ILIKE.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_second_match_priority_alternate_names_and_dates, test_last_match_on_surname_and_dates",
+   "test_evidence": "mock_site.save(...) then import_author({'name':'Mr. William H. brewer','birth_date':'1829','death_date':'1910'}) must return /authors/OL3A",
+   "unstated_detail": "Tests run against mock_site, so the solution must query via the `~` things() operator (and extend the mock) rather than e.g. filtering fetched records itself; surname match is a '* <lastname>' style pattern against name.",
+   "instruction_check": "Instruction says matching is case-insensitive and describes mock ILIKE semantics (* wildcard, _ ignored) and the priority order, but does not say queries must go through things() with `~`.",
+   "alternative": "Implement lookup with site.things on exact 'name' then filter in Python; would not hit the mock regex_ilike path and the case-insensitive test would miss.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

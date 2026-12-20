@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-59d39dee5a8a66e5b8a18a9085a199d369b1fba8-v626ec2a48416b10a88641359a169d99e935ff037",
+ "summary": "Add a pluggable CADownloader to the db service Config, auto-fetch and cache root CAs for RDS/Redshift/Cloud SQL, and relax the Cloud SQL config check.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestInitCACertFilePerms",
+   "test_evidence": "if filepath.Ext(e.Name()) != \".pem\" && !strings.HasSuffix(e.Name(), \"-root.pem\") { continue } ... require.True(t, found, \"expected a cached CA certificate file in %s\", ...)",
+   "unstated_detail": "The cached certificate file in DataDir must have a .pem extension; otherwise the test finds no file and fails.",
+   "instruction_check": "Searched for .pem/filename/extension: instruction only says RDS/Redshift share a 'well-known certificate file' and Cloud SQL uses a name 'derived from the server name'; no extension stated. Existing RDS code names the file after the URL basename (rds-ca-2019-root.pem), so RDS naturally ends in .pem.",
+   "alternative": "Name cache files e.g. '<dataDir>/rds-ca.crt' or 'rds-cert' (or Redshift-style 'redshift-ca-bundle.crt'), which satisfies owner-only perms and caching but is skipped by the test's .pem filter.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

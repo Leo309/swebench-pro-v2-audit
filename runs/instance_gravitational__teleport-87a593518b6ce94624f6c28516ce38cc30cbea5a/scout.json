@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-87a593518b6ce94624f6c28516ce38cc30cbea5a",
+ "summary": "Add SQLServerPinger (Ping + three error predicates) for the database connection tester.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestSQLServerPing",
+   "test_evidence": "pinger.Ping(ctx, PingParams{Host:\"localhost\",Port:port,Username:\"alice\",DatabaseName:\"master\"}) against sqlserver.NewTestServer",
+   "unstated_detail": "Ping must work against Teleport's test SQL Server without password and without forced encryption settings.",
+   "instruction_check": "Instruction says connect to host/port as given user and database and return nil when accepted; no driver/encrypt option stated.",
+   "alternative": "Use a driver config with encrypt=true/strict or require a password; the test server may reject it. Speculative.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

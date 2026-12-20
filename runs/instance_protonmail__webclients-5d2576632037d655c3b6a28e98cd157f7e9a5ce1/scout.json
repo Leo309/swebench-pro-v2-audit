@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-5d2576632037d655c3b6a28e98cd157f7e9a5ce1",
+ "summary": "Always verify encrypted upload blocks, drop the environment parameter from generateBlocks, and use a single MAX_BLOCK_VERIFICATION_RETRIES constant.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "should throw and log if there is a consistent encryption error",
+   "test_evidence": "Only the arg-list changes are visible in the patch (undefined/'alpha' arg removed); the throw assertion lives in the pre-existing test body (not shown).",
+   "unstated_detail": "Possibly the exact error message text 'Failed to verify encrypted block' if asserted via toThrow(string).",
+   "instruction_check": "Instruction says message 'describes the verification failure and includes the underlying cause (original error and retry count)'; no literal text. Cannot see whether test asserts the message.",
+   "alternative": "Throw new Error('Block verification failed after retries', {cause:{e,retryCount}}).",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

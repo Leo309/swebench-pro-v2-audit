@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-dd3977957a67bedaf604ad6ca255ba8c7b6704e9",
+ "summary": "Include loopback principals (localhost, 127.0.0.1, ::1) in the proxy role's additional principals in a specified order.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-29aea9ff3466e4cd2ed00524b9e56738d568ce8b-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "summary": "Add default_value and trailing_separator options to constructed plugin keyed_groups for empty values, mutually exclusive.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_keyed_group_exclusive_argument",
+   "test_evidence": "keyed_groups=[{'key':'tag','separator':'_','default_value':'default_value_name','trailing_separator':True}] with pytest.raises(AnsibleParserError)",
+   "unstated_detail": "Passing trailing_separator: True together with default_value must raise (any explicit presence counts as 'provided'), not only False. Test would pass anyway because strict=True and undefined key 'tag' also raises AnsibleParserError, so the assertion is weak.",
+   "instruction_check": "'if both are provided, an AnsibleParserError must be raised' covers this.",
+   "alternative": "Treat only trailing_separator=False as conflicting; the test still passes due to the undefined key, so no real failure.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

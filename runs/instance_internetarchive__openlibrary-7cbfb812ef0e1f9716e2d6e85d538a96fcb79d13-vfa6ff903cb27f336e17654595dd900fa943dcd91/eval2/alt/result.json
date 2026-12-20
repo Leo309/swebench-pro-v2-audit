@@ -1,0 +1,24 @@
+{
+ "task": "instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+ "patch": "runs/instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91/alt.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+ "seconds": 3.3,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 0,
+ "status": "exit=1",
+ "n_tests_reported": 8,
+ "f2p_total": 8,
+ "p2p_total": 0,
+ "f2p_failed": [
+  "openlibrary/tests/core/test_observations_persistence.py::test_persist_observations_is_scoped_to_the_patron",
+  "openlibrary/tests/core/test_observations_persistence.py::test_persist_observations_is_scoped_to_the_work",
+  "openlibrary/tests/core/test_observations_persistence.py::test_persist_observations_syncs_patron_values"
+ ],
+ "p2p_failed": [],
+ "failed_status": {
+  "openlibrary/tests/core/test_observations_persistence.py::test_persist_observations_is_scoped_to_the_patron": "FAILED",
+  "openlibrary/tests/core/test_observations_persistence.py::test_persist_observations_is_scoped_to_the_work": "FAILED",
+  "openlibrary/tests/core/test_observations_persistence.py::test_persist_observations_syncs_patron_values": "FAILED"
+ }
+}

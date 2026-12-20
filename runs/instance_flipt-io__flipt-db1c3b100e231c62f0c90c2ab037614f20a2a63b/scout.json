@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-db1c3b100e231c62f0c90c2ab037614f20a2a63b",
+ "summary": "Add contains/notcontains string operators to constraint evaluation.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Test_ContainsOperatorRegistration, and by compilation Test_matchesString (same package)",
+   "test_evidence": "for _, op := range []string{flipt.OpContains, flipt.OpNotContains} { if _, ok := flipt.ValidOperators[op]; !ok ... flipt.StringOperators[op] ... flipt.EntityIdOperators[op]",
+   "unstated_detail": "Exported Go constants named exactly flipt.OpContains and flipt.OpNotContains in rpc/flipt, plus membership of both in the ValidOperators, StringOperators and EntityIdOperators maps. The constant names are not given anywhere in the instruction (New Interfaces says none).",
+   "instruction_check": "Searched for OpContains/OpNotContains/ValidOperators/StringOperators: absent. Only says the operators should be 'treated as valid string and entity ID operators'. Existing OpPrefix/OpSuffix/OpNotEmpty naming gives a convention hint.",
+   "alternative": "Add the operators to the maps using string literals or differently named constants (e.g. OpContain/OpNotContain, or constants kept in the evaluation package); matchesString tests still pass logically but the test file would not compile or the registration test fails.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

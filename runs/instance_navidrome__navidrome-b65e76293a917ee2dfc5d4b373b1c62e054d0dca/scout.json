@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_navidrome__navidrome-b65e76293a917ee2dfc5d4b373b1c62e054d0dca",
+ "summary": "Filter SSE events so they are not sent back to the originating client unique id; rename message/diode members and add consts.CookieExpiry.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Middlewares tests in TestSubsonicApi",
+   "test_evidence": "MaxAge: consts.CookieExpiry (assigned to http.Cookie.MaxAge, an int)",
+   "unstated_detail": "consts.CookieExpiry must be assignable to int (untyped constant or int).",
+   "instruction_check": "Instruction says 'one year expressed in seconds' with no type; existing cookieExpiry in middlewares is an untyped const so moving it is natural.",
+   "alternative": "Declare CookieExpiry as time.Duration or int64.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

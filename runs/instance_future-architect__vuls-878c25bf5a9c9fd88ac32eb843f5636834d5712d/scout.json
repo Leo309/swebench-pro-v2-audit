@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-878c25bf5a9c9fd88ac32eb843f5636834d5712d",
+ "summary": "Convert Trivy results into per-source trivy:<source> CveContents (severity entry then CVSS entry).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

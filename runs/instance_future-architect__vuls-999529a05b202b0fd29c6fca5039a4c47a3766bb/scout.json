@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-999529a05b202b0fd29c6fca5039a4c47a3766bb",
+ "summary": "Refactor scanner SSH host-key validation to use new helpers sshConfiguration/parseSSHConfiguration, parseSSHScan and parseSSHKeygen.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestParseSSHConfiguration",
+   "test_evidence": "expected: sshConfiguration{hostname: \"127.0.0.1\", hostKeyAlias: \"vuls\", hashKnownHosts: \"no\", user: \"root\", port: \"2222\", strictHostKeyChecking: \"ask\", globalKnownHosts: []string{...}, userKnownHosts: []string{...}} compared with reflect.DeepEqual",
+   "unstated_detail": "Field Go types of port, hashKnownHosts, strictHostKeyChecking (and user/hostname etc.) must all be plain string holding the raw token ('2222', 'no', 'ask'); only globalKnownHosts/userKnownHosts are stated as []string. Also unset slices must be nil (DeepEqual), not empty slices.",
+   "instruction_check": "Requirement lists field names and only says globalKnownHosts/userKnownHosts are []string; 'all fields set exactly according to the lines present... otherwise empty or zero-value'. Types of port/hashKnownHosts/strictHostKeyChecking not stated, though existing repo code uses string port and string comparisons.",
+   "alternative": "port int, or hashKnownHosts/strictHostKeyChecking as bool, or initialising unset known-hosts lists to []string{}; each breaks the test's struct literal / DeepEqual.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

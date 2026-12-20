@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-812dc2090f20ac4f8ac271b6ed95be5889d1a3ca",
+ "summary": "Add an integer time offset parameter to ffmpeg command creation, Transcode, NewStream and DoStream.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

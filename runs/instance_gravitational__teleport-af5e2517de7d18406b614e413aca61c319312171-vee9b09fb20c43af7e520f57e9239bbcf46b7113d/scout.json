@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-af5e2517de7d18406b614e413aca61c319312171-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "summary": "The connection multiplexer must classify connections starting with the Teleport-Proxy hello prefix (JSON payload, NUL terminated) as SSH so the SSH server sees ClientAddr as RemoteAddr.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

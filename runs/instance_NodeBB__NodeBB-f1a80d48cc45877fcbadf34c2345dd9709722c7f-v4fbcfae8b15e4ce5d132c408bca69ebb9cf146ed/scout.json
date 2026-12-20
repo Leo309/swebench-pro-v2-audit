@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-f1a80d48cc45877fcbadf34c2345dd9709722c7f-v4fbcfae8b15e4ce5d132c408bca69ebb9cf146ed",
+ "summary": "Add privilege type categories, labelData/types in privilege responses, getType/getPrivilegesByFilter and type-filtered category copy.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "privileges should include labelData with label and type for each privilege in category list",
+   "test_evidence": "assert.strictEqual(data.labelData[0].label, '[[admin/manage/privileges:find-category]]')",
+   "unstated_detail": "The literal label string for 'find' is not in the instruction; test requires it exactly.",
+   "instruction_check": "Searched for 'find-category' and 'label' text: instruction only says each entry carries 'the display string associated with the privilege'. This is most likely the pre-existing label in the repo's privilege map, so a solution reusing it passes.",
+   "alternative": "Build labelData labels from a different source (e.g. translated or humanized name) rather than the map's existing label field.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

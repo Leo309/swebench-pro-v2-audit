@@ -1,0 +1,5 @@
+ .../components/shared/deal/DealsWithCycleSelector.tsx |  4 ++++
+ .../offers/operations/summer2023/Layout.tsx           | 19 +++++++++++++++++--
+ .../offers/operations/summer2023/configuration.ts     |  1 +
+ .../offers/operations/summer2023/eligibility.ts       | 15 ++++++++++-----
+ 4 files changed, 32 insertions(+), 7 deletions(-)

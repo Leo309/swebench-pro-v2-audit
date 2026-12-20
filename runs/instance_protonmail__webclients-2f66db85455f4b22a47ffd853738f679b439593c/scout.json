@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-2f66db85455f4b22a47ffd853738f679b439593c",
+ "summary": "Fix locateBlockquote so text or proton-image-anchor after a blockquote disqualifies it, selecting the last qualifying blockquote.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "messageBlockquote tests (siblings, text after, image after)",
+   "test_evidence": "expect(after).toEqual(''); expect(before).toContain('proton-image-anchor')",
+   "unstated_detail": "None found; empty quoted section when none qualifies and .proton-image-anchor selector are both stated.",
+   "instruction_check": "All five requirements map to the tests.",
+   "alternative": "None realistic.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

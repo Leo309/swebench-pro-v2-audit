@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-1be7de788a444f6255e89c10ef6aa608550604a8-v29f82c9cf21d57b242f8d8b0e541525d259e2d63",
+ "summary": "Move add_db_name/expand_record into merge_marc and make threshold_match expand raw records internally.",
+ "hypotheses": [
+  {
+   "test": "test_merge_marc.py::test_expand_record (not in fail_to_pass, so likely not graded)",
+   "test_evidence": "expanded_record = expand_record(edition); expected_titles = [edition['full_title'], ...]",
+   "unstated_detail": "expand_record must also set 'full_title' on the INPUT dict (in-place side effect), not only in the returned dict.",
+   "instruction_check": "Instruction says it 'must derive a full_title from the record's title' and return an expanded representation; no mention of mutating input.",
+   "alternative": "Computing full_title locally and putting it only in the returned dict raises KeyError on edition['full_title'].",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

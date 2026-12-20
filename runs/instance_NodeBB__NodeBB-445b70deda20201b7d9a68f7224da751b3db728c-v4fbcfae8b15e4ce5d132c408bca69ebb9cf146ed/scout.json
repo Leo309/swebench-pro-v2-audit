@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-445b70deda20201b7d9a68f7224da751b3db728c-v4fbcfae8b15e4ce5d132c408bca69ebb9cf146ed",
+ "summary": "Add invalid-data validation to api.chats.getRawMessage/list and api.users.getPrivateRoomId, tested via the API instead of socket methods.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

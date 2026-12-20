@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-e70f5b03187bdd40e8bf70f5f3ead840f52d1f42-v02ad04386d5238fe2d1a1be450df257370de4b6a",
+ "summary": "GUIProcess messages should include the finished process PID, name the signal on signal kills, and suppress non-verbose SIGTERM errors.",
+ "hypotheses": [
+  {
+   "test": "test_exit_unsuccessful, test_exit_signal, test_start_verbose",
+   "test_evidence": "monkeypatch.setattr(p._proc, 'processId', lambda: 1234); assert msg.text == 'Testprocess exited with status 1. See :process 1234 for details.'",
+   "unstated_detail": "PID must be read live from the existing self.pid / QProcess.processId() at finish time, not captured elsewhere (e.g. at start).",
+   "instruction_check": "Instruction says 'actual PID of the finished process' and example 1234; does not say where it is read from.",
+   "alternative": "Store the PID at _on_started and use that value in the message; real PID would differ from the mocked 1234.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

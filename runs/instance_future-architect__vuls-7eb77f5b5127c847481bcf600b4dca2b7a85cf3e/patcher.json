@@ -1,0 +1,15 @@
+{
+ "instance_id": "instance_future-architect__vuls-7eb77f5b5127c847481bcf600b4dca2b7a85cf3e",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: for an empty ScanTechniques list, GetScanTechniques must return a non-nil []ScanTechnique{}; the test uses reflect.DeepEqual, which tells nil apart from an empty slice, but the instruction only asks for an 'empty (zero-length) slice'.",
+ "alt_design": "New config/portscan.go with the PortScanConf struct (the 4 fields, toml/json tags), a ScanTechnique int enum (NotSupportTechnique=iota, then the 8 TCP techniques), a technique->code map, a parseScanTechnique helper that uses strings.EqualFold, GetScanTechniques that appends one value per input with the idiomatic `var techniques []ScanTechnique` (a nil slice for empty input, which has length zero), and IsZero. Also adds a PortScan *PortScanConf field to ServerInfo. It meets every stated requirement: order and count are kept, matching ignores case, unknown codes become NotSupportTechnique, and empty input gives a zero-length result. Scanner/nmap wiring is left out because the instruction does not ask for it.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["TestPortScanConf_getScanTechniques", "TestPortScanConf_getScanTechniques/nil"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "The empty-input result must be a non-nil empty slice ([]ScanTechnique{}), not a nil slice", "failing_tests": ["TestPortScanConf_getScanTechniques", "TestPortScanConf_getScanTechniques/nil"], "failing_assertion": "portscan_test.go:54: PortScanConf.getScanTechniques() = [], want []  (reflect.DeepEqual(nil, []ScanTechnique{}) is false)", "minimal_fix": "In GetScanTechniques, change `var techniques []ScanTechnique` to `techniques := []ScanTechnique{}` (one line)"}
+ ],
+ "notes": "The instruction says 'empty (zero-length) slice'. A nil slice in Go has length zero, and Go usually returns nil for an empty result. The interface description also says only 'an empty slice'. Nothing else differs between alt and alt_fixed."
+}

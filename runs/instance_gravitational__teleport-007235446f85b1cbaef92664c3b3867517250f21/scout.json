@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-007235446f85b1cbaef92664c3b3867517250f21",
+ "summary": "Fix SCP sink to resolve base dir from target and fail with 'no such file or directory <root>' when parent missing.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestReceiveIntoNonExistingDirectoryFailsWithCorrectMessage",
+   "test_evidence": "require.Equal(t, fmt.Sprintf(\"no such file or directory %v\", root), err.Error()) with target filepath.Join(root,\"dir\") on a test FS whose CreateFile errors if filepath.Dir(path) is not in fs",
+   "unstated_detail": "The error text is produced by the test FS itself, so the implementation must pass the CreateFile error through with its message unchanged (no extra wrapping/prefix in Error()) and call CreateFile with the target path exactly.",
+   "instruction_check": "Instruction states the exact error form and that the target is treated as the file path with parent missing -> failure; this is covered. Only the no-additional-wrapping detail is implicit.",
+   "alternative": "Wrap the CreateFile error with a custom message such as 'failed to create %s: ...' which would change err.Error().",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

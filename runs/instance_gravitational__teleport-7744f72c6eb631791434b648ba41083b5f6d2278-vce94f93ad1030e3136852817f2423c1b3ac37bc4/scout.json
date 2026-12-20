@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-7744f72c6eb631791434b648ba41083b5f6d2278-vce94f93ad1030e3136852817f2423c1b3ac37bc4",
+ "summary": "Add a lib/auditd package (Linux netlink client) that queries auditd status then emits one formatted audit event, with a non-Linux stub.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

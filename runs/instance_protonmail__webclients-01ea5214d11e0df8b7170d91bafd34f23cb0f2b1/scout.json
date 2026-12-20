@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-01ea5214d11e0df8b7170d91bafd34f23cb0f2b1",
+ "summary": "Rewrite useShouldMoveOut as a synchronous default-export check of elementID in elementIDs gated by loadingElements; add props to ConversationView.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

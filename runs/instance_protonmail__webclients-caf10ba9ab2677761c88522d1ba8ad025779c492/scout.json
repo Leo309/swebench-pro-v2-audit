@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-caf10ba9ab2677761c88522d1ba8ad025779c492",
+ "summary": "Relocate calendar recurrence helpers to calendar/recurrence and mail invitation helpers to calendar/mailIntegration, keeping behaviour unchanged.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "src/app/helpers/calendar/invite.test.ts (all 6 graded F2P tests)",
+   "test_evidence": "import { getIsRruleSupported } from '@proton/shared/lib/calendar/recurrence/rrule';",
+   "unstated_detail": "None for graded tests: the only changed line in the graded test file is that import path. Other moved paths (alarms/trigger, crypto/decrypt, recurrence/getFrequencyString, rruleEqual, rruleSubset, rruleUntil, rruleWkst) appear in non-graded spec files (pass_to_pass is empty, F2P lists only invite.test.ts).",
+   "instruction_check": "calendar/recurrence/rrule exporting getIsRruleSupported is stated in Requirements; the last requirement allows re-exports so nothing else may break.",
+   "alternative": "None realistic for the graded tests.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

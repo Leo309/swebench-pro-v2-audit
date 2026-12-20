@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-949c503f2ef4b2c5d668af0492a5c0db1ab86140-v0f01c69f1e2528b935359cfe578530722bca2c59",
+ "summary": "Move Galaxy server option definitions into ConfigManager (load_galaxy_server_defs, GALAXY_SERVER_DEF/ADDITIONAL, AnsibleRequiredOptionError).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_timeout_server_config[*]",
+   "test_evidence": "server_additional = manager.GALAXY_SERVER_ADDITIONAL.copy(); server_additional['timeout']['default'] = timeout_fallback; monkeypatch.setattr(manager, 'GALAXY_SERVER_ADDITIONAL', server_additional)",
+   "unstated_detail": "load_galaxy_server_defs must read the module-level manager.GALAXY_SERVER_ADDITIONAL dict at call time and honour a 'default' already inside its timeout entry, with timeout default otherwise from GALAXY_SERVER_TIMEOUT; structure (dict of dicts keyed by option) is only implied.",
+   "instruction_check": "Instruction says GALAXY_SERVER_ADDITIONAL is available from ansible.config.manager and timeout takes its default from GALAXY_SERVER_TIMEOUT 'unless one is already set'; structure matches old SERVER_ADDITIONAL in cli/galaxy.py in the repo.",
+   "alternative": "Keep timeout default hard wired to GALAXY_SERVER_TIMEOUT (or snapshot the additional dict at import) so the monkeypatched default is ignored.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

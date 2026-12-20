@@ -1,0 +1,18 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b22f5f02e40b225b6b93fff472914973422e97c6",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: hidden test requires a public method named exactly (*Store).Copy(ctx, src, dst Reference) (Bundle, error), while instruction only says 'copying bundles' and states 'No new interfaces are introduced'.",
+ "alt_design": "Full implementation per instruction: ErrReferenceRequired sentinel in internal/oci/oci.go; tag validation for source/destination with fmt.Errorf(\"source bundle: %w\") / (\"destination bundle: %w\"); oras.Copy between targets; returns Bundle with Repository/Tag/Digest/CreatedAt parsed from the copied manifest; getTarget double oci.New init removed; CLI 'bundle copy <from> <to>' subcommand. Only difference from gold in the tested surface: the Store method is named CopyBundle instead of Copy (instruction names no method and claims no new interfaces). File.Seek already existed at base commit.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["TestFile", "TestStore_Copy"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "Store copy method must be named Copy (exact name/signature (*Store).Copy(ctx context.Context, src, dst Reference) (Bundle, error))",
+   "failing_tests": ["TestStore_Copy", "TestFile"],
+   "failing_assertion": "internal/oci/file_test.go:319:25: store.Copy undefined (type *Store has no field or method Copy) -> package build failed, so TestFile (which tests pre-existing File.Seek) also fails",
+   "minimal_fix": "Rename method CopyBundle -> Copy (and its one caller in cmd/flipt/bundle.go plus doc comment)"}
+ ],
+ "notes": "Gold also adds CLI push/pull subcommands, not exercised by the graded Go unit tests (build/testing/cli.go is a dagger integration test, not run). H2 (error structural equality) not separately tested; the natural fmt.Errorf %w wrap satisfies it. Caveat for adjudication: 'Copy' is the conventional name given existing Fetch/List/Build methods, so the alternative is legitimate but not the most likely choice; the strength of the case rests on the instruction's explicit 'No new interfaces are introduced' while the tests require a new public method."
+}

@@ -1,0 +1,16 @@
+{
+ "task": "instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "patch": "gold",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "seconds": 29.1,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 311,
+ "f2p_total": 4,
+ "p2p_total": 307,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

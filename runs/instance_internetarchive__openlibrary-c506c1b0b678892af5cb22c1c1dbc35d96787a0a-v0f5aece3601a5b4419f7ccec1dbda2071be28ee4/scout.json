@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-c506c1b0b678892af5cb22c1c1dbc35d96787a0a-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+ "summary": "Make FnToCLI.parse_args take optional args and store them, run() return the result, and support list[int]/list[Path] parameters via nargs='*'.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

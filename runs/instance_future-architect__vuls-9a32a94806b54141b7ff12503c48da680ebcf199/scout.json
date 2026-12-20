@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-9a32a94806b54141b7ff12503c48da680ebcf199",
+ "summary": "Rename Debian.Supported to unexported Debian.supported in gost.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

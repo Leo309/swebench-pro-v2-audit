@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_element-hq__element-web-f0359a5c180b8fec4329c77adcf967c8d3b7b787-vnan",
+ "summary": "Gate the Sign in with QR sections behind a new default-off experimental setting feature_qr_signin_reciprocate_show.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "SecurityUserSettingsTab-test and SessionManagerTab-test: 'does not render qr code login section when disabled'",
+   "test_evidence": "expect(settingsValueSpy).toHaveBeenCalledWith(\"feature_qr_signin_reciprocate_show\");",
+   "unstated_detail": "The setting must be read through SettingsStore.getValue called with exactly one argument (the setting name) from the tab components themselves. Reading it via a hook such as useFeatureEnabled (getValue(name, roomId) with an undefined 2nd arg) or via getValueAt/watchers would not match this call-args assertion.",
+   "instruction_check": "Searched for 'getValue', 'SettingsStore', 'useFeatureEnabled'. Instruction says the components 'must have access to SettingsStore functionality to evaluate the feature_qr_signin_reciprocate_show setting', which essentially points at SettingsStore.getValue(name); it never states the single-argument form.",
+   "alternative": "Use the existing useFeatureEnabled(\"feature_qr_signin_reciprocate_show\") hook in SessionManagerTab, which calls SettingsStore.getValue(name, undefined); jest's toHaveBeenCalledWith(name) does not match a call with an extra undefined argument.",
+   "confidence": 1
+  },
+  {
+   "id": "H2",
+   "test": "LoginWithQRSection-test 'should render panel | enabled by feature + MSC3882 + MSC3886'",
+   "test_evidence": "await SettingsStore.setValue(\"feature_qr_signin_reciprocate_show\", null, SettingLevel.DEVICE, true);",
+   "unstated_detail": "The setting must be settable at SettingLevel.DEVICE (supportedLevels including DEVICE, i.e. LEVELS_FEATURE).",
+   "instruction_check": "Instruction says 'experimental feature setting' defaulting to disabled; does not mention supported levels. Repo convention for isFeature settings is LEVELS_FEATURE, which includes DEVICE, so a sane solution follows it.",
+   "alternative": "Declare the setting with a narrower supportedLevels (e.g. account-only); setValue at DEVICE would then throw.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

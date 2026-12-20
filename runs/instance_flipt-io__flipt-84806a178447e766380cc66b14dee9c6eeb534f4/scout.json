@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-84806a178447e766380cc66b14dee9c6eeb534f4",
+ "summary": "Fix OCI storage config: BundlesDirectory field, PollInterval, authentication, scheme validation error, NewStore(logger, dir, opts...) signature.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

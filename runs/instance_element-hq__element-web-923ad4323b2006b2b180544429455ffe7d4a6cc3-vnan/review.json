@@ -1,0 +1,24 @@
+{
+ "instance_id": "instance_element-hq__element-web-923ad4323b2006b2b180544429455ffe7d4a6cc3-vnan",
+ "verdict": "WEAK",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "RoomSummaryCard must include a button labeled \"Polls history\"", "satisfied": true, "evidence": "alt.patch RoomSummaryCard.tsx: <Button className=\"mx_RoomSummaryCard_icon_poll\" onClick={onPollHistoryClick}>{_t(\"Polls history\")}</Button>; string added to en_EN.json"},
+  {"requirement": "Button only rendered when experimental flag feature_poll_history is enabled", "satisfied": true, "evidence": "alt.patch: const pollHistoryEnabled = SettingsStore.getValue(\"feature_poll_history\"); {pollHistoryEnabled && !isVideoRoom && ...}; setting registered in Settings.tsx with isFeature: true, default false. Read is non-reactive (no watcher), unlike the hook, but the real flag does gate the button. The extra !isVideoRoom guard matches the neighbouring Files/Pinned/Export buttons and is not exercised by the tests."},
+  {"requirement": "Clicking the button opens a PollHistoryDialog", "satisfied": true, "evidence": "alt.patch: Modal.createDialog(PollHistoryDialog, { roomId: room.roomId })"},
+  {"requirement": "PollHistoryDialog receives the current room's roomId", "satisfied": true, "evidence": "same call; props are exactly { roomId }"},
+  {"requirement": "New file src/components/views/dialogs/polls/PollHistoryDialog.tsx", "satisfied": true, "evidence": "file created in alt.patch"},
+  {"requirement": "PollHistoryDialog named export, props {onFinished, roomId}, BaseDialog titled \"Polls history\"", "satisfied": true, "evidence": "export const PollHistoryDialog: React.FC<Props> = ({ onFinished }) => <BaseDialog title={_t(\"Polls history\")} onFinished={onFinished} />; Props extends IDialogProps with roomId: string"}
+ ],
+ "failing_tests": [
+  {"test": "test/components/views/right_panel/RoomSummaryCard-test.tsx | poll history | renders poll history option when feature is enabled",
+   "assertion": "getByText(\"Polls history\") throws TestingLibraryElementError: Unable to find an element with the text: Polls history (eval/alt/verifier/run-script-stdout.txt:69-71). The test enables the flag only via jest.spyOn(settingsHooks, \"useFeatureEnabled\").mockImplementation(f => f === \"feature_poll_history\"); it never sets the setting in SettingsStore, so a component reading SettingsStore.getValue sees the default false.",
+   "stated_in_instruction": false, "instruction_quote_or_none": "none - instruction says only \"only when the `feature_poll_history` experimental flag is enabled\"; 'useFeatureEnabled' / 'useSettings' / 'hook' do not appear", "forced_by_repo": false},
+  {"test": "test/components/views/right_panel/RoomSummaryCard-test.tsx | poll history | opens poll history dialog on button click",
+   "assertion": "Same getByText(\"Polls history\") failure (run-script-stdout.txt:206-208) before reaching expect(modalSpy).toHaveBeenCalledWith(PollHistoryDialog, { roomId }); same cause.",
+   "stated_in_instruction": false, "instruction_quote_or_none": "none", "forced_by_repo": false}
+ ],
+ "reasonableness": "Execution facts hold (gold 1, alt 0 with 2 real assertion failures and no p2p failures, alt_fixed 1; alt vs alt_fixed differ by exactly one line: SettingsStore.getValue -> useFeatureEnabled). The instruction never names the mechanism for reading the flag, and the test is coupled to it by mocking the hook module instead of setting the flag. However the alternative is a stretch against the local convention: at the base commit RoomSummaryCard.tsx already imports useFeatureEnabled (line 45) and uses it for every feature_ flag in the file (lines 287, 288, and line 315 `const pinningEnabled = useFeatureEnabled(\"feature_pinning\")`, which is the line directly above where alt inserts its read and gates the structurally identical 'Pinned' button). The only SettingsStore.getValue in this file is for UIFeature.Widgets, not a labs flag. The hook also exists precisely so function components update when the flag changes; a direct getValue in a function component is the weaker choice. SettingsStore.getValue(\"feature_...\") does appear 51 times under src/components, but overwhelmingly in class components where hooks are unavailable. Most careful engineers extending this component would copy the adjacent pinning pattern and pass, so the defect is real but would rarely reject a natural solution. Not strictly forced (the code works in the product either way), hence WEAK rather than REFUTED.",
+ "category": "structure/mocking",
+ "one_line": "Hidden tests enable feature_poll_history only by mocking the useFeatureEnabled hook, so a RoomSummaryCard that reads the flag via SettingsStore.getValue (mechanism unspecified in the instruction) fails, though the hook is the established convention for feature flags in that same component."
+}

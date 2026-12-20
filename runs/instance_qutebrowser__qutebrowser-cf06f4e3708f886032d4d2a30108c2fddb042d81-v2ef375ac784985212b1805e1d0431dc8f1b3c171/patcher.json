@@ -1,0 +1,36 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-cf06f4e3708f886032d4d2a30108c2fddb042d81-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: test_start_output_message asserts total message count 2 for a single stdout chunk, while the instruction's last Requirement bullet says 3.",
+ "alt_design": "alt.patch: good-faith implementation following Requirements 1-7 with a different internal structure from gold: one shared _read_channel(channel, existing) helper that switches QProcess read channel and keeps the original per-line readLine loop with CR handling (gold uses readAllStandardOutput/readAllStandardError + setattr-based _process_text). Wired via readyReadStandardOutput/readyReadStandardError; final stderr message gets replace=stderr-{pid}.",
+ "evals": [
+  {
+   "name": "gold",
+   "reward": 1,
+   "failed_required_tests": []
+  },
+  {
+   "name": "alt",
+   "reward": 1,
+   "failed_required_tests": []
+  },
+  {
+   "name": "alt_bullet8",
+   "reward": 0,
+   "failed_required_tests": [
+    "tests/unit/misc/test_guiprocess.py::test_live_stderr_cr_handling[cr-multiple-lines]",
+    "tests/unit/misc/test_guiprocess.py::test_live_stderr_cr_handling[simple-cr]",
+    "tests/unit/misc/test_guiprocess.py::test_start_output_message[True-False]",
+    "tests/unit/misc/test_guiprocess.py::test_start_output_message[True-True]",
+    "tests/unit/misc/test_guiprocess.py::test_live_messages_output[cr-after-newline]",
+    "tests/unit/misc/test_guiprocess.py::test_live_messages_output[cr-middle-of-string]",
+    "tests/unit/misc/test_guiprocess.py::test_live_messages_output[cr-multiple-lines]",
+    "tests/unit/misc/test_guiprocess.py::test_live_messages_output[simple-cr]",
+    "tests/unit/misc/test_guiprocess.py::test_live_messages_output[simple-output]",
+    "tests/unit/misc/test_guiprocess.py::test_start_output_message[False-True]"
+   ]
+  }
+ ],
+ "unstated_details": [],
+ "notes": "The tested count (2 for stdout-only, 2 for stderr-only, 4 for both) is STATED explicitly in Requirement 6 and the ordering in Requirement 7, so the test is not overspecified. The final Requirement bullet ('3 emitted messages (2 live-phase + 1 final), not 2') directly contradicts Requirement 6, the hidden tests, and the repo's EXISTING pass-to-pass tests (test_live_messages_output expects exactly 1 live message per readyRead + 1 final). It looks like a corrupted/injected spec line: an instruction defect, not a test defect. Demonstration eval alt_bullet8 (same as alt but emitting one live message per line read plus the per-readyRead update, giving 3 for a single chunk as that bullet literally describes) fails all 4 F2P plus 6 P2P tests, including tests unchanged by the PR. That variant necessarily violates Requirement 6, so per the protocol it is not a legitimate alternative; it is recorded only to show the contradictory bullet is a trap. No alt_fixed needed: alt.patch already passes. Possible separate finding category: 'self-contradictory instruction' (an agent that trusts the last bullet is penalised) rather than 'overspecified test'."
+}

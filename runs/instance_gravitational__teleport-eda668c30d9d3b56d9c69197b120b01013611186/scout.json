@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-eda668c30d9d3b56d9c69197b120b01013611186",
+ "summary": "Refactor kube proxy clusterSession so exec/port-forward dial via kubeClusterEndpoints (local creds, remote reverse tunnel, or discovered kube services) with a new dial method.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestNewClusterSessionLocal, TestNewClusterSessionRemote",
+   "test_evidence": "require.Equal(t, []kubeClusterEndpoint{{addr: f.creds[\"local\"].targetAddr}}, sess.kubeClusterEndpoints) and []kubeClusterEndpoint{{addr: reversetunnel.LocalKubernetes}}",
+   "unstated_detail": "Whole-struct equality requires serverID to be empty for the local-creds and remote-cluster endpoints.",
+   "instruction_check": "Requirement says 'a single entry whose addr is reversetunnel.LocalKubernetes' and 'a single endpoint whose addr is that credential's targetAddr'; serverID is only specified for discovered services ('{serviceName}.{teleportCluster.name}'). Nothing says it must be empty otherwise.",
+   "alternative": "Populate serverID for the local/remote endpoint (e.g. '<kubeCluster>.<teleportCluster.name>') so dial can route; equality with the expected slice then fails.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

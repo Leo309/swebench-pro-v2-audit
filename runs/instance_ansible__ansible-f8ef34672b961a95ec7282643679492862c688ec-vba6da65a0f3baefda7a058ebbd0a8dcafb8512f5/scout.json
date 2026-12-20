@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-f8ef34672b961a95ec7282643679492862c688ec-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "summary": "Make AnsibleError.obj public, message a lazy property, and thread obj through vault decrypt/decrypt_and_get_vault_id and AnsibleVaultEncryptedUnicode.data.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_manager.py::test_vault_encrypted_unicode_forwards_obj_to_vault_decrypt",
+   "test_evidence": "def decrypt(self, value, filename=None, obj=None): captured['obj'] = obj ... assert captured['obj'] is vault_var",
+   "unstated_detail": "The scalar must be passed to vault.decrypt as keyword obj=self (or in 3rd positional slot); passing positionally as 2nd arg would land in filename.",
+   "instruction_check": "Instruction says 'pass the scalar object itself as the obj argument' and decrypt signature has filename then obj; keyword use is the natural reading.",
+   "alternative": "self.vault.decrypt(self._ciphertext, self) (positional) binds to filename.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

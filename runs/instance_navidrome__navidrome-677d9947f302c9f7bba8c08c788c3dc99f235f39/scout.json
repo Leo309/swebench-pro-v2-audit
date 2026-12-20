@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_navidrome__navidrome-677d9947f302c9f7bba8c08c788c3dc99f235f39",
+ "summary": "Add a 12th playback.PlaybackServer parameter to subsonic.New, store it on the Router and use it in JukeboxControl instead of playback.GetInstance().",
+ "hypotheses": [
+  {
+   "test": "TestSubsonicApi/JukeboxController playback injection routes JukeboxControl through the playback server injected into the router",
+   "test_evidence": "router := New(ds, nil,...,nil) ; Expect(func() { _, _ = router.JukeboxControl(r) }).To(Panic())",
+   "unstated_detail": "The test passes a nil playback server and REQUIRES JukeboxControl to panic (nil-interface dereference). Any implementation that guards against a nil injected server (returns an error, or falls back) fails.",
+   "instruction_check": "Searched instruction.md for panic/nil handling: it says construction must succeed with nil deps, and the router must use the injected instance and 'not rediscover one lazily', but says nothing about handler behaviour when the injected server is nil, and nothing implying a panic is the required outcome.",
+   "alternative": "JukeboxControl does `if api.playback == nil { return nil, errors.New(\"playback server not available\") }` before GetDeviceForUser; this is a defensible robustness choice consistent with the instruction but the test (which expects a panic) fails.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

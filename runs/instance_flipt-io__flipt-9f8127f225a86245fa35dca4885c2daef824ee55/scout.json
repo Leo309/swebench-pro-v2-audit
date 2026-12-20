@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-9f8127f225a86245fa35dca4885c2daef824ee55",
+ "summary": "Add CockroachDB as a SQL backend (URL schemes, postgres-compatible DSN, migrations, Open/open/parse take a zap logger).",
+ "hypotheses": [
+  {
+   "test": "TestMigratorExpectedVersions",
+   "test_evidence": "Not in the test patch (existing test); it compares expectedVersions[driver] with the migration files under config/migrations/<driver>/ (gold adds 0_initial.up/down.sql and sets CockroachDB: 0).",
+   "unstated_detail": "The numeric prefix and number of the CockroachDB migration files (single file starting at 0) so the highest on-disk version equals 0.",
+   "instruction_check": "Searched for 'migration': says expected version must be 0 'matching the initial CockroachDB migration set' and files live in config/migrations/cockroachdb/, but not the file names or count; repo convention (0_initial) mostly forces it.",
+   "alternative": "Name the file 1_initial.* or split into several migration files, so the highest version is not 0.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

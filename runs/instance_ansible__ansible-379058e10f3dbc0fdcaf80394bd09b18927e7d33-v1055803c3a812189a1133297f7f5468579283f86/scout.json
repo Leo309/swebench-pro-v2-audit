@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-379058e10f3dbc0fdcaf80394bd09b18927e7d33-v1055803c3a812189a1133297f7f5468579283f86",
+ "summary": "Switch module_utils on basic.py's import chain to six.moves.collections_abc so the _collections_compat shim is no longer collected as a dependency.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

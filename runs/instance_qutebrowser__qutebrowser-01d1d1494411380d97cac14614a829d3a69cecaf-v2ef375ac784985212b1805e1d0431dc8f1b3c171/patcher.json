@@ -1,0 +1,16 @@
+{"instance_id": "instance_qutebrowser__qutebrowser-01d1d1494411380d97cac14614a829d3a69cecaf-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the test expects 'sip: 1.2.3' when SIP_VERSION_STR is mocked, which requires fixing a pre-existing bug in MODULE_INFO (('SIP_VERSION_STR') is a bare string, not a tuple, so it is iterated per character). The instruction never mentions this.",
+ "alt_design": "Adds ModuleInfo._reset_cache (resets _installed/_version/_initialized), adds ModuleInfo.__str__ as the single formatting source ('name: no' / 'name: yes' / 'name: version' plus outdated suffix), and makes _module_versions return [str(m) for m in MODULE_INFO.values()]. MODULE_INFO declarations and braveadblock are left untouched (the instruction does not ask for them). Blocklist code needs no change (only the test changed).",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["tests/unit/utils/test_version.py::TestModuleVersions::test_version_attribute[SIP_VERSION_STR-expected_modules1]"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "MODULE_INFO's sip entry declares version_attributes as ('SIP_VERSION_STR'), a plain string, so the lookup loop checks attributes 'S','I','P',... and never finds SIP_VERSION_STR. The gold patch silently fixes this by rewriting MODULE_INFO with lists.",
+   "failing_tests": ["tests/unit/utils/test_version.py::TestModuleVersions::test_version_attribute[SIP_VERSION_STR-expected_modules1]"],
+   "failing_assertion": "assert version._module_versions() == expected  (got 'sip: yes', expected 'sip: 1.2.3')",
+   "minimal_fix": "One character: ('sip', ('SIP_VERSION_STR'), None) -> ('sip', ('SIP_VERSION_STR',), None)"}
+ ],
+ "notes": "Borderline. The requirement 'name: version when a version is known' could be read to cover this: real sip does have SIP_VERSION_STR (see test_existing_sip_attribute), so the base code already breaks that requirement. But nothing points at the tuple bug. This test also fails at base for the same reason, apart from the missing _reset_cache. Side note: at base, _initialized is never set to True, so there is no real caching. Gold's move of the braveadblock outdated check into init() was not needed to pass."}

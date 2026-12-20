@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-690672523398c2b6f6e4562f0bf9868664ab894f",
+ "summary": "Move trace resource/exporter construction from internal/cmd into new internal/tracing package (newResource, NewProvider, GetExporter).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,22 @@
+{
+ "task": "instance_element-hq__element-web-923ad4323b2006b2b180544429455ffe7d4a6cc3-vnan",
+ "patch": "runs/instance_element-hq__element-web-923ad4323b2006b2b180544429455ffe7d4a6cc3-vnan/alt.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-923ad4323b2006b2b180544429455ffe7d4a6cc3-vnan",
+ "seconds": 37.3,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 0,
+ "status": "exit=1",
+ "n_tests_reported": 56,
+ "f2p_total": 3,
+ "p2p_total": 44,
+ "f2p_failed": [
+  "test/components/views/right_panel/RoomSummaryCard-test.tsx | poll history | opens poll history dialog on button click",
+  "test/components/views/right_panel/RoomSummaryCard-test.tsx | poll history | renders poll history option when feature is enabled"
+ ],
+ "p2p_failed": [],
+ "failed_status": {
+  "test/components/views/right_panel/RoomSummaryCard-test.tsx | poll history | opens poll history dialog on button click": "FAILED",
+  "test/components/views/right_panel/RoomSummaryCard-test.tsx | poll history | renders poll history option when feature is enabled": "FAILED"
+ }
+}

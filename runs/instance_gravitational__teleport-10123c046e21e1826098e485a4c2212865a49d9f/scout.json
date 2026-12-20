@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-10123c046e21e1826098e485a4c2212865a49d9f",
+ "summary": "Add readClusterFlag resolving SiteName from CLI flag, then TELEPORT_CLUSTER, then TELEPORT_SITE, with injectable envGetter.",
+ "hypotheses": [
+  {
+   "test": "TestReadClusterFlag/*",
+   "test_evidence": "readClusterFlag(&tt.inCLIConf, func(envName string) string {...})",
+   "unstated_detail": "readClusterFlag signature: first param *CLIConf, second param the env getter, no return value.",
+   "instruction_check": "Searched for 'readClusterFlag'. Instruction says it updates CLIConf.SiteName using the environment getter function and defines type envGetter func(string) string; argument order and pointer receiver are implied, return type is not stated.",
+   "alternative": "func readClusterFlag(fn envGetter, cf *CLIConf) or returning the cluster string instead of mutating; both are far-fetched since 'update the CLIConf.SiteName field' is stated.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

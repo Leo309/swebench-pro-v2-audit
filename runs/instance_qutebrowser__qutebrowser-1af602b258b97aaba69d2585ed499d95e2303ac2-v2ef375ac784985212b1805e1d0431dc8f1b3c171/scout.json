@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-1af602b258b97aaba69d2585ed499d95e2303ac2-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Fix :rl-rubout / :rl-filename-rubout so the first character is deleted when the text has no leading delimiter.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_future-architect__vuls-f0b3a8b1db98eb1bd32685f1c36c41a99c3452ed",
+ "summary": "Rename CpeNameMatch to CpeVersionMatch, add CpeVendorProductMatch (score 10) used for JVN-only CPE detections, and show 'score / method' in the TUI.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestCpeVendorProductMatchValues",
+   "test_evidence": "string(CpeVendorProductMatch.DetectionMethod) != CpeVendorProductMatchStr",
+   "unstated_detail": "An exported string constant named exactly CpeVendorProductMatchStr must exist in package models (test fails to compile otherwise, taking down the whole models test package incl. all F2P models tests).",
+   "instruction_check": "Searched for 'Str' / CpeVendorProductMatchStr: not present. Instruction names only the Confidence var CpeVendorProductMatch and CpeVersionMatch. The repo has a CpeNameMatchStr convention that most implementers would follow.",
+   "alternative": "Define CpeVendorProductMatch = Confidence{10, \"CpeVendorProductMatch\", 9} with an inline literal or a differently named/unexported constant; compile error in vulninfos_test.go.",
+   "confidence": 1
+  },
+  {
+   "id": "H2",
+   "test": "TestDetectCpeURIsCvesConfidenceBySource",
+   "test_evidence": "cvedb.NewDB(\"sqlite3\", dbPath, false); driver.InsertJvn / InsertNvdJSON; r.ScannedCves[...].Confidences with DetectionMethod",
+   "unstated_detail": "Test requires a go-cve-dictionary API version providing NewDB(...,false) returning (driver, locked, err), InsertJvn and InsertNvdJSON, while instruction says do not modify go.mod (gold downgrades go-cve-dictionary).",
+   "instruction_check": "Instruction says 'do not modify go.mod' and gives the JVN criterion (NvdJSON==nil && Jvn!=nil) but does not mention the dictionary version needed by the test.",
+   "alternative": "Any correct solution that leaves go.mod untouched; test may not compile if installed version API differs (could not verify from task files).",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

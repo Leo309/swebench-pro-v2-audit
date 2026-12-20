@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-0fc6d1109d041c69a68a896db87cf1b8c194cef7-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Add a Filesystem category (favorite_paths and directory listing) to the :open URL completion model, controlled by completion.open_categories.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-5001518260732e36d9a42fb8d4c054b28afab310",
+ "summary": "Add a user-scoped UserPropsRepository exposed via DataStore.UserProps and move LastFM session keys onto it under the constant sessionKeyProperty.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

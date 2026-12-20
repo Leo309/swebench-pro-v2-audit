@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-935528e22e5283ee3f63a8772830d3d01f55ed8c-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "summary": "Make the ssh connection plugin read retries, host_key_checking, ssh_transfer_method and scp_if_ssh from its option store.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

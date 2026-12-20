@@ -1,0 +1,6 @@
+ go.mod                                        |  2 +-
+ internal/cmd/grpc.go                          | 70 +++++++++++++++------
+ internal/config/config.go                     |  1 +
+ internal/server/middleware/grpc/middleware.go | 89 +++++++++++++++++++++++++++
+ internal/server/otel/noop_provider.go         |  4 ++
+ 5 files changed, 145 insertions(+), 21 deletions(-)

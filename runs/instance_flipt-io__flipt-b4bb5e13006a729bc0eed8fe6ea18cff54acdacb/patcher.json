@@ -1,0 +1,18 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b4bb5e13006a729bc0eed8fe6ea18cff54acdacb",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: TestStore_Build_WithManifestVersion reads the unexported StoreOptions field `manifestVersion` (store.opts.manifestVersion), whose name the instruction never states (only WithManifestVersion is specified).",
+ "alt_design": "Full implementation from the instruction: config.OCI.ManifestVersion (typed string, mapstructure manifest_version) with viper default \"1.1\", validation error 'wrong manifest version, it should be 1.0 or 1.1', schema cue/json updates, an OCI.PackManifestVersion() helper mapping config to oras version, applied in both cmd/flipt/bundle.go getStore and internal/storage/fs/store NewStore. In internal/oci, WithManifestVersion sets an unexported StoreOptions field named `packManifestVersion` (mirroring the oras type name oras.PackManifestVersion), defaulted to oras.PackManifestVersion1_1 in NewStore and used in Build. Behaviour identical to gold; only the private field name differs.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["TestStore_Build_WithManifestVersion"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "Unexported StoreOptions field must be named exactly `manifestVersion` (type oras.PackManifestVersion), since the test asserts store.opts.manifestVersion.",
+   "failing_tests": ["TestStore_Build_WithManifestVersion"],
+   "failing_assertion": "internal/oci/file_test.go:410:59 and :438:59: store.opts.manifestVersion undefined (type StoreOptions has no field or method manifestVersion) -> package build failed, test MISSING",
+   "minimal_fix": "Rename StoreOptions.packManifestVersion -> manifestVersion (4 lines in internal/oci/file.go); nothing else changed."}
+ ],
+ "notes": "The test also verifies behaviour by decoding the built manifest (ArtifactType / Config.MediaType), which alt passed in substance; the only failure is the compile error from the internal-field assertion, which takes down the whole internal/oci test package. H2 (config field name ManifestVersion) not tested separately; alt used the natural name ManifestVersion and TestLoad passed. TestBundleGetStore_AppliesConfiguredManifestVersion and TestLoad passed with alt."
+}

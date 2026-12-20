@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-a0cbc0cb65ae601270bdbe3f5313e2dfd49c80e4",
+ "summary": "Substitute ${VAR} YAML values with env vars via a decode hook in DecodeHooks.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

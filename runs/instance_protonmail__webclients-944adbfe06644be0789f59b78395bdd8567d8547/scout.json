@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-944adbfe06644be0789f59b78395bdd8567d8547",
+ "summary": "Add observeApiError in @proton/metrics classifying errors as 4xx/5xx/failure.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

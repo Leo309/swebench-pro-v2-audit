@@ -1,0 +1,12 @@
+{
+ "instance_id": "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1 (check_running_config default must be True) and H2 (get_config/load_config must be module-level names): evaluated whether a good-faith, convention-following alternative implementation is accepted.",
+ "alt_design": "Independent implementation: single compiled regex that handles 'ethe'/'ethernet', optional 'ethernet' on range end, and preserves slot/module prefix (gold hardcodes 1/1); block parser that registers a LAG on its header line and terminates on '!' or a non-indented line (gold registers on the first non-ports line); get_config(module, compare=...) with keyword args; uniform want-normalisation for single/aggregate; absent emits only 'no lag'; purge compares groups as strings. check_running_config uses default=True with env_fallback ANSIBLE_CHECK_ICX_RUNNING_CONFIG and get_config/load_config imported from module_utils, because both sibling modules in the repo (icx_banner.py, icx_static_route.py) do exactly that. The scout's H1 alternative (default=False) and H2 alternative (run_commands / attribute-access import) would contradict that repo convention, so they are not legitimate alternatives under the patcher rules and were not run.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [],
+ "notes": "The default value and env-var name of check_running_config are not in the instruction, but the repo has an unambiguous convention (icx_banner.py:189, icx_static_route.py:266: default=True, fallback ANSIBLE_CHECK_ICX_RUNNING_CONFIG), so a competent engineer reproduces it. Same for importing get_config/load_config at module level. The test's mock side_effect iterates positional args and reads .params on the first one, so only get_config(module, ...) with module first works, which is also the convention. Tests compare sorted commands, so ordering is free. 2 of 6 evals used."
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-7b603dd6bf195e3e723ce08ff64a82b406e3f6b6-v9f8e9d96c85c85a605e382f1510bd08563afc566",
+ "summary": "Move extra_suffixes_workaround from a WebEnginePage static method to a module-level function in webview.py and have chooseFiles call it and pass the union to super().chooseFiles.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-f1bc91a1b999656dbdb2495ccb57bf2105b84920",
+ "summary": "Move Evaluate from RuleStore into a new storage.Evaluator/EvaluatorStorage and have Server delegate to Server.Evaluator.",
+ "hypotheses": [
+  {
+   "test": "server TestEvaluate emptyFlagKey/emptyEntityId",
+   "test_evidence": "s := &Server{Evaluator: &evaluatorStoreMock{evaluateFn: f}}; wantErr: emptyFieldError(\"flagKey\") while the mock f returns a normal response with nil error",
+   "unstated_detail": "Server.Evaluate itself must validate empty FlagKey/EntityId and return emptyFieldError before/regardless of the delegate's result. The instruction says Server.Evaluate 'must invoke Evaluator.Evaluate directly' and puts the empty-field error on 'EvaluationResponse', so the location of validation is unclear.",
+   "instruction_check": "Searched 'emptyFieldError', 'directly', 'delegate'. Says empty fields 'should return a structured error from emptyFieldError' (attributed to EvaluationResponse) and that the server must call Evaluator directly with no fallback; does not say the server layer validates. Existing Server.Evaluate in repo already validates, so moving it as-is satisfies.",
+   "alternative": "Put the empty-field check only inside EvaluatorStorage.Evaluate and make Server.Evaluate a pure pass-through.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

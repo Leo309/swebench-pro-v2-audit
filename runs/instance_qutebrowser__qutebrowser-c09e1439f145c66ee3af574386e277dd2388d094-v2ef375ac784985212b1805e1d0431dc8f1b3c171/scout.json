@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-c09e1439f145c66ee3af574386e277dd2388d094-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Clean up data of successfully exited GUIProcess entries after 1h by setting all_processes[pid]=None, with matching handling in :process, qute://process and completion.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "tests/unit/misc/test_guiprocess.py::test_cleanup",
+   "test_evidence": "qtbot.wait_until(lambda: sip.isdeleted(proc._proc)) after wait_signal(proc._cleanup_timer.timeout) and assert guiprocess.all_processes[proc.pid] is None",
+   "unstated_detail": "After cleanup the underlying QProcess object (proc._proc) must actually be deleted (deleteLater on the GUIProcess or its QProcess); merely setting the registry entry to None is not enough.",
+   "instruction_check": "Searched for 'delete', 'deleteLater', 'sip'. Instruction only says 'perform cleanup so that resources associated with the process are no longer active', which does not say the Qt object must be destroyed.",
+   "alternative": "On timeout set all_processes[pid]=None, drop/clear stdout/stderr and disconnect signals or close the QProcess, but leave the QProcess object alive; satisfies the wording but sip.isdeleted(proc._proc) never becomes true and the test times out.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

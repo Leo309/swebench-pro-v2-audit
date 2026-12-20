@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b22f5f02e40b225b6b93fff472914973422e97c6",
+ "summary": "Add local OCI bundle copy (source/destination must carry a tag, else ErrReferenceRequired) and a seekable File.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestStore_Copy (and TestFile, which only fails because the package does not compile without Copy)",
+   "test_evidence": "bundle, err := store.Copy(ctx, src, dst)",
+   "unstated_detail": "A public method `(*Store).Copy(ctx context.Context, src, dst Reference) (Bundle, error)`: name, receiver, argument order, and Bundle return type. The instruction says only 'copying bundles' and states `No new interfaces are introduced`.",
+   "instruction_check": "Searched instruction.md for 'Copy' as an identifier: only prose ('copying', 'copy operation'); New Interfaces explicitly empty. ErrReferenceRequired is named, but no method name or signature is.",
+   "alternative": "Implement as `Store.CopyBundle(ctx, src, dst)`, `Store.Push/Pull`, or a package-level function, or return *Bundle; all satisfy the prose but break compilation of file_test.go, failing TestStore_Copy and TestFile.",
+   "confidence": 3
+  },
+  {
+   "id": "H2",
+   "test": "TestStore_Copy invalid source / invalid destination subtests",
+   "test_evidence": "require.Equal(t, test.expectedErr, err) with expectedErr: fmt.Errorf(\"source bundle: %w\", ErrReferenceRequired)",
+   "unstated_detail": "Error must be structurally equal (reflect.DeepEqual) to a single fmt.Errorf %w wrap of the sentinel, not merely have the same text or satisfy errors.Is.",
+   "instruction_check": "Message text 'source bundle: reference required' and the sentinel name are stated.",
+   "alternative": "Return a custom error type or errors.Join/fmt.Errorf with %v producing identical text; Equal would fail.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 3
+}

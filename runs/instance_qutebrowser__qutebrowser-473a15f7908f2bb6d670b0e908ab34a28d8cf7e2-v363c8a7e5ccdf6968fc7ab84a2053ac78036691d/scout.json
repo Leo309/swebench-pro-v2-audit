@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-473a15f7908f2bb6d670b0e908ab34a28d8cf7e2-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Add qt.workarounds.locale option and qtargs._get_lang_override/_get_locale_pak_path to pick a Chromium locale override on QtWebEngine 5.15.3 Linux.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

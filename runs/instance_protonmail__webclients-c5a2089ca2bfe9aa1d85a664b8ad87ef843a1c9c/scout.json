@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-c5a2089ca2bfe9aa1d85a664b8ad87ef843a1c9c",
+ "summary": "Cache failed fetchLink results per shareId+linkId for not-found/not-allowed/invalid-id errors with a backoff.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "useLink skips failing fetch if already attempted before",
+   "test_evidence": "const err = { data: { Code: RESPONSE_CODE.NOT_FOUND } }; mockFetchLink.mockRejectedValue(err); ... expect(mockFetchLink).toBeCalledTimes(2)",
+   "unstated_detail": "The rejection is recognised only via err.data.Code (RESPONSE_CODE.NOT_FOUND); the error object carries no HTTP status. The instruction does not say how a failure 'reports' not-exists/not-permitted/invalid-id.",
+   "instruction_check": "Searched for Code, RESPONSE_CODE, data, status, 404: absent. It only says 'when the failure reports that the link does not exist, is not permitted, or carries an invalid identifier'.",
+   "alternative": "Classify the error by HTTP status (err.status === 404/403/422) or a repo helper such as getApiError/isNotFound, so the test's {data:{Code}} error would not be remembered and fetchLink is called 3 times.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

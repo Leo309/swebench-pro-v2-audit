@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-d6ffe82aaf2af1057b69c61bf9df777f5ab5635a-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "summary": "Rewrite role template parsing into an AST supporting nested email.local/regexp.replace and constant expressions, with new Interpolate/NewMatcher signatures.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestVariable/*, TestMatch/*",
+   "test_evidence": "out: Expression{prefix: ..., expr: variable(...), suffix: ...} compared by require.Equal against the parsed Expression; require.Equal(t, tt.out, *matcher)",
+   "unstated_detail": "Expression and MatchExpression must contain no populated fields besides prefix/expr/suffix (matcher), and compiled regexps must DeepEqual regexp.MustCompile of the same source string.",
+   "instruction_check": "Instruction names the fields and types explicitly and states the containers carry these fields; it does not forbid extra fields but a natural design has none.",
+   "alternative": "Add an extra cached field (e.g. precomputed kind or original text) to Expression, making require.Equal fail.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

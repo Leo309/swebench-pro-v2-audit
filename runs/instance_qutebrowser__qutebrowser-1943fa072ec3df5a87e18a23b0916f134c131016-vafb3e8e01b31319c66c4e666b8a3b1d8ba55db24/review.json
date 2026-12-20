@@ -1,0 +1,26 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24",
+ "verdict": "CONFIRMED",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "AbstractTab exposes a method setting pinned state on the tab's own data.pinned", "satisfied": true, "evidence": "alt.patch browsertab.py: set_pinned(self, pinned) sets self.data.pinned; test_set_pinned_records_state_on_tab and test_set_pinned_on_detached_tab PASSED in alt run"},
+  {"requirement": "Pinned and unpinned tabs yield different size hints after pinning through the method", "satisfied": true, "evidence": "test_pinned_size[*] (4 params) PASSED in alt run; TabBar reads tab.data.pinned"},
+  {"requirement": "AbstractTab emits public signal pinned_changed: bool", "satisfied": true, "evidence": "alt.patch: pinned_changed = pyqtSignal(bool), emitted in set_pinned; test_set_pinned_emits_pinned_changed PASSED"},
+  {"requirement": "All pin-toggling logic (tab-pin, clone, session load, undo) goes through the tab's method", "satisfied": true, "evidence": "Base has exactly 4 callers of set_tab_pinned (commands.py:281, commands.py:424, tabbedbrowser.py:533, sessions.py:473); alt.patch replaces all 4 with tab.set_pinned"},
+  {"requirement": "TabbedBrowser listens for tab-level pinned notifications and updates favicon and title", "satisfied": true, "evidence": "alt.patch tabbedbrowser.py: tab.pinned_changed.connect(functools.partial(self._on_tab_pinned_changed, tab)); handler calls widget.update_tab_favicon(tab) and widget.update_tab_title(idx)"},
+  {"requirement": "TabWidget no longer owns a pin-management method", "satisfied": true, "evidence": "alt.patch deletes TabWidget.set_tab_pinned; test_pinning_flows_through_tab PASSED"},
+  {"requirement": "Removal is absolute, no wrapper/alias/shim on TabWidget; all internal callers updated", "satisfied": true, "evidence": "No replacement method added to TabWidget in alt.patch; no remaining set_tab_pinned callers"},
+  {"requirement": "TabWidget.update_tab_title raises AssertionError on invalid index (-1) before reading the tab", "satisfied": true, "evidence": "alt.patch tabwidget.py: assert idx != -1 as first statement; test_update_tab_title_rejects_invalid_index PASSED"},
+  {"requirement": "New Interface AbstractTab.set_pinned(self, pinned: bool) -> None in qutebrowser/browser/browsertab.py", "satisfied": true, "evidence": "Signature and behaviour match exactly"}
+ ],
+ "failing_tests": [
+  {"test": "tests/unit/mainwindow/test_tabwidget.py::TestTabWidget::test_on_pinned_changed_updates_tab",
+   "assertion": "test_tabwidget.py:225 calls tabbedbrowser.TabbedBrowser._on_pinned_changed(browser, tab) as an unbound method on a Mock -> AttributeError: type object 'TabbedBrowser' has no attribute '_on_pinned_changed' (the test only catches TypeError). It demands that a private TabbedBrowser method with exactly this name exists and performs the favicon/title update.",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "none - the string '_on_pinned_changed' does not occur in instruction.md; the only relevant text is 'The `TabbedBrowser` class must listen for tab-level pinned-state notifications and update its visual indicators', and New Interfaces lists only AbstractTab.set_pinned",
+   "forced_by_repo": false}
+ ],
+ "reasonableness": "Plausible, not contrived. The alt behaves identically to gold (same connect via functools.partial, same _tab_index + TabDeletedError guard as _on_icon_changed/_on_audio_changed, same two widget calls); only the private slot name differs (_on_tab_pinned_changed, echoing the removed set_tab_pinned). Base-commit naming is suggestive but not uniform: title_changed->_on_title_changed, icon_changed->_on_icon_changed, url_changed->_on_url_changed follow _on_<signal>, but muted_changed/recently_audible_changed->_on_audio_changed and perc_changed->_on_scroll_pos_changed do not, so the name is not forced. Other valid designs (a lambda, or a differently named slot) would fail the same way. Caveat: _on_pinned_changed is the most likely name a solver would guess, so the practical false-negative rate is probably low; the defect is real but low severity.",
+ "category": "internal-name",
+ "one_line": "A required test invokes the private slot TabbedBrowser._on_pinned_changed directly by name, but the instruction never names that handler (only AbstractTab.set_pinned and the pinned_changed signal), so a behaviourally identical solution whose handler is named differently fails with AttributeError."
+}

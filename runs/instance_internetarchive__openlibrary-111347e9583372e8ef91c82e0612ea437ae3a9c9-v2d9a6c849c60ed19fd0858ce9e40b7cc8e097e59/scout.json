@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-111347e9583372e8ef91c82e0612ea437ae3a9c9-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+ "summary": "Make MARC XML resolve $6/880 linkages like MARC Binary; 245/880 titles and 246/740 titles all kept in other_titles.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

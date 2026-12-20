@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_tutao__tutanota-f373ac3808deefce8183dad8d16729839cc330c1-v2939aa9f4356f0dc9f523ee5ce19d09e08ab979b",
+ "summary": "Allow load/loadMultiple to take provided owner-enc session keys, pass them from mail callers, and drop CryptoFacade's session key cache.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "MailFacadeTest: getReplyTos passes the draft _ownerEncSessionKey to the MailDetailsDraft loader",
+   "test_evidence": "o(captured[5]).deepEquals(providedKey) on (entity as any).load = (...args)",
+   "unstated_detail": "Test pins the key to positional index 5 of EntityClient.load (after typeRef,id,query,extraHeaders,ownerKey).",
+   "instruction_check": "Searched 'after ownerKey': stated for the rest-client load; for EntityClient only 'forward the optional parameters'. Position is implied by forwarding and the existing 5-arg signature.",
+   "alternative": "EntityClient.load taking an options object or placing the key elsewhere; unlikely since instruction says positioned after ownerKey.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

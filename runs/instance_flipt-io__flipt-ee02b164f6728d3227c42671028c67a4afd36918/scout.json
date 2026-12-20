@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-ee02b164f6728d3227c42671028c67a4afd36918",
+ "summary": "Add internal/release package with Is, Info, Check and an injectable unexported check/getLatestRelease dependency; classify dev/snapshot/rc as non-release.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

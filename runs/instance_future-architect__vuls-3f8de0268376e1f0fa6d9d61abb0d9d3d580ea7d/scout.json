@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-3f8de0268376e1f0fa6d9d61abb0d9d3d580ea7d",
+ "summary": "Replace ListenPort model with PortStat/NewPortStat and adapt detectScanDest/updatePortStatus/findPortTestSuccessOn.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

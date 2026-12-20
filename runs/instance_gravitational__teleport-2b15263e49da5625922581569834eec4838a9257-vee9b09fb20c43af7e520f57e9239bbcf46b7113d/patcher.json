@@ -1,0 +1,13 @@
+{
+ "instance_id": "instance_gravitational__teleport-2b15263e49da5625922581569834eec4838a9257-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: hard-coded totals 721/729/932 in TestChat_PromptTokens depend on the streaming counter being seeded with the text including the '<FINAL RESPONSE>' header.",
+ "alt_design": "Independent implementation of tokencount.go (countTokens helper, trace.BadParameter on Add after finalize, early-return nil guards); the streaming counter is seeded with strings.TrimPrefix(text, finalResponseHeader), i.e. only the user-visible content, instead of the raw text with header; Add() is called before forwarding each delta; the synchronous counter is created before the final-response/JSON branching; lib/web keeps token reporting synchronous (CountAll inline) instead of gold's goroutine reportTokenUsage helper.",
+ "evals": [
+  {"name": "gold (1st try)", "reward": 0, "failed_required_tests": ["all 14 MISSING: build failed, 'no space left on device' in container /tmp (transient host disk pressure from concurrent agents)"]},
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [],
+ "notes": "H1 rests on a misreading: TestChat_PromptTokens serves generateCommandResponse() (a JSON Command Execution plan), so the streaming/header path is never exercised. The +24 vs. the old 697/705/908 is just the full completion JSON now being tokenized synchronously (the old code tokenized an empty string due to the commented-out TODO). Any implementation that counts the complete completion text, as the requirement 'sum must equal full tokenized usage' demands, gets these numbers. TestChat_Complete/text_completion only checks message content, not tokens. H2 (exact names) is explicitly stated in the instruction; no other reasonable hypothesis. A local go test with the test patch also passed before the official eval."
+}

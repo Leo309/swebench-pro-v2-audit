@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-55bff343cdaad1f04496f724eda4b55d422d7f17",
+ "summary": "Introduce a db.DB read/write abstraction, make db.Db() return it, and add persistence.NewDBXBuilder/persistence.New taking it.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

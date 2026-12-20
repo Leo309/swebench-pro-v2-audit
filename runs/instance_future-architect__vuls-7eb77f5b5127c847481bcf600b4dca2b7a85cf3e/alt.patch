@@ -1,0 +1,94 @@
+diff --git a/config/config.go b/config/config.go
+index 475e7f4..cf759fe 100644
+--- a/config/config.go
++++ b/config/config.go
+@@ -228,6 +228,7 @@ type ServerInfo struct {
+ 	IPv6Addrs          []string                    `toml:"-" json:"ipv6Addrs,omitempty"`
+ 	IPSIdentifiers     map[string]string           `toml:"-" json:"ipsIdentifiers,omitempty"`
+ 	WordPress          *WordPressConf              `toml:"wordpress,omitempty" json:"wordpress,omitempty"`
++	PortScan           *PortScanConf               `toml:"portscan,omitempty" json:"portscan,omitempty"`
+ 
+ 	// internal use
+ 	LogMsgAnsiColor string     `toml:"-" json:"-"` // DebugLog Color
+diff --git a/config/portscan.go b/config/portscan.go
+new file mode 100644
+index 0000000..c61d470
+--- /dev/null
++++ b/config/portscan.go
+@@ -0,0 +1,76 @@
++package config
++
++import "strings"
++
++// PortScanConf holds the port scan settings for a server
++type PortScanConf struct {
++	// ScannerBinPath is the path to the external port scanner binary
++	ScannerBinPath string `toml:"scannerBinPath,omitempty" json:"scannerBinPath,omitempty"`
++
++	// HasPrivileged indicates that the scanner runs with privileges
++	HasPrivileged bool `toml:"hasPrivileged,omitempty" json:"hasPrivileged,omitempty"`
++
++	// ScanTechniques are the scan technique codes (e.g. "sS", "sT")
++	ScanTechniques []string `toml:"scanTechniques,omitempty" json:"scanTechniques,omitempty"`
++
++	// SourcePort is the source port used for scanning
++	SourcePort string `toml:"sourcePort,omitempty" json:"sourcePort,omitempty"`
++}
++
++// ScanTechnique represents a supported port scan technique
++type ScanTechnique int
++
++const (
++	// NotSupportTechnique represents an unrecognized scan technique
++	NotSupportTechnique ScanTechnique = iota
++	// TCPSYN is a TCP SYN scan
++	TCPSYN
++	// TCPConnect is a TCP Connect() scan
++	TCPConnect
++	// TCPACK is a TCP ACK scan
++	TCPACK
++	// TCPWindow is a TCP Window scan
++	TCPWindow
++	// TCPMaimon is a TCP Maimon scan
++	TCPMaimon
++	// TCPNull is a TCP Null scan
++	TCPNull
++	// TCPFIN is a TCP FIN scan
++	TCPFIN
++	// TCPXmas is a TCP Xmas scan
++	TCPXmas
++)
++
++var scanTechniqueCodes = map[ScanTechnique]string{
++	TCPSYN:     "sS",
++	TCPConnect: "sT",
++	TCPACK:     "sA",
++	TCPWindow:  "sW",
++	TCPMaimon:  "sM",
++	TCPNull:    "sN",
++	TCPFIN:     "sF",
++	TCPXmas:    "sX",
++}
++
++func parseScanTechnique(code string) ScanTechnique {
++	for t, c := range scanTechniqueCodes {
++		if strings.EqualFold(c, code) {
++			return t
++		}
++	}
++	return NotSupportTechnique
++}
++
++// GetScanTechniques converts the configured scan technique codes into ScanTechniques
++func (c *PortScanConf) GetScanTechniques() []ScanTechnique {
++	var techniques []ScanTechnique
++	for _, code := range c.ScanTechniques {
++		techniques = append(techniques, parseScanTechnique(code))
++	}
++	return techniques
++}
++
++// IsZero returns whether no port scan settings are configured
++func (c PortScanConf) IsZero() bool {
++	return c.ScannerBinPath == "" && !c.HasPrivileged && len(c.ScanTechniques) == 0 && c.SourcePort == ""
++}

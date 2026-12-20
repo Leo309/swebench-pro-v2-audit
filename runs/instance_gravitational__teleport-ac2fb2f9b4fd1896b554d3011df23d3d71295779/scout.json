@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-ac2fb2f9b4fd1896b554d3011df23d3d71295779",
+ "summary": "Add WriterEmitter that writes each audit event as a JSON line to an io.WriteCloser.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

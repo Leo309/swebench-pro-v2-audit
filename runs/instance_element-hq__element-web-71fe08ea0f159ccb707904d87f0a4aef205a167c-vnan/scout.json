@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-71fe08ea0f159ccb707904d87f0a4aef205a167c-vnan",
+ "summary": "Replace user-facing 'avatar' with 'profile picture' (MemberAvatar alt/aria-label, encryption subtitle, two setting labels), with BaseAvatar altText/ariaLabel opt-in props.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

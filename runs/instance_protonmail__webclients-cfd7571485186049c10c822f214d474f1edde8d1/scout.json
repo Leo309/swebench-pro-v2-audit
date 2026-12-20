@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-cfd7571485186049c10c822f214d474f1edde8d1",
+ "summary": "Add exported splitBySeparator helper that splits on , or ; trims whitespace and angle brackets and drops empty tokens, and use it in the addresses autocomplete.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

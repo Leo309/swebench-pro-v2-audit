@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-0b119520afca1cf25c470ff4288c464d4510b944",
+ "summary": "Add RequiresDatabase to auth method info and config, skip DB/cleanup for JWT-only setups.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

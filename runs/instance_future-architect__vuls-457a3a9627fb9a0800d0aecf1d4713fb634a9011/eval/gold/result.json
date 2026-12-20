@@ -1,0 +1,16 @@
+{
+ "task": "instance_future-architect__vuls-457a3a9627fb9a0800d0aecf1d4713fb634a9011",
+ "patch": "gold",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_future-architect__vuls-457a3a9627fb9a0800d0aecf1d4713fb634a9011",
+ "seconds": 126.1,
+ "docker_rc": 0,
+ "docker_err": "Unable to find image 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_future-architect__vuls-457a3a9627fb9a0800d0aecf1d4713fb634a9011' locally\ninstance_future-architect__vuls-457a3a9627fb9a0800d0aecf1d4713fb634a9011: Pulling from scaleapi/swe-bench_pro-v2\nDigest: sha256:dd80754ceecb37ae56c17f2f2491c6e74c3f1bd9e9f75a33420401bcdae029e4\nStatus: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_future-architect__vuls-457a3a9627fb9a0800d0aecf1d4713fb634a9011\n",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 10,
+ "f2p_total": 9,
+ "p2p_total": 1,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

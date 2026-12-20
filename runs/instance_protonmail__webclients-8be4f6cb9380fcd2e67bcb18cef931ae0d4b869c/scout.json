@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-8be4f6cb9380fcd2e67bcb18cef931ae0d4b869c",
+ "summary": "Replace Dropdown noMax*/sameAnchorWidth props with a size prop (DropdownSize/DropdownSizeUnit) mapped to CSS variables.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Dropdown.test.tsx dropdown size (all 4)",
+   "test_evidence": "import { DropdownProps, DropdownSizeUnit } from '@proton/components/components';",
+   "unstated_detail": "DropdownSizeUnit must be exported from the @proton/components/components barrel (dropdown/index.ts).",
+   "instruction_check": "Instruction names DropdownSizeUnit and DropdownSize but gives no module path or export location.",
+   "alternative": "Define DropdownSizeUnit in dropdown/utils.ts (or interface file) and import it by relative path without re-exporting from the dropdown index.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

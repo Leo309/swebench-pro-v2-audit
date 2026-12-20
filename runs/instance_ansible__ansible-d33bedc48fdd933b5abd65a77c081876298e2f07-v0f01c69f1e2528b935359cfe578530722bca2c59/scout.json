@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-d33bedc48fdd933b5abd65a77c081876298e2f07-v0f01c69f1e2528b935359cfe578530722bca2c59",
+ "summary": "Rework ensure_type() in config manager to preserve tags, normalise list/dict/bool/int and raise exact ValueError messages.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_ensure_type_failure[1-path-Invalid value provided for 'path': 1]",
+   "test_evidence": "(1, 'path', \"Invalid value provided for 'path': 1\")",
+   "unstated_detail": "A non-string input for value_type 'path' must be rejected with ValueError.",
+   "instruction_check": "Searched for 'path': only pathspec/pathlist/tmp non-string rejection is stated; 'path' alone is covered only by the generic 'reject invalid conversions' sentence.",
+   "alternative": "Coerce non-str via str()/to_text and resolve it as a path (int 1 -> '<basedir>/1'), which is not forbidden by any explicit sentence.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

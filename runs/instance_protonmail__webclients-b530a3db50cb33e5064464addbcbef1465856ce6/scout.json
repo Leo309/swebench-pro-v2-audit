@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-b530a3db50cb33e5064464addbcbef1465856ce6",
+ "summary": "Extract useCanCheckItem hook computing canMarkItemsAsDone from user, settings, subscription.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

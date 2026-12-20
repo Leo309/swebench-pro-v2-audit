@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-dc496468b9e9fb73371f9606cdcdb0f8e12e70ca",
+ "summary": "Move SyslogConf into new package config/syslog as public Conf with Validate().",
+ "hypotheses": [
+  {
+   "test": "TestSyslogConfValidate",
+   "test_evidence": "package syslog; conf Conf{Protocol:\"invalid\", Port:\"-1\"} expectedErrLength: 2; Conf{Protocol:\"tcp\",Port:\"5140\"} -> 0",
+   "unstated_detail": "Port \"-1\" must be flagged invalid (instruction only says 'valid integer strings for Port', and -1 is an integer string); package name 'syslog' only implied by the path config/syslog.",
+   "instruction_check": "Searched 'Port': says 'valid integer strings for Port'; says observable validation behaviour unchanged after refactor, and the existing validation (moved as-is) already rejects -1 and an agent would move the existing code.",
+   "alternative": "Re-implement Port check with strconv.Atoi (accepts -1) instead of reusing existing govalidator-based code.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

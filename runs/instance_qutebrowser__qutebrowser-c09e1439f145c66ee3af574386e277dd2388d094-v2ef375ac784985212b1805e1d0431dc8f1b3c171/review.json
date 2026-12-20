@@ -1,0 +1,28 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-c09e1439f145c66ee3af574386e277dd2388d094-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "verdict": "WEAK",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "all_processes typed Dict[int, Optional[GUIProcess]]", "satisfied": true, "evidence": "alt.patch guiprocess.py: all_processes: Dict[int, Optional['GUIProcess']] = {}"},
+  {"requirement": "_cleanup_timer attribute, default interval 1 hour, emits timeout", "satisfied": true, "evidence": "usertypes.Timer(self, 'process-cleanup'); setInterval(60 * 60 * 1000); single-shot; test_cleanup's interval assertion (line 516) passes"},
+  {"requirement": "timer started only after successful exit", "satisfied": true, "evidence": "_on_finished: if self.outcome.was_successful(): ... self._cleanup_timer.start(); test_no_cleanup_after_unsuccessful_exit passes"},
+  {"requirement": "timer exposes timeout signal and runtime interval adjustment", "satisfied": true, "evidence": "usertypes.Timer is a QTimer subclass (timeout, setInterval)"},
+  {"requirement": "on timeout set entry to None and perform cleanup so that resources associated with the process are no longer active", "satisfied": false, "evidence": "Entry is set to None (test line 523 passes), and the QProcess is close()d and stdout/stderr cleared; but the GUIProcess QObject, its QProcess child and its timer stay alive and are never destroyed. Whether this meets 'no longer active' is the disputed point; a strict reading says the Qt objects are still live resources (and leak if the GUIProcess has a parent)."},
+  {"requirement": "process() raises CommandError 'Data for process {pid} got cleaned up' for None entry", "satisfied": true, "evidence": "alt.patch guiprocess.py process(); test_cleaned_up_pid passes"},
+  {"requirement": "qute_process raises NotFoundError 'Data for process {pid} got cleaned up.'", "satisfied": true, "evidence": "alt.patch qutescheme.py; test_cleaned_up_process_page passes"},
+  {"requirement": "completion model uses only non-None entries", "satisfied": true, "evidence": "alt.patch miscmodels.py list comprehension filter; test_process_completion passes"},
+  {"requirement": "grouping/sorting operates on non-None entries by proc.what", "satisfied": true, "evidence": "same filter feeds itertools.groupby"},
+  {"requirement": "no key removal from all_processes during cleanup", "satisfied": true, "evidence": "_on_cleanup_timeout assigns all_processes[self.pid] = None, never deletes"},
+  {"requirement": "New Interfaces: none", "satisfied": true, "evidence": "n/a"}
+ ],
+ "failing_tests": [
+  {"test": "tests/unit/misc/test_guiprocess.py::test_cleanup",
+   "assertion": "line 524: qtbot.wait_until(lambda: sip.isdeleted(proc._proc)) -> 'AssertionError: waitUntil timed out in 1000 miliseconds' (4 attempts incl. 3 reruns, each logging 'Cleaning up data for process N', so the timer fired and the registry assertion on line 523 passed)",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "Closest text: 'perform cleanup so that resources associated with the process are no longer active'. No mention of deleteLater, sip, deletion/destruction of the Qt object, or of the private attribute _proc.",
+   "forced_by_repo": false}
+ ],
+ "reasonableness": "The alternative is a plausible but not strong reading. Closing the QProcess and dropping captured output is a defensible interpretation of 'no longer active', and the alt was not contrived around the test. However, the instruction does explicitly demand a resource-cleanup step beyond setting the registry entry to None, and in this codebase (and Qt generally) the idiomatic way to retire a QObject is deleteLater() - used ~20 times in qutebrowser/ at the base commit (e.g. browser/hints.py:152, browser/inspector.py:209 'self.deleteLater()'). A careful engineer reading that sentence would very likely call deleteLater() on self or on self._proc, either of which passes the test. The alt also leaves a live QObject + QProcess + QTimer behind whenever the GUIProcess has a parent, which is arguably a real (if minor) shortfall against the stated requirement rather than a pure hidden-detail mismatch. The patcher's own notes rate this 'moderate/weak ... ambiguity rather than clear overspecification', and I agree.",
+ "category": "other",
+ "one_line": "test_cleanup requires the underlying QProcess C++ object to be destroyed (sip.isdeleted(proc._proc)) after the cleanup timer fires, while the instruction only says cleanup must leave the process's resources 'no longer active'; an implementation that closes the process and frees its data without deleteLater() fails - an ambiguity, not a clear rejection of a correct solution."
+}

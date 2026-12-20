@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-b398321a5eb913666f903a794219833926881a8f-vd59a5728dfc977f44533186ace531248c2917516",
+ "summary": "Add global chat:privileged privilege gating chats with admin/global-mod targets, array support in privileges.global.can, canChat in profile API.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Categories privileges should load global group privileges / global user privileges",
+   "test_evidence": "'groups:chat:privileged': false and 'chat:privileged': false in expected deepStrictEqual privilege sets",
+   "unstated_detail": "Default grant state of chat:privileged (not granted to any default group, e.g. registered-users) is not stated.",
+   "instruction_check": "Searched for default/registered-users/grant: instruction only says to introduce the privilege; no default state given. Not granting by default is the natural choice.",
+   "alternative": "Grant groups:chat:privileged to registered-users by default (e.g. in default privilege setup) so the expected-false assertion fails.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-185d41031660a676c43fbb781cd1335902024bfe-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "summary": "Add static CallbackBase.host_label returning 'host' or 'host -> delegated'.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

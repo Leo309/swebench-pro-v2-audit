@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-492cc0b158200089dceede3b1aba0ed28df3fb1d",
+ "summary": "Add Redis cache TLS and connection tuning config fields plus JSON schema entries.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-32ff10999a06455cb2147f6873d627456924ae13",
+ "summary": "Change the Contact Group Details modal count label from \"N members\" to \"N email address(es)\" with i18n plural.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "ContactGroupDetailsModal.test.tsx (both F2P)",
+   "test_evidence": "getByText('3 email addresses'); getByText('1 email address'); queryByText('1 email addresses') toBeNull",
+   "unstated_detail": "None: exact singular/plural wording is given in the requirements; remaining assertions (names) hold on the existing table.",
+   "instruction_check": "Searched for 'email address' and 'email addresses': both present with count semantics.",
+   "alternative": "None realistic; gold also does a large unrelated UI refactor that tests do not assert on.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

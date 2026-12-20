@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-e7f3f20c8ad86089967498632ace73c1157a9d51",
+ "summary": "Add getInvertedRTLPlacement(placement, isRTL) swapping -start/-end for top/bottom placements in RTL.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

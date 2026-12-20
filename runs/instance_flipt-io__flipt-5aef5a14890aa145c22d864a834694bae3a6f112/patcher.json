@@ -1,0 +1,11 @@
+{
+ "instance_id": "instance_flipt-io__flipt-5aef5a14890aa145c22d864a834694bae3a6f112",
+ "outcome": "ENV_BROKEN",
+ "hypothesis_tested": "H1 (Go field name InsecureSkipTLS unstated) -- not executed: gold control failed",
+ "alt_design": "not built; procedure stops at gold control failure",
+ "evals": [
+  {"name": "gold", "reward": 0, "failed_required_tests": ["Test_SourceSelfSignedSkipTLS"]}
+ ],
+ "unstated_details": [],
+ "notes": "Gold fails Test_SourceSelfSignedSkipTLS because the test dials the external host self-signed.badssl.com, which this sandbox's egress proxy blocks (error: 'Forbidden (agent proxy: no rule or network setting allows this host)'). The other two F2P tests (TestGitConfig_InsecureSkipTLS, Test_SourceSelfSignedCABytes, the latter using a local httptest TLS server) pass with gold. Side observations: (1) the required test depends on a third-party internet host, so the task is non-hermetic: it will fail in any offline grader and its outcome depends on badssl.com availability -- a benchmark-quality issue in its own right, but an environment issue, not overspecification. (2) H1 looks weak on priors even if executable: repo convention already uses initialism-style TLS (cache.go RequireTLS / require_tls), go-git's CloneOptions field is InsecureSkipTLS, and the New Interfaces parameter name is insecureSkipTLS, so InsecureSkipTLS is the natural derivation of insecure_skip_tls. (3) Gold also adds ca_cert_path/ca_cert_bytes config keys not mentioned in the instruction, but no test checks them. To retry: allow egress to self-signed.badssl.com, then re-run gold."
+}

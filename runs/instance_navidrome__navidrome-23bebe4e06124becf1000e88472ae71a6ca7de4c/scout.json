@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-23bebe4e06124becf1000e88472ae71a6ca7de4c",
+ "summary": "Make getOpenSubsonicExtensions a public route outside auth/required-param middleware, nil-safe, returning three extensions.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

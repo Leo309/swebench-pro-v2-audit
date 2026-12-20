@@ -1,0 +1,24 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b4bb5e13006a729bc0eed8fe6ea18cff54acdacb",
+ "verdict": "CONFIRMED",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "Add optional string config field `manifest_version` under `oci`, accepting only \"1.0\" and \"1.1\"", "satisfied": true, "evidence": "alt.patch internal/config/storage.go: OCI.ManifestVersion with mapstructure:\"manifest_version\" (string-kinded type OCIManifestVersion); cue schema `manifest_version?: \"1.0\" | *\"1.1\"`; JSON schema enum [\"1.0\",\"1.1\"]. TestLoad PASSED under alt."},
+  {"requirement": "Default \"1.1\" applied at config load to the in-memory OCI config (not empty, not deferred)", "satisfied": true, "evidence": "setDefaults: v.SetDefault(\"storage.oci.manifest_version\", \"1.1\") in the OCI case; TestLoad 'OCI config provided' case expecting ManifestVersion \"1.1\" passes."},
+  {"requirement": "When storage type is oci, reject other values with exact error `wrong manifest version, it should be 1.0 or 1.1`", "satisfied": true, "evidence": "validate(): switch on c.OCI.ManifestVersion, default returns errors.New(\"wrong manifest version, it should be 1.0 or 1.1\"), inside the OCI storage branch."},
+  {"requirement": "Config with manifest_version \"1.0\" loads and value is on the in-memory OCI struct", "satisfied": true, "evidence": "TestLoad 'OCI config provided full' passes under alt."},
+  {"requirement": "Config with \"1.2\" fails with the validation error", "satisfied": true, "evidence": "TestLoad 'OCI invalid wrong manifest version' passes under alt."},
+  {"requirement": "Configured version applied end to end on every path building an OCI store, including `flipt bundle`", "satisfied": true, "evidence": "alt.patch appends oci.WithManifestVersion(cfg.PackManifestVersion()) in cmd/flipt/bundle.go getStore and internal/storage/fs/store/store.go NewStore (the only two oci.NewStore call sites built from config); TestBundleGetStore_AppliesConfiguredManifestVersion PASSED (both subtests)."},
+  {"requirement": "New interface internal/oci/file.go WithManifestVersion(version oras.PackManifestVersion) containers.Option[StoreOptions]; default 1.1 when not supplied", "satisfied": true, "evidence": "alt.patch internal/oci/file.go adds exactly that signature; NewStore initialises the option to oras.PackManifestVersion1_1; Build passes it to oras.PackManifest."}
+ ],
+ "failing_tests": [
+  {"test": "TestStore_Build_WithManifestVersion",
+   "assertion": "internal/oci/file_test.go:410 and :438: `assert.Equal(t, oras.PackManifestVersion1_1 / 1_0, store.opts.manifestVersion)` -> compile error 'store.opts.manifestVersion undefined (type StoreOptions has no field or method manifestVersion)'; go.flipt.io/flipt/internal/oci [build failed], so the test is reported MISSING. It demands an unexported StoreOptions field named exactly `manifestVersion` of type oras.PackManifestVersion.",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "none. The identifier `manifestVersion` does not occur in instruction.md; the only interface text is 'Returns a store option that sets the OCI manifest version the store uses when packing bundles', which names the function, input and output types but no struct field.",
+   "forced_by_repo": false}
+ ],
+ "reasonableness": "The alt is a complete, conventional implementation; behaviour matches gold (the behavioural half of the failing test, decoding the built manifest, is exercised and passed via the equivalent bundle-command test). The only divergence is the name of a private struct field, `packManifestVersion`, mirroring the oras type name oras.PackManifestVersion. Base StoreOptions has fields `bundleDir` and `auth`; WithCredentials -> `auth` shows there is no option-name-to-field-name rule in the repo. `manifestVersion` is admittedly the single most likely guess, but other equally sound designs (different name, storing a zero value resolved in Build, storing the config string) would also fail to compile against the test, so the test is coupled to an undisclosed internal identifier, not to behaviour.",
+ "category": "internal-name",
+ "one_line": "TestStore_Build_WithManifestVersion reads the unexported field store.opts.manifestVersion, a private identifier never named in the instruction, so a behaviourally correct solution that names or stores the option differently fails to compile the internal/oci test package and is rejected."
+}

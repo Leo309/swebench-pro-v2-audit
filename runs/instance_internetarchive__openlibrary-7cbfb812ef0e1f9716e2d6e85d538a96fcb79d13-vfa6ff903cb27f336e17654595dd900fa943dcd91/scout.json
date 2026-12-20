@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+ "summary": "Add observation catalog (get_observations, _sort_values), id-to-label lookup, and persist/get of patron observations in openlibrary/core/observations.py.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "all four test_observations_persistence.py tests",
+   "test_evidence": "monkeypatch.setattr(observations_module.db, 'get_db', lambda: store); _FakeStore.select/query/delete only honour vars keys 'username','work_id','observation_type','observation_value' (e.g. `r['username'] != vars.get('username')`, and delete matches `vars.get('observation_type')`); the fake has no transaction() and multiple_insert(table, rows)",
+   "unstated_detail": "That the module must expose a `db` module attribute whose get_db() is the sole DB access, that only select/query/insert/multiple_insert/delete are used, and that SQL placeholder/vars names are exactly username, work_id, observation_type, observation_value.",
+   "instruction_check": "Instruction says only that 'Stored rows must use the keys observation_type, observation_value, username, work_id'. It never names the db seam, the allowed DB calls, or the vars/placeholder names for select/delete.",
+   "alternative": "Import `from openlibrary.core.db import get_db` (no `db` attr -> AttributeError), or wrap writes in `with oldb.transaction():`, or delete with `where='... observation_type=$type'` and vars {'type':..}, or issue raw `DELETE` via oldb.query: each satisfies the stated behaviour but leaves stale rows or crashes under the fake.",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "test_get_observations_*, test_get_key_value_pair_maps_ids_to_label_and_value_name",
+   "test_evidence": "get_key_value_pair(10, 7) == ('genres','mystery'); by_label['fictionality']['values'] == ['nonfiction','fiction','biography']",
+   "unstated_detail": "Full catalog (type ids, value ids) is not given beyond a few examples; round-trip tests only need consistency, so mostly covered.",
+   "instruction_check": "Instruction gives pace id 1/slow id 1, genres id 10/mystery id 7, and fictionality value order; the persistence tests only use labels already stated.",
+   "alternative": "Catalog with other ids for fictionality is fine under the tests; far-fetched.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 2
+}

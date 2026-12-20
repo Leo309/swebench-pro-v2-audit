@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-c12943be1db80cf1114bc267ddf4f9933aca9b28-v2c55207218fb8a0138425cbf7d9675272e240b90",
+ "summary": "Add openlibrary.utils.lccn.normalize_lccn with detailed normalization rules and use it via normalize_record_bibids.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_normalize_lccn[*], test_normalize_lccn_invalid",
+   "test_evidence": "normalize_lccn('75-425165//r75') == '75425165'; assert not normalize_lccn('123')",
+   "unstated_detail": "Essentially all cases are enumerated in the instruction, including examples and the 'None/falsy' rule.",
+   "instruction_check": "Each test input appears in the Requirements (agr forms, n78-89035, 85-2, 2001-000002, slash cases, Revised, 123 -> None).",
+   "alternative": "none credible; the stated grammar determines the outputs",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,36 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: account deletion must remove every file with prefix {uid}-profilecover / {uid}-profileavatar (glob), not only the exact {uid}-profile{type}.{ext} names the instruction specifies.",
+ "alt_design": "Same structure as gold for groups cover, socket removeUploadedPicture/removeCover, User.removeProfileImage/removeCoverPicture/getLocalCoverPath/getLocalAvatarPath (different helper names). For account deletion, alt deletes the currently referenced cover and avatar files (via the new getLocal*Path functions) plus {uid}-profilecover.{ext} and {uid}-profileavatar.{ext} for png/jpeg/jpg/bmp, exactly the pattern the instruction states. Gold instead rimrafs {uid}-profilecover* and {uid}-profileavatar*.",
+ "evals": [
+  {
+   "name": "gold",
+   "reward": 1,
+   "failed_required_tests": []
+  },
+  {
+   "name": "alt",
+   "reward": 0,
+   "failed_required_tests": [
+    "test/user.js | User socket methods should clean profile images after account deletion"
+   ]
+  },
+  {
+   "name": "alt_fixed",
+   "reward": 1,
+   "failed_required_tests": []
+  }
+ ],
+ "unstated_details": [
+  {
+   "detail": "With profile:keepAllUserImages=1, older uploads remain as {uid}-profile{type}-{timestamp}.{ext} files no longer referenced in the DB; deletion must sweep all files by prefix, not the stated {uid}-profile{type}.{ext} pattern plus current references.",
+   "failing_tests": [
+    "test/user.js | User socket methods should clean profile images after account deletion"
+   ],
+   "failing_assertion": "assert.strictEqual(deletedUserImages.length, 0) -> 3 !== 0 (test/user.js:1736)",
+   "minimal_fix": "In deleteImages, additionally readdir upload_path/profile and delete every file starting with {uid}-profilecover or {uid}-profileavatar (3 added lines + fs require)."
+  }
+ ],
+ "notes": "Weak-to-moderate candidate. The instruction's stated filename pattern {uid}-profile{type}.{ext} does not match what the base repo actually writes ({uid}-profilecover-{Date.now()}{ext}), and keepAllUserImages is never mentioned; the test depends on unreferenced historical files left by that setting. Counter-argument: the instruction also says 'all profile image files for the user' and 'no profile cover or avatar files remain', and an engineer reading src/user/picture.js would see timestamped names, so a careful implementer could reach a prefix sweep. Still, an implementation that follows the explicit pattern and deletes the referenced files fails. 3 evals used."
+}

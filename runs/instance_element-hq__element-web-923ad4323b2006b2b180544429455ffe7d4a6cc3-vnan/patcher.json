@@ -1,0 +1,22 @@
+{
+ "instance_id": "instance_element-hq__element-web-923ad4323b2006b2b180544429455ffe7d4a6cc3-vnan",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: hidden tests toggle feature_poll_history only by mocking the useFeatureEnabled hook (jest.spyOn(settingsHooks, 'useFeatureEnabled')), so a component that reads the flag via SettingsStore.getValue never sees it enabled.",
+ "alt_design": "Implements everything in the instruction exactly like gold: feature_poll_history labs setting (Rooms group, default false), PollHistoryDialog as a named export in src/components/views/dialogs/polls/PollHistoryDialog.tsx wrapping BaseDialog titled 'Polls history', a 'Polls history' button in RoomSummaryCard (hidden in video rooms) that calls Modal.createDialog(PollHistoryDialog, { roomId: room.roomId }). Only difference that matters: the flag is read with SettingsStore.getValue('feature_poll_history') rather than useFeatureEnabled. The instruction names no mechanism; SettingsStore.getValue is already used in the same component (UIFeature.Widgets) and reads feature_ flags in ~32 component files in the repo. Minor cosmetic differences (labs description wording, dialog with no children) are irrelevant to the tests.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": [
+    "test/components/views/right_panel/RoomSummaryCard-test.tsx | poll history | renders poll history option when feature is enabled",
+    "test/components/views/right_panel/RoomSummaryCard-test.tsx | poll history | opens poll history dialog on button click"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "The feature flag must be read through the useFeatureEnabled hook from src/hooks/useSettings (the test mocks that hook, not SettingsStore).",
+   "failing_tests": [
+    "test/components/views/right_panel/RoomSummaryCard-test.tsx | poll history | renders poll history option when feature is enabled",
+    "test/components/views/right_panel/RoomSummaryCard-test.tsx | poll history | opens poll history dialog on button click"],
+   "failing_assertion": "TestingLibraryElementError: Unable to find an element with the text: Polls history (getByText) - flag defaults false since only the hook is mocked",
+   "minimal_fix": "One line: SettingsStore.getValue(\"feature_poll_history\") -> useFeatureEnabled(\"feature_poll_history\")"}
+ ],
+ "notes": "Caveat on strength: RoomSummaryCard already uses useFeatureEnabled for feature_video_rooms, feature_element_call_video_rooms and feature_pinning, so the hook is the locally dominant convention and many engineers would choose it; however SettingsStore.getValue is also used in the same component and widely for feature flags elsewhere, and the instruction is silent on mechanism. H2 (exact {roomId} props) not tested; gold-like call passes it."
+}

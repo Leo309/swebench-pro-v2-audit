@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-1dceb5edf3fa8f39495b939ef9cc0c3dd38fa17d",
+ "summary": "Add SegmentOperator/Operator fields to audit Rule/RolloutSegment and populate comma-joined segment keys and operator in NewRule/NewRollout.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestRule/multi_segments, TestRollout/multi_segments",
+   "test_evidence": "assert.Equal(t, \"AND_SEGMENT_OPERATOR\", nr.SegmentOperator); assert.Equal(t, \"AND_SEGMENT_OPERATOR\", nr.Segment.Operator)",
+   "unstated_detail": "The operator string must be the protobuf enum String() value 'AND_SEGMENT_OPERATOR'; the instruction only says 'the operator name'.",
+   "instruction_check": "Searched for 'AND_SEGMENT_OPERATOR' and 'operator name': absent literally. 'Operator name' most naturally maps to the proto enum's String()/name, which is what the existing enum offers.",
+   "alternative": "Emit a shortened form such as 'AND' (strip _SEGMENT_OPERATOR suffix); unlikely since enum.String() is the obvious choice.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

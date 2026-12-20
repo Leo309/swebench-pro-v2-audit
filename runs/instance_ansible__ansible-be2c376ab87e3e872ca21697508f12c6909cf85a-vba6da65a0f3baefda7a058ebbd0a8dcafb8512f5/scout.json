@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-be2c376ab87e3e872ca21697508f12c6909cf85a-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "summary": "Extract RoleMixin._build_doc(role, path, collection, argspec, entry_point) returning (fqcn, doc or None).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

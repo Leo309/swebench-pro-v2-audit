@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-01d1d1494411380d97cac14614a829d3a69cecaf-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Add ModuleInfo._reset_cache so version reporting recomputes after mocking, plus centralised line formatting; blocklist completion signal.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestModuleVersions::test_version_attribute[SIP_VERSION_STR-expected_modules1]",
+   "test_evidence": "for mod_info in version.MODULE_INFO.values(): mod_info._reset_cache(); assert version._module_versions() == expected  (expects 'sip: 1.2.3' when only SIP_VERSION_STR is mocked)",
+   "unstated_detail": "MODULE_INFO's sip entry is declared with ('SIP_VERSION_STR') which is a plain string, not a tuple, so the version-attribute loop iterates characters; the gold patch rewrites MODULE_INFO with lists. The instruction never mentions fixing the sip attribute definition.",
+   "instruction_check": "Instruction only asks for _reset_cache on MODULE_INFO entries and 'name: version' lines when a version is known; nothing about the sip attribute tuple bug. (Cannot verify base repo here; uncertain whether the bug alone breaks the test.)",
+   "alternative": "Add only _reset_cache (and optionally __str__) leaving MODULE_INFO's sip tuple untouched; sip would render 'sip: yes' instead of 'sip: 1.2.3'.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

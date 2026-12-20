@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-76c6e30282906ac664f2c9278fc90999b27b1f48-vd59a5728dfc977f44533186ace531248c2917516",
+ "summary": "Plugins.toggleActive must reject ids not matching the given regex with [[error:invalid-plugin-id]].",
+ "hypotheses": [],
+ "best_confidence": 0
+}

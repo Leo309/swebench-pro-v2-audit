@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-5cef49ff3074f9eab1da6937a141a39a20828502-v02ad04386d5238fe2d1a1be450df257370de4b6a",
+ "summary": "guiprocess: describe signal terminations (SIGSEGV crash vs SIGTERM terminated) in outcome string, state_str and finished messages.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

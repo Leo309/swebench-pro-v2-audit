@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_navidrome__navidrome-1e96b858a91c640fe64e84c5e5ad8cc0954ea38d",
+ "summary": "Subsonic checkRequiredParameters must accept reverse-proxy header username (requiring only v,c) and validateUser is refactored into validateCredentials(user, pass, token, salt, jwt).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Middlewares CheckParams reverse-proxy case",
+   "test_evidence": "request.WithReverseProxyIp(r.Context(), \"127.0.0.234\") with conf.Server.ReverseProxyWhitelist=\"127.0.0.234/32\" and header Remote-User",
+   "unstated_detail": "The client IP used for whitelist matching must come from the request context value set by request.WithReverseProxyIp (existing helper), not from r.RemoteAddr or X-Forwarded-For.",
+   "instruction_check": "Instruction says 'request originates from an IP within the configured ReverseProxyWhitelist' without naming the source of the IP; but an existing helper (server.UsernameFromReverseProxyHeader) already does this in the repo and the natural solution reuses it.",
+   "alternative": "Reimplement the check reading r.RemoteAddr directly, which would not see the context IP.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

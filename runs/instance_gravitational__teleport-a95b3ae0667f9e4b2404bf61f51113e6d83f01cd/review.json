@@ -1,0 +1,59 @@
+{
+ "instance_id": "instance_gravitational__teleport-a95b3ae0667f9e4b2404bf61f51113e6d83f01cd",
+ "verdict": "CONFIRMED",
+ "execution_ok": true,
+ "requirements_check": [
+  {
+   "requirement": "Recognize TELEPORT_KUBE_CLUSTER and assign to KubernetesCluster when no CLI value",
+   "satisfied": true,
+   "evidence": "alt.patch readKubeClusterFlag: `if kubeCluster := fn(kubernetesClusterEnvVar); kubeCluster != \"\" { cf.KubernetesCluster = kubeCluster }`, constant value \"TELEPORT_KUBE_CLUSTER\""
+  },
+  {
+   "requirement": "CLI Kubernetes cluster takes precedence over TELEPORT_KUBE_CLUSTER",
+   "satisfied": true,
+   "evidence": "alt.patch readKubeClusterFlag: `if cf.KubernetesCluster != \"\" { return }`"
+  },
+  {
+   "requirement": "TELEPORT_CLUSTER and legacy TELEPORT_SITE set SiteName; TELEPORT_CLUSTER wins",
+   "satisfied": true,
+   "evidence": "setEnvFlags calls base readClusterFlag (tsh.go:2268-2281) which reads siteEnvVar then overrides with clusterEnvVar"
+  },
+  {
+   "requirement": "CLI SiteName wins over both env vars",
+   "satisfied": true,
+   "evidence": "base readClusterFlag: `if cf.SiteName != \"\" { return }`"
+  },
+  {
+   "requirement": "TELEPORT_HOME normalized into HomePath, overriding CLI; trailing separators removed",
+   "satisfied": true,
+   "evidence": "setEnvFlags calls base readTeleportHome: `if homeDir := fn(homeEnvVar); homeDir != \"\" { cf.HomePath = path.Clean(homeDir) }`"
+  },
+  {
+   "requirement": "Empty/unset env vars do not overwrite CLI values; fields stay empty if nothing provided",
+   "satisfied": true,
+   "evidence": "All three helpers guard on `!= \"\"` before assigning"
+  },
+  {
+   "requirement": "setEnvFlags accepts *CLIConf and func(string) string-compatible callback",
+   "satisfied": true,
+   "evidence": "alt.patch: `func setEnvFlags(cf *CLIConf, fn envGetter)`; envGetter is `type envGetter func(string) string` (tsh.go:2285); Run() calls setEnvFlags(&cf, os.Getenv)"
+  },
+  {
+   "requirement": "New Interfaces: none",
+   "satisfied": true,
+   "evidence": "instruction: 'No new interfaces are introduced'; alt adds only unexported helpers/constant"
+  }
+ ],
+ "failing_tests": [
+  {
+   "test": "All 53 fail_to_pass tests in tool/tsh (TestEnvFlags and subtests plus every other test in the package)",
+   "assertion": "No assertion reached: package compile error `tool/tsh/tsh_test.go:680:5: undefined: kubeClusterEnvVar` (also :691:5) -> `FAIL github.com/gravitational/teleport/tool/tsh [build failed]` (eval/alt/verifier/run-script-stderr.txt). The test demands an unexported package constant named exactly kubeClusterEnvVar as the envMap key.",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "none - instruction names only the env var string `TELEPORT_KUBE_CLUSTER` and function `setEnvFlags`; 'kubeClusterEnvVar' does not appear, and it says 'No new interfaces are introduced'",
+   "forced_by_repo": false
+  }
+ ],
+ "reasonableness": "Plausible. Base repo has a `<name>EnvVar` const convention (clusterEnvVar, homeEnvVar, addKeysToAgentEnvVar, useLocalSSHAgentEnvVar) which the alt follows; the stem is not fixed by the repo: the CLIConf field is `KubernetesCluster` (so kubernetesClusterEnvVar mirrors it, as useLocalSSHAgentEnvVar mirrors UseLocalSSHAgent), while kube.go uses `kubeCluster` locals. kubeClusterEnvVar is the likeliest guess but kubernetesClusterEnvVar, or inlining the literal, are ordinary choices, not contrived. Behaviour of alt and alt_fixed is identical. Execution: gold reward 1 (53/53), alt reward 0 (build failed, patch applied cleanly), alt_fixed reward 1 (53/53). alt vs alt_fixed diff is only the rename kubernetesClusterEnvVar -> kubeClusterEnvVar (declaration, comment, one use).",
+ "category": "internal-name",
+ "one_line": "Hidden test tsh_test.go references an unexported constant `kubeClusterEnvVar` that the instruction never names (it lists only the string TELEPORT_KUBE_CLUSTER and says no new interfaces), so a behaviourally correct solution naming the constant differently (or inlining the literal) fails to compile and loses all 53 tests."
+}

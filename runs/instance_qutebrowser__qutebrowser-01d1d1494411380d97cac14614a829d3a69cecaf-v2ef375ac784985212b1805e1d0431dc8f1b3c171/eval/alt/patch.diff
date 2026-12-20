@@ -1,0 +1,58 @@
+diff --git a/qutebrowser/utils/version.py b/qutebrowser/utils/version.py
+index b54e582..27e2846 100644
+--- a/qutebrowser/utils/version.py
++++ b/qutebrowser/utils/version.py
+@@ -280,6 +280,12 @@ class ModuleInfo:
+         self._version: Optional[str] = None
+         self._initialized = False
+ 
++    def _reset_cache(self) -> None:
++        """Forget cached installation/version info so it is recomputed."""
++        self._installed = False
++        self._version = None
++        self._initialized = False
++
+     def _initialize_info(self) -> None:
+         """Import module and set `self.installed` and `self.version`."""
+         try:
+@@ -325,6 +331,18 @@ class ModuleInfo:
+             return None
+         return version < self.min_version
+ 
++    def __str__(self) -> str:
++        """Render this module's line for the version report."""
++        if not self.is_installed():
++            return f'{self.name}: no'
++        version = self.get_version()
++        if version is None:
++            return f'{self.name}: yes'
++        text = f'{self.name}: {version}'
++        if self.is_outdated():
++            text += f" (< {self.min_version}, outdated)"
++        return text
++
+ 
+ MODULE_INFO: Mapping[str, ModuleInfo] = collections.OrderedDict([
+     (name, ModuleInfo(name, version_attributes, min_version))
+@@ -352,20 +370,7 @@ def _module_versions() -> Sequence[str]:
+     Return:
+         A list of lines with version info.
+     """
+-    lines = []
+-    for mod_info in MODULE_INFO.values():
+-        if not mod_info.is_installed():
+-            text = f'{mod_info.name}: no'
+-        else:
+-            version = mod_info.get_version()
+-            if version is None:
+-                text = f'{mod_info.name}: yes'
+-            else:
+-                text = f'{mod_info.name}: {version}'
+-                if mod_info.is_outdated():
+-                    text += f" (< {mod_info.min_version}, outdated)"
+-        lines.append(text)
+-    return lines
++    return [str(mod_info) for mod_info in MODULE_INFO.values()]
+ 
+ 
+ def _path_info() -> Mapping[str, str]:

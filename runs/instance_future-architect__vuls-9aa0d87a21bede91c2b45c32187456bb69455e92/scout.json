@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-9aa0d87a21bede91c2b45c32187456bb69455e92",
+ "summary": "Add Digest to image config; IsValidImage requires exactly one of tag/digest.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

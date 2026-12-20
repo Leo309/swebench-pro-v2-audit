@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-a76302c11174ca081f656c63a000ffa746e350af",
+ "summary": "Add Cvss40 fields to CveContent and make Cvss40Scores aggregate Mitre then Nvd.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

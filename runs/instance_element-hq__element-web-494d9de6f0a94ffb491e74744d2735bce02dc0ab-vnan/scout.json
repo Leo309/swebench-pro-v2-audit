@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-494d9de6f0a94ffb491e74744d2735bce02dc0ab-vnan",
+ "summary": "Add Action.RoomLoaded dispatched by RoomView after the room loads, and have RoomViewStore compute viewRoomOpts (module buttons) only on that action instead of on ViewRoom.",
+ "hypotheses": [
+  {
+   "test": "RoomView-test: fires Action.RoomLoaded",
+   "test_evidence": "jest.spyOn(dis, \"dispatch\"); await mountRoomView(); expect(dis.dispatch).toHaveBeenCalledWith({ action: Action.RoomLoaded });",
+   "unstated_detail": "The exact point in RoomView's lifecycle at which the dispatch must happen so that it has fired by the time mountRoomView() resolves.",
+   "instruction_check": "Searched 'room_loaded', 'initial load': only 'After a room finishes its initial load, RoomView must dispatch exactly the payload'; no method/lifecycle point is named, though RoomView already has an onRoomLoaded handler.",
+   "alternative": "Dispatch from componentDidUpdate when the loading flag flips, or from a Room timeline/membership listener, which may not run (or not synchronously) in the test's mount helper.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-b8db2e0b74f60cb7d45f710f255e061f054b6afc",
+ "summary": "Change ScanResult.RemoveRaspbianPackFromResult to return *ScanResult (new filtered copy for Raspbian, original otherwise).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestRemoveRaspbianPackFromResult",
+   "test_evidence": "r = *r.RemoveRaspbianPackFromResult(); reflect.DeepEqual(r, tt.expected) with SrcPackages: SrcPackages{}",
+   "unstated_detail": "DeepEqual requires non-nil empty SrcPackages/Packages maps in the result and that the Raspbian-specific filter be the existing one.",
+   "instruction_check": "Instruction states pointer return and Raspbian/other behaviour; nil-vs-empty map not mentioned, but pre-existing function already builds maps so a signature-only change passes.",
+   "alternative": "Rewrite filtering to build result with nil maps when nothing remains; DeepEqual fails.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

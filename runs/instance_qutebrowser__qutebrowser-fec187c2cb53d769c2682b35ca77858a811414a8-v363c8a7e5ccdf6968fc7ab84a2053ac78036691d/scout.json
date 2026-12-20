@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-fec187c2cb53d769c2682b35ca77858a811414a8-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Only apply open_base_url when the whole entry is a single bare engine name.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

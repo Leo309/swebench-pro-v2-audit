@@ -1,0 +1,34 @@
+{
+ "instance_id": "instance_element-hq__element-web-880428ab94c6ea98d3d18dcaeb17e8767adcb461-vnan",
+ "verdict": "WEAK",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "Add DeviceMetaData component at src/components/views/settings/devices/DeviceMetaData.tsx taking a single device prop, rendering a compact inline run", "satisfied": true, "evidence": "alt.patch adds the file; `export const DeviceMetaData: React.FC<Props> = ({ device })`; root is an inline <span>."},
+  {"requirement": "Non-inactive device: isVerified, lastActivity, lastSeenIp, deviceId in order; falsy data skipped with no element/separator", "satisfied": true, "evidence": "getMetaData returns the four items in that order; `.filter(({ value }) => !!value)` before mapping, separator only for index > 0."},
+  {"requirement": "Verification item text 'Verified' / 'Unverified'", "satisfied": true, "evidence": "`device.isVerified ? _t(\"Verified\") : _t(\"Unverified\")`"},
+  {"requirement": "Last activity only when last_seen_ts present", "satisfied": true, "evidence": "value is null when !device.last_seen_ts, then filtered out."},
+  {"requirement": "Each item wrapped in <span data-testid=device-metadata-<id>>", "satisfied": true, "evidence": "`<span data-testid={`device-metadata-${id}`}>{value}</span>`; alt eval log shows both testid spans in received DOM."},
+  {"requirement": "Items joined by ' \u00b7 ', none before the first", "satisfied": true, "evidence": "`{index > 0 && \" \u00b7 \"}`; received DOM in log shows ' \u00b7 ' between the two spans."},
+  {"requirement": "isDeviceVerified(device, client) helper at src/utils/device/isDeviceVerified.ts using stored cross-signing info and stored device info; UI calls helper instead of inline checks", "satisfied": true, "evidence": "Helper uses getStoredCrossSigningForUser + getStoredDevice + checkDeviceTrust(...).isCrossSigningVerified(); DevicesPanel switched to it. useOwnDevices.ts keeps its own inline check, but the gold patch leaves that untouched too."},
+  {"requirement": "UnverifiedSessionToast.tsx fetches device, builds extended device (isVerified via helper, safe device type), passes to DeviceMetaData as toast detail", "satisfied": true, "evidence": "`const extendedDevice: ExtendedDevice = {...device, isVerified: isDeviceVerified(device, cli), deviceType: DeviceType.Unknown}`; `detail: <DeviceMetaData device={extendedDevice} />`."},
+  {"requirement": "Title 'New login. Was this you?'", "satisfied": true, "evidence": "Title unchanged from base; snapshot diff shows no title mismatch."},
+  {"requirement": "Accept button 'Yes, it was me' only dismisses", "satisfied": true, "evidence": "onAccept only calls dismissUnverifiedSessions([deviceId]); F2P 'and confirming the login | should dismiss the device' passes with alt."},
+  {"requirement": "Reject button 'No' dismisses and dispatches ViewUserDeviceSettings", "satisfied": true, "evidence": "onReject does both; both 'and dismissing the login' F2P tests pass with alt."},
+  {"requirement": "Renders without throwing for verified device with only device id; detail shows 'Verified' and device id joined by ' \u00b7 '", "satisfied": true, "evidence": "alt received DOM: Verified / ' \u00b7 ' / ABC123 inside mx_Toast_detail (inside the extra wrapper span)."},
+  {"requirement": "(Expected-behaviour prose, not a bullet) DeviceMetaData 'centralizes device metadata rendering'", "satisfied": false, "evidence": "alt.patch does not touch DeviceTile.tsx; the same metadata logic (inactive handling, formatLastActivity, item list, separator) is now duplicated in DeviceTile and DeviceMetaData. Gold refactors DeviceTile to use the new component. No Requirements bullet names DeviceTile, so not counted as a hard violation, but it is what makes the wrapper possible without breaking existing repo snapshots."}
+ ],
+ "failing_tests": [
+  {"test": "test/toasts/UnverifiedSessionToast-test.tsx | when rendering the toast | should render as expected",
+   "assertion": "expect(renderResult.baseElement).toMatchSnapshot() at test line 86; Snapshot -0 / Received +4: received has an extra <span class=\"mx_DeviceMetaData\"> around the two data-testid spans and the ' \u00b7 ' text. Snapshot demands the item spans and separator be direct children of div.mx_Toast_detail, i.e. DeviceMetaData must return a fragment with no root element.",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "none. Closest text: 'renders a compact inline run of device metadata items' and 'Each rendered metadata item is wrapped in a <span> carrying a stable data-testid'; Output is 'JSX.Element'. Nothing says the component has no root element or forbids a class/wrapper. 'mx_Toast_detail', 'fragment', 'wrapper', 'root' do not appear in instruction.md.",
+   "forced_by_repo": false}
+ ],
+ "reasonableness": "A classed root element (mx_<ComponentName>) is ordinary in this codebase and an inline <span> is consistent with 'compact inline run', so the alternative is not contrived, and every Requirements bullet is met. However it is not a strong case: (a) the PR text says the component 'centralizes device metadata rendering', and at the base commit that rendering lives in DeviceTile.tsx as a bare run of Fragments inside div.mx_DeviceTile_metadata; an engineer who does the natural extract-and-reuse refactor gets a fragment for free, and adding a root span there would alter ~5 existing snapshot files (DeviceTile, SelectableDeviceTile, CurrentDeviceSection, SessionManagerTab, DevicesPanel), which pushes a careful engineer toward no wrapper. (b) The alt avoids that pressure only by leaving DeviceTile untouched and duplicating its logic, which is a weaker reading of 'centralizes'. So the detail is unstated and enforced solely by a whole-DOM snapshot, but repo context arguably implies it. Not strictly forced: those DeviceTile snapshots are not in the task's P2P list and a solver could legitimately regenerate them.",
+ "category": "structure/mocking",
+ "one_line": "The only failing F2P test is a whole-DOM snapshot that requires DeviceMetaData to return a bare fragment (no root element); the instruction never says so, and a spec-compliant version with a root <span class=\"mx_DeviceMetaData\"> is rejected -- though extracting the component from the existing DeviceTile markup, as 'centralizes' suggests, would naturally produce the fragment.",
+ "checks": {
+  "1_execution": "gold reward 1, alt reward 0, alt_fixed reward 1; all patches applied cleanly (apply.log); 68 tests reported in each run; alt failure is a real toMatchSnapshot mismatch, no timeouts or infra errors; all 64 P2P pass and the other 3 F2P pass with alt.",
+  "5_diff_minimal": "diff alt.patch alt_fixed.patch = index hash line plus `<span className=\"mx_DeviceMetaData\">`/`</span>` replaced by `<>`/`</>`. Nothing else."
+ }
+}

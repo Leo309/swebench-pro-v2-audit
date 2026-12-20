@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-01b519cd49e6a24d9a05d2eb97f54e420740072e",
+ "summary": "Simplify mimeTypeFromFile to use reported type/extension, add jxl, and make isSupportedImage accept HEIC/JXL on Safari 17+.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

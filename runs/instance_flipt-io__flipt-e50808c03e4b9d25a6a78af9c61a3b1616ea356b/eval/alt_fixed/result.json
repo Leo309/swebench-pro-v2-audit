@@ -1,0 +1,16 @@
+{
+ "task": "instance_flipt-io__flipt-e50808c03e4b9d25a6a78af9c61a3b1616ea356b",
+ "patch": "runs/instance_flipt-io__flipt-e50808c03e4b9d25a6a78af9c61a3b1616ea356b/alt_fixed.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-e50808c03e4b9d25a6a78af9c61a3b1616ea356b",
+ "seconds": 69.5,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 43,
+ "f2p_total": 23,
+ "p2p_total": 0,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

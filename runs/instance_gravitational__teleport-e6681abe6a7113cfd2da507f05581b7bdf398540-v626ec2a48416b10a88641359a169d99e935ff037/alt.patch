@@ -1,0 +1,375 @@
+diff --git a/lib/defaults/defaults.go b/lib/defaults/defaults.go
+index aa27989..c2b1b24 100644
+--- a/lib/defaults/defaults.go
++++ b/lib/defaults/defaults.go
+@@ -308,6 +308,18 @@ var (
+ 	// usually is slow, e.g. once in 30 seconds
+ 	NetworkBackoffDuration = time.Second * 30
+ 
++	// AuditBackoffTimeout is how long the audit writer waits for an
++	// event to be accepted before it starts dropping audit events
++	AuditBackoffTimeout = 5 * time.Second
++
++	// AuditBackoffDuration is how long the audit writer drops audit
++	// events after a write has timed out
++	AuditBackoffDuration = 30 * time.Second
++
++	// AsyncEmitterBufferSize is the default event buffer size
++	// of the async audit emitter
++	AsyncEmitterBufferSize = 1024
++
+ 	// NetworkRetryDuration is a standard retry on network requests
+ 	// to retry quickly, e.g. once in one second
+ 	NetworkRetryDuration = time.Second
+diff --git a/lib/events/auditwriter.go b/lib/events/auditwriter.go
+index 88f46a2..0e802c1 100644
+--- a/lib/events/auditwriter.go
++++ b/lib/events/auditwriter.go
+@@ -87,6 +87,13 @@ type AuditWriterConfig struct {
+ 
+ 	// UID is UID generator
+ 	UID utils.UID
++
++	// BackoffTimeout is how long EmitAuditEvent waits for an event to be
++	// accepted before the writer starts dropping events
++	BackoffTimeout time.Duration
++
++	// BackoffDuration is how long the writer drops events after a timeout
++	BackoffDuration time.Duration
+ }
+ 
+ // CheckAndSetDefaults checks and sets defaults
+@@ -109,6 +116,12 @@ func (cfg *AuditWriterConfig) CheckAndSetDefaults() error {
+ 	if cfg.UID == nil {
+ 		cfg.UID = utils.NewRealUID()
+ 	}
++	if cfg.BackoffTimeout <= 0 {
++		cfg.BackoffTimeout = defaults.AuditBackoffTimeout
++	}
++	if cfg.BackoffDuration <= 0 {
++		cfg.BackoffDuration = defaults.AuditBackoffDuration
++	}
+ 	return nil
+ }
+ 
+@@ -126,6 +139,13 @@ type AuditWriter struct {
+ 	stream         Stream
+ 	cancel         context.CancelFunc
+ 	closeCtx       context.Context
++
++	// backoffMtx protects backoffUntil
++	backoffMtx sync.Mutex
++	// backoffUntil is set when the writer is dropping events
++	backoffUntil time.Time
++	// droppedEvents counts events dropped due to backoff
++	droppedEvents int64
+ }
+ 
+ // Status returns channel receiving updates about stream status
+@@ -191,9 +211,32 @@ func (a *AuditWriter) EmitAuditEvent(ctx context.Context, event AuditEvent) erro
+ 	// it becomes deadlocked (not just blocked temporarily, but permanently)
+ 	// in flowcontrol.go, trying to get quota:
+ 	// https://github.com/grpc/grpc-go/blob/a906ca0441ceb1f7cd4f5c7de30b8e81ce2ff5e8/internal/transport/flowcontrol.go#L60
++	if a.inBackoff() {
++		a.dropEvent()
++		return nil
++	}
++
++	// fast path: the event is accepted immediately
++	select {
++	case a.eventsCh <- event:
++		return nil
++	case <-ctx.Done():
++		return trace.ConnectionProblem(ctx.Err(), "context done")
++	case <-a.closeCtx.Done():
++		return trace.ConnectionProblem(a.closeCtx.Err(), "writer is closed")
++	default:
++	}
++
++	// slow path: wait up to BackoffTimeout, then start dropping events
++	timer := time.NewTimer(a.cfg.BackoffTimeout)
++	defer timer.Stop()
+ 	select {
+ 	case a.eventsCh <- event:
+ 		return nil
++	case <-timer.C:
++		a.startBackoff()
++		a.dropEvent()
++		return nil
+ 	case <-ctx.Done():
+ 		return trace.ConnectionProblem(ctx.Err(), "context done")
+ 	case <-a.closeCtx.Done():
+@@ -201,6 +244,39 @@ func (a *AuditWriter) EmitAuditEvent(ctx context.Context, event AuditEvent) erro
+ 	}
+ }
+ 
++// inBackoff returns true if the writer is currently dropping events,
++// clears the backoff once it has expired
++func (a *AuditWriter) inBackoff() bool {
++	a.backoffMtx.Lock()
++	defer a.backoffMtx.Unlock()
++	if a.backoffUntil.IsZero() {
++		return false
++	}
++	if a.cfg.Clock.Now().Before(a.backoffUntil) {
++		return true
++	}
++	a.backoffUntil = time.Time{}
++	return false
++}
++
++// startBackoff makes the writer drop events for BackoffDuration
++func (a *AuditWriter) startBackoff() {
++	a.backoffMtx.Lock()
++	defer a.backoffMtx.Unlock()
++	if !a.backoffUntil.IsZero() {
++		return
++	}
++	a.backoffUntil = a.cfg.Clock.Now().Add(a.cfg.BackoffDuration)
++	a.log.Warningf("Audit event write timed out after %v, dropping audit events for %v.",
++		a.cfg.BackoffTimeout, a.cfg.BackoffDuration)
++}
++
++func (a *AuditWriter) dropEvent() {
++	a.backoffMtx.Lock()
++	defer a.backoffMtx.Unlock()
++	a.droppedEvents++
++}
++
+ // Close closes the stream and completes it,
+ // note that this behavior is different from Stream.Close,
+ // that aborts it, because of the way the writer is usually used
+@@ -336,8 +412,8 @@ func (a *AuditWriter) tryResumeStream() (Stream, error) {
+ 				} else {
+ 					a.log.Debugf("Timed out waiting for stream status update, will retry.")
+ 				}
+-			case <-a.closeCtx.Done():
+-				return nil, trace.ConnectionProblem(a.closeCtx.Err(), "operation has been cancelled")
++			case <-a.cfg.Context.Done():
++				return nil, trace.ConnectionProblem(a.cfg.Context.Err(), "operation has been cancelled")
+ 			}
+ 		}
+ 		select {
+diff --git a/lib/events/emitter.go b/lib/events/emitter.go
+index 20af9b5..7cef73f 100644
+--- a/lib/events/emitter.go
++++ b/lib/events/emitter.go
+@@ -23,6 +23,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/gravitational/teleport"
++	"github.com/gravitational/teleport/lib/defaults"
+ 	"github.com/gravitational/teleport/lib/session"
+ 	"github.com/gravitational/teleport/lib/utils"
+ 
+@@ -31,6 +32,88 @@ import (
+ 	log "github.com/sirupsen/logrus"
+ )
+ 
++// AsyncEmitterConfig configures AsyncEmitter
++type AsyncEmitterConfig struct {
++	// Inner emits events to the underlying store
++	Inner Emitter
++	// BufferSize is the number of events that can be queued
++	// before the emitter starts dropping events
++	BufferSize int
++}
++
++// CheckAndSetDefaults checks and sets default values
++func (c *AsyncEmitterConfig) CheckAndSetDefaults() error {
++	if c.Inner == nil {
++		return trace.BadParameter("missing parameter Inner")
++	}
++	if c.BufferSize <= 0 {
++		c.BufferSize = defaults.AsyncEmitterBufferSize
++	}
++	return nil
++}
++
++// NewAsyncEmitter returns an emitter that forwards events to the inner
++// emitter in a background goroutine, never blocking the caller.
++// Events are dropped if the buffer is full.
++func NewAsyncEmitter(cfg AsyncEmitterConfig) (*AsyncEmitter, error) {
++	if err := cfg.CheckAndSetDefaults(); err != nil {
++		return nil, trace.Wrap(err)
++	}
++	ctx, cancel := context.WithCancel(context.Background())
++	emitter := &AsyncEmitter{
++		cfg:    cfg,
++		ctx:    ctx,
++		cancel: cancel,
++		queue:  make(chan AuditEvent, cfg.BufferSize),
++	}
++	go emitter.run()
++	return emitter, nil
++}
++
++// AsyncEmitter queues audit events and emits them in the background
++type AsyncEmitter struct {
++	cfg    AsyncEmitterConfig
++	ctx    context.Context
++	cancel context.CancelFunc
++	queue  chan AuditEvent
++}
++
++func (a *AsyncEmitter) run() {
++	for {
++		select {
++		case <-a.ctx.Done():
++			return
++		case event := <-a.queue:
++			if err := a.cfg.Inner.EmitAuditEvent(a.ctx, event); err != nil {
++				log.WithError(err).Warningf("Failed to emit audit event %v.", event.GetType())
++			}
++		}
++	}
++}
++
++// EmitAuditEvent queues the event without blocking the caller.
++// If the queue is full, the event is dropped.
++func (a *AsyncEmitter) EmitAuditEvent(ctx context.Context, event AuditEvent) error {
++	select {
++	case <-a.ctx.Done():
++		return trace.ConnectionProblem(a.ctx.Err(), "async emitter is closed")
++	default:
++	}
++	select {
++	case a.queue <- event:
++		return nil
++	default:
++		log.Warningf("Audit event buffer is full, dropping event %v (%v).", event.GetType(), event.GetCode())
++		return nil
++	}
++}
++
++// Close stops the background loop. Events still in the queue are discarded.
++func (a *AsyncEmitter) Close() error {
++	a.cancel()
++	return nil
++}
++
+ // CheckingEmitterConfig provides parameters for emitter
+ type CheckingEmitterConfig struct {
+ 	// Inner emits events to the underlying store
+diff --git a/lib/events/stream.go b/lib/events/stream.go
+index b9f6ba9..8b6337e 100644
+--- a/lib/events/stream.go
++++ b/lib/events/stream.go
+@@ -396,6 +396,8 @@ func (s *ProtoStream) Complete(ctx context.Context) error {
+ 	case <-s.uploadsCtx.Done():
+ 		s.cancel()
+ 		return s.getCompleteResult()
++	case <-s.cancelCtx.Done():
++		return trace.ConnectionProblem(s.cancelCtx.Err(), "stream has been closed")
+ 	case <-ctx.Done():
+ 		return trace.ConnectionProblem(ctx.Err(), "context has cancelled before complete could succeed")
+ 	}
+@@ -416,6 +418,8 @@ func (s *ProtoStream) Close(ctx context.Context) error {
+ 	// wait for all in-flight uploads to complete and stream to be completed
+ 	case <-s.uploadsCtx.Done():
+ 		return nil
++	case <-s.cancelCtx.Done():
++		return trace.ConnectionProblem(s.cancelCtx.Err(), "stream has been closed")
+ 	case <-ctx.Done():
+ 		return trace.ConnectionProblem(ctx.Err(), "context has cancelled before complete could succeed")
+ 	}
+@@ -484,6 +488,8 @@ func (w *sliceWriter) receiveAndUpload() {
+ 					w.current.isLast = true
+ 				}
+ 				if err := w.startUploadCurrentSlice(); err != nil {
++					log.WithError(err).Warning("Failed to start slice upload, closing stream.")
++					w.proto.cancel()
+ 					return
+ 				}
+ 			}
+@@ -512,6 +518,8 @@ func (w *sliceWriter) receiveAndUpload() {
+ 				if w.current != nil {
+ 					log.Debugf("Inactivity timer ticked at %v, inactivity period: %v exceeded threshold and have data. Flushing.", now, inactivityPeriod)
+ 					if err := w.startUploadCurrentSlice(); err != nil {
++						log.WithError(err).Warning("Failed to start slice upload, closing stream.")
++						w.proto.cancel()
+ 						return
+ 					}
+ 				} else {
+@@ -536,6 +544,8 @@ func (w *sliceWriter) receiveAndUpload() {
+ 				// this logic blocks the EmitAuditEvent in case if the
+ 				// upload has not completed and the current slice is out of capacity
+ 				if err := w.startUploadCurrentSlice(); err != nil {
++					log.WithError(err).Warning("Failed to start slice upload, closing stream.")
++					w.proto.cancel()
+ 					return
+ 				}
+ 			}
+diff --git a/lib/service/service.go b/lib/service/service.go
+index 49664c9..8792e76 100644
+--- a/lib/service/service.go
++++ b/lib/service/service.go
+@@ -1563,6 +1563,7 @@ func (process *TeleportProcess) initSSH() error {
+ 	var conn *Connector
+ 	var ebpf bpf.BPF
+ 	var s *regular.Server
++	var asyncEmitter *events.AsyncEmitter
+ 
+ 	process.RegisterCriticalFunc("ssh.node", func() error {
+ 		var ok bool
+@@ -1651,13 +1652,19 @@ func (process *TeleportProcess) initSSH() error {
+ 			cfg.SSH.Addr = *defaults.SSHServerListenAddr()
+ 		}
+ 
+-		emitter, err := events.NewCheckingEmitter(events.CheckingEmitterConfig{
++		checkingEmitter, err := events.NewCheckingEmitter(events.CheckingEmitterConfig{
+ 			Inner: events.NewMultiEmitter(events.NewLoggingEmitter(), conn.Client),
+ 			Clock: process.Clock,
+ 		})
+ 		if err != nil {
+ 			return trace.Wrap(err)
+ 		}
++		// do not block sessions on slow audit event delivery
++		asyncEmitter, err = events.NewAsyncEmitter(events.AsyncEmitterConfig{Inner: checkingEmitter})
++		if err != nil {
++			return trace.Wrap(err)
++		}
++		emitter := asyncEmitter
+ 
+ 		streamer, err := events.NewCheckingStreamer(events.CheckingStreamerConfig{
+ 			Inner: conn.Client,
+@@ -1792,6 +1799,10 @@ func (process *TeleportProcess) initSSH() error {
+ 			warnOnErr(ebpf.Close())
+ 		}
+ 
++		if asyncEmitter != nil {
++			warnOnErr(asyncEmitter.Close())
++		}
++
+ 		log.Infof("Exited.")
+ 	})
+ 
+@@ -2289,13 +2300,19 @@ func (process *TeleportProcess) initProxyEndpoint(conn *Connector) error {
+ 		trace.Component: teleport.Component(teleport.ComponentReverseTunnelServer, process.id),
+ 	})
+ 
+-	emitter, err := events.NewCheckingEmitter(events.CheckingEmitterConfig{
++	checkingEmitter, err := events.NewCheckingEmitter(events.CheckingEmitterConfig{
+ 		Inner: events.NewMultiEmitter(events.NewLoggingEmitter(), conn.Client),
+ 		Clock: process.Clock,
+ 	})
+ 	if err != nil {
+ 		return trace.Wrap(err)
+ 	}
++	// do not block sessions on slow audit event delivery
++	proxyAsyncEmitter, err := events.NewAsyncEmitter(events.AsyncEmitterConfig{Inner: checkingEmitter})
++	if err != nil {
++		return trace.Wrap(err)
++	}
++	emitter := proxyAsyncEmitter
+ 	streamer, err := events.NewCheckingStreamer(events.CheckingStreamerConfig{
+ 		Inner: conn.Client,
+ 		Clock: process.Clock,
+@@ -2579,6 +2596,7 @@ func (process *TeleportProcess) initProxyEndpoint(conn *Connector) error {
+ 		if listeners.kube != nil {
+ 			listeners.kube.Close()
+ 		}
++		warnOnErr(proxyAsyncEmitter.Close())
+ 		if payload == nil {
+ 			log.Infof("Shutting down immediately.")
+ 			if tsrv != nil {

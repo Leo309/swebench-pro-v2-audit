@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Add qt.workarounds.locale and qtargs._get_lang_override/_get_locale_pak_path implementing Chromium locale fallback for QtWebEngine 5.15.3 on Linux.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

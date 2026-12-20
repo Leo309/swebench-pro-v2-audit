@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-1ea9481af6125ffd6da0592ed439aa62af0bca11-vd59a5728dfc977f44533186ace531248c2917516",
+ "summary": "Only one of several concurrent POST /api/v3/topics requests from the same user may succeed; the rest must be rejected with a 400 bad-request.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "User .isReadyToPost() should only post 1 topic out of 10",
+   "test_evidence": "return body.status; ... res.filter(res => res.value.code === 'bad-request') ... res.filter(res => res.value.code === 'ok')",
+   "unstated_detail": "The test reads body.status.code, i.e. the standard NodeBB v3 envelope {status:{code,message}, response}. The instruction literally says the JSON body contains \"status\": \"ok\" / \"status\": \"bad-request\" (a string).",
+   "instruction_check": "Searched for 'code', 'envelope', 'formatApiResponse': absent. Instruction says `status: \"ok\"` and `\"status\": \"bad-request\"`. Mitigated because any solution throwing an Error through the existing write-API controller/helpers.formatApiResponse produces the {status:{code}} shape and 400 bad-request automatically.",
+   "alternative": "Hand-written rejection in a middleware: res.status(400).json({ status: 'bad-request' }) and success untouched, or a lock error rejected with a non-[[error:...]] message; body.status.code would then be undefined and the 9 'failed' count would be 0.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

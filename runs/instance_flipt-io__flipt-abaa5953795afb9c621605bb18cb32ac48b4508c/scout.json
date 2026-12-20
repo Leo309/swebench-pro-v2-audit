@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-abaa5953795afb9c621605bb18cb32ac48b4508c",
+ "summary": "Add StorageConfig.ReadOnly *bool (readOnly) and reject readOnly=false for non-database storage with a specific error.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

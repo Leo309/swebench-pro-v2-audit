@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-08bb09914d0d37b0cd6376d4cab5b77728a43e7b",
+ "summary": "Rework TotpInput into per-character inputs with paste, backspace and arrow/focus handling, mapping empty positions to spaces in onValue.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

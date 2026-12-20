@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-6eff6a9329a65cc412e79b8f82444dfa3d0f0b5a",
+ "summary": "Add config.GetEOL/EOL with per-distro support dates and an exported util.Major.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestEOL_IsStandardSupportEnded (RHEL7/8, Oracle 7/8, Alpine 3.10-3.12 'supported' cases)",
+   "test_evidence": "fields{family: Alpine, release: \"3.10\"}, now: 2021-01-06, stdEnded: false, extEnded: false, found: true (same for RHEL 7/8, Oracle 7/8, Alpine 3.11/3.12)",
+   "unstated_detail": "The concrete StandardSupportUntil dates for these releases are not given; the tests only need them to be after 2021-01-06 23:59:59 UTC.",
+   "instruction_check": "Searched for Alpine/3.10/RHEL 7 dates: instruction says only 'still within standard support' / 'a StandardSupportUntil set, not ended'. Dates are given for all other releases.",
+   "alternative": "Using current real-world status (Alpine 3.10-3.12 and Oracle/RHEL 7 as Ended:true or with dates before 2021) would contradict the tests, though the instruction wording itself says they are still within standard support.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

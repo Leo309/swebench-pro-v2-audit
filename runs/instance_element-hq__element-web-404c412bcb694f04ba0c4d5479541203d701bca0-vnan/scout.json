@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-404c412bcb694f04ba0c4d5479541203d701bca0-vnan",
+ "summary": "Make MatrixClientPeg listen for the IndexedDB store 'closed' event, stop the client, then reload (guest) or show an error dialog (non-guest), reloading via PlatformPeg.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "MatrixClientPeg-test should reload when store database closes for a guest user / should show error modal when store database closes",
+   "test_evidence": "testPeg.get().store.on = emitter.on.bind(emitter); await testPeg.assign(); emitter.emit(\"closed\")",
+   "unstated_detail": "The listener must be registered through store.on(\"closed\", ...) (only .on is stubbed to a real emitter); once()/addListener()/setting an onclose hook would not receive the emit",
+   "instruction_check": "Searched for 'on('/'once'/'addListener': instruction only says 'attach a listener to the client's store \"closed\" event as part of client assignment'",
+   "alternative": "Use store.once('closed', handler) or store.addListener('closed', handler); satisfies the text but the emitter stub never sees it, so reload/Modal.createDialog is never called",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

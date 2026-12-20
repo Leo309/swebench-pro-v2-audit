@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b6cef5cdc0daff3ee99e5974ed60a1dc6b4b0d67",
+ "summary": "Clear flipt_client_state and flipt_client_token cookies from Middleware.ErrorHandler when an unauthenticated error follows a request with a token cookie, delegating to a defaultErrHandler field.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

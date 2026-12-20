@@ -1,0 +1,158 @@
+diff --git a/src/utils/MessageDiffUtils.tsx b/src/utils/MessageDiffUtils.tsx
+index f01ece0..7751d68 100644
+--- a/src/utils/MessageDiffUtils.tsx
++++ b/src/utils/MessageDiffUtils.tsx
+@@ -79,15 +79,16 @@ function findRefNodes(
+     route: number[],
+     isAddition = false,
+ ): {
+-    refNode: Node;
++    refNode?: Node;
+     refParentNode?: Node;
+ } {
+-    let refNode = root;
++    let refNode: Node | undefined = root;
+     let refParentNode: Node | undefined;
+     const end = isAddition ? route.length - 1 : route.length;
+     for (let i = 0; i < end; ++i) {
++        // the route may point at a node that does not exist (anymore) in the rendered tree
+         refParentNode = refNode;
+-        refNode = refNode.childNodes[route[i]];
++        refNode = refNode?.childNodes[route[i]];
+     }
+     return { refNode, refParentNode };
+ }
+@@ -141,8 +142,23 @@ function isRouteOfNextSibling(route1: number[], route2: number[]): boolean {
+     return route2[lastD1Idx] >= route1[lastD1Idx];
+ }
+ 
++function isRoutePrefix(prefix: number[], route: number[]): boolean {
++    return prefix.length <= route.length && prefix.every((idx, i) => route[i] === idx);
++}
++
+ function adjustRoutes(diff: IDiff, remainingDiffs: IDiff[]): void {
+-    if (diff.action === "removeTextElement" || diff.action === "removeElement") {
++    if (diff.action === "addAttribute" || diff.action === "modifyAttribute" || diff.action === "removeAttribute") {
++        // the element was replaced by a container holding a deletion wrapper with the old element
++        // and an insertion wrapper with the updated element (container > insertion > element).
++        // Later diffs targeting the element or its descendants describe the edited version of the element,
++        // so point them at the updated copy inside the insertion wrapper.
++        const depth = diff.route.length;
++        for (const rd of remainingDiffs) {
++            if (isRoutePrefix(diff.route, rd.route)) {
++                rd.route.splice(depth, 0, 1, 0);
++            }
++        }
++    } else if (diff.action === "removeTextElement" || diff.action === "removeElement") {
+         // as removed text is not removed from the html, but marked as deleted,
+         // we need to readjust indices that assume the current node has been removed.
+         const advance = 1;
+@@ -158,8 +174,21 @@ function stringAsTextNode(string: string): Text {
+     return document.createTextNode(decodeEntities(string));
+ }
+ 
+-function renderDifferenceInDOM(originalRootNode: Node, diff: IDiff, diffMathPatch: DiffMatchPatch): void {
++/**
++ * Renders a single diff into the DOM tree.
++ * @returns whether the diff could be applied; diffs pointing at nodes that are absent are abandoned.
++ */
++function renderDifferenceInDOM(originalRootNode: Node, diff: IDiff, diffMathPatch: DiffMatchPatch): boolean {
+     const { refNode, refParentNode } = findRefNodes(originalRootNode, diff.route);
++    const isInsertion = diff.action === "addElement" || diff.action === "addTextElement";
++    if (isInsertion ? !refParentNode : !refNode?.parentNode) {
++        logger.warn(`MessageDiffUtils::editBodyDiffToHtml: skipping ${diff.action}, target node not found`, diff);
++        return false;
++    }
++    if (!isInsertion && diff.action.endsWith("Attribute") && !(refNode instanceof Element)) {
++        logger.warn(`MessageDiffUtils::editBodyDiffToHtml: skipping ${diff.action}, target is not an element`, diff);
++        return false;
++    }
+     switch (diff.action) {
+         case "replaceElement": {
+             const container = document.createElement("span");
+@@ -167,17 +196,17 @@ function renderDifferenceInDOM(originalRootNode: Node, diff: IDiff, diffMathPatc
+             const insNode = wrapInsertion(diffTreeToDOM(diff.newValue as HTMLElement));
+             container.appendChild(delNode);
+             container.appendChild(insNode);
+-            refNode.parentNode.replaceChild(container, refNode);
++            refNode!.parentNode!.replaceChild(container, refNode);
+             break;
+         }
+         case "removeTextElement": {
+             const delNode = wrapDeletion(stringAsTextNode(diff.value as string));
+-            refNode.parentNode.replaceChild(delNode, refNode);
++            refNode!.parentNode!.replaceChild(delNode, refNode);
+             break;
+         }
+         case "removeElement": {
+             const delNode = wrapDeletion(diffTreeToDOM(diff.element as HTMLElement));
+-            refNode.parentNode.replaceChild(delNode, refNode);
++            refNode!.parentNode!.replaceChild(delNode, refNode);
+             break;
+         }
+         case "modifyTextElement": {
+@@ -193,12 +222,12 @@ function renderDifferenceInDOM(originalRootNode: Node, diff: IDiff, diffMathPatc
+                 }
+                 container.appendChild(textDiffNode);
+             }
+-            refNode.parentNode.replaceChild(container, refNode);
++            refNode!.parentNode!.replaceChild(container, refNode);
+             break;
+         }
+         case "addElement": {
+             const insNode = wrapInsertion(diffTreeToDOM(diff.element as HTMLElement));
+-            insertBefore(refParentNode, refNode, insNode);
++            insertBefore(refParentNode!, refNode ?? null, insNode);
+             break;
+         }
+         case "addTextElement": {
+@@ -206,7 +235,7 @@ function renderDifferenceInDOM(originalRootNode: Node, diff: IDiff, diffMathPatc
+             // but we must insert the node anyway so that we don't break the route child IDs.
+             // See https://github.com/fiduswriter/diffDOM/issues/100
+             const insNode = wrapInsertion(stringAsTextNode(diff.value !== "\n" ? (diff.value as string) : ""));
+-            insertBefore(refParentNode, refNode, insNode);
++            insertBefore(refParentNode!, refNode ?? null, insNode);
+             break;
+         }
+         // e.g. when changing a the href of a link,
+@@ -214,24 +243,26 @@ function renderDifferenceInDOM(originalRootNode: Node, diff: IDiff, diffMathPatc
+         case "removeAttribute":
+         case "addAttribute":
+         case "modifyAttribute": {
+-            const delNode = wrapDeletion(refNode.cloneNode(true));
+-            const updatedNode = refNode.cloneNode(true) as HTMLElement;
++            const delNode = wrapDeletion(refNode!.cloneNode(true));
++            const updatedNode = refNode!.cloneNode(true) as HTMLElement;
+             if (diff.action === "addAttribute" || diff.action === "modifyAttribute") {
+                 updatedNode.setAttribute(diff.name, diff.newValue as string);
+             } else {
+                 updatedNode.removeAttribute(diff.name);
+             }
+             const insNode = wrapInsertion(updatedNode);
+-            const container = document.createElement(checkBlockNode(refNode) ? "div" : "span");
++            const container = document.createElement(checkBlockNode(refNode!) ? "div" : "span");
+             container.appendChild(delNode);
+             container.appendChild(insNode);
+-            refNode.parentNode.replaceChild(container, refNode);
++            refNode!.parentNode!.replaceChild(container, refNode);
+             break;
+         }
+         default:
+             // Should not happen (modifyComment, ???)
+             logger.warn("MessageDiffUtils::editBodyDiffToHtml: diff action not supported atm", diff);
++            return false;
+     }
++    return true;
+ }
+ 
+ function routeIsEqual(r1: number[], r2: number[]): boolean {
+@@ -285,7 +316,8 @@ export function editBodyDiffToHtml(originalContent: IContent, editContent: ICont
+     const originalRootNode = new DOMParser().parseFromString(originalBody, "text/html").body.children[0];
+     for (let i = 0; i < diffActions.length; ++i) {
+         const diff = diffActions[i];
+-        renderDifferenceInDOM(originalRootNode, diff, diffMathPatch);
++        const applied = renderDifferenceInDOM(originalRootNode, diff, diffMathPatch);
++        if (!applied) continue;
+         // DiffDOM assumes in subsequent diffs route path that
+         // the action was applied (e.g. that a removeElement action removed the element).
+         // This is not the case for us. We render differences in the DOM tree, and don't apply them.

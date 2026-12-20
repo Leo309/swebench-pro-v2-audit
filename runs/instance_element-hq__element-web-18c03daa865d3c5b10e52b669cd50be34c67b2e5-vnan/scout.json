@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-18c03daa865d3c5b10e52b669cd50be34c67b2e5-vnan",
+ "summary": "Fix markdown processing so plain URLs with several underscores are not truncated, using innerNodeLiteral over all descendant text nodes.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

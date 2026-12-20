@@ -1,0 +1,22 @@
+{
+ "instance_id": "instance_navidrome__navidrome-677d9947f302c9f7bba8c08c788c3dc99f235f39",
+ "verdict": "CONFIRMED",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "subsonic.New keeps its 11 params in order and appends playback.PlaybackServer as 12th, after share core.Share", "satisfied": true, "evidence": "alt.patch server/subsonic/api.go: '... scrobbler scrobbler.PlayTracker, share core.Share, playback playback.PlaybackServer) *Router'"},
+  {"requirement": "Playback server passed to New becomes router state; no lazy rediscovery", "satisfied": true, "evidence": "alt.patch adds Router field 'playback playback.PlaybackServer' and 'playback: playback,' in New; jukebox.go no longer calls playback.GetInstance()"},
+  {"requirement": "Construction succeeds when any dependency incl. playback server is nil", "satisfied": true, "evidence": "New only assigns fields; all other 56 subsonic specs constructing New(..., nil) pass in eval/alt (59 tests reported, only the jukebox spec and its parent fail)"},
+  {"requirement": "Any interaction with the playback server in the Subsonic router goes through the injected instance", "satisfied": true, "evidence": "alt.patch jukebox.go: 'pb, err := api.playback.GetDeviceForUser(user.UserName)'; the only GetInstance calls left are in cmd/wire_gen.go and cmd/root.go (composition root), none in server/subsonic"},
+  {"requirement": "New Interfaces: none", "satisfied": true, "evidence": "no new exported symbols"}
+ ],
+ "failing_tests": [
+  {"test": "TestSubsonicApi/JukeboxController playback injection routes JukeboxControl through the playback server injected into the router (and parent TestSubsonicApi)",
+   "assertion": "jukebox_test.go:33 Expect(func() { _, _ = router.JukeboxControl(r) }).To(Panic()) -> '[FAILED] Expected <func()> to panic' (eval/alt/verifier/run-script-stdout.txt:164-167). Demands that JukeboxControl crash with a nil-pointer panic when the router was built with a nil playback server.",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "none. 'panic' does not occur in instruction.md; nil is mentioned only for construction: 'Constructing the router via `subsonic.New` must succeed when any of its dependencies, including the playback server, are passed as nil'. Nothing describes handler behaviour with a nil server.",
+   "forced_by_repo": false}
+ ],
+ "reasonableness": "The alt differs from a minimal DI change by one 3-line guard: 'if api.playback == nil { return nil, newError(responses.ErrorGeneric, \"Jukebox is not available\") }', mirroring the existing 'Jukebox is disabled' error a few lines above. Returning an error instead of dereferencing a nil interface is ordinary defensive Go, and is invited by the instruction's own emphasis that the playback server may legitimately be nil. It still uses only the injected instance (no singleton fallback), so it honours the contract the test comment says it wants to pin; the test uses 'must panic' as a proxy and thereby rejects it. Caveat on prevalence: other handlers in server/subsonic do not nil-guard their dependencies, so the most literal solution (no guard) passes; this affects the subset of solvers who add a guard, not most of them. Not contrived, but moderate severity.",
+ "category": "unrelated-behaviour",
+ "one_line": "The only fail-to-pass test requires JukeboxControl to panic (nil dereference) when the router is built with a nil playback server; a solution that injects and uses the playback server exactly as specified but returns a Subsonic error for a nil server is rejected, though the instruction never says the handler must crash."
+}

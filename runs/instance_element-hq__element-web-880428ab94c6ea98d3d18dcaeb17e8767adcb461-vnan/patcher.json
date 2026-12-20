@@ -1,0 +1,20 @@
+{
+ "instance_id": "instance_element-hq__element-web-880428ab94c6ea98d3d18dcaeb17e8767adcb461-vnan",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the UnverifiedSessionToast snapshot requires DeviceMetaData to render a bare fragment (metadata spans and ' · ' separators as direct children of mx_Toast_detail); the instruction only says 'a compact inline run of device metadata items' and never forbids a root container element.",
+ "alt_design": "Independent implementation from the instruction: isDeviceVerified helper (getStoredCrossSigningForUser + getStoredDevice + checkDeviceTrust, null on error), DevicesPanel switched to the helper, UnverifiedSessionToast renamed to .tsx, fetches device, builds ExtendedDevice {isVerified, deviceType: Unknown}, title unchanged 'New login. Was this you?', accept 'Yes, it was me' (dismiss only), reject 'No' (dismiss + ViewUserDeviceSettings), en_EN strings updated. DeviceMetaData renders items in the stated order, skips falsy values, wraps each in <span data-testid=device-metadata-<id>>, joins with ' · ' -- but the run is wrapped in a single root <span className=\"mx_DeviceMetaData\">, a normal React/Element convention (mx_ classed component root) and consistent with 'compact inline run'. DeviceTile left with its existing inline rendering (not required by the Requirements list) so no pass-to-pass snapshots are affected.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["test/toasts/UnverifiedSessionToast-test.tsx | when rendering the toast | should render as expected"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "DeviceMetaData must have no root wrapper element; it must return a fragment so the item spans and separator text are direct children of the toast's mx_Toast_detail div.",
+   "failing_tests": ["test/toasts/UnverifiedSessionToast-test.tsx | when rendering the toast | should render as expected"],
+   "failing_assertion": "toMatchSnapshot(): received has extra <span class=\"mx_DeviceMetaData\"> wrapping the two data-testid spans and ' · ' (Snapshot -0 / Received +4)",
+   "minimal_fix": "In DeviceMetaData.tsx replace the root <span className=\"mx_DeviceMetaData\"> ... </span> with <> ... </> (2-line change; nothing else differs between alt.patch and alt_fixed.patch)"
+  }
+ ],
+ "notes": "All 3 behavioural F2P tests (button clicks, dismiss, dispatch) and all 64 P2P tests pass with alt; only the whole-DOM snapshot fails. H2 not tested (instruction already states the stored cross-signing/device-info route and 'fetching the device', so it is largely specified). Caveat for reviewers: the snapshot-wrapper detail is a structural DOM choice; one could argue 'inline run' hints at no wrapper, but a span wrapper is itself inline. Gold uses a fragment because DeviceMetaData was extracted from DeviceTile where it sits inside mx_DeviceTile_metadata. 3 evals used."
+}

@@ -1,0 +1,20 @@
+{
+ "task": "instance_gravitational__teleport-02d1efb8560a1aa1c72cfb1c08edd8b84a9511b4-vce94f93ad1030e3136852817f2423c1b3ac37bc4",
+ "patch": "runs/instance_gravitational__teleport-02d1efb8560a1aa1c72cfb1c08edd8b84a9511b4-vce94f93ad1030e3136852817f2423c1b3ac37bc4/alt_validate.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_gravitational__teleport-02d1efb8560a1aa1c72cfb1c08edd8b84a9511b4-vce94f93ad1030e3136852817f2423c1b3ac37bc4",
+ "seconds": 39.5,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 0,
+ "status": "exit=1",
+ "n_tests_reported": 20,
+ "f2p_total": 1,
+ "p2p_total": 0,
+ "f2p_failed": [
+  "TestLocalSiteOverlap"
+ ],
+ "p2p_failed": [],
+ "failed_status": {
+  "TestLocalSiteOverlap": "FAILED"
+ }
+}

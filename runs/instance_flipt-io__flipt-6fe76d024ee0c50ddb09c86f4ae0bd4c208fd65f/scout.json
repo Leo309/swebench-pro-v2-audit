@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-6fe76d024ee0c50ddb09c86f4ae0bd4c208fd65f",
+ "summary": "Auth unary interceptor accepts client token from grpcgateway-cookie flipt_client_token and supports servers that skip authentication via options.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

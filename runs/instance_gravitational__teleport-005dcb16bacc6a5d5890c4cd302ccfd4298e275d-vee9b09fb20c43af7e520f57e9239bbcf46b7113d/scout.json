@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-005dcb16bacc6a5d5890c4cd302ccfd4298e275d-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "summary": "Add wal2jsonMessage/wal2jsonColumn types with Bytea/Timestamptz/UUID/Events parsing for the Postgres backend change feed.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestColumn (Timestamptz cases)",
+   "test_evidence": "Value: s(\"2023-09-05 15:57:01.340426+00\") and s(\"2023-09-05 17:57:01.340426+02\") must give the same instant; invalid string must error 'parsing timestamptz'",
+   "unstated_detail": "Exact accepted text format (Postgres timestamptz output, offset like +00 / +02 without minutes, space separator).",
+   "instruction_check": "Only says 'read the value as a timestamp with time zone' with differing offsets; no format given.",
+   "alternative": "time.Parse(time.RFC3339, ...) fails on the Postgres format.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

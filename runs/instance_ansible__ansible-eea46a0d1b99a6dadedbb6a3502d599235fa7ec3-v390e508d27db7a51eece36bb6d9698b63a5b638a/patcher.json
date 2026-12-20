@@ -1,0 +1,12 @@
+{
+ "instance_id": "instance_ansible__ansible-eea46a0d1b99a6dadedbb6a3502d599235fa7ec3-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: tests' run_commands mock requires run_commands(module, commands) with exactly two positional args and dict items keyed 'command'.",
+ "alt_design": "Independent implementation: minimal module_utils run_commands (no capabilities probe), parse_commands via transform_commands with early return outside check mode and a filtered new list instead of in-place remove, a module-level warning template and is_config_command helper, a for-range retry loop with list-filtering of satisfied conditionals, run_commands called with check_rc=True as a keyword, and stdout_lines returned in addition to stdout. Command items stay dicts (transform_commands) because all 20 *_command modules in the repo use dict items and call run_commands(module, commands); plain strings or positional check_rc would go against repo convention, so they were not used.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [],
+ "notes": "The tests accept a structurally different, convention-following implementation, including a keyword check_rc (the mock takes **kwargs). H1's breaking alternatives (plain-string items, positional check_rc) differ from every *_command module in the repo (aireos, ios, eos, nxos, vyos, ... all use item['command'] and run_commands(module, commands)), so they would not be good-faith choices. The instruction's 'normalized list of command items' plus the repo convention pins the item shape. Scout gave no other hypothesis. 2 of 6 evals used."
+}

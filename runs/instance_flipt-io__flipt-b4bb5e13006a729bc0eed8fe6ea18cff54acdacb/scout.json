@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b4bb5e13006a729bc0eed8fe6ea18cff54acdacb",
+ "summary": "Add a configurable OCI manifest_version (1.0 or 1.1, default 1.1) and apply it when building OCI stores, including the bundle command.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestStore_Build_WithManifestVersion",
+   "test_evidence": "assert.Equal(t, oras.PackManifestVersion1_1, store.opts.manifestVersion) and assert.Equal(t, oras.PackManifestVersion1_0, store.opts.manifestVersion)",
+   "unstated_detail": "The test reads an unexported field named `manifestVersion` on the `StoreOptions` value held in `store.opts`, of type oras.PackManifestVersion, populated with 1_1 at NewStore time.",
+   "instruction_check": "New Interfaces gives only WithManifestVersion and says the store defaults to 1.1; no struct field name is given.",
+   "alternative": "WithManifestVersion sets a differently named StoreOptions field (e.g. `packVersion`/`version`) or a field on Store; behaviour correct, but test fails to compile or assert.",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "TestLoad (OCI config provided / provided full)",
+   "test_evidence": "OCI{... PollInterval: 5 * time.Minute, ManifestVersion: \"1.1\"}",
+   "unstated_detail": "Go struct field must be named `ManifestVersion` on config.OCI (type string-compatible).",
+   "instruction_check": "Only the yaml key `manifest_version` and 'OCI configuration's manifest_version value' are mentioned.",
+   "alternative": "Field named `Version`/`ManifestVer` with mapstructure tag manifest_version.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 2
+}

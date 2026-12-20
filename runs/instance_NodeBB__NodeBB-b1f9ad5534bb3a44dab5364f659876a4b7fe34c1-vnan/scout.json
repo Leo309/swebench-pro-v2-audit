@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+ "summary": "Add optional min/max score bounds to sortedSetsCardSum in mongo/postgres/redis adapters.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "sortedSetsCardSum() should work with min/max",
+   "test_evidence": "db.sortedSetsCardSum(['sortedSetTest1','sortedSetTest2','sortedSetTest3'], '-inf', 2) ... (…, 2, '+inf') ... ('-inf', '+inf')",
+   "unstated_detail": "Test passes the string sentinels '-inf' and '+inf' for unbounded sides; adapters must treat them as no bound.",
+   "instruction_check": "Instruction only says min and max are optional inclusive bounds and absent means total count; it never mentions '-inf'/'+inf'. Existing sortedSetCount in the same files uses these sentinels, which a careful engineer would follow.",
+   "alternative": "Treat undefined/null/-Infinity/Infinity as unbounded and pass min/max straight to the query; Mongo $gte:'-inf' or Postgres '-inf'::NUMERIC would then give wrong counts or an error.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

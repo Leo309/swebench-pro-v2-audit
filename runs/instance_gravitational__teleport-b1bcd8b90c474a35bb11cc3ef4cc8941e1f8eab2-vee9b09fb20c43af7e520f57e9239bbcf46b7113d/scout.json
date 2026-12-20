@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-b1bcd8b90c474a35bb11cc3ef4cc8941e1f8eab2-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "summary": "Make HTTPConnStateReporter count connections on StateActive and mark authenticated only when a TLS peer certificate is presented.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestHTTPConnStateReporter/without_client_certs, with_client_certs",
+   "test_evidence": "l = tls.NewListener(l, localTLS.TLS); stateC receives http.StateActive; expects accepted=1, active=1, authAccepted=tc.authConns after first StateActive",
+   "unstated_detail": "Counting must happen on StateActive (not StateNew) and read peer certificates from the *tls.Conn; test passes the raw *tls.Conn so any sane implementation works. Dedup of repeated StateActive transitions is not tested.",
+   "instruction_check": "Instruction states active-state accounting, TLS client cert as authentication criterion, and close behaviour.",
+   "alternative": "Count on StateNew but defer auth check: would make accepted=1 before active, and handshake not done so cert unknown; contradicts instruction.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

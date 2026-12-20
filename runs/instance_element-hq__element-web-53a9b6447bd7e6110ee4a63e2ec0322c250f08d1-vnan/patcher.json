@@ -1,0 +1,21 @@
+{
+ "instance_id": "instance_element-hq__element-web-53a9b6447bd7e6110ee4a63e2ec0322c250f08d1-vnan",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: whole-container snapshots for attribute diffs and complex transformations pin the reference algorithm's stale-route byproducts (wrapper span receiving target=\"undefined\", outer nesting, leftover snowman emoji in insertion copy), none of which the instruction states.",
+ "alt_design": "Independent implementation: findRefNodes tolerates missing nodes (optional chaining, refParentNode = node at route[:-1]); renderDifferenceInDOM returns false and abandons replace/remove/modify/attribute diffs whose node (or its parent) is absent, insertions whose parent is absent, and attribute diffs whose target is not an Element; adjustRoutes is skipped for abandoned diffs; existing filterCancelingOutDiffs workaround kept. The one design choice where the instruction is silent: after an attribute diff replaces element E with container>[deletion>E_old, insertion>E_updated], later diffs whose route is E's route or below it are redirected into E_updated (route splice of [1,0]), since they describe the edited element. This keeps diffs targeting the real element instead of the wrapper span. All Requirements hold: no errors, each attribute diff shows the element twice (old attrs / diff applied, added attr = literal 'undefined'), absent-node diffs abandoned without affecting the rest. Gold instead leaves routes stale, so the 2nd attribute diff lands on the wrapper <span> (target=\"undefined\" on a span, not the <a>) and nested title/text diffs of the emoji are abandoned, leaving the old snowman emoji inside the insertion copy.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": [
+    "test/utils/MessageDiffUtils-test.tsx | editBodyDiffToHtml | handles complex transformations",
+    "test/utils/MessageDiffUtils-test.tsx | editBodyDiffToHtml | renders attribute additions",
+    "test/utils/MessageDiffUtils-test.tsx | editBodyDiffToHtml | renders attribute deletions"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "Route bookkeeping after an attribute diff: the tests require that subsequent diffs keep their original (now stale) routes, so a 2nd attribute diff on the same element is applied to the wrapper container span and diffs inside the element (emoji title, emoji text) hit the deletion wrapper and are abandoned. Instruction only says abandon when node absent; it never says routes are not re-targeted to the updated copy.",
+   "failing_tests": ["renders attribute additions", "renders attribute deletions", "handles complex transformations"],
+   "failing_assertion": "expect(container).toMatchSnapshot(): additions snapshot expects outer del/ins pair each wrapping a <span target=\"undefined\"> with the inner pair (alt: single del <a> / ins wrapping nested pair where the <a> gets target=\"undefined\"); complex snapshot expects insertion copy to still contain <span class=mx_Emoji title=':snowman:'>☃️</span> (alt shows title :snowman:->:smiley: and ☃️->😃 inside insertion copy).",
+   "minimal_fix": "Delete the attribute-action branch of adjustRoutes (and its isRoutePrefix helper), i.e. stop redirecting later diffs into the updated copy. No other change; alt_fixed.patch = alt.patch minus that branch."}
+ ],
+ "notes": "Base code already passes 14/15 (attribute snapshots reflect pre-existing stale-route behaviour); only 'complex transformations' is truly fixed by the gold. The other gold-vs-alt differences (kept filterCancelingOutDiffs, no adjustRoutes for abandoned diffs, parentNode/Element checks, logger vs console.warn) do not affect grading (alt_fixed=1). The alternative is arguably more correct UX (shows the actual emoji change) and more faithful to the requirement wording (attribute diff shown on the element rather than on a synthetic wrapper span). Caveat for reviewer: redirecting routes is a behaviour change beyond pure crash-guarding; a reviewer could argue the PR scope only asked for guards. 3 evals used."
+}

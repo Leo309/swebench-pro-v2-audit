@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-4b7ea2977be2747496ba792a678940baa985f7ea-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+ "summary": "Author import matches by OL key, then remote_ids, then name/dates; adds AuthorRemoteIdConflictError and merge_remote_ids.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

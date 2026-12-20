@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-fc9d535e9beb3ae30a52a7146398cadfd6e30606",
+ "summary": "When Sent is moved in the sidebar via moveSystemFolders, All Sent moves with it (placed just before Sent) and orders are recomputed contiguously.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

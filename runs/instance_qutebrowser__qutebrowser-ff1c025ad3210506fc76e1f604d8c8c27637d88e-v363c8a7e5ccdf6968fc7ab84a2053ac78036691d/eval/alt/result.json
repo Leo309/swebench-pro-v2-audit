@@ -1,0 +1,22 @@
+{
+ "task": "instance_qutebrowser__qutebrowser-ff1c025ad3210506fc76e1f604d8c8c27637d88e-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "patch": "runs/instance_qutebrowser__qutebrowser-ff1c025ad3210506fc76e1f604d8c8c27637d88e-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d/alt.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_qutebrowser__qutebrowser-ff1c025ad3210506fc76e1f604d8c8c27637d88e-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "seconds": 31.6,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 0,
+ "status": "exit=1",
+ "n_tests_reported": 1596,
+ "f2p_total": 785,
+ "p2p_total": 752,
+ "f2p_failed": [
+  "tests/unit/config/test_configtypes.py::TestString::test_to_py_invalid[String-kwargs8-abc]",
+  "tests/unit/config/test_configtypes.py::TestString::test_to_py_invalid[UniqueCharString-kwargs8-abc]"
+ ],
+ "p2p_failed": [],
+ "failed_status": {
+  "tests/unit/config/test_configtypes.py::TestString::test_to_py_invalid[String-kwargs8-abc]": "FAILED",
+  "tests/unit/config/test_configtypes.py::TestString::test_to_py_invalid[UniqueCharString-kwargs8-abc]": "FAILED"
+ }
+}

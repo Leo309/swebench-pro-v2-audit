@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-0ac7334939981cf85b9591ac295c3816954e287e",
+ "summary": "Database proxy considers all same-named database servers, shuffles them and retries on connection-problem dial errors; FakeRemoteSite gets OfflineTunnels.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

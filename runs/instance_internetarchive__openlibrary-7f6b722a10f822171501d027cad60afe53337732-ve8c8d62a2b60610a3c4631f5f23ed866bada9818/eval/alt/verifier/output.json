@@ -1,0 +1,124 @@
+{
+  "tests": [
+    {
+      "name": "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_process_facet",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/tests/test_worksearch.py::test_get_doc",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[No fields]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Misc]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Author field]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Invalid dashes]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Field aliases]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Fields are case-insensitive aliases]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Spaces after fields]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Quotes]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Leading text]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Colons in query]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Spaced colons in query]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Colons in field]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Operators]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[ISBN-like]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Normalizes ISBN]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[Does not normalize ISBN stars]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: quotes added if space present]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: star added if no space]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: Noise left as is]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: range]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: prefix]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: suffix]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: multi-star without prefix]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: multi-star with prefix]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/plugins/worksearch/schemes/tests/test_works.py::test_process_user_query[LCC: quotes preserved]",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/utils/tests/test_utils.py::test_str_to_key",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/utils/tests/test_utils.py::test_finddict",
+      "status": "PASSED"
+    },
+    {
+      "name": "openlibrary/utils/tests/test_utils.py::test_extract_numeric_id_from_olid",
+      "status": "PASSED"
+    }
+  ]
+}

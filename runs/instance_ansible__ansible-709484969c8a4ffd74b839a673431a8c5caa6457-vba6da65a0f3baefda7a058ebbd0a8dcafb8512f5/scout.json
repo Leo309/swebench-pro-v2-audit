@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-709484969c8a4ffd74b839a673431a8c5caa6457-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "summary": "Make get_sysctl handle multiline values, bad lines and command errors.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_get_sysctl_all_invalid_output, test_get_sysctl_openbsd_kern, mixed",
+   "test_evidence": "module.run_command.assert_called_once_with(['/sbin/sysctl', 'hw'])",
+   "unstated_detail": "run_command must be called exactly once with a single positional list [bin, *prefixes] and no extra kwargs.",
+   "instruction_check": "Says binary from get_bin_path 'with the requested prefixes appended as arguments'; list vs string and kwargs unstated, but existing repo code already uses a list.",
+   "alternative": "Call run_command(cmd, check_rc=False) or with environ_update/LC_ALL, or a joined string.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

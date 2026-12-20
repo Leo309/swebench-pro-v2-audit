@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-04998908ba6721d64eba79ae3b65a351dcfbc5b5-vnan",
+ "summary": "Add db.mget batch lookup and make canSendValidation use the confirmation hash's absolute expires timestamp instead of key TTL.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test/user/emails.js canSendValidation 'long enough to re-send confirmation'",
+   "test_evidence": "code = await db.get(`confirm:byUid:${uid}`); db.setObjectField(`confirm:${code}`, 'expires', Date.now()+1000)",
+   "unstated_detail": "Test depends on confirm:byUid:<uid> holding the code and the hash confirm:<code> having the 'expires' field; these key layouts must already hold.",
+   "instruction_check": "Instruction explicitly states expires is a field on the confirmation hash keyed by code and that overwriting it extends/expires; the existing key scheme is in repo.",
+   "alternative": "None realistic.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

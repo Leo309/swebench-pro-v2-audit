@@ -1,0 +1,20 @@
+{"instance_id":"instance_future-architect__vuls-7eb77f5b5127c847481bcf600b4dca2b7a85cf3e",
+"verdict":"CONFIRMED",
+"execution_ok":true,
+"requirements_check":[
+{"requirement":"PortScanConf type with scanner binary path, privilege flag, scan-technique string codes, source port","satisfied":true,"evidence":"alt.patch config/portscan.go: struct with ScannerBinPath, HasPrivileged, ScanTechniques []string, SourcePort (toml tags match the example config keys); the field names the test uses compile and IsZero subtests pass"},
+{"requirement":"ScanTechnique enumeration with NotSupportTechnique, TCPSYN, TCPConnect, TCPACK, TCPWindow, TCPMaimon, TCPNull, TCPFIN, TCPXmas","satisfied":true,"evidence":"alt.patch: `type ScanTechnique int` with const block NotSupportTechnique = iota followed by the 8 values"},
+{"requirement":"Each technique associated with its string code (sS,sT,sA,sW,sM,sN,sF,sX)","satisfied":true,"evidence":"alt.patch: scanTechniqueCodes map with exactly these 8 pairs; all_techniques subtest passes"},
+{"requirement":"GetScanTechniques converts codes case-insensitively, preserving order and count","satisfied":true,"evidence":"alt.patch: loop appends parseScanTechnique(code) per entry, strings.EqualFold; single/multiple/mixed_case/uppercase/all_techniques subtests pass"},
+{"requirement":"Empty list => empty (zero-length) slice rather than a slice containing NotSupportTechnique","satisfied":true,"evidence":"alt returns the nil slice from `var techniques []ScanTechnique`; len == 0 and it contains no NotSupportTechnique. The instruction defines empty as 'zero-length' and never says non-nil."},
+{"requirement":"Unrecognized entry => NotSupportTechnique appended in that position","satisfied":true,"evidence":"parseScanTechnique returns NotSupportTechnique on no match; 'unknown' subtest passes"},
+{"requirement":"IsZero true only when path, techniques, source port empty and privilege unset","satisfied":true,"evidence":"alt.patch IsZero: ScannerBinPath==\"\" && !HasPrivileged && len(ScanTechniques)==0 && SourcePort==\"\"; all 5 IsZero subtests pass"},
+{"requirement":"New interfaces at config/portscan.go: PortScanConf, ScanTechnique, GetScanTechniques() []ScanTechnique, IsZero() bool","satisfied":true,"evidence":"all defined in config/portscan.go with the stated signatures"}
+],
+"failing_tests":[
+{"test":"TestPortScanConf_getScanTechniques/nil (and parent TestPortScanConf_getScanTechniques)","assertion":"config/portscan_test.go:54 `!reflect.DeepEqual(got, tt.want)` with want = []ScanTechnique{}; log: 'PortScanConf.getScanTechniques() = [], want []'. reflect.DeepEqual treats a nil slice and a non-nil empty slice as different, so the test demands a non-nil empty slice.","stated_in_instruction":false,"instruction_quote_or_none":"Closest text: 'must return an empty (zero-length) slice rather than a slice containing `NotSupportTechnique`' and 'an empty slice when none are configured'. Neither says non-nil; the parenthetical defines empty as zero-length, which a nil slice is. The subtest itself is even named 'nil'.","forced_by_repo":false}
+],
+"reasonableness":"`var s []T` followed by append in a loop is the standard Go idiom (Go Code Review Comments recommends the nil-slice declaration), and nil vs empty is indistinguishable to len/range/append callers. The base repo uses both styles (config/config.go:132 `errs := []error{}`, config/smtpconf.go:38), so nothing forces the literal form. The alternative is not contrived; it is what many competent Go engineers would write by default. Only caveat: a cautious reader might choose `[]T{}` on seeing the words 'empty slice', but the instruction does not require it.",
+"category":"other",
+"one_line":"The hidden test compares GetScanTechniques' empty-input result with reflect.DeepEqual against []ScanTechnique{}, so an idiomatic nil slice is rejected although the instruction only requires an 'empty (zero-length) slice'."
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-f327e65d11bb905ed9f15996024f857a95592629-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "summary": "Make AnsibleCollectionRef.is_valid_collection_name reject Python keywords and non-identifiers and return a bool.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

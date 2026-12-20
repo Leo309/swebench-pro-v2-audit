@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_ansible__ansible-d62496fe416623e88b90139dc7917080cb04ce70-v0f01c69f1e2528b935359cfe578530722bca2c59",
+ "summary": "Make human_to_bytes reject malformed size strings (trailing text, non-ASCII digits, leading whitespace, bogus units) with specified ValueError messages.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_human_to_bytes_full_word_units[1 Megabyte], [1 KILOBYTE]; test_human_to_bytes_full_word_units_isbits[1 Kilobit]",
+   "test_evidence": "('1 Megabyte', 1048576), ('1 KILOBYTE', 1024), ('1 Kilobit', 1024) with docstring 'case-insensitive matching against a predefined mapping'",
+   "unstated_detail": "Full-word unit names must be matched case-insensitively (mixed case / upper case).",
+   "instruction_check": "Searched for 'case', 'insensitive', 'KILOBYTE'. Requirement 4 only says unit must be the prefix's abbreviation or its 'full-word name'; no case rule. Pre-existing code already did unit.lower() containment, so case-insensitivity is arguably preserved existing behaviour.",
+   "alternative": "Compare full-word unit exactly to lowercase 'kilobyte' (abbreviations are case-sensitive), so '1 KILOBYTE' raises 'Value is not a valid string'.",
+   "confidence": 1
+  },
+  {
+   "id": "H2",
+   "test": "test_human_to_bytes_nonsensical[.1 Geggabytes]",
+   "test_evidence": "'.1 Geggabytes' expects 'Value is not a valid string' (not \"can't interpret\")",
+   "unstated_detail": "A leading-dot number like '.1' must count as a valid ASCII decimal number.",
+   "instruction_check": "Instruction says 'ASCII decimal number' without defining forms; the old regex \\d*\\.?\\d* already accepted '.1', so the repo shows it.",
+   "alternative": "Require digits before the decimal point (\\d+(\\.\\d+)?), raising \"can't interpret\" for '.1 Geggabytes'.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

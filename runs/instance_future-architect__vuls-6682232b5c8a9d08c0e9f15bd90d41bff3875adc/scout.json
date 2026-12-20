@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-6682232b5c8a9d08c0e9f15bd90d41bff3875adc",
+ "summary": "Add Amazon Linux 2023+ version recognition: version token normalization, EOL data, advisory links, OVAL release and detection.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

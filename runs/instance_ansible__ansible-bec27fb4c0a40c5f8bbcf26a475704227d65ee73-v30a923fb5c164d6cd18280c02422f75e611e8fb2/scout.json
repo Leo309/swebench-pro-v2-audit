@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-bec27fb4c0a40c5f8bbcf26a475704227d65ee73-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+ "summary": "Make ansible-doc I() render as `text`, and _build_summary take meta and emit description UNDOCUMENTED.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

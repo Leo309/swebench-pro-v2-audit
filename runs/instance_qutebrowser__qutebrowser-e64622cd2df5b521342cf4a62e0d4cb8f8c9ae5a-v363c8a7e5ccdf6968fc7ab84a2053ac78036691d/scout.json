@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-e64622cd2df5b521342cf4a62e0d4cb8f8c9ae5a-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Make debug.signal_name return the bare signal name for bound and unbound signals across PyQt versions.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

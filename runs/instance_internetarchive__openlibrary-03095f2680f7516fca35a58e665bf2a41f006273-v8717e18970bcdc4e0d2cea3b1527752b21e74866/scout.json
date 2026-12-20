@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-03095f2680f7516fca35a58e665bf2a41f006273-v8717e18970bcdc4e0d2cea3b1527752b21e74866",
+ "summary": "new-solr-updater parse_log yields each doc's top-level key plus keys removed from old doc (find_keys diff).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestParseLog::test_action_save, test_move_edition",
+   "test_evidence": "assert list(parse_log([sample_record], False)) == ['/books/OL34239002M', '/authors/OL9352911A']  (exact list equality, order matters)",
+   "unstated_detail": "Own top-level key must be yielded before the removed keys from the set difference.",
+   "instruction_check": "Instruction says yield one key per doc 'and additionally yield' keys in find_keys(before)-find_keys(after); 'additionally' only loosely implies order. No explicit ordering stated.",
+   "alternative": "Yield the set-difference keys first (or collect all keys per record and yield after), then the doc's own key; satisfies the requirements but fails list equality.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

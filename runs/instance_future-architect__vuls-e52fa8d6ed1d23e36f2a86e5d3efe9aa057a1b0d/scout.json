@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-e52fa8d6ed1d23e36f2a86e5d3efe9aa057a1b0d",
+ "summary": "shouldDownload must force a download on schema-version mismatch, or error if SkipUpdate is set.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-9bf77963ee5e036d54b2a3ca202fbf6378464a5e-vnan",
+ "summary": "Add DeviceVerificationStatusCard and render it right after the heading in DeviceDetails (and reuse in CurrentDeviceSection).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "CurrentDeviceSection-test 'displays device details on toggle click' (snapshot)",
+   "test_evidence": "Updated CurrentDeviceSection snapshot shows the DeviceSecurityCard inside DeviceDetails' first section while the card below the tile is still rendered.",
+   "unstated_detail": "CurrentDeviceSection must keep rendering its own verification card in addition to the one now inside DeviceDetails when expanded.",
+   "instruction_check": "Instruction only requires DeviceDetails to render the card after the heading; says nothing on CurrentDeviceSection keeping its duplicate card, though the existing repo behaviour already renders it and a minimal change keeps it.",
+   "alternative": "Hide the standalone card when details are expanded to avoid duplication.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

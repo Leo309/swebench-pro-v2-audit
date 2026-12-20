@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-4c04acbd9ea5b073efe999e33381fa9f399d6f27",
+ "summary": "Split report diff into plus/minus with DiffStatus marker; diff(cur, prev, isPlus, isMinus) returns ScanResults.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestPlusMinusDiff, TestPlusDiff, TestMinusDiff (the 'same' and no-change cases)",
+   "test_evidence": "out: ScannedCves: models.VulnInfos{}, Packages: models.Packages{} compared with reflect.DeepEqual(actual.ScannedCves, tt.out.ScannedCves) and reflect.DeepEqual(actual.Packages, tt.out.Packages)",
+   "unstated_detail": "When no CVEs are retained, ScannedCves and Packages must be non-nil empty maps (DeepEqual distinguishes nil from empty map).",
+   "instruction_check": "Searched for 'empty', 'nil', 'non-nil'. Instruction says unchanged CVEs are excluded and Packages must contain entries only for retained CVEs, but never says the empty result must be an empty non-nil map rather than nil.",
+   "alternative": "Build the result with 'var cves models.VulnInfos' / 'var packages models.Packages' and only allocate on first insert, leaving nil when nothing is retained; satisfies all stated requirements but fails DeepEqual.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

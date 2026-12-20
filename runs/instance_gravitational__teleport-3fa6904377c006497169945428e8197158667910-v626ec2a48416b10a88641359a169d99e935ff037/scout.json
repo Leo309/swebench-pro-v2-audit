@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-3fa6904377c006497169945428e8197158667910-v626ec2a48416b10a88641359a169d99e935ff037",
+ "summary": "Refactor the kube Forwarder to hold a private cfg ForwarderConfig with renamed fields and cache client credentials (clientCredentials) instead of cluster sessions.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "ForwarderSuite.TestNewClusterSession",
+   "test_evidence": "f := &Forwarder{log:..., cfg: ForwarderConfig{Keygen, AuthClient, CachingAuthClient}, clientCredentials: clientCreds, ctx: context.TODO(), activeRequests: make(map[string]context.Context)}; f.newClusterSession(authCtx) ... f.clientCredentials.Len() == 1",
+   "unstated_detail": "newClusterSession must work with a Forwarder literal that sets only cfg, log, clientCredentials, ctx, activeRequests, creds; any other new required internal field/state (e.g. a router, mutex-guarded map, singleflight) would be nil in the test.",
+   "instruction_check": "Instruction lists exactly these private fields and says they must keep names/types, and that clientCredentials accepts ttlmap.New(...) directly. Largely covered.",
+   "alternative": "Implementation that requires an additional initialised field on Forwarder (e.g. a custom cache wrapper) inside newClusterSession.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

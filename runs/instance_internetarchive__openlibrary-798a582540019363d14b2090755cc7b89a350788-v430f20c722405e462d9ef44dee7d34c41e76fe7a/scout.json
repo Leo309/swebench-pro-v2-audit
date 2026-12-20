@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-798a582540019363d14b2090755cc7b89a350788-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+ "summary": "Move ListMixin into a single List class in openlibrary/core/lists/model.py with register_models and ListChangeset.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

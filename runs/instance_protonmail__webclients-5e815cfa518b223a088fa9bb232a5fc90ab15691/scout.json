@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_protonmail__webclients-5e815cfa518b223a088fa9bb232a5fc90ab15691",
+ "summary": "Add a confirmation modal before disabling autopay in RenewToggle (split into useRenewToggle hook + stateless RenewToggle) and add HOC/provider test helpers to @proton/testing.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "should disable the renew if user clicks Disable auto-pay",
+   "test_evidence": "await waitFor(async () => { fireEvent.click(getByTestId('toggle-subscription-renew')); rerender(...); fireEvent.click(getByTestId('action-disable-autopay')); }); expect(apiMock).toHaveBeenCalledWith(querySubscriptionRenew({ RenewalState: RenewState.DisableAutopay }));",
+   "unstated_detail": "The assertion runs right after waitFor's callback returns, so the API call must be issued within very few microtask hops after the modal's resolve (modal promise resolved -> request dispatched). Only the enable path is required to be synchronous; the disable path timing is not stated.",
+   "instruction_check": "Instruction says Agreeing 'should send querySubscriptionRenew(...)' and that nothing is sent until an answer comes back, but gives no timing guarantee for the agree path (searched 'synchronously', 'await'; only the non-Active path is covered).",
+   "alternative": "Implement the agree path with extra async hops (e.g. await a modal result, then await some other async step or setState/useEffect-driven dispatch, or use a different modal API) so apiMock is not yet called when expect runs.",
+   "confidence": 1
+  },
+  {
+   "id": "H2",
+   "test": "all RenewToggle tests",
+   "test_evidence": "jest.mock('@proton/components/components/portal/Portal'); render(<ContextRenewToggle {...result.current} />) with only notifications/eventManager/api/cache providers",
+   "unstated_detail": "Modal must be built with the useModalTwo/Prompt (Portal-based) pattern that returns an element; the old useModals context API would need a ModalsProvider not supplied by the test wrappers.",
+   "instruction_check": "Instruction says RenewToggle must render the 'disableRenewModal element it receives as a prop' which strongly implies the useModalTwo pattern, but never names the modal API.",
+   "alternative": "Use useModals() from the legacy modal context to open the confirmation, which crashes or renders nothing under the given providers.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

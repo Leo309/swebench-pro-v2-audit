@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-a84ecfb80a00f8ab7e341372560458e3f9cfffa2-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Add EmptyCommandError subclass of NoSuchCommandError raised for empty command input.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "(ungraded) test_find_similar, test_no_such_command_error",
+   "test_evidence": "CommandParser(find_similar=...); NoSuchCommandError.for_cmd('testcmd', all_commands=[...]); 'did you mean :tab-focus?'",
+   "unstated_detail": "find_similar kwarg, for_cmd classmethod and 'did you mean' suffix are not in the instruction.",
+   "instruction_check": "Not mentioned at all; but these tests are not in fail_to_pass or pass_to_pass of config.json, so not graded.",
+   "alternative": "Implement only EmptyCommandError; graded tests still pass.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-54e73c2f5466ef5daec3fb30922b9ac654e4ed25",
+ "summary": "Move CVSS/ignore-CVE/unfixed/ignore-pkg filters from ScanResult to VulnInfos methods returning a new VulnInfos.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

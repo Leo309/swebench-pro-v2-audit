@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-fad4a40acf5ff5f06cd7441a5c7baf41a7d81fe4-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+ "summary": "Migrate openlibrary/catalog/get_ia.py from urllib to requests, using response .content/.text instead of .read().",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_get_ia.py::TestGetIA::test_get_marc_record_from_ia[*] (XML path)",
+   "test_evidence": "MockResponse.__init__: self.content = data; self.text = data.decode('utf-8'); monkeypatch.setattr(get_ia, 'urlopen_keep_trying', return_test_marc_xml) where return_test_marc_xml(url) takes a single arg",
+   "unstated_detail": "Mock exposes only .content/.text and a single-positional-arg urlopen_keep_trying; XML must be parsed via etree.fromstring(resp.content) (bytes) because some fixtures carry an <?xml encoding=...?> declaration, and get_marc_record_from_ia must call urlopen_keep_trying(url) with only the url.",
+   "instruction_check": "Searched for .content/.text: instruction says .content for binary XML and .text only 'when the XML parser expects string input'; so bytes route is stated. Only residual gap is that an implementation passing extra kwargs (headers) in the get_marc_record_from_ia path, or using .text with fromstring, would fail.",
+   "alternative": "Use etree.fromstring(resp.text) in get_marc_record_from_ia, or call urlopen_keep_trying(url, headers={...}) there (mock takes only url).",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

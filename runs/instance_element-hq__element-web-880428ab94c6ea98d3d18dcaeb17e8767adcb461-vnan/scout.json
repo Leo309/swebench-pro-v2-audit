@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_element-hq__element-web-880428ab94c6ea98d3d18dcaeb17e8767adcb461-vnan",
+ "summary": "Add DeviceMetaData component and isDeviceVerified helper; rework UnverifiedSessionToast text/buttons to use them.",
+ "hypotheses": [
+  {
+   "test": "UnverifiedSessionToast-test 'should render as expected' (snapshot)",
+   "test_evidence": "snapshot: <div class=\"mx_Toast_detail\"><span data-testid=\"device-metadata-isVerified\">Verified</span> · <span data-testid=\"device-metadata-deviceId\">ABC123</span></div> (spans and ' · ' text are direct children of mx_Toast_detail)",
+   "unstated_detail": "DeviceMetaData must render a bare fragment: no wrapper element (div/span with a class) around the items; also reject button kind danger_outline, button order No then Yes, icon verification_warning.",
+   "instruction_check": "Instruction says 'renders a compact inline run of device metadata items', each item in a span with data-testid, joined by ' · '. It never says there is no wrapper element; 'compact inline run' could be read as a container span. Toast icon/button kinds not stated but likely pre-existing GenericToast defaults.",
+   "alternative": "Return <span className=\"mx_DeviceMetaData\">...items...</span> (or div) as the component root; satisfies all stated requirements but changes the snapshot DOM.",
+   "confidence": 2,
+   "id": "H1"
+  },
+  {
+   "test": "UnverifiedSessionToast-test (all)",
+   "test_evidence": "client.getDevice mocked; getStoredDevice / getStoredCrossSigningForUser mocked; checkDeviceTrust(...).isCrossSigningVerified() -> true",
+   "unstated_detail": "verification helper must go through getStoredCrossSigningForUser+getStoredDevice+checkDeviceTrust and the toast must fetch via client.getDevice(id)",
+   "instruction_check": "Instruction says 'resolves ... from the client's stored cross-signing info and stored device info' and 'fetching the device' - largely stated.",
+   "alternative": "Use client.getDevices() and find, or getCrypto().getDeviceVerificationStatus; would hit unmocked/absent stubs.",
+   "confidence": 1,
+   "id": "H2"
+  }
+ ],
+ "best_confidence": 2
+}

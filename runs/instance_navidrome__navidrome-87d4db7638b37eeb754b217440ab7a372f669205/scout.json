@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-87d4db7638b37eeb754b217440ab7a372f669205",
+ "summary": "Resolve media-file artwork from embedded cover with fallback to album artwork, add MediaFile.AlbumCoverArtID.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

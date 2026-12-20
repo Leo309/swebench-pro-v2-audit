@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-3b823d908e8a5d17674f8c26d337d3114b7493b1-v0f01c69f1e2528b935359cfe578530722bca2c59",
+ "summary": "DataLoader.load_from_file cache param becomes string-valued ('none','vaulted', 'all'); vaulted files cached only with 'vaulted'.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestDataLoaderWithVault::test_parse_from_vault_1_1_file",
+   "test_evidence": "self._loader._FILE_CACHE ; key = next(iter(self._loader._FILE_CACHE.keys())); self._loader._FILE_CACHE[key] = modified; second load_from_file returns modified",
+   "unstated_detail": "Test relies on the cache being the pre-existing class attribute _FILE_CACHE keyed per-file and consulted before reading.",
+   "instruction_check": "Instruction says 'internal file cache' without a name, but _FILE_CACHE already exists in the repo's DataLoader and is the obvious one to extend.",
+   "alternative": "Introduce a separate vaulted-only cache dict; would fail the _FILE_CACHE assertions.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

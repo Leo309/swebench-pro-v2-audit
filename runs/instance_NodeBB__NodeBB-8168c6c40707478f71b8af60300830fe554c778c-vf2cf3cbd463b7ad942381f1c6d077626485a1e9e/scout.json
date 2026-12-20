@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "summary": "Delete group/user cover and avatar files from disk on removal and account deletion, adding User.removeProfileImage/getLocalCoverPath/getLocalAvatarPath.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "User account deletion > should clean profile images after account deletion",
+   "test_evidence": "meta.config['profile:keepAllUserImages'] = 1; uploadCroppedPicture x2 and updateCover x2 for delUid; deleteAccount; then allProfileFiles.filter(f => f.startsWith(`${delUid}-profilecover`) || f.startsWith(`${delUid}-profileavatar`)).length === 0",
+   "unstated_detail": "With keepAllUserImages, several files per user exist whose names are not exactly `{uid}-profile{type}.{ext}` (extra uniqueness/timestamp suffix). Deletion must remove every file with the prefix (glob `${uid}-profilecover*`), not only the exact enumerated names.",
+   "instruction_check": "Instruction only gives the pattern `{uid}-profile{type}.{ext}` with ext in png/jpeg/jpg/bmp and says to cover 'all supported extensions'. It does not mention keepAllUserImages, suffixed/versioned filenames, or prefix/glob deletion. 'no profile cover or avatar files remain' is the only hint.",
+   "alternative": "Iterate over the four extensions and delete `${uid}-profilecover.${ext}` and `${uid}-profileavatar.${ext}` exactly as the pattern states (which is what the pre-existing deleteImages already did); suffixed files from the second upload remain and the test fails.",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "Groups > should remove cover; User > should remove cover image / should remove uploaded picture",
+   "test_evidence": "fs.existsSync(path.join(nconf.get('upload_path'), 'files', filename)) === false for cover:url and cover:thumb:url; assert.notStrictEqual(avatarPath, false) from User.getLocalAvatarPath",
+   "unstated_detail": "Local-path detection relies on URLs starting with relative_path/assets/uploads/...; test needs files located in upload_path/files and upload_path/profile.",
+   "instruction_check": "Instruction explicitly states the upload_path/files and relative_path/assets/uploads/files/ prefixes and the return-false rule, so mostly covered.",
+   "alternative": "Hard to construct a sane alternative that passes the instruction yet fails.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 2
+}

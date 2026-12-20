@@ -1,0 +1,42 @@
+diff --git a/src/posts/queue.js b/src/posts/queue.js
+index d523420..f2a251e 100644
+--- a/src/posts/queue.js
++++ b/src/posts/queue.js
+@@ -330,4 +330,17 @@ module.exports = function (Posts) {
+ 		}
+ 		return isModerator && isModeratorOfTargetCid;
+ 	};
++	Posts.updateQueuedPostsTopic = async function (newTid, tids) {
++		const tidSet = new Set(tids.map(tid => String(tid)));
++		const queued = await Posts.getQueuedPosts({}, { metadata: false });
++		const toUpdate = queued.filter(item => item && item.data && tidSet.has(String(item.data.tid)));
++		if (!toUpdate.length) {
++			return;
++		}
++		await Promise.all(toUpdate.map((item) => {
++			item.data.tid = newTid;
++			return db.setObjectField(`post:queue:${item.id}`, 'data', JSON.stringify(item.data));
++		}));
++		cache.del('post-queue');
++	};
+ };
+diff --git a/src/topics/merge.js b/src/topics/merge.js
+index 2d1112e..6eee8e3 100644
+--- a/src/topics/merge.js
++++ b/src/topics/merge.js
+@@ -2,6 +2,7 @@
+ 
+ const async = require('async');
+ const plugins = require('../plugins');
++const posts = require('../posts');
+ 
+ module.exports = function (Topics) {
+ 	Topics.merge = async function (tids, uid, options) {
+@@ -38,6 +39,7 @@ module.exports = function (Topics) {
+ 			});
+ 		});
+ 
++		await posts.updateQueuedPostsTopic(mergeIntoTid, otherTids);
+ 		await updateViewCount(mergeIntoTid, tids);
+ 
+ 		plugins.hooks.fire('action:topic.merge', {

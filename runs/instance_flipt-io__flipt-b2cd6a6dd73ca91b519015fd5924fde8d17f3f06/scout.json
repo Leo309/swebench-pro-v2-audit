@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b2cd6a6dd73ca91b519015fd5924fde8d17f3f06",
+ "summary": "Refactor flipt telemetry Reporter: NewReporter(cfg, logger, key, info), ping/report/Shutdown, remove legacy Close/Report.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

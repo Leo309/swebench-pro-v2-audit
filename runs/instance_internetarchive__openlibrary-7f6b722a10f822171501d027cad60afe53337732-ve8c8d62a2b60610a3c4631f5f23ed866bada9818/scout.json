@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-7f6b722a10f822171501d027cad60afe53337732-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+ "summary": "Introduce SearchScheme/WorkSearchScheme with process_user_query that aliases fields, escapes colons and trailing hyphens, and normalises ISBN-like queries.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_process_user_query[Spaced colons in query]",
+   "test_evidence": "'flatland : a romance of many dimensions' -> 'flatland\\\\: a romance of many dimensions'",
+   "unstated_detail": "The whitespace before a bare colon is removed (output 'flatland\\: a', not 'flatland \\: a'); escaping is done on the luqum-parsed form.",
+   "instruction_check": "Requirement says only 'A colon appearing inside a field value, or in bare unfielded query text, must be escaped by prefixing it with a backslash.' No mention of dropping the preceding space; searched 'space', 'whitespace' - nothing about colons.",
+   "alternative": "Simple escaping of ':' in unfielded text producing 'flatland \\: a romance of many dimensions' (space preserved), which is literally 'prefix with backslash'.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,10 @@
+ openlibrary/core/bookshelves.py            |   9 +-
+ openlibrary/plugins/worksearch/code.py     | 812 ++++-------------------------
+ openlibrary/plugins/worksearch/subjects.py |   7 +-
+ openlibrary/solr/query_utils.py            |   2 +-
+ openlibrary/templates/authors/index.html   |   4 +-
+ openlibrary/templates/search/authors.html  |  26 +-
+ openlibrary/templates/search/subjects.html |  74 +--
+ openlibrary/templates/work_search.html     |   2 +-
+ openlibrary/utils/__init__.py              |  10 -
+ 9 files changed, 141 insertions(+), 805 deletions(-)

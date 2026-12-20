@@ -1,0 +1,12 @@
+{
+ "instance_id": "instance_flipt-io__flipt-db1c3b100e231c62f0c90c2ab037614f20a2a63b",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: Test_ContainsOperatorRegistration requires unstated exported constants flipt.OpContains / flipt.OpNotContains and membership in ValidOperators/StringOperators/EntityIdOperators.",
+ "alt_design": "Independent implementation from the instruction: constants added in rpc/flipt/operators.go following the existing naming convention (operator string 'notcontains' -> OpNotContains, exactly as 'notempty' -> OpNotEmpty, 'notpresent' -> OpNotPresent), registered in ValidOperators, StringOperators and EntityIdOperators (the instruction explicitly says 'valid string and entity ID operators'). Differences from gold: matchesString trims whitespace of the evaluated value (like the existing prefix/suffix cases); CUE and JSON validation schemas also extended; UI label 'NOT CONTAINS' instead of 'DOES NOT CONTAIN'.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [],
+ "notes": "The constant names are not stated, but repo convention makes OpContains/OpNotContains essentially forced; the scout's alternatives (OpContain, string literals in the maps, constants in another package) would contradict existing repo conventions, so they are not legitimate good-faith choices under the patcher rules. Map membership is directly required by the instruction. No other hypothesis in scout.json. 2 evals used."
+}

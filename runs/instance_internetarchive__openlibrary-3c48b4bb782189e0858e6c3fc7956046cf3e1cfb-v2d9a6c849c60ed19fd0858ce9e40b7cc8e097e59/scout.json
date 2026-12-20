@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-3c48b4bb782189e0858e6c3fc7956046cf3e1cfb-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+ "summary": "MARC import must include all 041 $a language codes (splitting concatenated 3-char codes) in addition to the 008 language.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "existing P2P test_parse.py test_binary/test_xml[...] expected-output comparisons for records having both 008 and 041 languages",
+   "test_evidence": "Gold: saved_language = edition['languages'][0]; update_edition(... read_languages ...); if saved_language not in edition['languages']: edition['languages'].append(saved_language). New tests only use set(...) equality, but P2P tests compare exact expected JSON lists.",
+   "unstated_detail": "Resulting languages list must contain no duplicates when 008 and 041 name the same language, and (in gold) the order is 041-derived codes first, with the 008 language appended only if missing.",
+   "instruction_check": "Requirement says languages 'must include all languages from the record, not only the language from 008'. Nothing about de-duplication or ordering between 008 and 041 languages.",
+   "alternative": "Append 041 codes to the 008 language without de-duplicating (['eng','eng'] for a record with 008=eng and 041 $a=eng), or put 008 first ('eng' then 'fre') where gold yields ['fre','eng']; either differs from exact expected JSON in existing parse tests. Most sane solutions would de-dup, and which records exist in test data is unknown, so low confidence.",
+   "confidence": 1
+  },
+  {
+   "id": "H2",
+   "test": "existing P2P parse tests over records containing 041 fields",
+   "test_evidence": "Gold raises MarcException(\"Got non-multiple of three language code\") for $a values whose length is not a multiple of 3 and MarcException for 041 ind2 == '7'.",
+   "unstated_detail": "Records with malformed (non-multiple-of-3) or non-MARC-source 041 $a values must raise MarcException rather than being silently ignored.",
+   "instruction_check": "Instruction only specifies behaviour for $a values whose length is a positive multiple of 3; nothing on other lengths or on ind2/$2 code sources.",
+   "alternative": "Silently skip non-multiple-of-3 values (matching the old len(i)==3 filter) instead of raising; any graded test that expects the exception or the record being rejected would differ. No evidence such a test is graded, hence low confidence.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

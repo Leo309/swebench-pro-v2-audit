@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-46a13210519461c7cec8d643bfbe750265775b41",
+ "summary": "tctl auth sign --format=kubernetes should use ProxyConfig.KubeAddr() (https://host:3026) or registered proxies' host with port 3026.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

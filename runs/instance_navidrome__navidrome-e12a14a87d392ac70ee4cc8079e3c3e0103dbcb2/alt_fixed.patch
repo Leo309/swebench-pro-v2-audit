@@ -1,0 +1,70 @@
+diff --git a/scanner/metadata/ffmpeg/ffmpeg.go b/scanner/metadata/ffmpeg/ffmpeg.go
+index e7a5a37..5a3c252 100644
+--- a/scanner/metadata/ffmpeg/ffmpeg.go
++++ b/scanner/metadata/ffmpeg/ffmpeg.go
+@@ -75,6 +75,9 @@ var (
+ 	//    Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 192 kb/s
+ 	bitRateRx = regexp.MustCompile(`^\s{2,4}Stream #\d+:\d+: (Audio):.*, (\d+) kb/s`)
+ 
++	//    Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 192 kb/s
++	channelsRx = regexp.MustCompile(`^\s{2,4}Stream #\d+:\d+(?:\(\w+\))?: Audio:.*, \d+ Hz, ([\w.()]+)`)
++
+ 	//    Stream #0:1: Video: mjpeg, yuvj444p(pc, bt470bg/unknown/unknown), 600x600 [SAR 1:1 DAR 1:1], 90k tbr, 90k tbn, 90k tbc`
+ 	coverRx = regexp.MustCompile(`^\s{2,4}Stream #\d+:\d+: (Video):.*`)
+ )
+@@ -155,6 +158,11 @@ func (e *Parser) parseInfo(info string) map[string][]string {
+ 		if len(match) > 0 {
+ 			tags["bitrate"] = []string{match[2]}
+ 		}
++
++		match = channelsRx.FindStringSubmatch(line)
++		if len(match) > 0 {
++			tags["channels"] = []string{e.parseChannels(match[1])}
++		}
+ 	}
+ 
+ 	comment := tags["comment"]
+@@ -175,6 +183,19 @@ func (e *Parser) parseDuration(tag string) string {
+ 	return strconv.FormatFloat(d.Sub(zeroTime).Seconds(), 'f', 2, 32)
+ }
+ 
++// parseChannels converts an FFmpeg channel layout description into a channel count
++func (e *Parser) parseChannels(layout string) string {
++	switch layout {
++	case "mono":
++		return "1"
++	case "stereo":
++		return "2"
++	case "5.1", "5.1(side)":
++		return "6"
++	}
++	return "0"
++}
++
+ // Inputs will always be absolute paths
+ func (e *Parser) createProbeCommand(inputs []string) []string {
+ 	split := strings.Split(conf.Server.ProbeCommand, " ")
+diff --git a/scanner/metadata/metadata.go b/scanner/metadata/metadata.go
+index a9a84f1..7a48cfc 100644
+--- a/scanner/metadata/metadata.go
++++ b/scanner/metadata/metadata.go
+@@ -111,6 +111,7 @@ func (t Tags) MbzAlbumComment() string {
+ 
+ func (t Tags) Duration() float32           { return float32(t.getFloat("duration")) }
+ func (t Tags) BitRate() int                { return t.getInt("bitrate") }
++func (t Tags) Channels() int               { return t.getInt("channels") }
+ func (t Tags) ModificationTime() time.Time { return t.fileInfo.ModTime() }
+ func (t Tags) Size() int64                 { return t.fileInfo.Size() }
+ func (t Tags) FilePath() string            { return t.filePath }
+diff --git a/scanner/metadata/taglib/taglib_wrapper.cpp b/scanner/metadata/taglib/taglib_wrapper.cpp
+index 6d66746..978bd6b 100644
+--- a/scanner/metadata/taglib/taglib_wrapper.cpp
++++ b/scanner/metadata/taglib/taglib_wrapper.cpp
+@@ -37,6 +37,7 @@ int taglib_read(const char *filename, unsigned long id) {
+   go_map_put_int(id, (char *)"duration", props->length());
+   go_map_put_int(id, (char *)"lengthinmilliseconds", props->lengthInMilliseconds());
+   go_map_put_int(id, (char *)"bitrate", props->bitrate());
++  go_map_put_int(id, (char *)"channels", props->channels());
+ 
+   TagLib::PropertyMap tags = f.file()->properties();
+ 

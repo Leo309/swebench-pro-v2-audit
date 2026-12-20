@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-3a6790f480309130b5d6332dce6c9d5ccca13ee3",
+ "summary": "Expose getCachedChildrenCount from useLinksListing returning cached child count for a parent.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "can count link's children",
+   "test_evidence": "hook.current.getCachedChildrenCount('shareId', 'parentLinkId')",
+   "unstated_detail": "Argument order (shareId, parentLinkId) and that it is a synchronous function returning a number, exposed on the hook return value.",
+   "instruction_check": "Instruction names the method and says 'for a given parent link and share ID' (parent first), with no signature; existing getCachedChildren(abortSignal, shareId, parentLinkId) establishes shareId-before-parent convention.",
+   "alternative": "Implement getCachedChildrenCount(parentLinkId, shareId) following the instruction's wording order.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

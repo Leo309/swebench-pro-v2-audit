@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-4327a09d76f10a79109da9d91c22120428d3bdb9-vnan",
+ "summary": "Let db.getObject/getObjects take an optional fields list, with missing fields returned as null, across all backends.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

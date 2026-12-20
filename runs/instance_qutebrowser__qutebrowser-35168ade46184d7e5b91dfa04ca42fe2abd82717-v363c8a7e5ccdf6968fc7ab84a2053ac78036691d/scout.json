@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-35168ade46184d7e5b91dfa04ca42fe2abd82717-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Add jinja.template_config_variables that statically extracts conf.* option names from a template and validates them via Config.ensure_has_opt.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_template_config_variables[{{ conf.aliases[\"a\"].propname }}-expected1]",
+   "test_evidence": "('{{ conf.aliases[\"a\"].propname }}', ['aliases'])",
+   "unstated_detail": "Result must be 'aliases' (chain truncated at the dict lookup), not e.g. 'aliases.propname' or a prefix-validated variant.",
+   "instruction_check": "Instruction lists the dictionary-lookup form as supported and says keys are dot-separated, but never states the truncation rule; a validity-based rule would also give 'aliases' since aliases.propname is no option.",
+   "alternative": "Collect full attribute chain skipping subscripts ('aliases.propname') then raise NoOptionError, or choose longest valid prefix; the latter passes, the former fails.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

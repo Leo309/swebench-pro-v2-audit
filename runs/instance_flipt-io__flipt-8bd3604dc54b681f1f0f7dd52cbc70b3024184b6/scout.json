@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-8bd3604dc54b681f1f0f7dd52cbc70b3024184b6",
+ "summary": "Fix audit webhook panic by adding a zap-backed retryablehttp LeveledLogger and making NewWebhookClient take a max backoff duration.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Fix qutebrowser URL-vs-search classification (search engine key handling, spaces, encoded spaces, naive TLD checks, InvalidUrlError).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

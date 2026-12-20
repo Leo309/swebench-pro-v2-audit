@@ -1,0 +1,2 @@
+ qutebrowser/misc/guiprocess.py | 64 ++++++++++++++++++++++++++++--------------
+ 1 file changed, 43 insertions(+), 21 deletions(-)

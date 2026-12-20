@@ -1,0 +1,40 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1 (variant: SQL placeholder/vars names in the delete of stale observations)",
+ "alt_design": "Full in-good-faith implementation from the instruction: static catalog (pace id1 slow/medium/fast, genres id10 mystery id7, fictionality nonfiction/fiction/biography), dict-based _sort_values, namedtuple key/value pair, get_patron_observations via `db.get_db().query` with $username/$work_id, persist_observations computing the diff and issuing one parameterised `oldb.delete('observations', where='username=$username AND work_id=$work_id AND observation_type=$type AND observation_value=$value', vars={'username','work_id','type','value'})` per stale row, then multiple_insert of new rows with the stated keys. Follows repo convention (`from . import db`, as in bookshelves.py/booknotes.py). The placeholder names $type/$value mirror the record keys r['type']/r['value'] that the instruction itself defines; the SQL is valid and correct on real Postgres via web.py. Also updated api.py endpoints, conf, schema.sql.",
+ "evals": [
+  {
+   "name": "gold",
+   "reward": 1,
+   "failed_required_tests": []
+  },
+  {
+   "name": "alt",
+   "reward": 0,
+   "failed_required_tests": [
+    "openlibrary/tests/core/test_observations_persistence.py::test_persist_observations_syncs_patron_values",
+    "openlibrary/tests/core/test_observations_persistence.py::test_persist_observations_is_scoped_to_the_work",
+    "openlibrary/tests/core/test_observations_persistence.py::test_persist_observations_is_scoped_to_the_patron"
+   ]
+  },
+  {
+   "name": "alt_fixed",
+   "reward": 1,
+   "failed_required_tests": []
+  }
+ ],
+ "unstated_details": [
+  {
+   "detail": "The vars dict / SQL placeholders used when deleting a stale observation must be named exactly `observation_type` and `observation_value`. The test's _FakeStore.delete string-matches 'observation_type' in the where clause and then compares rows against vars.get('observation_type') and vars.get('observation_value'); any other placeholder names make the fake delete nothing, while a real DB would delete correctly.",
+   "failing_tests": [
+    "openlibrary/tests/core/test_observations_persistence.py::test_persist_observations_syncs_patron_values",
+    "openlibrary/tests/core/test_observations_persistence.py::test_persist_observations_is_scoped_to_the_work",
+    "openlibrary/tests/core/test_observations_persistence.py::test_persist_observations_is_scoped_to_the_patron"
+   ],
+   "failing_assertion": "assert _stored('patron', '1') == {('pace','slow'),('fictionality','fiction')} -> extra ('genres','mystery') left in fake store (similarly extra ('pace','slow') in the work/patron scoping tests)",
+   "minimal_fix": "Rename placeholders $type/$value -> $observation_type/$observation_value and the vars keys 'type'/'value' -> 'observation_type'/'observation_value' (2 lines; behaviour on a real DB identical)."
+  }
+ ],
+ "notes": "Instruction says only that stored *rows* use keys observation_type/observation_value/username/work_id; it says nothing about query parameter names. The fake also implicitly requires the module attribute `db` with get_db() as the sole DB seam and only query/select/insert/multiple_insert/delete (no transaction(), no raw DELETE via query, which the fake would treat as a SELECT) - those other H1 variants were not separately evaluated. test_persist_observations_does_not_duplicate_existing_values passed under alt because it never needs a delete. 3 of 6 eval budget used."
+}

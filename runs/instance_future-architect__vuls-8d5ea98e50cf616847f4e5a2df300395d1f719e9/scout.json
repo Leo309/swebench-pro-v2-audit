@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-8d5ea98e50cf616847f4e5a2df300395d1f719e9",
+ "summary": "Add removeInactives helper filtering inactive WordPress packages, returning nil when none remain.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

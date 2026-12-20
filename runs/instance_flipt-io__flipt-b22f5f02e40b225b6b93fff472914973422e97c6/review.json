@@ -1,0 +1,23 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b22f5f02e40b225b6b93fff472914973422e97c6",
+ "verdict": "CONFIRMED",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "Support copying bundles between two local OCI references; both must include a tag", "satisfied": true, "evidence": "alt.patch adds (*Store).CopyBundle in internal/oci/file.go using oras.Copy between getTarget(src)/getTarget(dst), plus CLI 'bundle copy <from> <to>'; both tag checks precede any work"},
+  {"requirement": "Source lacks tag -> ErrReferenceRequired, 'source bundle: reference required'", "satisfied": true, "evidence": "fmt.Errorf(\"source bundle: %w\", ErrReferenceRequired); ErrReferenceRequired = errors.New(\"reference required\") added to internal/oci/oci.go"},
+  {"requirement": "Destination lacks tag -> ErrReferenceRequired, 'destination bundle: reference required'", "satisfied": true, "evidence": "fmt.Errorf(\"destination bundle: %w\", ErrReferenceRequired)"},
+  {"requirement": "Successful copy yields bundle with Repository, Tag, Digest, CreatedAt populated", "satisfied": true, "evidence": "Bundle{Digest: desc.Digest, Repository: dst.Repository, Tag: dst.Reference.Reference}; CreatedAt from parseCreated(manifest.Annotations); alt_fixed (same body) passes TestStore_Copy asserts on all four"},
+  {"requirement": "Destination retrievable via fetch with at least two files", "satisfied": true, "evidence": "alt_fixed, identical apart from the method name, passes store.Fetch(ctx, dst) + Len(resp.Files, 2)"},
+  {"requirement": "Content/digest not altered by copy", "satisfied": true, "evidence": "oras.Copy with DefaultCopyOptions copies the manifest graph verbatim; returned digest is the copied descriptor's"},
+  {"requirement": "Local store initialised once, no redundant oci.New", "satisfied": true, "evidence": "alt.patch removes the duplicate oci.New(bundleDir) call in getTarget's SchemeFlipt branch"},
+  {"requirement": "File supports Seek when underlying stream is seekable, else error 'seeker cannot seek'", "satisfied": true, "evidence": "Already present at base: git show HEAD:internal/oci/file.go lines 459-464; untouched by alt"},
+  {"requirement": "New Interfaces: 'No new interfaces are introduced.'", "satisfied": true, "evidence": "Nothing to satisfy; note the tests nevertheless require a new exported method (*Store).Copy and the exported ErrReferenceRequired"}
+ ],
+ "failing_tests": [
+  {"test": "TestStore_Copy", "assertion": "Compile error: internal/oci/file_test.go:319:25: store.Copy undefined (type *Store has no field or method Copy). Test calls `bundle, err := store.Copy(ctx, src, dst)` with Reference args and reads bundle.Repository/Tag/Digest/CreatedAt", "stated_in_instruction": false, "instruction_quote_or_none": "none - instruction never names a Store method or its signature; it only says 'The application must support copying bundles' and explicitly 'No new interfaces are introduced.'", "forced_by_repo": false},
+  {"test": "TestFile", "assertion": "No assertion of its own fails; same package fails to build ('FAIL go.flipt.io/flipt/internal/oci [build failed]') because of the store.Copy reference, so the test is MISSING. Its behaviour (File.Seek) already exists at base.", "stated_in_instruction": false, "instruction_quote_or_none": "none", "forced_by_repo": false}
+ ],
+ "reasonableness": "The alternative is a complete, working implementation; alt_fixed differs only by renaming CopyBundle -> Copy (3 lines: definition, doc comment, CLI caller) and passes all 7 tests. CopyBundle is a plausible name (the CLI type is bundleCommand, the return type is Bundle). Caveat: existing Store methods are single verbs (Fetch, List, Build), so Copy is the most likely guess and many solvers would hit it; but nothing forces it, and the signature (Reference args vs strings, Bundle value vs pointer - Fetch returns *FetchResponse, Build returns Bundle) is equally unstated. The instruction's 'No new interfaces are introduced' is actively misleading since the tests depend on a new exported method.",
+ "category": "internal-name",
+ "one_line": "Hidden tests call a new exported method (*Store).Copy(ctx, src, dst Reference) (Bundle, error) that the instruction never names (it even says 'No new interfaces are introduced'); a correct implementation under another name fails to compile the test package, failing both TestStore_Copy and the unrelated TestFile."
+}

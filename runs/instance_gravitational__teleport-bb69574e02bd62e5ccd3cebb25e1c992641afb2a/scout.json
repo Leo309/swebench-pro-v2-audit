@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-bb69574e02bd62e5ccd3cebb25e1c992641afb2a",
+ "summary": "Rename RoleVariable to Variable in teleport parse and make plain strings valid literal expressions under LiteralNamespace.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

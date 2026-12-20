@@ -1,0 +1,5 @@
+ src/components/views/settings/DevicesPanel.tsx     | 18 +-----
+ .../views/settings/devices/DeviceTile.tsx          | 64 ++-------------------
+ src/i18n/strings/en_EN.json                        | 10 ++--
+ src/toasts/UnverifiedSessionToast.ts               | 67 ----------------------
+ 4 files changed, 12 insertions(+), 147 deletions(-)

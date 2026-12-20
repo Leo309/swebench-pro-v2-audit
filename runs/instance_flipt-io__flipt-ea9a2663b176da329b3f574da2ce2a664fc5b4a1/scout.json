@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-ea9a2663b176da329b3f574da2ce2a664fc5b4a1",
+ "summary": "Add Verifier.Namespaces, engine implementations, an authz.NamespacesKey context value set by the ListNamespaces interceptor, and filtering in ListNamespaces.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

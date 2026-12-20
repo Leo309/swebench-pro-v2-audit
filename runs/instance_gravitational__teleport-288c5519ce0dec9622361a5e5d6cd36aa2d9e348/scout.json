@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-288c5519ce0dec9622361a5e5d6cd36aa2d9e348",
+ "summary": "tctl auth sign --format=db accepts comma-separated --host and sends ServerNames plus legacy ServerName (first entry) in DatabaseCertRequest.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

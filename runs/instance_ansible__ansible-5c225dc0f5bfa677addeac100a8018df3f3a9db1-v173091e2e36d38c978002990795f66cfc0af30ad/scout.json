@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-5c225dc0f5bfa677addeac100a8018df3f3a9db1-v173091e2e36d38c978002990795f66cfc0af30ad",
+ "summary": "Add PlayIterator.set_state_for_host (and use it where host states are assigned).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

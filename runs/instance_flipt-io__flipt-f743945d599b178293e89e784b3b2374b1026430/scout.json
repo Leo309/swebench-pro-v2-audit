@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-f743945d599b178293e89e784b3b2374b1026430",
+ "summary": "Rename DefaultConfig to Default and make flipt entrypoint tolerate missing config file.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

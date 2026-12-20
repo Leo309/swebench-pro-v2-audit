@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-e91615cf07966da41756017a7d571f9fc0fdbe80",
+ "summary": "Create internal/ext Exporter/Importer where structured YAML variant attachments are converted to/from JSON text.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestImport/TestExport",
+   "test_evidence": "mockLister implements only ListFlags/ListSegments/ListRules; mockCreator implements the six Create* methods; test passes them to NewExporter/NewImporter.",
+   "unstated_detail": "The lister/creator interfaces must not require methods beyond those used.",
+   "instruction_check": "New Interfaces name types `lister` and `creator` only; method sets not given but derivable from the described operations.",
+   "alternative": "Interface requiring extra store methods (e.g. GetFlag).",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

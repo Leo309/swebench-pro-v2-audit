@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-1917e37f5d9941a3459ce4b0177e201e2d94a622",
+ "summary": "Make remote message images load via a forged /api/core/v4/images URL (forgeImageURL, loadRemoteProxyFromURL) with API-based retry on img error.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

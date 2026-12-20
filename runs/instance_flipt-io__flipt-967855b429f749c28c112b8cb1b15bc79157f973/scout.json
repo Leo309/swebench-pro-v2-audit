@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-967855b429f749c28c112b8cb1b15bc79157f973",
+ "summary": "Add EvaluationReason enum and a reason field to EvaluationResponse, set by the evaluator, exposed in proto and swagger.",
+ "hypotheses": [
+  {
+   "test": "TestSwaggerSchema_EvaluationReason",
+   "test_evidence": "assert.Equal(t, \"#/definitions/fliptEvaluationReason\", reasonProp[\"$ref\"], \"reason property must $ref fliptEvaluationReason\")",
+   "unstated_detail": "The swagger reason property must be a bare {\"$ref\": ...} to the definition (generator default shape).",
+   "instruction_check": "Instruction only says reason is returned in REST via the Swagger schema and the enum is a string type named fliptEvaluationReason listing five values; no mention of how the property references it.",
+   "alternative": "Hand-written or differently generated swagger that wraps the reference (allOf:[{$ref}]) or inlines the enum on the property while still defining fliptEvaluationReason; fails the $ref assertion. Unlikely, since protoc-gen-openapiv2 emits the bare $ref.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

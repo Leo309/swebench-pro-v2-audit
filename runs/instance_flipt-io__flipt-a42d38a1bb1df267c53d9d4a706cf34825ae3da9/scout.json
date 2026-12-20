@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-a42d38a1bb1df267c53d9d4a706cf34825ae3da9",
+ "summary": "Add authentication.session.csrf.key config field (JSON-hidden, env-bindable).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

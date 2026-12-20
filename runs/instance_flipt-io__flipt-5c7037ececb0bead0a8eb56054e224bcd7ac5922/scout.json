@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-5c7037ececb0bead0a8eb56054e224bcd7ac5922",
+ "summary": "Add a typed LogEncoding (console/json) to the config package with String(), LogConfig.Encoding, log.encoding / FLIPT_LOG_ENCODING loading, and console default.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-2760bfc8369f1bee640d6d7a7e910783143d4c5f-vnan",
+ "summary": "Add isUpdating prop that disables Kick/Ban/Mute buttons and make handlers call startUpdating/stopUpdating on every path.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "RoomAdminToolsContainer 'returns mute toggle button if conditions met'",
+   "test_evidence": "fireEvent.click(button); expect(defaultProps.startUpdating).toHaveBeenCalled(); expect(defaultProps.stopUpdating).toHaveBeenCalled();  (no await between click and expectations)",
+   "unstated_detail": "stopUpdating must have been called synchronously within the click handler (no await/microtask before it) on the mute path where the mocked room has no power-level event.",
+   "instruction_check": "Instruction says every termination path (early return, invalid computed value) must clear pending state and startUpdating is called on activation; it does not say the clear must be synchronous. Fairly natural implementation does this synchronously anyway.",
+   "alternative": "Handler that awaits something (e.g. a self-demote warning or a Promise wrapper/try-finally around an awaited call) before calling stopUpdating, so it is called one microtask late and the sync expectation fails.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

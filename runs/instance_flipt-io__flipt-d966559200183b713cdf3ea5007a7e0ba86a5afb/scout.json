@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-d966559200183b713cdf3ea5007a7e0ba86a5afb",
+ "summary": "Add a context.Context first parameter to config.Load and use it (instead of context.Background()) when reading the config file.",
+ "hypotheses": [
+  {
+   "test": "TestLoadContextPropagation",
+   "test_evidence": "_, err := Load(ctx, \"s3://flipt-nonexistent-test-bucket/config.yml\"); require.ErrorIs(t, err, context.Canceled)  (ctx already cancelled)",
+   "unstated_detail": "The error returned by Load for a remote (s3) path must wrap context.Canceled, i.e. the caller context must reach the blob/s3 open call and its error must not be swallowed or re-created without %w.",
+   "instruction_check": "Searched for \"cancel\", \"Canceled\", \"wrap\", \"errors.Is\": absent. Instruction says Load must \"use the provided ctx when accessing the configuration file\" and \"surface the same errors ... as before\".",
+   "alternative": "Implementation threads ctx into getConfigFile but converts/wraps the failure with a non-%w error (or checks ctx only after a different failure such as a credentials error occurs first), so ErrorIs(context.Canceled) fails.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

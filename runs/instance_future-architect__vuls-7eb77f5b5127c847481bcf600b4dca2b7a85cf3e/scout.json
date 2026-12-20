@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-7eb77f5b5127c847481bcf600b4dca2b7a85cf3e",
+ "summary": "Add config.PortScanConf, a ScanTechnique enum with string-code mapping, GetScanTechniques and IsZero.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestPortScanConf_getScanTechniques/nil",
+   "test_evidence": "techniques: []string{}, want: []ScanTechnique{}  compared with reflect.DeepEqual",
+   "unstated_detail": "For empty input the result must be a non-nil empty slice; DeepEqual distinguishes nil from []ScanTechnique{}.",
+   "instruction_check": "Instruction: 'must return an empty (zero-length) slice rather than a slice containing NotSupportTechnique'. A nil slice is also zero-length; non-nil is not stated.",
+   "alternative": "`var out []ScanTechnique; for ... { out = append(out, ...) }; return out` returns nil for empty input and fails DeepEqual against []ScanTechnique{}.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

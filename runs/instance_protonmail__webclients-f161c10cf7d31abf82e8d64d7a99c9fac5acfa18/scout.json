@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-f161c10cf7d31abf82e8d64d7a99c9fac5acfa18",
+ "summary": "In CSV contact import getDateValue, fall back to new Date(text) when ISO parsing fails so 03/12/1969 becomes BDAY:19690312.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

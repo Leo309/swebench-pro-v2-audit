@@ -1,0 +1,16 @@
+ DEPRECATIONS.md                             |  4 +--
+ README.md                                   |  2 +-
+ config/default.yml                          |  2 +-
+ config/flipt.schema.cue                     |  7 ++++-
+ config/flipt.schema.json                    | 15 ++++++++--
+ examples/tracing/jaeger/docker-compose.yml  |  2 +-
+ examples/tracing/zipkin/docker-compose.yml  |  2 +-
+ go.mod                                      |  4 +++
+ go.sum                                      | 12 +++++++-
+ internal/cmd/grpc.go                        | 14 +++++++--
+ internal/config/config.go                   |  2 +-
+ internal/config/deprecations.go             |  2 +-
+ internal/config/testdata/advanced.yml       |  2 +-
+ internal/config/testdata/tracing/zipkin.yml |  2 +-
+ internal/config/tracing.go                  | 44 +++++++++++++++++++----------
+ 15 files changed, 85 insertions(+), 31 deletions(-)

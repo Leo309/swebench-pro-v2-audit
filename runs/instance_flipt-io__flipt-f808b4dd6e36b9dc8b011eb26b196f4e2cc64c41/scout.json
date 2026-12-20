@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-f808b4dd6e36b9dc8b011eb26b196f4e2cc64c41",
+ "summary": "Support discrete db.* config keys, database.yml, new validation messages, parse/open taking config.Config.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

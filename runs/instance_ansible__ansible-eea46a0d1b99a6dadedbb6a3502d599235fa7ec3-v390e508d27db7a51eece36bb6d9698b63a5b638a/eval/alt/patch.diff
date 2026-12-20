@@ -1,0 +1,183 @@
+diff --git a/lib/ansible/module_utils/network/eric_eccli/__init__.py b/lib/ansible/module_utils/network/eric_eccli/__init__.py
+new file mode 100644
+index 00000000..e69de29b
+diff --git a/lib/ansible/module_utils/network/eric_eccli/eric_eccli.py b/lib/ansible/module_utils/network/eric_eccli/eric_eccli.py
+new file mode 100644
+index 00000000..b59e983d
+--- /dev/null
++++ b/lib/ansible/module_utils/network/eric_eccli/eric_eccli.py
+@@ -0,0 +1,26 @@
++#
++# GNU General Public License v3.0+ (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
++#
++from __future__ import (absolute_import, division, print_function)
++__metaclass__ = type
++
++from ansible.module_utils._text import to_text
++from ansible.module_utils.connection import Connection, ConnectionError
++
++
++def get_connection(module):
++    """Return (and cache) a persistent connection to the device."""
++    conn = getattr(module, '_eric_eccli_connection', None)
++    if conn is None:
++        conn = Connection(module._socket_path)
++        module._eric_eccli_connection = conn
++    return conn
++
++
++def run_commands(module, commands, check_rc=True):
++    """Run the given commands on the device and return a list of outputs."""
++    connection = get_connection(module)
++    try:
++        return connection.run_commands(commands=commands, check_rc=check_rc)
++    except ConnectionError as exc:
++        module.fail_json(msg=to_text(exc, errors='surrogate_then_replace'))
+diff --git a/lib/ansible/modules/network/eric_eccli/__init__.py b/lib/ansible/modules/network/eric_eccli/__init__.py
+new file mode 100644
+index 00000000..e69de29b
+diff --git a/lib/ansible/modules/network/eric_eccli/eric_eccli_command.py b/lib/ansible/modules/network/eric_eccli/eric_eccli_command.py
+new file mode 100644
+index 00000000..cae4646a
+--- /dev/null
++++ b/lib/ansible/modules/network/eric_eccli/eric_eccli_command.py
+@@ -0,0 +1,139 @@
++#!/usr/bin/python
++#
++# GNU General Public License v3.0+ (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
++
++from __future__ import (absolute_import, division, print_function)
++__metaclass__ = type
++
++ANSIBLE_METADATA = {'metadata_version': '1.1',
++                    'status': ['preview'],
++                    'supported_by': 'community'}
++
++DOCUMENTATION = """
++---
++module: eric_eccli_command
++version_added: "2.9"
++short_description: Run commands on remote devices running Ericsson ECCLI
++description:
++  - Sends arbitrary commands to an Ericsson ECCLI node and returns the results
++    read from the device. Optionally waits for conditions on the output.
++options:
++  commands:
++    description:
++      - List of commands to send to the remote ECCLI device.
++    type: list
++    required: true
++  wait_for:
++    description:
++      - List of conditions to evaluate against the output of the commands.
++    type: list
++    aliases: ['waitfor']
++  match:
++    description:
++      - Match policy for I(wait_for).
++    type: str
++    default: all
++    choices: ['any', 'all']
++  retries:
++    description:
++      - Number of times the commands are run while waiting for conditions.
++    type: int
++    default: 10
++  interval:
++    description:
++      - Seconds to wait between retries.
++    type: int
++    default: 1
++"""
++
++EXAMPLES = r"""
++- name: run show version
++  eric_eccli_command:
++    commands: show version
++"""
++
++RETURN = """
++stdout:
++  description: The set of responses from the commands
++  returned: always
++  type: list
++stdout_lines:
++  description: The value of stdout split into a list
++  returned: always
++  type: list
++failed_conditions:
++  description: The list of conditionals that have failed
++  returned: failed
++  type: list
++"""
++import time
++
++from ansible.module_utils.basic import AnsibleModule
++from ansible.module_utils.network.common.parsing import Conditional
++from ansible.module_utils.network.common.utils import transform_commands, to_lines
++from ansible.module_utils.network.eric_eccli.eric_eccli import run_commands
++
++CHECK_MODE_WARNING = ('only non-config commands are supported when using check mode, '
++                      'not executing %s')
++
++
++def is_config_command(command):
++    return command.startswith('conf')
++
++
++def parse_commands(module, warnings):
++    commands = transform_commands(module)
++    if not module.check_mode:
++        return commands
++
++    kept = []
++    for item in commands:
++        if is_config_command(item['command']):
++            warnings.append(CHECK_MODE_WARNING % item['command'])
++        else:
++            kept.append(item)
++    return kept
++
++
++def main():
++    argument_spec = dict(
++        commands=dict(type='list', required=True),
++        wait_for=dict(type='list', aliases=['waitfor']),
++        match=dict(default='all', choices=['any', 'all']),
++        retries=dict(default=10, type='int'),
++        interval=dict(default=1, type='int'),
++    )
++    module = AnsibleModule(argument_spec=argument_spec, supports_check_mode=True)
++
++    warnings = []
++    commands = parse_commands(module, warnings)
++
++    pending = [Conditional(c) for c in (module.params['wait_for'] or [])]
++    match = module.params['match']
++    interval = module.params['interval']
++
++    responses = []
++    for attempt in range(module.params['retries']):
++        responses = run_commands(module, commands, check_rc=True)
++
++        satisfied = [cond for cond in pending if cond(responses)]
++        if match == 'any' and satisfied:
++            pending = []
++        else:
++            pending = [cond for cond in pending if cond not in satisfied]
++
++        if not pending:
++            break
++        time.sleep(interval)
++
++    if pending:
++        failed = [cond.raw for cond in pending]
++        module.fail_json(msg='One or more conditional statements have not been satisfied',
++                         failed_conditions=failed)
++
++    module.exit_json(changed=False, warnings=warnings, stdout=responses,
++                     stdout_lines=list(to_lines(responses)))
++
++
++if __name__ == '__main__':
++    main()

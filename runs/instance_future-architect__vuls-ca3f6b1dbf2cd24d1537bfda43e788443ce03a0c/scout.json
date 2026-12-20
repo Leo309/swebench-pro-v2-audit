@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-ca3f6b1dbf2cd24d1537bfda43e788443ce03a0c",
+ "summary": "Add Amazon Linux 2 Extra Repository support: repository-aware OVAL matching, repoquery line parsing, EOL updates, goval-dictionary bump.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-83bcca6e669ba2e4102f26c4a2b52f78c7861f1a",
+ "summary": "Add structured ListenPort with PortScanSuccessOn and scanner methods detectScanDest/updatePortStatus/parseListenPorts.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Test_updatePortStatus/update_match_asterisk, update_multi_packages",
+   "test_evidence": "{Address: \"*\", Port: \"22\", PortScanSuccessOn: []string{\"127.0.0.1\", \"192.168.1.1\"}} compared with reflect.DeepEqual, no sorting",
+   "unstated_detail": "Order of PortScanSuccessOn entries (follows order of the reachable list) is not stated",
+   "instruction_check": "Searched 'order'/'sorted'; instruction only states order for slugs-like items elsewhere, here only says 'takes every reachable IP whose Port matches'",
+   "alternative": "Collect matches via a map or sort them alphabetically/numerically; with inputs already in ascending order this would still pass, so only a reversed or map-ordered implementation fails",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

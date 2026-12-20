@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_gravitational__teleport-e6681abe6a7113cfd2da507f05581b7bdf398540-v626ec2a48416b10a88641359a169d99e935ff037",
+ "summary": "Stop async session recording from blocking on slow audit fanout: add AuditWriter backoff config, a new AsyncEmitter, and prompt ProtoStream Complete/Close.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestAsyncEmitter/Slow, TestAsyncEmitter/Receive, TestAsyncEmitter/Close",
+   "test_evidence": "NewAsyncEmitter(AsyncEmitterConfig{Inner: &slowEmitter{...}}) and AsyncEmitterConfig{Inner: counter, BufferSize: len(events)}",
+   "unstated_detail": "The exported field names Inner (wrapped emitter) and BufferSize on AsyncEmitterConfig; the instruction only describes them in prose.",
+   "instruction_check": "Searched for 'Inner' and 'BufferSize' in instruction.md: absent. New Interfaces says 'including the wrapped inner emitter and optional buffer size' and Requirements say 'configurable buffer size', which strongly hint at the names but never spell the identifiers.",
+   "alternative": "AsyncEmitterConfig{Emitter Emitter; BufferSize int} or {Wrapped Emitter; Size int}; compiles fine against the description but the test file fails to compile.",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "TestAuditWriter/Backoff",
+   "test_evidence": "test.writer.cfg.BackoffTimeout = 100 * time.Millisecond; test.writer.cfg.BackoffDuration = time.Second (mutated after the writer is constructed)",
+   "unstated_detail": "The writer must read BackoffTimeout/BackoffDuration from its stored cfg at emit time, not copy them into separate fields (or a precomputed timer) in the constructor.",
+   "instruction_check": "Instruction says AuditWriter 'must accept configurable BackoffTimeout and BackoffDuration values' and applies defaults; it never says the config is read lazily. The unexported cfg field already exists in the repo, which makes lazy reading the natural path.",
+   "alternative": "NewAuditWriter copies cfg.BackoffTimeout into a private field; mutating cfg afterwards leaves the 5s default in force and emitting 430 blocked events takes far longer than 1s.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 2
+}

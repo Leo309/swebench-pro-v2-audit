@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-ac23d1efa1a6ab7e62724779317ba44c28d78cfd",
+ "summary": "subscriptionExpires gets an optional cancelled flag so cancellation flows show the current term's expiry instead of the upcoming subscription's.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

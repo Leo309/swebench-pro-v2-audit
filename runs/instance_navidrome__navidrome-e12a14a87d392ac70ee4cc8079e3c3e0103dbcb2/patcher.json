@@ -1,0 +1,18 @@
+{
+ "instance_id": "instance_navidrome__navidrome-e12a14a87d392ac70ee4cc8079e3c3e0103dbcb2",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1 (narrowed): hidden TestFFMpeg requires channel parsing on audio stream lines that carry a language tag ('Stream #0:0(eng): Audio: ...'), a line format the instruction never mentions. The no-bitrate sub-case of H1 was NOT a problem: alt passes the flac line without kb/s.",
+ "alt_design": "Separate channelsRx that reuses the repo's existing stream-line prefix convention (`^\\s{2,4}Stream #\\d+:\\d+: Audio:`, the same prefix bitRateRx and coverRx use), captures the layout token after '<N> Hz, ', and maps mono->1, stereo->2, 5.1/5.1(side)->6, otherwise 0. Adds Tags.Channels() (value receiver, like the other Tags methods) and channels in taglib_wrapper.cpp. Gold instead rewrote the stream regex to `Stream #\\d+:\\d+.*: (Audio):` (accepts '(eng)') and switched Tags methods to pointer receivers; it also adds a DB migration, a model field and UI columns, which the instruction does not require and no test checks.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["TestFFMpeg"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "Audio stream lines with a language tag, 'Stream #0:0(eng): Audio: ...', must be parsed for channels. The instruction only says 'the audio stream line of the decoder output'. The existing repo regexes for stream lines (bitRateRx, coverRx) do not accept the '(eng)' suffix either.",
+   "failing_tests": ["TestFFMpeg: 'parse channels from the stream with lang'", "TestFFMpeg: 'parse channels from the stream with lang 2'"],
+   "failing_assertion": "Expected {duration:[1.02], bitrate:[1371]} to have key channels=[\"2\"] (ffmpeg_test.go:124, :133)",
+   "minimal_fix": "Change the channelsRx prefix from `Stream #\\d+:\\d+: Audio:` to `Stream #\\d+:\\d+(?:\\(\\w+\\))?: Audio:`. This is a one-line change and the only diff between alt.patch and alt_fixed.patch."}
+ ],
+ "notes": "Weak candidate. The '(eng)' form is real ffmpeg output for m4a/ogg/mkv files, so a careful engineer who knows ffmpeg would arguably handle it. That makes it a robustness gap in the alt rather than an arbitrary choice that the tests over-constrain. What supports the claim: the instruction never shows the line format, and alt copies the repo's own stream-line regex convention, which has the same gap for bitrate. Of the 4 new ffmpeg cases, 2 (the lang cases) exercise this detail. Tests are graded per Go package (3 packages), so the 2 spec failures sink all of TestFFMpeg. Taglib and metadata tests pass with the value-receiver Channels()."
+}

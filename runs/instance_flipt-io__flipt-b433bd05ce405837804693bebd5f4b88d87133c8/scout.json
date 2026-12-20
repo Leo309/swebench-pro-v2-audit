@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b433bd05ce405837804693bebd5f4b88d87133c8",
+ "summary": "Rename tracing config backend to exporter, add an otlp exporter with endpoint default localhost:4317, update deprecation message and JSON schema.",
+ "hypotheses": [
+  {
+   "test": "TestTracingExporter, TestLoad, TestJSONSchema, TestCacheBackend (package fails to compile otherwise)",
+   "test_evidence": "{name: \"otlp\", exporter: TracingOTLP, want: \"otlp\"}; OTLP: OTLPTracingConfig{Endpoint: \"localhost:4317\"}",
+   "unstated_detail": "Go identifiers TracingOTLP (constant), OTLPTracingConfig (struct type), the TracingConfig field name OTLP and its Endpoint field. All tests in the config package depend on them compiling.",
+   "instruction_check": "Searched for 'TracingOTLP', 'OTLPTracingConfig', 'OTLP'. Instruction names only Exporter, TracingExporter, values jaeger/zipkin/otlp, and 'an otlp section with endpoint'; 'New Interfaces: none'. Existing TracingJaeger / JaegerTracingConfig / Jaeger naming gives a strong convention hint but does not fix capitalisation (e.g. TracingOtlp, OtlpTracingConfig, Otlp).",
+   "alternative": "Name them TracingOtlp / OtlpTracingConfig / field Otlp (idiomatic Go would allow either), satisfying every stated behaviour but failing to compile against the tests.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

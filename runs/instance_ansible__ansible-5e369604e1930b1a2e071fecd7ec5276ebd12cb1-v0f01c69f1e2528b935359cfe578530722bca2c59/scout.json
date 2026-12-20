@@ -1,0 +1,34 @@
+{
+ "instance_id": "instance_ansible__ansible-5e369604e1930b1a2e071fecd7ec5276ebd12cb1-v0f01c69f1e2528b935359cfe578530722bca2c59",
+ "summary": "Make Display.display in forked workers proxy calls through the final queue (set_queue, _final_q, _lock, DisplaySend, FinalQueue.send_display) instead of writing to stdout/stderr.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_task_queue_manager_DisplaySend_class; test_task_queue_manager_FinalQueue_send_display",
+   "test_evidence": "d = DisplaySend('foo', 'bar', color='red', stderr=True); assert d.args == ('foo', 'bar'); assert d.kwargs == {'color': 'red', 'stderr': True}; also payload.args / payload.kwargs on the object passed to put()",
+   "unstated_detail": "The instance attribute names `args` (tuple) and `kwargs` (dict) on DisplaySend are required by the test but are not named anywhere in the instruction.",
+   "instruction_check": "Searched instruction.md for 'args', 'kwargs', 'attribute'. New Interfaces says only 'Input: *args, **kwargs; Container class that carries Display.display call arguments across process boundaries'. No attribute names. Mitigation: the existing CallbackSend in task_queue_manager.py uses self.args/self.kwargs, so most solvers would copy it.",
+   "alternative": "class DisplaySend: def __init__(self, *args, **kwargs): self.msg_args = args; self.msg_kwargs = kwargs (or a single self.call = (args, kwargs)); the strategy consumer is written to match, and the test fails with AttributeError.",
+   "confidence": 1
+  },
+  {
+   "id": "H2",
+   "test": "test_task_queue_manager_FinalQueue_send_display",
+   "test_evidence": "FinalQueue.send_display(fake_self, ...); fake_self.put.assert_called_once(); payload = fake_self.put.call_args.args[0]; isinstance(payload, DisplaySend)",
+   "unstated_detail": "The test requires send_display to enqueue by calling self.put(<DisplaySend>) with the object as first positional argument, once. The instruction only says 'Enqueues a DisplaySend object'.",
+   "instruction_check": "Searched for 'put', 'enqueue'. Only 'Enqueues a DisplaySend object for the parent process'. The existing send_task_result uses self.put(..., block=False), which most solvers will copy.",
+   "alternative": "def send_display(self, *a, **kw): self.put_nowait(DisplaySend(*a, **kw)) or self.put(obj=DisplaySend(...), block=False); both are valid queue usage but MagicMock fake_self.put is not called positionally.",
+   "confidence": 1
+  },
+  {
+   "id": "H3",
+   "test": "test_Display_display_lock",
+   "test_evidence": "monkeypatch.setattr(display, '_lock', lock); display.display('foo'); lock.__enter__.assert_called_once_with()",
+   "unstated_detail": "The lock's context manager must be entered exactly once per display() call (assert_called_once). Locking separately around the screen write and the logger write would enter twice.",
+   "instruction_check": "Requirement says display 'must acquire _lock (as a context manager) in the parent process before writing output' with no count.",
+   "alternative": "Separate `with self._lock:` blocks for the stdout/stderr write and for the log-file write inside display().",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

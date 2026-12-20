@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_element-hq__element-web-923ad4323b2006b2b180544429455ffe7d4a6cc3-vnan",
+ "summary": "Add a 'Polls history' button to RoomSummaryCard behind feature_poll_history, opening a new PollHistoryDialog with roomId.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "poll history | renders poll history option / opens poll history dialog / does not render when disabled",
+   "test_evidence": "featureEnabledSpy = jest.spyOn(settingsHooks, \"useFeatureEnabled\"); featureEnabledSpy.mockImplementation((feature) => feature === \"feature_poll_history\")",
+   "unstated_detail": "Flag must be read through the useFeatureEnabled hook from src/hooks/useSettings; reading via SettingsStore.getValue would not see the mock.",
+   "instruction_check": "Instruction says button only when flag enabled; no mechanism named. Repo already uses useFeatureEnabled for feature_pinning in the same component, so convention strongly suggests it.",
+   "alternative": "Call SettingsStore.getValue('feature_poll_history') in the component; the mocked hook is ignored and the 'renders' and 'opens dialog' tests fail (flag default false).",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "opens poll history dialog on button click",
+   "test_evidence": "expect(modalSpy).toHaveBeenCalledWith(PollHistoryDialog, { roomId })",
+   "unstated_detail": "Modal.createDialog must receive exactly { roomId } as props with no extra props.",
+   "instruction_check": "Instruction: 'passing its roomId'; no statement on extra props.",
+   "alternative": "Pass { roomId, onFinished } or similar; toHaveBeenCalledWith exact-match fails.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 2
+}

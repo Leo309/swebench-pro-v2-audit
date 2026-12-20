@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-8cd06741bb56cdca49f5cdc0542da97681154315-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271",
+ "summary": "Add 'smart-simple' darkmode image policy and Qt 6.6 variant emitting ImageClassifierPolicy.",
+ "hypotheses": [
+  {
+   "test": "test_variant[6.6.0-Variant.qt_66]",
+   "test_evidence": "('6.6.0', darkmode.Variant.qt_66)",
+   "unstated_detail": "The new enum member must be named exactly Variant.qt_66.",
+   "instruction_check": "Instruction says only 'include support for QtWebEngine 6.6' in variant detection; no member name given. Existing members qt_515_2, qt_515_3, qt_64 suggest the convention.",
+   "alternative": "Name it Variant.qt_6_6 or qt_660; test raises AttributeError.",
+   "confidence": 1,
+   "id": "H1"
+  },
+  {
+   "test": "test_image_policy[6.6.1-policy.images-smart-*]",
+   "test_evidence": "== [('ImagePolicy', '2'), ('ImageClassifierPolicy', '0')]",
+   "unstated_detail": "Order of emitted settings: ImagePolicy before ImageClassifierPolicy in the list.",
+   "instruction_check": "Requirement lists 'ImagePolicy=2 and ImageClassifierPolicy=0' in that order but never states list order matters.",
+   "alternative": "Define the classifier setting before policy.images in the definition, giving reversed list.",
+   "confidence": 1,
+   "id": "H2"
+  }
+ ],
+ "best_confidence": 1
+}

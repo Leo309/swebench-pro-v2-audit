@@ -1,0 +1,13 @@
+PASS containers/contacts/email/ContactEmailSettingsModal.test.tsx (86.863 s, 965 MB heap size)
+  ContactEmailSettingsModal
+    ✓ should save a contact with updated email settings (no keys) (859 ms)
+    ✓ should not store X-PM-SIGN if global default signing setting is selected (281 ms)
+    ✓ should warn if encryption is enabled and uploaded keys are not valid for sending (254 ms)
+    ✓ should enable encryption by default if WKD keys are found (159 ms)
+    ✓ should warn if encryption is enabled and WKD keys are not valid for sending (232 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        93.954 s
+Ran all test suites matching /packages\/components\/containers\/contacts\/email\/ContactEmailSettingsModal.test.tsx/i.

@@ -1,0 +1,46 @@
+{
+ "instance_id": "instance_navidrome__navidrome-677d9947f302c9f7bba8c08c788c3dc99f235f39",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: hidden test requires JukeboxControl to PANIC when the injected playback server is nil; a nil-guarded handler returning a Subsonic error fails.",
+ "alt_design": "Same DI as gold (12th param playback.PlaybackServer stored on Router, JukeboxControl uses api.playback, no singleton fallback; wire_gen/core.Set provide playback.GetInstance()). Differences: playback.GetInstance signature left unchanged (scanner/wire refactors of gold not done - not required by instruction), and JukeboxControl checks api.playback == nil and returns newError(ErrorGeneric, \"Jukebox is not available\") instead of dereferencing nil. Instruction explicitly allows nil deps at construction and says nothing about handler behaviour with a nil server; a defensive guard is a normal robustness choice and still uses only the injected instance.",
+ "evals": [
+  {
+   "name": "gold",
+   "reward": 1,
+   "failed_required_tests": []
+  },
+  {
+   "name": "alt (attempt 1, my build bug: removed still-used playback import; overwritten)",
+   "reward": 0,
+   "failed_required_tests": [
+    "TestSubsonicApi",
+    "TestSubsonicApi/JukeboxController playback injection routes JukeboxControl through the playback server injected into the router"
+   ]
+  },
+  {
+   "name": "alt",
+   "reward": 0,
+   "failed_required_tests": [
+    "TestSubsonicApi",
+    "TestSubsonicApi/JukeboxController playback injection routes JukeboxControl through the playback server injected into the router"
+   ]
+  },
+  {
+   "name": "alt_fixed",
+   "reward": 1,
+   "failed_required_tests": []
+  }
+ ],
+ "unstated_details": [
+  {
+   "detail": "JukeboxControl must panic (nil-interface dereference) when the router was constructed with a nil playback server; returning an error is rejected.",
+   "failing_tests": [
+    "TestSubsonicApi",
+    "TestSubsonicApi/JukeboxController playback injection routes JukeboxControl through the playback server injected into the router"
+   ],
+   "failing_assertion": "jukebox_test.go:33 Expect(func(){ _, _ = router.JukeboxControl(r) }).To(Panic()) -> 'Expected <func()> to panic'",
+   "minimal_fix": "Delete the 3-line nil guard in JukeboxControl (only diff between alt.patch and alt_fixed.patch)."
+  }
+ ],
+ "notes": "All other 56 subsonic specs pass with alt. The test's own comment says the panic is used as a proxy to detect singleton fallback, but it also rejects any non-fallback nil guard. Severity moderate: a nil guard is a plausible but not universal choice; the instruction mentions nil only for construction. 4 evals used (one wasted on my own compile error)."
+}

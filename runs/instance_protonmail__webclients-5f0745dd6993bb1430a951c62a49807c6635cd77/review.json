@@ -1,0 +1,84 @@
+{
+ "instance_id": "instance_protonmail__webclients-5f0745dd6993bb1430a951c62a49807c6635cd77",
+ "verdict": "WEAK",
+ "execution_ok": true,
+ "requirements_check": [
+  {
+   "requirement": "Bitcoin accepts amount, currency, type, awaitingPayment, optional enableValidation, optional onTokenValidated",
+   "satisfied": true,
+   "evidence": "alt.patch product code is byte-identical to gold (diff -r of gold-patched vs alt-patched trees differs only in packages/testing/lib/flush-promises.ts); Props interface in Bitcoin.tsx"
+  },
+  {
+   "requirement": "On mount requests token via createToken(amount,currency)",
+   "satisfied": true,
+   "evidence": "alt.patch product code is byte-identical to gold (diff -r of gold-patched vs alt-patched trees differs only in packages/testing/lib/flush-promises.ts); request() -> silentApi(createToken(data)) in useEffect"
+  },
+  {
+   "requirement": "Loading indicator while request in flight / data-testid=circle-loader",
+   "satisfied": true,
+   "evidence": "alt.patch product code is byte-identical to gold (diff -r of gold-patched vs alt-patched trees differs only in packages/testing/lib/flush-promises.ts); `if (loading) return <Loader />`; test 'should show loading' PASSED with alt"
+  },
+  {
+   "requirement": "Persist Token, CoinAddress, CoinAmount; render address and amount as visible text ('address-123','0.00135')",
+   "satisfied": true,
+   "evidence": "alt.patch product code is byte-identical to gold (diff -r of gold-patched vs alt-patched trees differs only in packages/testing/lib/flush-promises.ts); setModel({amountBitcoin: Data.CoinAmount, address: Data.CoinAddress, token: Token}); test 'should render' PASSED with alt"
+  },
+  {
+   "requirement": "Polling only when enableValidation true and token persisted",
+   "satisfied": true,
+   "evidence": "alt.patch product code is byte-identical to gold (diff -r of gold-patched vs alt-patched trees differs only in packages/testing/lib/flush-promises.ts); useCheckStatus: active = enabled; returns if !token"
+  },
+  {
+   "requirement": "Wait 10000 ms before first check, then every 10000 ms until chargeable or unmount",
+   "satisfied": true,
+   "evidence": "alt.patch product code is byte-identical to gold (diff -r of gold-patched vs alt-patched trees differs only in packages/testing/lib/flush-promises.ts); pause() = wait(10000) before loop and after each non-chargeable poll; cleanup sets active=false"
+  },
+  {
+   "requirement": "Each poll calls getTokenStatus(token)",
+   "satisfied": true,
+   "evidence": "alt.patch product code is byte-identical to gold (diff -r of gold-patched vs alt-patched trees differs only in packages/testing/lib/flush-promises.ts); validate(): silentApi(getTokenStatus(token))"
+  },
+  {
+   "requirement": "STATUS_PENDING keeps polling; STATUS_CHARGEABLE stops",
+   "satisfied": true,
+   "evidence": "alt.patch product code is byte-identical to gold (diff -r of gold-patched vs alt-patched trees differs only in packages/testing/lib/flush-promises.ts); validate returns true only for STATUS_CHARGEABLE; loop breaks"
+  },
+  {
+   "requirement": "onTokenValidated invoked exactly once, nothing afterwards",
+   "satisfied": true,
+   "evidence": "alt.patch product code is byte-identical to gold (diff -r of gold-patched vs alt-patched trees differs only in packages/testing/lib/flush-promises.ts); active=false; break after onTokenValidated"
+  },
+  {
+   "requirement": "New file packages/testing/lib/flush-promises.ts exporting flushPromises, exported from @proton/testing, returns Promise",
+   "satisfied": true,
+   "evidence": "alt.patch adds the file and `export * from './lib/flush-promises'` in packages/testing/index.ts"
+  },
+  {
+   "requirement": "flushPromises resolves once currently pending microtasks and promises have been flushed",
+   "satisfied": true,
+   "evidence": "LITERALLY satisfied but only under the narrowest reading: alt does `Promise.resolve().then(resolve)`, i.e. one microtask hop. Jobs already queued at call time run; promises that are still pending and need further hops (the in-flight createToken / getTokenStatus chains) are NOT settled. 'pending ... promises have been flushed' and the name flushPromises arguably imply draining the chain, so this is disputable rather than clearly satisfied."
+  },
+  {
+   "requirement": "flushPromises must still resolve under replaced/fake timers; primitive must not be one a legacy fake-timer mock replaces",
+   "satisfied": true,
+   "evidence": "alt uses no timer primitive at all, so it cannot stall. (Note gold itself uses setImmediate/setTimeout, which fake timers DO replace; it only works because the reference is captured at module load before jest.useFakeTimers().)"
+  },
+  {
+   "requirement": "New file BitcoinInfoMessage.tsx, default-exported component, deposit instructions + help link, spreads attributes onto container",
+   "satisfied": true,
+   "evidence": "alt.patch product code is byte-identical to gold (diff -r of gold-patched vs alt-patched trees differs only in packages/testing/lib/flush-promises.ts); `<div className=\"mb-6\" {...rest}>` with Href to pay-with-bitcoin"
+  }
+ ],
+ "failing_tests": [
+  {
+   "test": "containers/payments/Bitcoin.test.tsx | should check the token every 10 seconds",
+   "assertion": "Bitcoin.test.tsx:93 expect(onTokenValidated).toHaveBeenCalledTimes(1) -> Expected 1, Received 0 (real jest assertion failure; 2 passed, 1 failed; patch applied cleanly; no timeout/infra error). The test does advanceTimersByTime(11000); await flushPromises() twice and needs each flushPromises() call to drain a multi-hop async chain: (1) api mock resolve -> createToken await -> setModel -> effect -> wait(10000) registration; (2) timer fire -> getTokenStatus await -> onTokenValidated. A one-hop flush resolves before those chains finish.",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "Not stated explicitly: no sentence says how deep the flush must go or that it must wait a macrotask. Closest text: 'Returns a promise that resolves once currently pending microtasks and promises have been flushed' and 'awaiting it between two such advancements does not stall the caller'. The first arguably implies that pending promise chains are settled, which a one-hop flush does not do.",
+   "forced_by_repo": false
+  }
+ ],
+ "reasonableness": "Checks 1, 2 (literal), 5 hold: gold=1, alt=0, alt_fixed=1, and alt vs alt_fixed differ only in the body of flush-promises.ts (microtask hop -> setImmediate/setTimeout captured at module load). The base repo has no existing flushPromises helper or convention forcing an implementation. But the alternative is a stretch: a helper named flushPromises that awaits a single microtask tick is the weakest possible reading of 'pending microtasks and promises have been flushed', and an engineer who knows the helper is meant to be awaited between fake-timer advancements around API calls would be expected to drain chained promises. The patcher's own alt_deep probe (100 chained `await Promise.resolve()` hops, still no timer primitive) gets reward 1, so the grade-flipping detail is flush depth, not the gold's macrotask trick; any ordinary implementation (captured real timer, the well-known flush-promises package pattern, or a microtask loop) passes. What remains genuinely defective is that the instruction's wording ('the scheduling primitive used internally must not be one that a typical legacy fake-timer mock replaces') describes the opposite of the gold, which uses setImmediate/setTimeout and survives only by capturing the reference at import time; this steers solvers toward microtask-only helpers where the required depth is unstated. Also the repo uses jest 29 (modern fake timers by default), so the 'legacy' hint is inaccurate. That is a misleading spec, but not enough to say a correct solution is rejected.",
+ "category": "other",
+ "one_line": "The hidden test's third case only passes if the solver-written test helper flushPromises drains a multi-hop promise chain (gold waits a real macrotask via setImmediate captured before fake timers), while the instruction only says 'currently pending microtasks' and misleadingly forbids fake-timer-replaced primitives; a one-hop microtask helper fails, but a deeper microtask loop passes, so the finding is weak."
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-9ed748effa8f3bcd804612d9291da017b514e12f-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Improve QtColor.to_py validation messages (identifier, component count) and interpret hue percentages against 0-359.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestQtColor::test_invalid[rgb()-expected 3 values for rgb]",
+   "test_evidence": "('rgb()', 'expected 3 values for rgb') with assert str(excinfo.value).endswith(msg)",
+   "unstated_detail": "Component-count check must run before per-component parsing, since rgb() yields one empty component that would otherwise fail parsing with 'must be a valid color value'.",
+   "instruction_check": "Searched for 'before'/order; instruction says count mismatch 'must raise ... expected 3 values for rgb' unconditionally and lists valid inputs as identifier, count, parseable components, so ordering is implied but not explicit.",
+   "alternative": "Keep existing structure that parses all components first and then checks kind/count; rgb() then raises the parse error message instead of the count message.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

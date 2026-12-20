@@ -1,0 +1,37 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-ff1c025ad3210506fc76e1f604d8c8c27637d88e-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "verdict": "WEAK",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "fonts.default_size setting, number + pt/px, default 10pt", "satisfied": true,
+   "evidence": "alt.patch configdata.yml: default 10pt, type String with regex '([0-9]+(\\.[0-9]+)?[pP][tT]|[0-9]+[pP][xX])$'. Works only because the author appended '$' to compensate for re.match; still accepts '10pt\\n' (minor)."},
+  {"requirement": "String accepts optional regex; to_py validates the value against the regex and raises ValidationError if it does not match", "satisfied": false,
+   "evidence": "alt.patch configtypes.py: `not re.match(self.regex, value)` is a prefix match, so String(regex='[aA]').to_py('abc') is accepted. Literally unstated whether match is full or prefix, but 'validate the value against the regex' most naturally means the whole value conforms; arguably violated."},
+  {"requirement": "Font and QtFont replace 'default_size' with fonts.default_size", "satisfied": true,
+   "evidence": "font_regex size group gains '|default_size'; Font._replace_defaults substitutes by span; QtFont.to_py maps size == 'default_size' to self.default_size."},
+  {"requirement": "Font.set_defaults(default_family, default_size) replaces set_default_family", "satisfied": true,
+   "evidence": "classmethod set_defaults(cls, default_family: List[str], default_size: str) sets cls.default_family and cls.default_size; old method removed."},
+  {"requirement": "default_family compatibility, both placeholders combinable", "satisfied": true,
+   "evidence": "_replace_defaults expands size then trailing ' default_family'; test_fonts_defaults_init and test_defaults_replacement pass under alt."},
+  {"requirement": "late_init: fonts.default_size defaults to 10pt", "satisfied": true,
+   "evidence": "configinit.late_init calls Font.set_defaults(config.val.fonts.default_family, config.val.fonts.default_size); yaml default 10pt."},
+  {"requirement": "set_obj on fonts.default_size/default_family emits changed for all font settings referencing either token", "satisfied": true,
+   "evidence": "_update_font_defaults connected to changed, filters on the two option names, emits for values whose last word is default_family or that contain the word default_size; test_fonts_defaults_later passes."},
+  {"requirement": "New interface Font.set_defaults", "satisfied": true, "evidence": "signature matches the stated inputs/output."}
+ ],
+ "failing_tests": [
+  {"test": "tests/unit/config/test_configtypes.py::TestString::test_to_py_invalid[String-kwargs8-abc]",
+   "assertion": "with pytest.raises(configexc.ValidationError): String(regex='[aA]').to_py('abc') -> DID NOT RAISE (failed after 3 reruns)",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "Not literal; nearest text: \"When provided, `to_py` must validate the value against the regex and raise `configexc.ValidationError` if the value does not match.\" No mention of fullmatch/anchoring/entire value.",
+   "forced_by_repo": true},
+  {"test": "tests/unit/config/test_configtypes.py::TestString::test_to_py_invalid[UniqueCharString-kwargs8-abc]",
+   "assertion": "same assertion via the UniqueCharString subclass",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "same as above",
+   "forced_by_repo": true}
+ ],
+ "reasonableness": "Execution facts hold (gold 1, alt 0, alt_fixed 1; both failures are genuine DID NOT RAISE assertions, patches applied cleanly, no infra noise; alt vs alt_fixed differ by one token, re.match -> re.fullmatch). But the alternative is not a legitimate design choice so much as the well-known prefix-match validation pitfall: a validator that accepts 'abc' for regex '[aA]' (or '10ptgarbage' for an unanchored size regex) does not 'validate the value against the regex' in any useful sense. The alt author implicitly concedes this by appending '$' to the fonts.default_size regex to make their own setting work. Repo convention at base also points one way: every regex validation in configtypes.py (Font.to_py, QtFont.to_py, font_regex at lines ~1231/1253/1290) uses fullmatch, and there is no re.match/re.search validation anywhere in the file. A careful engineer would very likely choose fullmatch; an engineer reading 'match' as Python's re.match is plausible but is making a mistake the instruction arguably excludes. The test probes a natural edge case of a stated requirement, not a hidden name, string or structure.",
+ "category": "other",
+ "one_line": "Instruction says String(regex=...) must reject values that 'do not match' without saying the regex must match the entire value; tests require full-match semantics (regex '[aA]' must reject 'abc'), which a prefix-matching re.match implementation fails - weak finding, since whole-value validation is the natural reading and the repo's convention."
+}

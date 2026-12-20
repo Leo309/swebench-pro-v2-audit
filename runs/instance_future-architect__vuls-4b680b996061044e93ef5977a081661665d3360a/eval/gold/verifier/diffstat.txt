@@ -1,0 +1,4 @@
+ models/scanresults.go |  4 ++++
+ report/stdout.go      |  2 +-
+ scan/freebsd.go       | 37 +++++++++++++++++++++++++++++++++++--
+ 3 files changed, 40 insertions(+), 3 deletions(-)

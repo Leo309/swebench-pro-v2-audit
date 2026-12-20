@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-0d0267c4438cf378bda90bc85eed3a3615871ac4",
+ "summary": "Rename the password-flag property from Flags to flags in ShareLink utilities (hasCustomPassword, hasGeneratedPasswordIncluded, splitGeneratedAndCustomPassword).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

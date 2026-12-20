@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-6eaaf3a27e64f4ef4ef855bd35d7ec338cf17460-v626ec2a48416b10a88641359a169d99e935ff037",
+ "summary": "Add a linear benchmark generator (Linear, Config, validateConfig) to teleport's lib/benchmark.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-58999808a17a26b387f8237860a7a524d1e2d262-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+ "summary": "Expose make_date_string(year, month, day) as a module-level function in openlibrary/plugins/upstream/checkins.py.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

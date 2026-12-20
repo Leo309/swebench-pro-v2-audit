@@ -1,0 +1,6 @@
+{
+ "summary": "touchid.Register returns a *Registration with CCR, Confirm and Rollback; nativeTID gains DeleteNonInteractive.",
+ "hypotheses": [],
+ "instance_id": "instance_gravitational__teleport-65438e6e44b6ce51458d09b7bb028a2797cfb0ea-vce94f93ad1030e3136852817f2423c1b3ac37bc4",
+ "best_confidence": 0
+}

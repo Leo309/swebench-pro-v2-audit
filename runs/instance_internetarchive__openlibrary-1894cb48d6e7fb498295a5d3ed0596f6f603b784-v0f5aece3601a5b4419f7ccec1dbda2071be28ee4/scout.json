@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-1894cb48d6e7fb498295a5d3ed0596f6f603b784-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+ "summary": "Make find_match use only find_quick_match then new find_threshold_match, and aggregate work authors in editions_match, so title-only MARC records do not match ISBN promise items.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

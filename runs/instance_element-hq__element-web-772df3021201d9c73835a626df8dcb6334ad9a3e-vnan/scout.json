@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-772df3021201d9c73835a626df8dcb6334ad9a3e-vnan",
+ "summary": "Add multi-select of sessions in device settings with bulk sign-out, cancel, selection count header, and selection clearing on filter change.",
+ "hypotheses": [
+  {
+   "test": "SessionManagerTab-test 'deletes multiple devices'",
+   "test_evidence": "toggle mobile then older mobile; expect(mockClient.deleteMultipleDevices).toHaveBeenCalledWith([alicesMobileDevice.device_id, alicesOlderMobileDevice.device_id], undefined)",
+   "unstated_detail": "Order of IDs passed to the single bulk request equals the order of selection (click order).",
+   "instruction_check": "Searched 'order', 'single request': only 'signs out all currently selected device IDs in a single request'; no ordering stated.",
+   "alternative": "Compute the ID list by iterating the displayed device list (filtering by selected set), which could yield a different order than click order if list sort differs from click order.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

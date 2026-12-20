@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-3f7db6bbbcc7c418b3db72d157c6aed1d45b2ccf-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+ "summary": "Add scripts/providers/isbndb.py with get_line (JSON line decode, None on failure), is_nonbook and NONBOOK list.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_get_line_returns_none_on_invalid_json",
+   "test_evidence": "assert get_line(b'\\xff\\xfe not-utf8-json') is None",
+   "unstated_detail": "Non-UTF8 bytes must also give None rather than raising UnicodeDecodeError; instruction says 'cannot be decoded as JSON ... must not raise'.",
+   "instruction_check": "Searched 'decode', 'raise', 'None': covered by 'When the line cannot be decoded as JSON the function must not raise'.",
+   "alternative": "Catching only json.JSONDecodeError could let UnicodeDecodeError escape for other invalid byte input, but the stated requirement covers it.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

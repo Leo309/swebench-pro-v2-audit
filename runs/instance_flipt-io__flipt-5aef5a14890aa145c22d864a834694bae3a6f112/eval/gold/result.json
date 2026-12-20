@@ -1,0 +1,20 @@
+{
+ "task": "instance_flipt-io__flipt-5aef5a14890aa145c22d864a834694bae3a6f112",
+ "patch": "gold",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-5aef5a14890aa145c22d864a834694bae3a6f112",
+ "seconds": 162.2,
+ "docker_rc": 0,
+ "docker_err": "Unable to find image 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-5aef5a14890aa145c22d864a834694bae3a6f112' locally\ninstance_flipt-io__flipt-5aef5a14890aa145c22d864a834694bae3a6f112: Pulling from scaleapi/swe-bench_pro-v2\nDigest: sha256:49dc0ccc0c755c843fac1c4ddbc657ba9745eba0b57e4de6f2a19b46da06aca8\nStatus: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-5aef5a14890aa145c22d864a834694bae3a6f112\n",
+ "reward": 0,
+ "status": "exit=1",
+ "n_tests_reported": 2,
+ "f2p_total": 3,
+ "p2p_total": 0,
+ "f2p_failed": [
+  "Test_SourceSelfSignedSkipTLS"
+ ],
+ "p2p_failed": [],
+ "failed_status": {
+  "Test_SourceSelfSignedSkipTLS": "MISSING"
+ }
+}

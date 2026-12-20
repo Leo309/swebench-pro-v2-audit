@@ -1,0 +1,20 @@
+{
+ "task": "instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24",
+ "patch": "runs/instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24/alt.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24",
+ "seconds": 14.2,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 0,
+ "status": "exit=1",
+ "n_tests_reported": 24,
+ "f2p_total": 10,
+ "p2p_total": 14,
+ "f2p_failed": [
+  "tests/unit/mainwindow/test_tabwidget.py::TestTabWidget::test_on_pinned_changed_updates_tab"
+ ],
+ "p2p_failed": [],
+ "failed_status": {
+  "tests/unit/mainwindow/test_tabwidget.py::TestTabWidget::test_on_pinned_changed_updates_tab": "FAILED"
+ }
+}

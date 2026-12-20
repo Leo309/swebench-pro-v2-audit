@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-fe14847bb9bb07cab1b9c6c54335ff22ca5e516a-vnan",
+ "summary": "Introduce VoiceBroadcastRecording model, VoiceBroadcastRecordingsStore and startNewVoiceBroadcastRecording; refactor VoiceBroadcastBody to use them.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "startNewVoiceBroadcastRecording-test 'should create a new Voice Broadcast'",
+   "test_evidence": "room mock exposes only currentState.getStateEvents, on, off; callback invoked with no args, first with undefined stateEvent; expects room.off called with (RoomStateEvent.Events, roomOnStateEventsCallback) and setCurrent(recording)",
+   "unstated_detail": "setCurrent on the store being called with the new recording is only in the New Interfaces description, not in Requirements; but it is stated there.",
+   "instruction_check": "Instruction explicitly lists on/off on Room, re-query with no args, constructor args, props. Nearly every test detail is spelled out.",
+   "alternative": "Skip calling setCurrent; contradicts the interface description, so not a valid alternative.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

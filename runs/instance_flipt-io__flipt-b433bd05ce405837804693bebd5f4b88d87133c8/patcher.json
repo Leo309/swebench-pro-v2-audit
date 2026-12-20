@@ -1,0 +1,12 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b433bd05ce405837804693bebd5f4b88d87133c8",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: tests compile only against unstated identifiers TracingOTLP / OTLPTracingConfig / TracingConfig.OTLP.Endpoint; an engineer could name them TracingOtlp / OtlpTracingConfig / Otlp.",
+ "alt_design": "Independent implementation from the instruction: Exporter field + TracingExporter type, otlp value, otlp default endpoint, deprecation text, JSON schema + CUE schema, default.yml/testdata/docs/examples migrated, and a real OTLP gRPC exporter in internal/cmd/grpc.go (otlptrace + otlptracegrpc v1.12.0 via go get, WithInsecure, plus an explicit 'unsupported tracing exporter' default branch). Internal names differ from gold (tracingExporterNames / tracingExportersByName maps instead of tracingExporterToString / stringToTracingExporter; different comments, log field). Public identifiers follow the repo's existing patterns (TracingJaeger->TracingOTLP, JaegerTracingConfig->OTLPTracingConfig, field Jaeger->OTLP) and its all-caps initialism convention (OIDC, HTTPPort, GRPCPort, HTTPS in internal/config). The H1 alternative (Otlp casing) was NOT evaluated because it contradicts these repo conventions and Go initialism style, so it would be a contrived choice under the patcher rules.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [],
+ "notes": "The identifiers are technically not listed in the instruction ('No new interfaces'), but they are determined by existing naming in tracing.go and the repo-wide initialism convention, so a competent engineer converges on the gold names. Test-name changes in TestLoad (dropping ' - ') are irrelevant to grading. Only 2 of 6 evals used."
+}

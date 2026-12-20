@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-c1728053367c753688f114ec26e703c8fdeda125",
+ "summary": "Embed a CUE schema for Flipt feature YAML and add validate(b, cctx) returning the raw CUE error.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestValidate_Failure",
+   "test_evidence": "require.EqualError(t, err, \"flags.0.rules.0.distributions.0.rollout: invalid value 110 (out of bound <=100)\")",
+   "unstated_detail": "Exact CUE error text/path depends on how the agent writes the schema and its own invalid.yaml (any other violation, closed structs or disjunction on rules/distributions would change the message); the test reads fixtures the agent must author.",
+   "instruction_check": "Message and fixture shape (first flag/rule/distribution rollout 110) are quoted verbatim in the instruction, so a plain `rollout: >=0 & <=100` schema gives it; only unusual schema shapes diverge.",
+   "alternative": "Declare rollout as `number & >=0 & <=100` inside a disjunction or add extra required fields so invalid.yaml yields additional/different errors.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,20 @@
+{
+ "task": "instance_qutebrowser__qutebrowser-c09e1439f145c66ee3af574386e277dd2388d094-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "patch": "runs/instance_qutebrowser__qutebrowser-c09e1439f145c66ee3af574386e277dd2388d094-v2ef375ac784985212b1805e1d0431dc8f1b3c171/alt.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_qutebrowser__qutebrowser-c09e1439f145c66ee3af574386e277dd2388d094-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "seconds": 20.4,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 0,
+ "status": "exit=1",
+ "n_tests_reported": 105,
+ "f2p_total": 5,
+ "p2p_total": 100,
+ "f2p_failed": [
+  "tests/unit/misc/test_guiprocess.py::test_cleanup"
+ ],
+ "p2p_failed": [],
+ "failed_status": {
+  "tests/unit/misc/test_guiprocess.py::test_cleanup": "FAILED"
+ }
+}

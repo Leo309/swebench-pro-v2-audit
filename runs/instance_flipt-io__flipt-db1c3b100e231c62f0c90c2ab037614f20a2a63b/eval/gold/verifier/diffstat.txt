@@ -1,0 +1,4 @@
+ internal/server/evaluation/legacy_evaluator.go |  4 ++
+ rpc/flipt/operators.go                         | 96 ++++++++++++++------------
+ ui/src/types/Constraint.ts                     |  8 ++-
+ 3 files changed, 62 insertions(+), 46 deletions(-)

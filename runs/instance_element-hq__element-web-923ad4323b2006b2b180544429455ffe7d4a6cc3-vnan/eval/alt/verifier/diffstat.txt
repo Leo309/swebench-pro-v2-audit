@@ -1,0 +1,5 @@
+ res/css/views/right_panel/_RoomSummaryCard.pcss      |  4 ++++
+ src/components/views/right_panel/RoomSummaryCard.tsx | 13 +++++++++++++
+ src/i18n/strings/en_EN.json                          |  2 ++
+ src/settings/Settings.tsx                            |  8 ++++++++
+ 4 files changed, 27 insertions(+)

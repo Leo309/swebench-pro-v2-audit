@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-29b7b740ce469201af0a0510f3024adc93ef4c8e",
+ "summary": "Add Options{SizeLimit,DefaultTTL} to SimpleCache with eviction and TTL expiry.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

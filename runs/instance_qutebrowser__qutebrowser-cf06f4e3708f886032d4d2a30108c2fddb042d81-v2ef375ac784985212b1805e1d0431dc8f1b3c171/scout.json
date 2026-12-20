@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-cf06f4e3708f886032d4d2a30108c2fddb042d81-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Make GuiProcess show live stderr output (message.error with replace key) in addition to stdout, with CR handling and per-stream final messages.",
+ "hypotheses": [
+  {
+   "test": "tests/unit/misc/test_guiprocess.py::test_start_output_message[True-False] (stdout only) and [True-True]",
+   "test_evidence": "elif stdout: ... msg_count = 2 ; if stdout and stderr: msg_count = 4 ; assert len(message_mock.messages) == msg_count (message count asserted in the unchanged part of the test)",
+   "unstated_detail": "Exact total message count of 2 for a single stdout chunk (1 live + 1 final).",
+   "instruction_check": "The last Requirement bullet says: 'Emit one message per output chunk as it arrives (live), plus the final summary message. With a single stdout chunk and no stderr this totals 3 emitted messages (2 live-phase + 1 final), not 2.' This directly contradicts the earlier bullets (and the test) that say 2 when only stdout produces data.",
+   "alternative": "An engineer following the final bullet emits an extra live message per chunk/readyRead (e.g. one per line, or a second live emission) so that a single stdout chunk yields 3 messages total; the test then fails with msg_count 2.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

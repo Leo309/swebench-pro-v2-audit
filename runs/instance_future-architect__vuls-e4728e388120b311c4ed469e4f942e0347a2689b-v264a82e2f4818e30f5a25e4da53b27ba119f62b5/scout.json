@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-e4728e388120b311c4ed469e4f942e0347a2689b-v264a82e2f4818e30f5a25e4da53b27ba119f62b5",
+ "summary": "Make Debian tracker severity deterministic: dedupe+sort severities joined with '|', add Debian.CompareSeverity, Cvss3Scores uses highest label.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestDebian_CompareSeverity",
+   "test_evidence": "if got := (Debian{}).CompareSeverity(tt.args.a, tt.args.b); got != tt.want  with want -1/0/+1",
+   "unstated_detail": "Test requires exactly -1/0/+1 return values (not just negative/zero/positive) and a value-receiver method callable on the non-addressable literal Debian{} taking two strings.",
+   "instruction_check": "Instruction says 'negative value ... zero ... positive value' and 'Input: None / Output: None, type function'; no signature or receiver kind given. Existing Debian methods use value receivers, which mitigates the receiver point.",
+   "alternative": "Return rank(a)-rank(b) with undefined mapped to a large negative sentinel (e.g. -10), or define CompareSeverity on *Debian; the former fails the 'undefined' case (-10 vs -1... still negative but != -1), the latter does not compile with (Debian{}).CompareSeverity.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,42 @@
+diff --git a/lib/srv/db/sqlserver/protocol/login7.go b/lib/srv/db/sqlserver/protocol/login7.go
+index fc1c46d..24cfeab 100644
+--- a/lib/srv/db/sqlserver/protocol/login7.go
++++ b/lib/srv/db/sqlserver/protocol/login7.go
+@@ -124,16 +124,14 @@ func ReadLogin7Packet(r io.Reader) (*Login7Packet, error) {
+ 	}
+ 
+ 	// Decode username and database from the packet. Offset/length are counted
+-	// from from the beginning of entire packet data (excluding header).
+-	username, err := mssql.ParseUCS2String(
+-		pkt.Data[header.IbUserName : header.IbUserName+header.CchUserName*2])
++	// from the beginning of entire packet data (excluding header).
++	username, err := decodeUCS2Field(pkt.Data, header.IbUserName, header.CchUserName)
+ 	if err != nil {
+-		return nil, trace.Wrap(err)
++		return nil, trace.Wrap(err, "decoding username")
+ 	}
+-	database, err := mssql.ParseUCS2String(
+-		pkt.Data[header.IbDatabase : header.IbDatabase+header.CchDatabase*2])
++	database, err := decodeUCS2Field(pkt.Data, header.IbDatabase, header.CchDatabase)
+ 	if err != nil {
+-		return nil, trace.Wrap(err)
++		return nil, trace.Wrap(err, "decoding database")
+ 	}
+ 
+ 	return &Login7Packet{
+@@ -143,3 +141,15 @@ func ReadLogin7Packet(r io.Reader) (*Login7Packet, error) {
+ 		database: database,
+ 	}, nil
+ }
++
++// decodeUCS2Field decodes a UCS-2 string field located at the given offset
++// with the given length (in characters) inside the Login7 packet data,
++// making sure the referenced range lies within the data buffer.
++func decodeUCS2Field(data []byte, offset, length uint16) (string, error) {
++	start := int(offset)
++	end := start + int(length)*2
++	if end > len(data) {
++		return "", trace.BadParameter("Login7 field range [%d:%d] exceeds packet data length %d", start, end, len(data))
++	}
++	return mssql.ParseUCS2String(data[start:end])
++}

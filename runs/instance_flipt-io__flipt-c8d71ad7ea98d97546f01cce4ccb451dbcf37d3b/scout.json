@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-c8d71ad7ea98d97546f01cce4ccb451dbcf37d3b",
+ "summary": "Make cue Validate return a single joined error (schema only), add cue.Unwrap, and make fs.SnapshotFromFS report unknown segment/variant references.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

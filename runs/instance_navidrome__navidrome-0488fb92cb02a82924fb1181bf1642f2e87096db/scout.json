@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-0488fb92cb02a82924fb1181bf1642f2e87096db",
+ "summary": "Add a square bool to Artwork.Get/GetOrPlaceholder returning a centered PNG on a square canvas of the requested size.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

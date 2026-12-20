@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-645afa051b65d137654fd0d2d878a700152b305a-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "summary": "Make EC2 IMDS availability check validate that the instance-id returned by the metadata client matches an EC2 id format, and add a WithIMDSClient option.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestEC2IsInstanceMetadataAvailable/*",
+   "test_evidence": "handler writes \"i-1234567890abcdef0\" (and \"Hello there!\") for every path; client built with NewInstanceMetadataClient(ctx, WithIMDSClient(imds.New(imds.Options{Endpoint: server.URL})))",
+   "unstated_detail": "The test server answers every URL with the bare instance id, so only fetching the 'instance-id' metadata path through the imds client yields a valid id; an implementation that fetches the instance identity document (JSON) or another path would see an unparseable body and return false.",
+   "instruction_check": "Searched 'instance-id', 'identity document', 'GetMetadata'. Instruction says 'retrieving the EC2 instance ID ... relying on the internal metadata retrieval method', which points to instance-id retrieval; identity-document alternative is not excluded explicitly.",
+   "alternative": "IsAvailable calls client.c.GetInstanceIdentityDocument and checks InstanceID against the id regex; fails against the stub which returns a plain string.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

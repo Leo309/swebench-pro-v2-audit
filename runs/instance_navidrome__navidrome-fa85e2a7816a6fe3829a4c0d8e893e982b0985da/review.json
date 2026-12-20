@@ -1,0 +1,34 @@
+{
+ "instance_id": "instance_navidrome__navidrome-fa85e2a7816a6fe3829a4c0d8e893e982b0985da",
+ "verdict": "WEAK",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "Register associates players by user ID", "satisfied": true, "evidence": "alt core/players.go: user,_ := request.UserFrom(ctx); FindMatch(user.ID,...); UserId: user.ID. TestCore passes."},
+  {"requirement": "Existing id with matching client updates; differing client -> lookup path", "satisfied": true, "evidence": "base logic kept (plr.Client != client -> err), core specs pass"},
+  {"requirement": "No valid id -> FindMatch(userId, client, userAgent) or create", "satisfied": true, "evidence": "alt core/players.go hunk @@ -36,13"},
+  {"requirement": "Register persists userAgent, ip, lastSeen", "satisfied": true, "evidence": "plr.UserAgent/plr.IP/plr.LastSeen set then Put"},
+  {"requirement": "Reads expose userId and username", "satisfied": true, "evidence": "model/player.go UserId json userId, Username json userName; LEFT JOIN user in selectWithUser"},
+  {"requirement": "FindMatch returns match or not-found", "satisfied": true, "evidence": "FindMatch specs pass in alt run"},
+  {"requirement": "Get returns stored player or model.ErrNotFound", "satisfied": true, "evidence": "Get specs pass"},
+  {"requirement": "Read admin/all, regular/own else ErrNotFound", "satisfied": true, "evidence": "addRestriction Eq{player.user_id: u.ID}; Read specs pass"},
+  {"requirement": "ReadAll visibility", "satisfied": true, "evidence": "ReadAll specs pass"},
+  {"requirement": "Save requires non-empty userId; permission denied for other user", "satisfied": true, "evidence": "alt Save: if t.UserId == \"\" return error; isPermitted by UserId; Save specs pass"},
+  {"requirement": "Update: updates when permitted; model.ErrNotFound if absent; ErrPermissionDenied for other user's player", "satisfied": false, "evidence": "Update body is unchanged from base in alt (and identically unchanged in gold): a nonexistent id with a valid UserId falls through sqlRepository.put to an INSERT rather than returning model.ErrNotFound. Same gap as gold, untested, so not counted against alt. Separately, Update(id,&p,\"ip\") returns 'update statements must have at least one Set clause' in alt - the tested failure."},
+  {"requirement": "Delete removes when permitted; nil error otherwise", "satisfied": true, "evidence": "Delete specs pass"},
+  {"requirement": "Count reflects visibility", "satisfied": true, "evidence": "Count specs pass"},
+  {"requirement": "model.Player.UserId field", "satisfied": true, "evidence": "model/player.go"},
+  {"requirement": "Username replaces UserName, not stored", "satisfied": true, "evidence": "structs:\"-\""},
+  {"requirement": "Client-IP field named IP; writes through Save, Update, Register persist into it; reads return it under the same name", "satisfied": false, "evidence": "Go field is IP and Save/Register persist, but Update with the column list naming the field by its own JSON key (\"ip\", which is what the deluan/rest controller passes: controller.go getFieldNames -> rp.Update(id, entity, fields...)) matches no column because alt keeps structs:\"ip_address\". Arguable partial violation of 'writes through ... Update ... must persist into this field'."},
+  {"requirement": "Username populated from user on Get/Read/ReadAll/FindMatch", "satisfied": true, "evidence": "selectWithUser; persistence_test Get equality passes"}
+ ],
+ "failing_tests": [
+  {"test": "TestPersistence: PlayerRepository per context {admin: same user, other item; regular: same user} Update item type",
+   "assertion": "player_repository_test.go Expect(err).To(BeNil()) after repo.Update(clone.ID, &clone, \"ip\"); alt returns 'update statements must have at least one Set clause' (real assertion failure, 3 of 173 specs)",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "Only the Go field name is given: 'the client-IP field must be named `IP` (replacing the previous `IPAddress` field), and writes through `Save`, `Update`, and `Register` must persist into this field while reads must return its value under the same name.' The column/update-key string \"ip\" is never stated.",
+   "forced_by_repo": true}
+ ],
+ "reasonableness": "Execution facts hold (gold 1, alt 0 with 3 real assertion failures, alt_fixed 1; alt vs alt_fixed diff is exactly the column name ip_address->ip in model tag and migration). But the alternative is a stretch. At base, all 119 model fields carrying both tags have structs column == snake_case(json key), and no model uses a db:\"...\" tag (dbx default mapping turns field IP into column 'ip'). The REST controller passes JSON keys as Update cols and sqlRepository.put snake-cases them to match structs keys. Alt chose json:\"ip\" but kept column ip_address, needing a one-off db tag and breaking the json-key->column invariant, so a REST PUT naming only ip would fail in alt for real, not just in the test. A careful engineer renaming the Go field to IP would, following repo machinery, end up with column 'ip'. The column name is technically unstated, but effectively implied by repo conventions.",
+ "category": "internal-name",
+ "one_line": "Tests call PlayerRepository.Update(id, p, \"ip\"), requiring the player DB column to be renamed ip_address->ip, which the instruction never states (it names only the Go field IP); however repo conventions (column == snake_case of JSON key, no db tags) strongly imply it, so the evidence of unfairness is weak."
+}

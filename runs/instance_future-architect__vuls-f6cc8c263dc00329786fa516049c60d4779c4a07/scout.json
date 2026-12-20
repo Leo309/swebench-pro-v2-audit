@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-f6cc8c263dc00329786fa516049c60d4779c4a07",
+ "summary": "Add parsePkgName splitting package names into namespace/name/subpath for PURLs and refactor CycloneDX generation.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

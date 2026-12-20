@@ -1,0 +1,10 @@
+PASS containers/payments/Bitcoin.test.tsx (87.524 s, 1313 MB heap size)
+  ✓ should render (129 ms)
+  ✓ should show loading during the initial fetching (27 ms)
+  ✓ should check the token every 10 seconds (29 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        93.358 s
+Ran all test suites matching /packages\/components\/containers\/payments\/Bitcoin.test.tsx/i.

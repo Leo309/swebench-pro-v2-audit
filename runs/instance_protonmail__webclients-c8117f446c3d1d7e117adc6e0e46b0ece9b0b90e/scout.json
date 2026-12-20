@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-c8117f446c3d1d7e117adc6e0e46b0ece9b0b90e",
+ "summary": "Make getLastPersistedLocalID return null instead of 0 when no valid persisted session exists.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

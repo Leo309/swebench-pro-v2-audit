@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-1216285ed2e82e62f8780b6702aa0f9abdda0b34-vnan",
+ "summary": "Add an ExternalLink React component rendering an anchor with default target/rel, appended className and a trailing icon element.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

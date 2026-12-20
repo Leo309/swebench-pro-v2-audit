@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-54bcdc1eefa86cc20790973d6997b60c3bba884c-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Add utils._glob_resources(resource_path, subdir, ext) supporting pathlib.Path and zipfile.Path and use it in preload_resources.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

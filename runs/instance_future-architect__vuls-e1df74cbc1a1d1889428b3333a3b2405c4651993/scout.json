@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-e1df74cbc1a1d1889428b3333a3b2405c4651993",
+ "summary": "Make getAmazonLinuxVersion return the major component for major.minor.patch strings such as 2023.3.20240312.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

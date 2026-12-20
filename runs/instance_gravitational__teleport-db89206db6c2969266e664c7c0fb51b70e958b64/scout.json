@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-db89206db6c2969266e664c7c0fb51b70e958b64",
+ "summary": "Make tsh embeddable: injectable SSO login (MockSSOLogin/mockSSOLogin/cliOption), command handlers return errors, and auth/proxy services propagate real listener addresses.",
+ "hypotheses": [
+  {
+   "test": "TestMakeClient",
+   "test_evidence": "proxySSHAddr, err := proxy.ProxySSHAddr(); ... require.Equal(t, proxySSHAddr.Addr, tc.Config.SSHProxyAddr)",
+   "unstated_detail": "With cfg.Proxy.SSHAddr=127.0.0.1:0 and no SSHPublicAddrs, the SSH proxy address the client ends up with (via identity file/ping) must be exactly the runtime listener address that ProxySSHAddr() reports.",
+   "instruction_check": "Searched for 'SSHProxyAddr', 'ProxySSHAddr', 'ping'. Instruction states generally that the runtime-assigned listener address must be used for config, logging and propagation, and that the proxy must track its SSH listener; it does not name the ping/ProxySSHAddr path.",
+   "alternative": "Use the runtime address for listening/logging only but leave the address advertised in the proxy ping/ProxySettings derived from cfg.Proxy.SSHAddr (still 127.0.0.1:0).",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

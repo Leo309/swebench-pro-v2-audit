@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-ca58617cee8aa91c93553449bfdf9b3465a5119b-vnan",
+ "summary": "Ensure call sounds are audible: unmute the audio element before play and export AudioID enum.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "LegacyCallHandler-test.ts | should unmute <audio> before playing",
+   "test_evidence": "callHandler.play(AudioID.Ring); expect(mockAudioElement.muted).toStrictEqual(false); expect(play).toHaveBeenCalled() checked synchronously",
+   "unstated_detail": "Unmute must happen synchronously within play() call, before any await; mock also requires audio element supports addEventListener but that is only in mock.",
+   "instruction_check": "Requirements say 'unmuting them before attempting playback' and 'Playback should be initiated after any necessary state correction'; AudioID export is stated.",
+   "alternative": "Unmuting after an awaited step inside the async player would fail the synchronous assertion, but that is unnatural.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

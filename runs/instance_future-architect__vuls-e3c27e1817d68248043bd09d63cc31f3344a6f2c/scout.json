@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-e3c27e1817d68248043bd09d63cc31f3344a6f2c",
+ "summary": "Add saas.ensure(servers,path,scanResults,generateFunc) that reuses valid host/container UUIDs, generates missing/invalid ones and reports whether anything changed.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

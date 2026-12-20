@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-24cafecd8721891092210afc55f6413ab46ca211-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "summary": "Validate Login7 username/database offsets/lengths against the packet data so ReadLogin7Packet never panics on malformed input.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "FuzzMSSQLLogin/seed#1..#7 (and parent FuzzMSSQLLogin)",
+   "test_evidence": "_, err := ReadLogin7Packet(reader); require.Error(t, err)",
+   "unstated_detail": "On out-of-range offsets/lengths the function must return a non-nil error (not a packet with empty/clamped username or database).",
+   "instruction_check": "Searched for 'error'/'return': the instruction only says no out-of-bounds access and no panic, and that the slice happens only when the range is within the buffer; it never says what is returned for the out-of-range case.",
+   "alternative": "Clamp or treat out-of-range username/database as empty strings and return a Login7Packet with nil error; no panic, yet require.Error fails.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,32 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-5fdc83e5da6222fe61163395baaad7ae57fa2cb4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "verdict": "WEAK",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "Font family strings parsed via FontFamilies.from_str: comma-separated, strip surrounding single/double quotes, trim whitespace, drop empty entries (trailing comma, empty input)",
+   "satisfied": true,
+   "evidence": "alt.patch configutils.py from_str: split(','), strip(), quote-strip, `if part: families.append(part)`; all 8 test_from_str params and test_from_str_hypothesis PASSED in eval/alt/verifier/run-script-stdout.txt. Callers migrated in configfiles.py and configtypes.py."},
+  {"requirement": "FontFamilies supports ordered iteration via __iter__ in original order",
+   "satisfied": true,
+   "evidence": "alt.patch: `def __iter__(self): return iter(self._families)`; test_from_str cases pass."},
+  {"requirement": "__str__ returns a comma-separated string of the family names preserving input order, suitable for serialization or display",
+   "satisfied": true,
+   "evidence": "alt.patch: `return ','.join(self._families)` -> 'family1,family2'. Literally comma-separated and order-preserving; round-trips through from_str. Arguably less 'suitable for display' than ', ', and it changes pre-existing output (see forced_by_repo)."},
+  {"requirement": "New interface configutils.FontFamilies(families: Sequence[str]) with structured access to the first entry",
+   "satisfied": true,
+   "evidence": "alt.patch: __init__(families) plus `family` property returning first entry or None. The instruction does not name the accessor."},
+  {"requirement": "New interface FontFamilies.from_str(cls, family_str: str) -> FontFamilies classmethod",
+   "satisfied": true,
+   "evidence": "alt.patch: @classmethod from_str returning cls(families)."}
+ ],
+ "failing_tests": [
+  {"test": "tests/unit/config/test_configutils.py::TestFontFamilies::test_to_str[families1-family1, family2]",
+   "assertion": "assert str(configutils.FontFamilies(['family1','family2'])) == 'family1, family2' -> AssertionError: assert 'family1,family2' == 'family1, family2'",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "Only: \"The `__str__` method must return a comma-separated string of the family names preserving the input order, suitable for serialization or display.\" The literal ', ' separator / 'family1, family2' appears nowhere in instruction.md (the only ', ' strings are example inputs such as `\"One Font\", 'Two Fonts', Arial`).",
+   "forced_by_repo": true}
+ ],
+ "reasonableness": "The separator is not stated, so the test is strictly over-specified. But the alternative is a stretch: at the base commit both places where families are joined into a string use ', ' (qutebrowser/config/configtypes.py:1216 `cls.default_family = ', '.join(default_family)` and :1337 `font.setFamily(', '.join(families))`), and alt.patch itself replaces exactly those two expressions with str(FontFamilies(...)). So choosing ',' silently changes existing observable behaviour (Font.to_py for '10pt default_family' with several default families would yield '10pt a,b' instead of '10pt a, b'; Font.default_family likewise). A careful engineer doing this refactor preserves the output of the code being replaced and so lands on ', '. Every example input in the instruction also uses comma+space, and 'suitable for ... display' leans the same way. The patcher's own notes concede this. The ',' choice looks selected to fail the test rather than arising naturally.",
+ "category": "exact-string",
+ "one_line": "test_to_str requires FontFamilies.__str__ to join with exactly ', ' while the instruction only says 'comma-separated'; real but mild over-specification, since the base code being refactored already joins with ', ' and a behaviour-preserving implementation would match."
+}

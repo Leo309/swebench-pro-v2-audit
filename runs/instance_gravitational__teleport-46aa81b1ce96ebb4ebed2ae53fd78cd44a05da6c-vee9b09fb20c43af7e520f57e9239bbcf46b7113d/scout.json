@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-46aa81b1ce96ebb4ebed2ae53fd78cd44a05da6c-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "summary": "Add Column/AddColumn/AddFootnote to lib/asciitable with per-column cell truncation, ellipsis, footnote labels and a footnote section.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

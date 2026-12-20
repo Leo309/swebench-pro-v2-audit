@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-6b3b4d83ffcf273b01985709c8bc5df12bbb8286",
+ "summary": "Revert the fs.FS-based walkDirTree refactor in navidrome's scanner back to a path-based API (walkDirTree(ctx, rootFolder, results), isDirOrSymlinkToDir/isDirIgnored(baseDir, dirEnt), utils.IsDirReadable).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

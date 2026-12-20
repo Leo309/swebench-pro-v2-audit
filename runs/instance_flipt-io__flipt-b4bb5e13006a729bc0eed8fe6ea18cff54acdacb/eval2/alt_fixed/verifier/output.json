@@ -1,0 +1,16 @@
+{
+  "tests": [
+    {
+      "name": "TestBundleGetStore_AppliesConfiguredManifestVersion",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestLoad",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestStore_Build_WithManifestVersion",
+      "status": "PASSED"
+    }
+  ]
+}

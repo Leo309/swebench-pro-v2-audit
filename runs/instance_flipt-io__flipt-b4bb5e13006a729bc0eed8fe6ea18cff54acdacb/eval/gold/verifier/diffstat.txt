@@ -1,0 +1,7 @@
+ cmd/flipt/bundle.go                |  7 +++++++
+ config/flipt.schema.cue            |  1 +
+ config/flipt.schema.json           |  5 +++++
+ internal/config/storage.go         | 14 ++++++++++++++
+ internal/oci/file.go               | 17 +++++++++++++----
+ internal/storage/fs/store/store.go |  7 +++++++
+ 6 files changed, 47 insertions(+), 4 deletions(-)

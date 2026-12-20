@@ -1,0 +1,18 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-c09e1439f145c66ee3af574386e277dd2388d094-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: test_cleanup requires the underlying QProcess (proc._proc) to be actually destroyed (sip.isdeleted) after cleanup; instruction only says resources must be 'no longer active'.",
+ "alt_design": "Implements every requirement (Optional registry typing, usertypes.Timer _cleanup_timer 1h single-shot, started only on successful exit, CommandError/NotFoundError messages, None-filtered completion, entry kept as None). On timeout it sets all_processes[pid]=None, closes the QProcess (QProcess.close() releases I/O channels) and drops captured stdout/stderr, but does not deleteLater() the Qt object, leaving object lifetime to its owner/parent. Differs from gold only in not calling self.deleteLater().",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["tests/unit/misc/test_guiprocess.py::test_cleanup"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "Cleanup must destroy the Qt object (GUIProcess.deleteLater(), which deletes child QProcess) so sip.isdeleted(proc._proc) becomes true; closing the process and clearing data is not accepted.",
+   "failing_tests": ["tests/unit/misc/test_guiprocess.py::test_cleanup"],
+   "failing_assertion": "tests/unit/misc/test_guiprocess.py:524 qtbot.wait_until(lambda: sip.isdeleted(proc._proc)) -> AssertionError (wait_until timeout)",
+   "minimal_fix": "Add one line `self.deleteLater()` at the end of the cleanup slot (alt_fixed.patch differs from alt.patch by exactly that line)."}
+ ],
+ "notes": "Causal chain is clean (single-line diff flips reward 0->1). Strength is moderate/weak: 'perform cleanup so that resources associated with the process are no longer active' can reasonably be read as implying destruction of the Qt object, and deleteLater is the idiomatic Qt way to do that; the alt is defensible (it closes the process and frees the data, and GUIProcess objects are often parented to other objects that own their lifetime) but a reviewer may judge the requirement as implicitly covering deletion. Ambiguity rather than clear overspecification."
+}

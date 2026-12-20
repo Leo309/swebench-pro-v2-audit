@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-7e54526774e577c0ebb58ced7ba8bef349a69fec",
+ "summary": "Centralise storage size units into packages/shared/lib/helpers/size.ts (BASE_SIZE, sizeUnits) and use sizeUnits.GB in CSV import.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

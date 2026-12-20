@@ -1,0 +1,7 @@
+{"instance_id":"instance_protonmail__webclients-708ed4a299711f0fa79a907cc5847cfd39c0fc71",
+ "outcome":"REFUTED",
+ "hypothesis_tested":"H1: never-subscribed free user (lastSubscriptionEnd omitted/0) must be eligible, allegedly unstated",
+ "alt_design":"Only eligibility.ts changed: subMonths(new Date(),1) + isAfter(fromUnixTime(lastSubscriptionEnd), oneMonthAgo) to detect a recent subscription end, with lastSubscriptionEnd>0 meaning 'had a subscription'; trial/external check order left as in base; no Layout/config/DealsWithCycleSelector changes. The H1 alternative (keeping 'lastSubscriptionEnd > 0' as a required condition) was not evaluated because it is not good faith: the repo's existing, visible eligibility.test.ts already contains 'should be available in Proton Mail/Calendar' with isFree:true and no lastSubscriptionEnd expecting true, and 'free since at least one month' is semantically true for a never-subscribed user.",
+ "evals":[{"name":"gold","reward":1,"failed_required_tests":[]},{"name":"alt","reward":1,"failed_required_tests":[]}],
+ "unstated_details":[],
+ "notes":"The two 'available in Proton Mail/Calendar' fail_to_pass tests already exist in the base repo test file, so the behaviour they pin is specified by the repo itself. A different good-faith implementation (different date-fns helpers, explicit never-subscribed branch, no reordering, no UI changes) passes all 7 tests. No other scout hypothesis available."}

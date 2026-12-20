@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-ee13e23b156fbad9369d6a656c827b6444343d4f-vnan",
+ "summary": "Make RoomHeaderButtons safe against missing room prop and unsupported thread notifications.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

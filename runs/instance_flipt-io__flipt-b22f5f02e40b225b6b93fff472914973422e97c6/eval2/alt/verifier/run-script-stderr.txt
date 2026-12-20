@@ -1,0 +1,2 @@
+# go.flipt.io/flipt/internal/oci [go.flipt.io/flipt/internal/oci.test]
+internal/oci/file_test.go:319:25: store.Copy undefined (type *Store has no field or method Copy)

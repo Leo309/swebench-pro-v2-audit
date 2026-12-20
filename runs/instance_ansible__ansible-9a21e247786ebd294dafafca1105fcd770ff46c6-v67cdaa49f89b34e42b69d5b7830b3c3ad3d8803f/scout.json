@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f",
+ "summary": "Make get_distribution()/get_distribution_version() use distro on all platforms, keeping Linux-only aliases and refinements.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

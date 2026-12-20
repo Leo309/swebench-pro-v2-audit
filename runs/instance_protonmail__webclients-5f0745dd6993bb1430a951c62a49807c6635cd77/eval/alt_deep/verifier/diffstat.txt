@@ -1,0 +1,11 @@
+ .../paymentMethods/getPaymentMethodOptions.ts      |   6 +-
+ .../components/containers/payments/Bitcoin.tsx     | 186 +++++++++++++++++----
+ .../containers/payments/BitcoinDetails.tsx         |  48 ++++--
+ .../containers/payments/BitcoinQRCode.tsx          |  31 +++-
+ .../containers/payments/CreditsModal.tsx           |  43 ++++-
+ .../components/containers/payments/Payment.tsx     |  35 +++-
+ .../payments/subscription/SubscriptionModal.tsx    |  13 +-
+ .../subscription/SubscriptionSubmitButton.tsx      |  12 +-
+ packages/shared/lib/constants.ts                   |   1 +
+ packages/testing/index.ts                          |   3 +-
+ 10 files changed, 307 insertions(+), 71 deletions(-)

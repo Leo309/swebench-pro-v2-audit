@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-8ca65b0c78c67c1653487c02d1135e1b702185e1-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "summary": "Make admin upload validateUpload async and throw invalid-image-type errors so they surface as 500s.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "admin uploads should fail to upload category image with invalid json params (pass-to-pass, status check added)",
+   "test_evidence": "assert.strictEqual(res.statusCode, 500); assert.equal(body.error, '[[error:invalid-json]]')",
+   "unstated_detail": "Literal error message '[[error:invalid-json]]' for unparseable params.",
+   "instruction_check": "Instruction says only 'an error indicating the params could not be parsed' with 500; literal not given. However the existing controller already calls next(new Error('[[error:invalid-json]]')) so leaving it untouched satisfies it.",
+   "alternative": "Rewrite the params parsing to throw a different message such as '[[error:parse-error]]'.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

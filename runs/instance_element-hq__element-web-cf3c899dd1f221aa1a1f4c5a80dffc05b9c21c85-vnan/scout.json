@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-cf3c899dd1f221aa1a1f4c5a80dffc05b9c21c85-vnan",
+ "summary": "Add VoiceBroadcastLiveness (live/grey/not-live), a grey LiveBadge, header live prop retyped, and VoiceBroadcastPlayback.getLiveness consumed by playback/recording UIs.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

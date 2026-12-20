@@ -1,0 +1,6 @@
+ qutebrowser/browser/browsertab.py       |  6 ++++++
+ qutebrowser/browser/commands.py         |  5 +++--
+ qutebrowser/mainwindow/tabbedbrowser.py | 11 +++++++++--
+ qutebrowser/mainwindow/tabwidget.py     | 14 +-------------
+ qutebrowser/misc/sessions.py            |  3 +--
+ 5 files changed, 20 insertions(+), 19 deletions(-)

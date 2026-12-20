@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-9d25c18b79bc7829a6fb08ec9e8793d5d17e2868",
+ "summary": "Add OFREP single-flag EvaluateFlag with bridge to the evaluation server, new proto messages, error constructors and namespace/context handling.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestOFREPEvaluationBridge_Variant; TestOFREPEvaluateFlag_TargetingKeyIdentifiesTheEntity",
+   "test_evidence": "s.OFREPEvaluationBridge(ctx, ofrep.EvaluationBridgeInput{FlagKey, NamespaceKey, Context: {\"hello\":\"world\",\"targetingKey\":\"12345\"}}) expects MATCH on an ENTITY_ID constraint '12345'",
+   "unstated_detail": "The bridge itself must read Context[\"targetingKey\"] and use it as the evaluation EntityId (EvaluationBridgeInput has no entity field).",
+   "instruction_check": "Searched 'targetingKey': OFREP section says the targetingKey value 'must be used as the entity that evaluation targets' and Context is forwarded unchanged; bridge section only says 'using the input's context'. Mostly inferable, so weak.",
+   "alternative": "Bridge passes Context as evaluation context only and sets EntityId to something else (e.g. empty or a request id).",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

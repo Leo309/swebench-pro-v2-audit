@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-9bdfd29fac883e77dcbc4208cab28c06fd963ab2-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+ "summary": "Rewrite process_user_query so work-search queries map aliases, group multiword values and normalise lcc values.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_query_parser_fields[Colons in field]",
+   "test_evidence": "'title:flatland:a romance of many dimensions' -> 'alternative_title:(flatland\\\\:a romance of many dimensions)'",
+   "unstated_detail": "colon inside a field value is escaped and the whole value is parenthesised",
+   "instruction_check": "Instruction states escape of ordinary-text colons and wrapping of multi-word values, so this is derivable, though no example combines them",
+   "alternative": "escaping and grouping in either order is the same; low risk",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

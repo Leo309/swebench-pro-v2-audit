@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-e88e93990e3ec1e7697754b423decc510d5dd5fe",
+ "summary": "Add flag_key to BooleanEvaluationResponse (6) and VariantEvaluationResponse (9) and populate it in evaluation.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

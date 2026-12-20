@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_flipt-io__flipt-02e21636c58e86c51119b63e0fb5ca7b813b07b1",
+ "summary": "Add ca_cert_path, ca_cert_bytes, insecure_skip_tls to the Redis cache config, schema and a new redis.NewClient builder with TLS config.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestLoad (cache redis with ca path bundle / ca bytes bundle)",
+   "test_evidence": "cfg.Cache.Redis.CaCertPath = \"internal/config/testdata/ca.pem\"  and  cfg.Cache.Redis.CaCertBytes = \"pemblock\\n\" (fixtures redis-ca-path.yml / redis-ca-bytes.yml, supplied externally and not visible to the solver)",
+   "unstated_detail": "Config loading/validation must accept a ca_cert_path that does not resolve to a readable file from the test cwd and a ca_cert_bytes value that is not valid PEM ('pemblock'); the only load-time validation allowed is the mutual-exclusion check. File reading and PEM handling must happen only at client construction.",
+   "instruction_check": "Instruction says an unreadable path must return 'an error' and bytes are 'the content of a trusted certificate'; it does not say when (load vs connect) nor that invalid PEM is tolerated at load. Fixtures are hidden from the agent.",
+   "alternative": "In RedisCacheConfig.validate also os.Stat/read ca_cert_path or run x509.CertPool.AppendCertsFromPEM on ca_cert_bytes and error on failure, which makes TestLoad fail for the ca-path and ca-bytes cases.",
+   "confidence": 1
+  },
+  {
+   "id": "H2",
+   "test": "TestServeHTTP / TestMarshalYAML (selected test list, regression of existing golden output)",
+   "test_evidence": "Gold tags the new fields `json:\"-\" yaml:\"-\"`; no test patch change to marshal testdata.",
+   "unstated_detail": "New fields must not appear in JSON/YAML marshalled config output.",
+   "instruction_check": "No mention of json/yaml tags or marshalling anywhere; sibling fields use json:\"minIdleConn\" style tags without omitempty.",
+   "alternative": "Tag fields like siblings, e.g. `json:\"caCertPath\" yaml:\"ca_cert_path\"`; if the golden default marshalled output includes the cache.redis block, those existing golden comparisons change. Uncertain whether the golden files include redis, hence low confidence.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-4feccbc9990980aee26ea29035f8f931d6089895",
+ "summary": "Refactor createFileExtendedAttributes to take an XAttrCreateParams object and tighten types.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "creates the struct from the file",
+   "test_evidence": "import { ExtendedAttributes, ParsedExtendedAttributes, XAttrCreateParams, ... } from './extendedAttributes'; digests: { sha1: 'abcdef' } -> Digests: { SHA1: 'abcdef' }",
+   "unstated_detail": "Types ExtendedAttributes/ParsedExtendedAttributes must be exported (only matters if tests are type-checked).",
+   "instruction_check": "Instruction names the types and requires canonical SHA1 normalisation, but does not say ExtendedAttributes/ParsedExtendedAttributes are exported; XAttrCreateParams is named.",
+   "alternative": "Keep the two interfaces non-exported; fails only under type-checking jest, not babel.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

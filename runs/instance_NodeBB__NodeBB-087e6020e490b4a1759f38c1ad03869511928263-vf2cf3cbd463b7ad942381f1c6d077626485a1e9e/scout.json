@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-087e6020e490b4a1759f38c1ad03869511928263-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "summary": "Add user.email.isValidationPending/expireValidation helpers and use them for email confirmation state in sendValidationEmail, profile update, reset commit, confirmByUid and header.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

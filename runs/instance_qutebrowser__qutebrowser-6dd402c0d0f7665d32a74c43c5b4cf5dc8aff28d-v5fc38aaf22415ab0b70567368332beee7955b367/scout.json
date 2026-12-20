@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-6dd402c0d0f7665d32a74c43c5b4cf5dc8aff28d-v5fc38aaf22415ab0b70567368332beee7955b367",
+ "summary": "Catch adblock cache deserialization errors in read_cache (old ValueError('DeserializationError') and new exception type), show error message, let other ValueErrors propagate.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "tests/unit/components/test_braveadblock.py::test_corrupt_cache_handling",
+   "test_evidence": "msg.text == 'Reading adblock filter data failed (corrupted data?). Please run :adblock-update.' and message_mock.getmsg(MessageLevel.error)",
+   "unstated_detail": "Test relies on installed adblock version raising either ValueError or adblock.DeserializationError for 'blablub'; mostly environment-dependent, not instruction gap.",
+   "instruction_check": "Message text and ValueError-not-swallowed behaviour are both stated verbatim in Requirements.",
+   "alternative": "None realistic; text is given exactly.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

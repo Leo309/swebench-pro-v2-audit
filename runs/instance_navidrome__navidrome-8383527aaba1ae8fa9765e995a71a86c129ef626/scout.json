@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_navidrome__navidrome-8383527aaba1ae8fa9765e995a71a86c129ef626",
+ "summary": "RefreshResource event accumulates (resource, ids) via With and serializes sorted JSON, {\"*\":\"*\"} when empty.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestEvents RefreshResource",
+   "test_evidence": "rr = &RefreshResource{}; rr.With(\"album\",\"al-1\")... Data(rr)",
+   "unstated_detail": "Zero-value struct literal must be usable (With must lazily init its map); ids kept in insertion order.",
+   "instruction_check": "Instruction says With accumulates and Data stable-sorts keys; zero-value use and per-resource id order not stated explicitly but natural.",
+   "alternative": "Require a constructor to init the map, panicking on nil map.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

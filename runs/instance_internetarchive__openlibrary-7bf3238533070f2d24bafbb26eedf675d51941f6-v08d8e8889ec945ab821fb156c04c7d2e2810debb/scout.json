@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-7bf3238533070f2d24bafbb26eedf675d51941f6-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+ "summary": "Add DataProvider.get_work_reading_log and WorkReadingLogSolrSummary and merge the counts into the work Solr doc via doc.update.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

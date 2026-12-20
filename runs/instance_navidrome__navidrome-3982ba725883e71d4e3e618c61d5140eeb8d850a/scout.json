@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-3982ba725883e71d4e3e618c61d5140eeb8d850a",
+ "summary": "Replace read/write DB split with single *sql.DB; package-level Backup/Restore/Prune; Dialect/Driver vars; persistence.New takes *sql.DB.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-406f9396ad65696d58865b3a6283109cd4eaf40e",
+ "summary": "Add HTTPS protocol, cert/key and separate http/https port config to cmd/flipt config with validate() and configure(path).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

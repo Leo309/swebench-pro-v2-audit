@@ -1,0 +1,20 @@
+{
+ "instance_id": "instance_navidrome__navidrome-3853c3318f67b41a9e4cb768618315ff77846fdb",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the hidden test (TestScanner, whole scanner package) requires the pre-existing caller scanner/tag_scanner.go to be migrated to the new walkDirTree/loadDir signatures, while the instruction's last requirement says such pre-existing code 'will be updated separately' and solutions 'should not attempt to make it compile against the previous API'.",
+ "alt_design": "Rewrote only scanner/walk_dir_tree.go: walkDirTree(ctx, fs.FS, string) (<-chan dirStats, chan error); all helpers (loadDir, isDirOrSymlinkToDir, isDirIgnored, isDirReadable) go through fs.FS with string = directory relative to FS root; errC is closed without a value on success; Path = filepath.Join(rootFolder, relDir). Followed the instruction literally by not touching tag_scanner.go (the pre-existing caller that the instruction says is out of date and will be updated separately). No wrappers or old signatures kept. Different from gold only in internals (buffered channels, path.Join for FS paths, kept windows $RECYCLE.BIN check, errors.New for non-ReadDirFile).",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["TestScanner"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "The scanner package must compile, which requires migrating scanner/tag_scanner.go (isDirEmpty/loadDir call, getRootFolderWalker/walkResults removal, walkDirTree call) to the new API. The instruction instead tells solvers this code will be updated separately and not to make it compile against the old API.",
+   "failing_tests": ["TestScanner"],
+   "failing_assertion": "build failed: scanner/tag_scanner.go:170 not enough arguments in call to loadDir; :177 undefined: walkResults; :183 assignment mismatch: 1 variable but walkDirTree returns 2 values",
+   "minimal_fix": "In tag_scanner.go only: add rootFS := os.DirFS(s.rootFolder); isDirEmpty(ctx, rootFS, \".\") with loadDir(ctx, rootFS, dir); replace s.getRootFolderWalker(ctx) with walkDirTree(ctx, rootFS, s.rootFolder); delete getRootFolderWalker. walk_dir_tree.go unchanged from alt."
+  }
+ ],
+ "notes": "alt_fixed = alt + caller migration only (walk_dir_tree.go identical), passes all of TestScanner, so the alternative walk_dir_tree implementation is correct and the grade flips solely on migrating the caller the instruction said would be handled separately. Caveat for reviewer: one could read 'should not attempt to make it compile against the previous API' as permitting migration to the NEW API; but 'will be updated separately as part of the same change' strongly implies it is out of scope for the solver. The test_patch does not touch tag_scanner.go, so the hidden test relies on the solver's patch doing it. 3 evals used."
+}

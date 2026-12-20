@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-e15d26630934d0b6415ed2295ac42fd570a57620-va0fd88aac89cde702ec1ba84877234da33adce8a",
+ "summary": "Add keyword-only fallback_accept_language to shared.custom_headers to opt out of the global Accept-Language.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

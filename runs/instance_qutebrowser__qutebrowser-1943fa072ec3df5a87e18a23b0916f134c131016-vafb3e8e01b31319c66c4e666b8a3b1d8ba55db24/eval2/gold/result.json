@@ -1,0 +1,16 @@
+{
+ "task": "instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24",
+ "patch": "gold",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24",
+ "seconds": 72.6,
+ "docker_rc": 0,
+ "docker_err": "6b8a3b1d8ba55db24' locally\ninstance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24: Pulling from scaleapi/swe-bench_pro-v2\n6d7c74778487: Pulling fs layer\n302e3ee49805: Pulling fs layer\n030d7bdc20a6: Pulling fs layer\na3f1dfe736c5: Pulling fs layer\n3971691a3637: Pulling fs layer\nec33171339a0: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\nf22213b87e95: Pulling fs layer\ne113de235567: Pulling fs layer\nd451c9c26452: Pulling fs layer\nd768a18db03c: Pulling fs layer\na2a021cb1de2: Pulling fs layer\nf9a6fc981e9d: Pulling fs layer\n94ab60c6b11e: Pulling fs layer\n3f1dc8fd366b: Pulling fs layer\n68617507f6ef: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\n4f4fb700ef54: Download complete\n302e3ee49805: Download complete\n302e3ee49805: Pull complete\n6d7c74778487: Download complete\n030d7bdc20a6: Download complete\n030d7bdc20a6: Pull complete\n3971691a3637: Download complete\na3f1dfe736c5: Download complete\nec33171339a0: Download complete\n4f4fb700ef54: Pull complete\n3971691a3637: Pull complete\na3f1dfe736c5: Pull complete\nec33171339a0: Pull complete\ne113de235567: Download complete\nd451c9c26452: Download complete\nd768a18db03c: Download complete\na2a021cb1de2: Download complete\nf9a6fc981e9d: Download complete\n3f1dc8fd366b: Download complete\n94ab60c6b11e: Download complete\n264ae04062a7: Download complete\n68617507f6ef: Download complete\nf22213b87e95: Download complete\nf22213b87e95: Pull complete\ne113de235567: Pull complete\nd451c9c26452: Pull complete\nd768a18db03c: Pull complete\na2a021cb1de2: Pull complete\nf9a6fc981e9d: Pull complete\n3f1dc8fd366b: Pull complete\n94ab60c6b11e: Pull complete\n68617507f6ef: Pull complete\n6d7c74778487: Pull complete\nDigest: sha256:d6315becce32b1a30cac382c1262396fb3ffb043c7ae8ae36e7232cdfac8c5ad\nStatus: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24\n",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 24,
+ "f2p_total": 10,
+ "p2p_total": 14,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

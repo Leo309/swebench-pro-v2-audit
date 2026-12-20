@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-5d253a13807e884b7ce0b6b57a963a45e2f0322c-v1055803c3a812189a1133297f7f5468579283f86",
+ "summary": "Make the password lookup parse key=value params via an instance method _parse_parameters using get_option defaults, with chars accepting list or comma string.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestParseParameters::test, test_invalid_params, test_unrecognized_value",
+   "test_evidence": "self.password_lookup = lookup_loader.get('password'); ... filename, params = self.password_lookup._parse_parameters(testcase['term']) (no set_options call, single positional arg); expects params == dict(length=20, encrypt=None, ident=None, chars=DEFAULT_CHARS, seed=None)",
+   "unstated_detail": "_parse_parameters must take exactly (term) and work on a freshly loaded plugin without run()/set_options having been called, so all defaults (length 20, encrypt/ident/seed None, chars list) must resolve through get_option from the plugin DOCUMENTATION; the test also drops password.DEFAULT_LENGTH.",
+   "instruction_check": "Searched for _parse_parameters, get_option, DOCUMENTATION: instruction says it is an instance method and defaults come from self.get_option, and chars default is ['ascii_letters','digits','.,:-_']; it does not say the defaults must live in the plugin DOCUMENTATION or that the method must be callable without set_options.",
+   "alternative": "Keep a module-level DEFAULT_LENGTH/hard-coded chars default and have run() pass resolved defaults into _parse_parameters(term, defaults) or rely on set_options having been called; test calls it directly and would break.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

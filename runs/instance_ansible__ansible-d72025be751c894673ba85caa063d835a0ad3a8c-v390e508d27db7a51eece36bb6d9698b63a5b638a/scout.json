@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+ "summary": "Rework nxos_interfaces facts/config so enabled/shutdown follows device and platform defaults and the module is idempotent across merged/replaced/overridden/deleted.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_nxos_interfaces.py::test_1 (merged/replaced/overridden)",
+   "test_evidence": "dict(name='Ethernet1/2', ..., ip_forward=False, fabric_forwarding_anycast_gateway=False) expects 'no ip forward', 'no fabric forwarding mode anycast-gateway'; also sub-interface Ethernet1/3.101 enabled=False expects no 'shutdown'",
+   "unstated_detail": "Exact command spellings for resetting ip_forward/fabric_forwarding when play value is False, and the default-enabled baseline of a non-existent sub-interface",
+   "instruction_check": "Searched 'no ip forward', 'False', 'sub': instruction says 'no <attribute>' for deleted and that absent ip forward stays unset; mode default (device-wide) and N9K L3 disabled imply the sub-interface result",
+   "alternative": "Emit 'ip forward false' style or treat a new sub-interface as always enabled and emit 'shutdown' for enabled=False",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

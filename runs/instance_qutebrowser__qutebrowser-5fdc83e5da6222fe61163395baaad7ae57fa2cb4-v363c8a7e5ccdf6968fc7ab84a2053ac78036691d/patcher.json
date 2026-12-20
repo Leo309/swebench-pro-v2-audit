@@ -1,0 +1,16 @@
+{"instance_id": "instance_qutebrowser__qutebrowser-5fdc83e5da6222fe61163395baaad7ae57fa2cb4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: FontFamilies.__str__ separator must be exactly ', ' (comma+space); instruction only says 'comma-separated string'.",
+ "alt_design": "Full implementation of FontFamilies (list copy in __init__, .family property for first entry, __iter__, __repr__, from_str with quote stripping/whitespace trim/empty dropping) and all callers migrated (configfiles migration, Font.set_default_family, QtFont._parse_families/setFamily/setFamilies). Only spec-silent choice: __str__ returns ','.join(families) -> 'family1,family2', which is a comma-separated string, round-trips identically through from_str, and is valid CSS font-family syntax.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["tests/unit/config/test_configutils.py::TestFontFamilies::test_to_str[families1-family1, family2]"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "__str__ separator is ', ' (comma followed by exactly one space), not just a comma",
+   "failing_tests": ["tests/unit/config/test_configutils.py::TestFontFamilies::test_to_str[families1-family1, family2]"],
+   "failing_assertion": "AssertionError: assert 'family1,family2' == 'family1, family2'",
+   "minimal_fix": "In FontFamilies.__str__: ','.join(self._families) -> ', '.join(self._families) (single-line change)"}
+ ],
+ "notes": "Clean causal result: one-character diff flips reward 0->1. Caveat for the reviewer: the pre-existing repo code joined families with ', ' (configtypes.set_default_family and the Qt<5.13 setFamily fallback), so a convention-following engineer would likely pick ', ' too; the overspecification is real but mild (low-severity, plausibly-guessable detail). Severity: one test out of 11 F2P."}

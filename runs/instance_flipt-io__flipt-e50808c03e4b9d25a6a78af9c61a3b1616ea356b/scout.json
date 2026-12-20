@@ -1,0 +1,34 @@
+{
+ "instance_id": "instance_flipt-io__flipt-e50808c03e4b9d25a6a78af9c61a3b1616ea356b",
+ "summary": "Add audit config, audit package (Event, Sink, SinkSpanExporter) and AuditUnaryInterceptor emitting span events for mutating RPCs.",
+ "hypotheses": [
+  {
+   "test": "TestSinkSpanExporter, TestAuditUnaryInterceptor_* (support_test.go sinks)",
+   "test_evidence": "type auditSinkSpy struct { sendAuditsCalled int; fmt.Stringer } and sampleSink{ch chan Event; fmt.Stringer} - embedded Stringer is nil; zaptest logger used in middleware tests",
+   "unstated_detail": "Exporter must never eagerly call sink.String() (e.g. zap.String(\"sink\", sink.String()) or fmt %s) because the test sinks embed a nil fmt.Stringer, which panics; only lazy zap.Stringer (recovers) is safe.",
+   "instruction_check": "Instruction says Sink includes fmt.Stringer 'so any type with those three methods is a sink' but nowhere says the test sinks' String() is nil/unusable or that exporter must not call it.",
+   "alternative": "In SinkSpanExporter log each dispatch with logger.Debug(\"sending audits\", zap.String(\"sink\", sink.String())) - natural use of the Stringer, panics with nil-pointer in tests.",
+   "confidence": 2,
+   "id": "H1"
+  },
+  {
+   "test": "TestAuditUnaryInterceptor_* (all 21)",
+   "test_evidence": "info := &grpc.UnaryServerInfo{FullMethod: \"FakeMethod\"}; unaryInterceptor(ctx, req, info, handler)",
+   "unstated_detail": "Interceptor must classify the call by the request's Go type, not by info.FullMethod (which is the bogus 'FakeMethod').",
+   "instruction_check": "Instruction says 'when a create, update or delete call for a flag... completes' and mentions Create/Update/Delete requests only in the Requirements bullet list of RPC names; does not state dispatch is on request type.",
+   "alternative": "Switch on info.FullMethod (e.g. strings.HasSuffix(\"/CreateFlag\")) - a common gRPC interceptor pattern; no event emitted for 'FakeMethod' so SendAudits count would be 0.",
+   "confidence": 1,
+   "id": "H2"
+  },
+  {
+   "test": "TestAuditUnaryInterceptor_* and TestSinkSpanExporter",
+   "test_evidence": "middleware tests have no metadata so Metadata.IP == \"\"; audit_test uses IP \"127.0.0.1\"; exporter must forward events with Valid()==true",
+   "unstated_detail": "Valid() must accept events with empty IP (and a payload)",
+   "instruction_check": "Instruction only says 'a Valid() bool method' and 'any decoded event that satisfies Valid()'; never defines Valid.",
+   "alternative": "Valid() requiring non-empty IP or Author; empty-IP middleware events would be dropped.",
+   "confidence": 1,
+   "id": "H3"
+  }
+ ],
+ "best_confidence": 2
+}

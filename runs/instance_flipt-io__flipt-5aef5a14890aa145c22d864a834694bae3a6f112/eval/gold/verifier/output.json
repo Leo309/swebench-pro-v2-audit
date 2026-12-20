@@ -1,0 +1,12 @@
+{
+  "tests": [
+    {
+      "name": "TestGitConfig_InsecureSkipTLS",
+      "status": "PASSED"
+    },
+    {
+      "name": "Test_SourceSelfSignedCABytes",
+      "status": "PASSED"
+    }
+  ]
+}

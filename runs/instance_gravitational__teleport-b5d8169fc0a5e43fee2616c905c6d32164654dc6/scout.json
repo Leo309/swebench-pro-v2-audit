@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-b5d8169fc0a5e43fee2616c905c6d32164654dc6",
+ "summary": "Teleport OSS migration should downgrade/relabel the existing built-in admin role and map users and trusted clusters to admin->admin instead of creating an ossuser role.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

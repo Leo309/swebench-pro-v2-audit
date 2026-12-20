@@ -1,0 +1,53 @@
+diff --git a/tool/tsh/tsh.go b/tool/tsh/tsh.go
+index 8978c09..a42c503 100644
+--- a/tool/tsh/tsh.go
++++ b/tool/tsh/tsh.go
+@@ -272,6 +272,8 @@ const (
+ 	bindAddrEnvVar = "TELEPORT_LOGIN_BIND_ADDR"
+ 	proxyEnvVar    = "TELEPORT_PROXY"
+ 	homeEnvVar     = "TELEPORT_HOME"
++	// kubernetesClusterEnvVar selects the default Kubernetes cluster.
++	kubernetesClusterEnvVar = "TELEPORT_KUBE_CLUSTER"
+ 	// TELEPORT_SITE uses the older deprecated "site" terminology to refer to a
+ 	// cluster. All new code should use TELEPORT_CLUSTER instead.
+ 	siteEnvVar             = "TELEPORT_SITE"
+@@ -566,11 +568,8 @@ func Run(args []string, opts ...cliOption) error {
+ 		return trace.Wrap(err)
+ 	}
+ 
+-	// Read in cluster flag from CLI or environment.
+-	readClusterFlag(&cf, os.Getenv)
+-
+-	// Read in home configured home directory from environment
+-	readTeleportHome(&cf, os.Getenv)
++	// Read in flags that may also be configured through the environment.
++	setEnvFlags(&cf, os.Getenv)
+ 
+ 	switch command {
+ 	case ver.FullCommand():
+@@ -2262,6 +2261,25 @@ func onEnvironment(cf *CLIConf) error {
+ 	return nil
+ }
+ 
++// setEnvFlags fills in CLIConf values that can be configured through
++// environment variables, respecting CLI precedence where applicable.
++func setEnvFlags(cf *CLIConf, fn envGetter) {
++	readClusterFlag(cf, fn)
++	readKubeClusterFlag(cf, fn)
++	readTeleportHome(cf, fn)
++}
++
++// readKubeClusterFlag picks up the Kubernetes cluster from TELEPORT_KUBE_CLUSTER
++// unless one was specified on the command line.
++func readKubeClusterFlag(cf *CLIConf, fn envGetter) {
++	if cf.KubernetesCluster != "" {
++		return
++	}
++	if kubeCluster := fn(kubernetesClusterEnvVar); kubeCluster != "" {
++		cf.KubernetesCluster = kubeCluster
++	}
++}
++
+ // readClusterFlag figures out the cluster the user is attempting to select.
+ // Command line specification always has priority, after that TELEPORT_CLUSTER,
+ // then the legacy terminology of TELEPORT_SITE.

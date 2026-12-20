@@ -1,0 +1,20 @@
+{
+ "task": "instance_element-hq__element-web-880428ab94c6ea98d3d18dcaeb17e8767adcb461-vnan",
+ "patch": "runs/instance_element-hq__element-web-880428ab94c6ea98d3d18dcaeb17e8767adcb461-vnan/alt.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-880428ab94c6ea98d3d18dcaeb17e8767adcb461-vnan",
+ "seconds": 45.8,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 0,
+ "status": "exit=1",
+ "n_tests_reported": 68,
+ "f2p_total": 4,
+ "p2p_total": 64,
+ "f2p_failed": [
+  "test/toasts/UnverifiedSessionToast-test.tsx | when rendering the toast | should render as expected"
+ ],
+ "p2p_failed": [],
+ "failed_status": {
+  "test/toasts/UnverifiedSessionToast-test.tsx | when rendering the toast | should render as expected": "FAILED"
+ }
+}

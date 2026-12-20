@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-a48fd6ba9482c527602bc081491d9e8ae6e8226c-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+ "summary": "Switch worksearch from parsing Solr XML to JSON: new process_facet/process_facet_counts and a get_doc that takes a JSON doc dict.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_get_doc",
+   "test_evidence": "assert doc == web.storage({... 'first_publish_year': 1981, ..., 'authors': [web.storage({'key','name','url'})], ...}) (exact dict equality, so the key set must match exactly)",
+   "unstated_detail": "The exact set of keys on the returned storage (e.g. first_publish_year, authors) and that first_publish_year is passed through as the raw int.",
+   "instruction_check": "grep 'first_publish_year' in instruction.md: absent; the key list is introduced with 'such as'. 'authors' appears only via the author bullet. Both fields already exist in the current XML get_doc, so a rewrite that preserves existing output would keep them.",
+   "alternative": "A rewrite that drops or renames first_publish_year or adds extra keys would fail the equality, but the existing repo get_doc already surfaces them, so this is unlikely.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

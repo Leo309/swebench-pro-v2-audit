@@ -1,0 +1,20 @@
+{
+ "task": "instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "patch": "runs/instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e/alt.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "seconds": 28.4,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 0,
+ "status": "exit=1",
+ "n_tests_reported": 311,
+ "f2p_total": 4,
+ "p2p_total": 307,
+ "f2p_failed": [
+  "test/user.js | User socket methods should clean profile images after account deletion"
+ ],
+ "p2p_failed": [],
+ "failed_status": {
+  "test/user.js | User socket methods should clean profile images after account deletion": "FAILED"
+ }
+}

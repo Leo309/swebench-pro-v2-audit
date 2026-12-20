@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-9c3b4561652a15846993d477003e111f0df0c585",
+ "summary": "Add log.CRLFWriter converting bare LF to CRLF statefully across writes, returning input byte count.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

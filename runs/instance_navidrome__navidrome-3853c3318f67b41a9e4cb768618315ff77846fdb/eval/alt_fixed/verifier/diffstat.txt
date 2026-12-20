@@ -1,0 +1,3 @@
+ scanner/tag_scanner.go   | 26 ++++-----------
+ scanner/walk_dir_tree.go | 87 +++++++++++++++++++++++++++++-------------------
+ 2 files changed, 58 insertions(+), 55 deletions(-)

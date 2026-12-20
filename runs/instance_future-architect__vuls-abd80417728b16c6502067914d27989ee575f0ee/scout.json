@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee",
+ "summary": "Add redhatBase.parseRpmQfLine returning (pkg, ignored, err) separating ignorable rpm -qf messages from packages and parse errors.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

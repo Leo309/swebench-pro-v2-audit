@@ -1,0 +1,574 @@
+diff --git a/internal/cmd/grpc.go b/internal/cmd/grpc.go
+index 47c59e0..a59d928 100644
+--- a/internal/cmd/grpc.go
++++ b/internal/cmd/grpc.go
+@@ -11,6 +11,8 @@ import (
+ 	"go.flipt.io/flipt/internal/config"
+ 	"go.flipt.io/flipt/internal/info"
+ 	fliptserver "go.flipt.io/flipt/internal/server"
++	"go.flipt.io/flipt/internal/server/audit"
++	"go.flipt.io/flipt/internal/server/audit/logfile"
+ 	"go.flipt.io/flipt/internal/server/cache"
+ 	"go.flipt.io/flipt/internal/server/cache/memory"
+ 	"go.flipt.io/flipt/internal/server/cache/redis"
+@@ -136,7 +138,10 @@ func NewGRPCServer(
+ 
+ 	logger.Debug("store enabled", zap.Stringer("driver", driver))
+ 
+-	var tracingProvider = fliptotel.NewNoopProvider()
++	var (
++		tracingProvider = fliptotel.NewNoopProvider()
++		spanProcessors  []tracesdk.SpanProcessor
++	)
+ 
+ 	if cfg.Tracing.Enabled {
+ 		var exp tracesdk.SpanExporter
+@@ -162,20 +167,53 @@ func NewGRPCServer(
+ 			return nil, fmt.Errorf("creating exporter: %w", err)
+ 		}
+ 
+-		tracingProvider = tracesdk.NewTracerProvider(
+-			tracesdk.WithBatcher(
+-				exp,
+-				tracesdk.WithBatchTimeout(1*time.Second),
+-			),
++		spanProcessors = append(spanProcessors, tracesdk.NewBatchSpanProcessor(exp, tracesdk.WithBatchTimeout(1*time.Second)))
++
++		logger.Debug("otel tracing enabled", zap.String("exporter", cfg.Tracing.Exporter.String()))
++	}
++
++	// audit sinks receive audit events recorded on spans via a dedicated span exporter
++	var sinks []audit.Sink
++
++	if cfg.Audit.Sinks.LogFile.Enabled {
++		sink, err := logfile.NewSink(cfg.Audit.Sinks.LogFile.File)
++		if err != nil {
++			return nil, fmt.Errorf("creating audit log file sink: %w", err)
++		}
++
++		sinks = append(sinks, sink)
++	}
++
++	if len(sinks) > 0 {
++		spanProcessors = append(spanProcessors, tracesdk.NewBatchSpanProcessor(
++			audit.NewSinkSpanExporter(logger, sinks),
++			tracesdk.WithBatchTimeout(cfg.Audit.Buffer.FlushPeriod),
++			tracesdk.WithMaxExportBatchSize(cfg.Audit.Buffer.Capacity),
++		))
++
++		logger.Debug("audit sinks enabled",
++			zap.Int("sinks", len(sinks)),
++			zap.Int("buffer capacity", cfg.Audit.Buffer.Capacity),
++			zap.Duration("flush period", cfg.Audit.Buffer.FlushPeriod),
++		)
++	}
++
++	if len(spanProcessors) > 0 {
++		opts := []tracesdk.TracerProviderOption{
+ 			tracesdk.WithResource(resource.NewWithAttributes(
+ 				semconv.SchemaURL,
+ 				semconv.ServiceNameKey.String("flipt"),
+ 				semconv.ServiceVersionKey.String(info.Version),
+ 			)),
+ 			tracesdk.WithSampler(tracesdk.AlwaysSample()),
+-		)
++		}
++
++		for _, sp := range spanProcessors {
++			opts = append(opts, tracesdk.WithSpanProcessor(sp))
++		}
++
++		tracingProvider = tracesdk.NewTracerProvider(opts...)
+ 
+-		logger.Debug("otel tracing enabled", zap.String("exporter", cfg.Tracing.Exporter.String()))
+ 		server.onShutdown(func(ctx context.Context) error {
+ 			return tracingProvider.Shutdown(ctx)
+ 		})
+@@ -226,6 +264,10 @@ func NewGRPCServer(
+ 		)...,
+ 	)
+ 
++	if len(sinks) > 0 {
++		interceptors = append(interceptors, middlewaregrpc.AuditUnaryInterceptor(logger))
++	}
++
+ 	if cfg.Cache.Enabled {
+ 		var cacher cache.Cacher
+ 
+diff --git a/internal/config/audit.go b/internal/config/audit.go
+new file mode 100644
+index 0000000..33ac391
+--- /dev/null
++++ b/internal/config/audit.go
+@@ -0,0 +1,66 @@
++package config
++
++import (
++	"errors"
++	"time"
++
++	"github.com/spf13/viper"
++)
++
++// cheers up the unparam linter
++var _ defaulter = (*AuditConfig)(nil)
++
++// AuditConfig contains configuration for Flipt's audit event sinks
++// and the buffering of audit events before they are sent.
++type AuditConfig struct {
++	Sinks  SinksConfig  `json:"sinks,omitempty" mapstructure:"sinks"`
++	Buffer BufferConfig `json:"buffer,omitempty" mapstructure:"buffer"`
++}
++
++// SinksConfig contains the configuration of each supported audit sink.
++type SinksConfig struct {
++	LogFile LogFileSinkConfig `json:"log,omitempty" mapstructure:"log"`
++}
++
++// LogFileSinkConfig configures the audit sink that writes events to a file.
++type LogFileSinkConfig struct {
++	Enabled bool   `json:"enabled,omitempty" mapstructure:"enabled"`
++	File    string `json:"file,omitempty" mapstructure:"file"`
++}
++
++// BufferConfig configures how audit events are buffered before being flushed to the sinks.
++type BufferConfig struct {
++	Capacity    int           `json:"capacity,omitempty" mapstructure:"capacity"`
++	FlushPeriod time.Duration `json:"flushPeriod,omitempty" mapstructure:"flush_period"`
++}
++
++func (c *AuditConfig) setDefaults(v *viper.Viper) {
++	v.SetDefault("audit", map[string]any{
++		"sinks": map[string]any{
++			"log": map[string]any{
++				"enabled": false,
++				"file":    "",
++			},
++		},
++		"buffer": map[string]any{
++			"capacity":     2,
++			"flush_period": 2 * time.Minute,
++		},
++	})
++}
++
++func (c *AuditConfig) validate() error {
++	if c.Sinks.LogFile.Enabled && c.Sinks.LogFile.File == "" {
++		return errors.New("file not specified")
++	}
++
++	if c.Buffer.Capacity < 2 || c.Buffer.Capacity > 10 {
++		return errors.New("buffer capacity below 2 or above 10")
++	}
++
++	if c.Buffer.FlushPeriod < 2*time.Minute || c.Buffer.FlushPeriod > 5*time.Minute {
++		return errors.New("flush period below 2 minutes or greater than 5 minutes")
++	}
++
++	return nil
++}
+diff --git a/internal/config/config.go b/internal/config/config.go
+index 8ebe7df..f98924f 100644
+--- a/internal/config/config.go
++++ b/internal/config/config.go
+@@ -47,6 +47,7 @@ type Config struct {
+ 	Database       DatabaseConfig       `json:"db,omitempty" mapstructure:"db"`
+ 	Meta           MetaConfig           `json:"meta,omitempty" mapstructure:"meta"`
+ 	Authentication AuthenticationConfig `json:"authentication,omitempty" mapstructure:"authentication"`
++	Audit          AuditConfig          `json:"audit,omitempty" mapstructure:"audit"`
+ }
+ 
+ type Result struct {
+diff --git a/internal/server/audit/audit.go b/internal/server/audit/audit.go
+new file mode 100644
+index 0000000..c162058
+--- /dev/null
++++ b/internal/server/audit/audit.go
+@@ -0,0 +1,210 @@
++// Package audit defines Flipt audit events, the pluggable Sink abstraction and
++// an OpenTelemetry span exporter which forwards audit events recorded on spans
++// to every configured sink.
++package audit
++
++import (
++	"context"
++	"encoding/json"
++	"errors"
++	"fmt"
++
++	"go.opentelemetry.io/otel/attribute"
++	"go.opentelemetry.io/otel/sdk/trace"
++	"go.uber.org/zap"
++)
++
++const (
++	// version is the version of the audit event format.
++	version = "0.1"
++
++	keyVersion = attribute.Key("flipt.audit.version")
++	keyType    = attribute.Key("flipt.audit.metadata.type")
++	keyAction  = attribute.Key("flipt.audit.metadata.action")
++	keyIP      = attribute.Key("flipt.audit.metadata.ip")
++	keyPayload = attribute.Key("flipt.audit.payload")
++)
++
++// Type is the kind of resource an audit event refers to.
++type Type string
++
++// Action is the kind of mutation an audit event refers to.
++type Action string
++
++const (
++	Flag         Type = "flag"
++	Variant      Type = "variant"
++	Distribution Type = "distribution"
++	Segment      Type = "segment"
++	Constraint   Type = "constraint"
++	Rule         Type = "rule"
++	Namespace    Type = "namespace"
++)
++
++const (
++	Create Action = "create"
++	Update Action = "update"
++	Delete Action = "delete"
++)
++
++// Metadata describes what happened in an audit event.
++type Metadata struct {
++	Type   Type   `json:"type"`
++	Action Action `json:"action"`
++	IP     string `json:"ip,omitempty"`
++}
++
++// Event is a single audit event.
++type Event struct {
++	Version  string      `json:"version"`
++	Metadata Metadata    `json:"metadata"`
++	Payload  interface{} `json:"payload,omitempty"`
++}
++
++// NewEvent constructs an audit event for the provided metadata and payload.
++func NewEvent(metadata Metadata, payload interface{}) *Event {
++	return &Event{
++		Version:  version,
++		Metadata: metadata,
++		Payload:  payload,
++	}
++}
++
++// Valid reports whether the event carries the information required to be audited.
++func (e *Event) Valid() bool {
++	return e != nil && e.Version != "" && e.Metadata.Type != "" && e.Metadata.Action != ""
++}
++
++// DecodeToAttributes encodes the event as OpenTelemetry attributes, suitable for
++// recording it as a span event.
++func (e *Event) DecodeToAttributes() []attribute.KeyValue {
++	attrs := []attribute.KeyValue{
++		keyVersion.String(e.Version),
++		keyType.String(string(e.Metadata.Type)),
++		keyAction.String(string(e.Metadata.Action)),
++	}
++
++	if e.Metadata.IP != "" {
++		attrs = append(attrs, keyIP.String(e.Metadata.IP))
++	}
++
++	if e.Payload != nil {
++		if b, err := json.Marshal(e.Payload); err == nil {
++			attrs = append(attrs, keyPayload.String(string(b)))
++		}
++	}
++
++	return attrs
++}
++
++// eventFromAttributes decodes an event from span event attributes. The boolean
++// result is false when the attributes do not describe an audit event.
++func eventFromAttributes(attrs []attribute.KeyValue) (*Event, bool, error) {
++	var (
++		e     Event
++		found bool
++	)
++
++	for _, kv := range attrs {
++		switch kv.Key {
++		case keyVersion:
++			e.Version, found = kv.Value.AsString(), true
++		case keyType:
++			e.Metadata.Type, found = Type(kv.Value.AsString()), true
++		case keyAction:
++			e.Metadata.Action, found = Action(kv.Value.AsString()), true
++		case keyIP:
++			e.Metadata.IP = kv.Value.AsString()
++		case keyPayload:
++			var payload interface{}
++			if err := json.Unmarshal([]byte(kv.Value.AsString()), &payload); err != nil {
++				return nil, true, fmt.Errorf("decoding audit payload: %w", err)
++			}
++			e.Payload = payload
++		}
++	}
++
++	return &e, found, nil
++}
++
++// Sink is a destination for audit events.
++type Sink interface {
++	SendAudits([]Event) error
++	Close() error
++	fmt.Stringer
++}
++
++// EventExporter is an OpenTelemetry span exporter which exports audit events.
++type EventExporter interface {
++	trace.SpanExporter
++	SendAudits([]Event) error
++}
++
++type sinkSpanExporter struct {
++	logger *zap.Logger
++	sinks  []Sink
++}
++
++// NewSinkSpanExporter returns an EventExporter that forwards the audit events
++// recorded on exported spans to each of the provided sinks.
++func NewSinkSpanExporter(logger *zap.Logger, sinks []Sink) EventExporter {
++	return &sinkSpanExporter{logger: logger, sinks: sinks}
++}
++
++// ExportSpans decodes the audit events from the spans' events and sends them to the sinks.
++func (s *sinkSpanExporter) ExportSpans(ctx context.Context, spans []trace.ReadOnlySpan) error {
++	var events []Event
++
++	for _, span := range spans {
++		for _, se := range span.Events() {
++			e, ok, err := eventFromAttributes(se.Attributes)
++			if !ok {
++				continue
++			}
++
++			if err != nil {
++				s.logger.Warn("decoding audit event", zap.Error(err))
++				continue
++			}
++
++			if !e.Valid() {
++				continue
++			}
++
++			events = append(events, *e)
++		}
++	}
++
++	return s.SendAudits(events)
++}
++
++// SendAudits sends the events to every configured sink.
++func (s *sinkSpanExporter) SendAudits(events []Event) error {
++	if len(events) == 0 {
++		return nil
++	}
++
++	var errs []error
++	for _, sink := range s.sinks {
++		s.logger.Debug("sending audit events", zap.Stringer("sink", sink), zap.Int("count", len(events)))
++
++		if err := sink.SendAudits(events); err != nil {
++			s.logger.Error("sending audit events", zap.Stringer("sink", sink), zap.Error(err))
++			errs = append(errs, fmt.Errorf("sink %s: %w", sink, err))
++		}
++	}
++
++	return errors.Join(errs...)
++}
++
++// Shutdown closes every configured sink.
++func (s *sinkSpanExporter) Shutdown(ctx context.Context) error {
++	var errs []error
++	for _, sink := range s.sinks {
++		if err := sink.Close(); err != nil {
++			errs = append(errs, err)
++		}
++	}
++
++	return errors.Join(errs...)
++}
+diff --git a/internal/server/audit/logfile/logfile.go b/internal/server/audit/logfile/logfile.go
+new file mode 100644
+index 0000000..0e6a4f4
+--- /dev/null
++++ b/internal/server/audit/logfile/logfile.go
+@@ -0,0 +1,51 @@
++// Package logfile provides an audit sink which appends events to a file as JSON lines.
++package logfile
++
++import (
++	"encoding/json"
++	"fmt"
++	"os"
++	"sync"
++
++	"go.flipt.io/flipt/internal/server/audit"
++)
++
++// Sink writes audit events to a file, one JSON document per line.
++type Sink struct {
++	mu   sync.Mutex
++	file *os.File
++	enc  *json.Encoder
++}
++
++// NewSink opens (or creates) the file at path for appending audit events.
++func NewSink(path string) (*Sink, error) {
++	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
++	if err != nil {
++		return nil, fmt.Errorf("opening audit log file: %w", err)
++	}
++
++	return &Sink{file: f, enc: json.NewEncoder(f)}, nil
++}
++
++// SendAudits writes the events to the file.
++func (s *Sink) SendAudits(events []audit.Event) error {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++
++	for _, e := range events {
++		if err := s.enc.Encode(e); err != nil {
++			return fmt.Errorf("writing audit event: %w", err)
++		}
++	}
++
++	return nil
++}
++
++// Close closes the underlying file.
++func (s *Sink) Close() error {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	return s.file.Close()
++}
++
++func (s *Sink) String() string { return "log" }
+diff --git a/internal/server/middleware/grpc/middleware.go b/internal/server/middleware/grpc/middleware.go
+index 0c4f62b..19b946e 100644
+--- a/internal/server/middleware/grpc/middleware.go
++++ b/internal/server/middleware/grpc/middleware.go
+@@ -9,12 +9,16 @@ import (
+ 
+ 	"github.com/gofrs/uuid"
+ 	errs "go.flipt.io/flipt/errors"
++	"go.flipt.io/flipt/internal/server/audit"
+ 	"go.flipt.io/flipt/internal/server/cache"
+ 	"go.flipt.io/flipt/internal/server/metrics"
+ 	flipt "go.flipt.io/flipt/rpc/flipt"
++	"go.opentelemetry.io/otel/trace"
+ 	"go.uber.org/zap"
+ 	"google.golang.org/grpc"
+ 	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/metadata"
++	"google.golang.org/grpc/peer"
+ 	"google.golang.org/grpc/status"
+ 	"google.golang.org/protobuf/proto"
+ 	timestamp "google.golang.org/protobuf/types/known/timestamppb"
+@@ -276,3 +280,98 @@ func evaluationCacheKey(r *flipt.EvaluationRequest) (string, error) {
+ 
+ 	return fmt.Sprintf("flipt:%x", md5.Sum([]byte(k))), nil
+ }
++
++// auditMetadataFor returns the audit type and action for mutating requests.
++// The boolean result is false for requests that are not audited.
++func auditMetadataFor(req interface{}) (audit.Type, audit.Action, bool) {
++	switch req.(type) {
++	case *flipt.CreateFlagRequest:
++		return audit.Flag, audit.Create, true
++	case *flipt.UpdateFlagRequest:
++		return audit.Flag, audit.Update, true
++	case *flipt.DeleteFlagRequest:
++		return audit.Flag, audit.Delete, true
++	case *flipt.CreateVariantRequest:
++		return audit.Variant, audit.Create, true
++	case *flipt.UpdateVariantRequest:
++		return audit.Variant, audit.Update, true
++	case *flipt.DeleteVariantRequest:
++		return audit.Variant, audit.Delete, true
++	case *flipt.CreateDistributionRequest:
++		return audit.Distribution, audit.Create, true
++	case *flipt.UpdateDistributionRequest:
++		return audit.Distribution, audit.Update, true
++	case *flipt.DeleteDistributionRequest:
++		return audit.Distribution, audit.Delete, true
++	case *flipt.CreateSegmentRequest:
++		return audit.Segment, audit.Create, true
++	case *flipt.UpdateSegmentRequest:
++		return audit.Segment, audit.Update, true
++	case *flipt.DeleteSegmentRequest:
++		return audit.Segment, audit.Delete, true
++	case *flipt.CreateConstraintRequest:
++		return audit.Constraint, audit.Create, true
++	case *flipt.UpdateConstraintRequest:
++		return audit.Constraint, audit.Update, true
++	case *flipt.DeleteConstraintRequest:
++		return audit.Constraint, audit.Delete, true
++	case *flipt.CreateRuleRequest:
++		return audit.Rule, audit.Create, true
++	case *flipt.UpdateRuleRequest:
++		return audit.Rule, audit.Update, true
++	case *flipt.DeleteRuleRequest:
++		return audit.Rule, audit.Delete, true
++	case *flipt.CreateNamespaceRequest:
++		return audit.Namespace, audit.Create, true
++	case *flipt.UpdateNamespaceRequest:
++		return audit.Namespace, audit.Update, true
++	case *flipt.DeleteNamespaceRequest:
++		return audit.Namespace, audit.Delete, true
++	}
++
++	return "", "", false
++}
++
++// clientIP returns the address of the caller, preferring the x-forwarded-for
++// header set by the HTTP gateway or a proxy over the peer address.
++func clientIP(ctx context.Context) string {
++	if md, ok := metadata.FromIncomingContext(ctx); ok {
++		if v := md.Get("x-forwarded-for"); len(v) > 0 {
++			return v[0]
++		}
++	}
++
++	if p, ok := peer.FromContext(ctx); ok && p.Addr != nil {
++		return p.Addr.String()
++	}
++
++	return ""
++}
++
++// AuditUnaryInterceptor records an audit event on the current span for every
++// successful mutating request.
++func AuditUnaryInterceptor(logger *zap.Logger) grpc.UnaryServerInterceptor {
++	return func(ctx context.Context, req interface{}, _ *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (interface{}, error) {
++		resp, err := handler(ctx, req)
++		if err != nil {
++			return resp, err
++		}
++
++		typ, action, ok := auditMetadataFor(req)
++		if !ok {
++			return resp, nil
++		}
++
++		event := audit.NewEvent(audit.Metadata{
++			Type:   typ,
++			Action: action,
++			IP:     clientIP(ctx),
++		}, req)
++
++		logger.Debug("recording audit event", zap.String("type", string(typ)), zap.String("action", string(action)))
++
++		trace.SpanFromContext(ctx).AddEvent("flipt.audit", trace.WithAttributes(event.DecodeToAttributes()...))
++
++		return resp, nil
++	}
++}

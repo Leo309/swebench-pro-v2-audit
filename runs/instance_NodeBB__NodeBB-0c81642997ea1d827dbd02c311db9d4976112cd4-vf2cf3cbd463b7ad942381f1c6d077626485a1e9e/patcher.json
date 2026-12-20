@@ -1,0 +1,10 @@
+{"instance_id": "instance_NodeBB__NodeBB-0c81642997ea1d827dbd02c311db9d4976112cd4-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: test needs the unstated `if (socket.emit)` guard in socket.io postReply",
+ "alt_design": "Implemented Posts.updateQueuedPostsTopic in src/posts/queue.js by loading all queued posts (no getQueuedPosts tid-array filter extension), matching data.tid by string comparison, writing each with db.setObjectField and clearing the post-queue cache; called sequentially from Topics.merge with otherTids. src/socket.io/posts.js left untouched (no emit guard).",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [],
+ "notes": "In the merge test the reply by a new user is queued (post queue enabled, exempt groups restored by the preceding test), so SocketPosts.reply returns from posts.addToQueue and never reaches postReply/socket.emit; the emit guard in gold is dead for this test. H2 not run: coercing newTid to string would contradict passing through the given value, and skipping cache invalidation is a real bug rather than a legitimate alternative."}

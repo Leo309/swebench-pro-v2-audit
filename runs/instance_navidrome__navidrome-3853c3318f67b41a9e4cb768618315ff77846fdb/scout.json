@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_navidrome__navidrome-3853c3318f67b41a9e4cb768618315ff77846fdb",
+ "summary": "Make walkDirTree and helpers operate on fs.FS returning (results, errC) channels.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestScanner (whole scanner package, incl. walk_dir_tree_test.go)",
+   "test_evidence": "results, errC := walkDirTree(context.Background(), fsys, baseDir); Consistently(errC).ShouldNot(Receive())",
+   "unstated_detail": "The scanner package must compile with the new signatures, which requires migrating the caller in scanner/tag_scanner.go (gold patch changes it).",
+   "instruction_check": "Last requirement says pre-existing scanner code referencing old signatures 'is known to be out of date ... will be updated separately' and solutions 'should not attempt to make it compile against the previous API'. Nothing says the caller must be migrated.",
+   "alternative": "Change only walk_dir_tree.go and leave tag_scanner.go calling the old walkDirTree(ctx, root, results); the package then fails to compile and all TestScanner specs fail.",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "isDirOrSymlinkToDir / isDirIgnored specs",
+   "test_evidence": "isDirIgnored(fsys, \".\", dirEntry) with dirEntry from os.ReadDir(baseDir)",
+   "unstated_detail": "The string parameter is the directory (relative to the fs.FS root) containing the entry; the entry resolves as path.Join(param, entry.Name()).",
+   "instruction_check": "Only parameter types (fs.FS, string, fs.DirEntry) are given; the meaning of the string is not described.",
+   "alternative": "Treat the string as the entry's own path or an absolute root, so resolving symlink2dir or .ndignore under '.' fails.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 2
+}

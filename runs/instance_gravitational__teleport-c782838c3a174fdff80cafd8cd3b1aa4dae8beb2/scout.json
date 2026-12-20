@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-c782838c3a174fdff80cafd8cd3b1aa4dae8beb2",
+ "summary": "Make cache watch policies exclude ClusterConfig, add legacy ForOldRemoteProxy handling, derived-resource helpers and pre-v7 dispatch.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

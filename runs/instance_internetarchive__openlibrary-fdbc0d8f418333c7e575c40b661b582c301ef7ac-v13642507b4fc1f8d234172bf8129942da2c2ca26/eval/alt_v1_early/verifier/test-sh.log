@@ -1,0 +1,10 @@
+Resetting test-space to base state (full test-code surface)...
+Applying test patch...
+Checking patch openlibrary/catalog/add_book/tests/test_add_book.py...
+Applied patch openlibrary/catalog/add_book/tests/test_add_book.py cleanly.
+Required tests: 38
+Passed tests: 39
+Required tests that passed: 37
+
+RESULT: FAILED
+Missing tests: ['openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_dummy_data_to_satisfy_parse_data_is_removed[rec0-expected0]']

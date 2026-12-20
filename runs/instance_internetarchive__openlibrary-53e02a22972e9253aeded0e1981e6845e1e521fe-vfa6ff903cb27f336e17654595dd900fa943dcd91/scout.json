@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-53e02a22972e9253aeded0e1981e6845e1e521fe-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+ "summary": "Make update_author query Solr through requests.get (interceptable via module attribute) and return a list with DeleteRequest for redirects plus UpdateRequest.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Test_update_items::test_update_author",
+   "test_evidence": "monkeypatch.setattr(update_work.requests, 'get', lambda url, **kwargs: empty_solr_resp)  (empty_solr_resp is a bare mock class exposing only json())",
+   "unstated_detail": "requests.get must be called with url as first arg and everything else as keyword args, and the response may only have .json() used (no raise_for_status/status_code/text).",
+   "instruction_check": "Instruction says only 'performed using the requests library's GET interface' and 'can be intercepted'; no mention of call shape or response methods used.",
+   "alternative": "Call requests.get(url, params) positionally or call resp.raise_for_status()/check status_code before .json(), which breaks the lambda/mock.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

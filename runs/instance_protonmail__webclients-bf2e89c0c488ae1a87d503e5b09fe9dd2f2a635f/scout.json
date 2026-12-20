@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-bf2e89c0c488ae1a87d503e5b09fe9dd2f2a635f",
+ "summary": "Add canEdit prop to CalendarMemberAndInvitationList so permission selectors are disabled while removal stays enabled.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "CalendarMemberAndInvitationList.test.tsx 'displays a members and invitations with available data'",
+   "test_evidence": "screen.getAllByRole('button', { name: /See all event details|Edit/ }).forEach(b => expect(b).toBeDisabled())",
+   "unstated_detail": "Permission controls must remain rendered as disabled buttons (not hidden or replaced by plain text) whose accessible names match the permission labels.",
+   "instruction_check": "Instruction says 'permission change buttons ... should be disabled' and 'without affecting the display of existing member and invitation data', which covers disabled buttons.",
+   "alternative": "Render read-only text instead of a disabled select when canEdit is false; getAllByRole would throw.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_gravitational__teleport-2b15263e49da5625922581569834eec4838a9257-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "summary": "Replace TokensUsed with a TokenCount aggregate (prompt/completion counters incl. an async streaming counter) returned as a third value from Chat.Complete.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestChat_PromptTokens/empty, only_system_message, system_and_user_messages, tokenize_our_prompt",
+   "test_evidence": "want: 721 / 729 / 932 (each +24 over the old 697/705/908); prompt, completion := tokenCount.CountAll(); require.Equal(t, tt.want, prompt+completion)",
+   "unstated_detail": "Exact total depends on how the streamed completion is counted: gold feeds NewAsynchronousTokenCounter the accumulated text that includes the '<FINAL RESPONSE>' header prefix (all text received up to the point the header is detected), then +1 per later delta. The hard-coded totals encode the header tokens and the 1-token-per-delta approximation.",
+   "instruction_check": "Instruction says 'create the asynchronous counter from the first content chunk and call Add() exactly once for every subsequent streamed delta'. 'first content chunk' is ambiguous: raw first chunk(s) incl. header vs. the content after the header. It does not say that the header is included in the count, nor how many chunks make up the 'first' one when the header spans chunks.",
+   "alternative": "Create the counter from strings.TrimPrefix(text, finalResponseHeader) (the user-visible content only), or tokenise the full completion text once finished; both are consistent with the prose but give a different number than the hard-coded 721/729/932.",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "TestAsynchronousTokenCounter_TokenCount",
+   "test_evidence": "tokens, _, err := defaultTokenizer.Encode(tt.completionEnd); for range tokens { tc.Add() }; require.Equal(t, tt.expectedTokens+perRequest, count); also NewAsynchronousTokenCounter(\"\") with no error",
+   "unstated_detail": "Requires the exact names defaultTokenizer (3-value Encode), perRequest, NewAsynchronousTokenCounter(string)(*T,error) and Add() error.",
+   "instruction_check": "All of these names/signatures are explicitly stated in the requirements.",
+   "alternative": "None reasonable; explicitly specified.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-f86c58e2d235d8b96029d102c71ee2dfafd57997-v0f01c69f1e2528b935359cfe578530722bca2c59",
+ "summary": "Add _replace_stderr_clixml to the powershell shell plugin and tighten the _xHHHH_ regex.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

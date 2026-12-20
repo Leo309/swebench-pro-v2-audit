@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-3f22e2172cbdfd7b9abb2b1d8fd80c16d38b4bbe",
+ "summary": "Replace two partial-session helpers with getLastActivePersistedUserSession returning the full latest persisted session via getPersistedSessions, null plus sendErrorReport on failure.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

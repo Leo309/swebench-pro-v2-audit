@@ -1,0 +1,8 @@
+ Dockerfile           |   5 +-
+ config/config.go     |  11 ++++
+ config/tomlloader.go |  11 ++++
+ go.mod               |   1 +
+ go.sum               |   3 +
+ scanner/base.go      | 179 ++++++++++++++++++++++++++++++++++++++++++++++++++-
+ subcmds/discover.go  |   6 ++
+ 7 files changed, 211 insertions(+), 5 deletions(-)

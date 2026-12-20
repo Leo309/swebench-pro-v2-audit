@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-25858f9f0c165df25742acf8309ce909773f0cdd-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+ "summary": "Move SolrUpdateState, solr_update and Solr base-url/solr_next config helpers from update_work.py into a new openlibrary/solr/utils.py.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_utils.py::TestSolrBaseUrl::test_set_and_get_solr_base_url, TestSolrNext::test_set_and_get_solr_next",
+   "test_evidence": "original = solr_utils.solr_base_url ... solr_utils.set_solr_base_url(original)  and  original = solr_utils.solr_next ... solr_utils.set_solr_next(original)",
+   "unstated_detail": "The shared state must live in public module-level attributes literally named solr_base_url and solr_next in openlibrary.solr.utils (readable before any set call, and set_* must accept the value read back).",
+   "instruction_check": "Instruction lists 'shared state (such as solr_base_url, solr_next ...)' to be moved to solr/utils.py and says set_* store 'in the module's internal state', but never says they are public module attributes; those names already exist in update_work.py so moving them is the natural path.",
+   "alternative": "Keep state in private names (_solr_base_url/_solr_next) or a config holder object behind get_/set_ accessors; the get/set functions work but solr_utils.solr_base_url raises AttributeError.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

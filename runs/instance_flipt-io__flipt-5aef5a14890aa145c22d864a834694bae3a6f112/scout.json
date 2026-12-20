@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_flipt-io__flipt-5aef5a14890aa145c22d864a834694bae3a6f112",
+ "summary": "Add storage.git.insecure_skip_tls (and CA bundle) options for the Git source, propagated to git clone.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestGitConfig_InsecureSkipTLS",
+   "test_evidence": "res.Config.Storage.Git.InsecureSkipTLS (require.False / require.True)",
+   "unstated_detail": "The Go struct field name InsecureSkipTLS on config.Git (exact capitalisation of the Go identifier) is required by the test but never stated; only the YAML key insecure_skip_tls is.",
+   "instruction_check": "Searched instruction for \"InsecureSkipTLS\": absent from Go-field context; only WithInsecureTLS(insecureSkipTLS bool) in New Interfaces and the config key insecure_skip_tls. Nearby repo fields use mixed casing (e.g. gold names others CaCertBytes/CaCertPath), so the Go name is not mechanically derivable.",
+   "alternative": "Name the field InsecureSkipTls or InsecureSkipTLSVerify with mapstructure:\"insecure_skip_tls\"; config loads fine but the test fails to compile.",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "Test_SourceSelfSignedSkipTLS / Test_SourceSelfSignedCABytes",
+   "test_evidence": "require.ErrorContains(err, \"tls: failed to verify certificate: x509: certificate signed by unknown authority\"); require.ErrorIs(err, transport.ErrRepositoryNotFound)",
+   "unstated_detail": "Error must surface the raw go-git/crypto/tls error (not wrapped into something else) and skip-TLS must yield transport.ErrRepositoryNotFound.",
+   "instruction_check": "Instruction quotes the unknown-authority error and says verification failure must be the standard error; reasonably covered. Test also needs external network (badssl.com).",
+   "alternative": "Building a custom http.Client with own error wrapping instead of passing CABundle/InsecureSkipTLS to git.CloneOptions.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 2
+}

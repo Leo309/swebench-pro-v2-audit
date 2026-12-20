@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-66b74c81f115c78cb69910b0472eeb376750efc4",
+ "summary": "Encrypt user passwords reversibly with AES-GCM (utils.Encrypt/Decrypt) and add UserRepository.FindByUsernameWithPassword returning the decrypted password.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

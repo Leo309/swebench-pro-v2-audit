@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-2dce79ea4451ad88d6bfe94da22e7f2f988efa60",
+ "summary": "Add getElementSenders and per-sender isProtonSender helpers plus Recipient.IsProton to drive a verified badge.",
+ "hypotheses": [
+  {
+   "test": "elements.test.ts | should not be an element from Proton",
+   "test_evidence": "isProtonSender(conversation1, { recipient: protonSender }, false) toBeFalsy() where conversation1.Senders=[normalSender]",
+   "unstated_detail": "The result must come from the element's own Senders/Sender entry matched to the passed recipient (by Address), not from recipient.IsProton of the argument.",
+   "instruction_check": "Instruction says 'the matching entry in Senders has a truthy IsProton' and 'its Sender has a truthy IsProton', so mostly stated; 'matching' criterion not defined.",
+   "alternative": "Return !!recipient.IsProton (the passed recipient is itself a Proton sender) which gives true for this case and fails.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-479aa075ac79dc975e2e949e188a328e95bf78ff-vc2f56a753b62a190ddb23cd330c257b9cf560d12",
+ "summary": "Make elf._find_versions recover the Chromium version when the QtWebEngine UA string lacks its trailing NUL by finding a separate full version string.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_find_versions / test_find_versions_invalid",
+   "test_evidence": "b\"\\x00QtWebEngine/6.4.0 Chrome/98bla\\x00...\" -> \"Inconclusive partial Chromium bytes\"; ...Chrome/98.0.47blabla... -> \"No match in .rodata for full version\"",
+   "unstated_detail": "None: exact messages, the dot check, 6-byte minimum, and the \\x00{partial}[0-9.]+\\x00 pattern are all in Requirements.",
+   "instruction_check": "Searched for each literal message and the length/dot rules; all present.",
+   "alternative": "None realistic.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

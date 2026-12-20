@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-1077729a19c0ce902e713cf6fab42c91fb7907f1-vnan",
+ "summary": "Recompute room list active index at rebuild time on space switch using new SpaceStore.getLastSelectedRoomIdForSpace.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

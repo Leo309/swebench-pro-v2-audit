@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-c335534e02de143508ebebc7341021d7f8656e8f",
+ "summary": "Fix tsh proxy ssh: build CA pool from the local agent, set SNI, take SSH user/host-key callback from the client context.",
+ "hypotheses": [
+  {
+   "test": "TestProxySSHDial",
+   "test_evidence": "Run([]string{\"proxy\",\"ssh\",\"alice@unknownhost:22\"}) with no --user/--insecure flags; require.Contains(err.Error(), \"subsystem request failed\")",
+   "unstated_detail": "SSH user must come from the logged-in client (tc.HostLogin) rather than cf.Username, and TLS must verify using the key's CA pool (no --insecure).",
+   "instruction_check": "Instruction says 'source SSH user and host key verification from the active client context' and CA pool from local agent; fairly explicit but does not name HostLogin.",
+   "alternative": "Keep SSHUser: cf.Username (empty here) so the SSH handshake fails with a different error than 'subsystem request failed'.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

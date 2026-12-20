@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-32bcd71591c234f0d8b091ec01f1f5cbfdc0f13c-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "summary": "Make Ceremony.RunAdmin return the registered device on enrollment failure and add a device-limit simulation to the fake device service/testenv.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

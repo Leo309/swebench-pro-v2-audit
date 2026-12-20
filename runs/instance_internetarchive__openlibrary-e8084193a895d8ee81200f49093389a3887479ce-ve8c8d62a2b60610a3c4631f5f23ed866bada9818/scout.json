@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-e8084193a895d8ee81200f49093389a3887479ce-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+ "summary": "MARC read_publisher should output '[s.n.]' (bracketed) for the sine nomine publisher.",
+ "hypotheses": [
+  {
+   "test": "TestParseMARCBinary::test_read_publisher_sine_nomine_brackets",
+   "test_evidence": "assert publisher.get('publishers') == ['[s.n.]'] after read_publisher(rec) on ithaca_two_856u.mrc",
+   "unstated_detail": "Which source field/subfield yields the publisher in that record and that read_publisher itself (not read_edition) is the function returning the bracketed value.",
+   "instruction_check": "Instruction says 'When the MARC record's publisher is \"s.n.\", the output must include exactly \"[s.n.]\" inside the \"publishers\" list'; read_publisher already exists in repo and is imported by the test.",
+   "alternative": "Apply bracket fix in a post-processing step in read_edition rather than read_publisher; the direct read_publisher call would still return 's.n.'.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

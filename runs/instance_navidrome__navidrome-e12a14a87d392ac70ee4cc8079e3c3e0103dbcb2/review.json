@@ -1,0 +1,34 @@
+{
+ "instance_id": "instance_navidrome__navidrome-e12a14a87d392ac70ee4cc8079e3c3e0103dbcb2",
+ "verdict": "REFUTED",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "FFmpeg parser must detect the channel description present in the audio stream line of the decoder output and convert 'stereo' to 2, stored as a string under 'channels'",
+   "satisfied": false,
+   "evidence": "alt.patch channelsRx is `^\\s{2,4}Stream #\\d+:\\d+: Audio:.*, \\d+ Hz, ([\\w.()]+)`. It works for 'Stream #0:0: Audio: ...' but not for 'Stream #0:0(eng): Audio: ..., stereo, ...', which is also an audio stream line of ffmpeg output containing a 'stereo' description. The requirement is not limited to untagged streams, so alt only partially satisfies it. alt run log: map is {duration, bitrate} with no 'channels' key for both lang cases (run-script-stdout.txt, failures at ffmpeg_test.go:124 and :133)."},
+  {"requirement": "Tags must provide a public method Channels returning int",
+   "satisfied": true,
+   "evidence": "alt.patch adds `func (t Tags) Channels() int { return t.getInt(\"channels\") }` in scanner/metadata/metadata.go. Value receiver instead of the interface's `*Tags`, but callable on both and TestMetadata passes."},
+  {"requirement": "TagLib wrapper must include the channel count under 'channels'",
+   "satisfied": true,
+   "evidence": "alt.patch adds `go_map_put_int(id, (char *)\"channels\", props->channels());` in taglib_wrapper.cpp; TestTagLib passes in the alt run."},
+  {"requirement": "New interface: scanner/metadata/metadata.go, method Channels, receiver t *Tags, output int",
+   "satisfied": true,
+   "evidence": "Method exists with value receiver; behaviourally equivalent for the tests (m.Channels() == 2 passes)."}
+ ],
+ "failing_tests": [
+  {"test": "TestFFMpeg / Parser extractMetadata 'parse channels from the stream with lang'",
+   "assertion": "ffmpeg_test.go:124 Expect(md).To(HaveKeyWithValue(\"channels\", []string{\"2\"})) for input line '    Stream #0:0(eng): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 262 kb/s (default)'",
+   "stated_in_instruction": true,
+   "instruction_quote_or_none": "\"must detect the channel description present in the audio stream line of the decoder output and convert a \\\"stereo\\\" description to the integer channel count 2\" -- the '(eng)' line format itself is not spelled out, but it is an audio stream line with a stereo description, so the general requirement covers it",
+   "forced_by_repo": true},
+  {"test": "TestFFMpeg / Parser extractMetadata 'parse channels from the stream with lang 2'",
+   "assertion": "ffmpeg_test.go:133 Expect(md).To(HaveKeyWithValue(\"channels\", []string{\"2\"})) for input line '    Stream #0:0(eng): Audio: vorbis, 44100 Hz, stereo, fltp, 192 kb/s'",
+   "stated_in_instruction": true,
+   "instruction_quote_or_none": "same sentence as above; literal '(eng)' does not appear in instruction.md",
+   "forced_by_repo": true}
+ ],
+ "reasonableness": "The alt is a plausible first draft (it copies the prefix of the existing bitRateRx/coverRx), but it is not a correct solution: it silently drops channels for a standard, very common ffmpeg stream-line format (language-tagged streams in m4a/ogg/opus/mkv). That format is visible to the solver at the base commit: scanner/metadata/ffmpeg/ffmpeg_test.go lines 74 and 106 already contain '    Stream #0:0(eng): Audio: opus, 48000 Hz, stereo, fltp'. A careful engineer checking their regex against the repo's own fixtures would see it does not match. The hidden test is checking the stated general behaviour on a legitimate input, not an arbitrary unstated choice. The patcher's own notes call this a 'weak candidate' and a 'robustness gap in the alt'. The only point in the alt's favour is that the pre-existing bitRateRx has the same gap.",
+ "category": "other",
+ "one_line": "Not a benchmark defect: the alternative patch fails because its regex ignores language-tagged audio stream lines ('Stream #0:0(eng): Audio: ...'), a real ffmpeg format already present in the repo's base-commit test fixtures and covered by the instruction's general 'audio stream line' requirement."
+}

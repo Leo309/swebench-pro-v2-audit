@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-d494a66038112b239a381f49b3914caf8d2ef3b4",
+ "summary": "Harden Subscribe Calendar modal: CALENDAR_URL max length 10000, single prioritized warning, disabled flag, global ResizeObserver mock.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

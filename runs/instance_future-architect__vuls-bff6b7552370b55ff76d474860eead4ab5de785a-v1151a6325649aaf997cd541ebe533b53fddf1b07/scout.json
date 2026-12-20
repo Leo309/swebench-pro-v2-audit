@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-bff6b7552370b55ff76d474860eead4ab5de785a-v1151a6325649aaf997cd541ebe533b53fddf1b07",
+ "summary": "Make repoquery updatable-package parsing strict on five double-quoted fields, ignoring leading prompt text.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

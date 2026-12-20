@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-2c84be80b65d022c262956cd26fc79d8bb2f7010",
+ "summary": "parseInstalledPackagesLine must warn and skip the source package on unparseable SOURCERPM, and handle epoch in source filename.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

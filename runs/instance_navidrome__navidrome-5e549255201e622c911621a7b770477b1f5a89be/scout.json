@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_navidrome__navidrome-5e549255201e622c911621a7b770477b1f5a89be",
+ "summary": "Add multi-genre support to albums via Genres field, public Put, and album_genres-based genre counts.",
+ "hypotheses": [
+  {
+   "test": "TestPersistence (album repository tests, FindByArtist/GetAll vs albumSgtPeppers etc.)",
+   "test_evidence": "albumSgtPeppers = model.Album{... Genre: \"Rock\", Genres: model.Genres{genreRock} ...}; albumRadioactivity Genres: model.Genres{genreElectronic, genreRock}; seeded via alr.Put(&a)",
+   "unstated_detail": "Genres must be populated on every album read path compared by equality in the suite (Get, GetAll, FindByArtist, etc.), not only one.",
+   "instruction_check": "Instruction says 'persisted album can later be read back with its Genres populated' without naming read methods.",
+   "alternative": "Populate Genres only in Get(); FindByArtist/GetAll results then lack Genres and fail Equal against fixtures.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

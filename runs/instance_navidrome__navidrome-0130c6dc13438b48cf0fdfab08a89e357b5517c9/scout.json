@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-0130c6dc13438b48cf0fdfab08a89e357b5517c9",
+ "summary": "Record image file names per directory, add MediaFiles.Dirs and Album.ImageFiles built via refresher.getImageFiles from a dirMap.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-e390c1212055dd84a262a798e53487e771d3fb64-v8717e18970bcdc4e0d2cea3b1527752b21e74866",
+ "summary": "Rework Solr work doc ebook availability: sort IA editions by availability (public>borrowable>printdisabled>unclassified) with goog deprioritized, and derive lending/has_fulltext/public_scan fields from the best edition.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Test_build_data::test_with_one_printdisabled_edition / test_with_one_inlibrary_edition (pass_to_pass)",
+   "test_evidence": "gold sets has_fulltext True iff best availability < UNCLASSIFIED and public_scan_b True iff PUBLIC",
+   "unstated_detail": "has_fulltext semantics for borrowable/printdisabled best editions (True) vs unclassified (False).",
+   "instruction_check": "Searched 'has_fulltext': only 'should reflect the best available ebook edition ... a public scan results in both fields being set to true'; says nothing for non-public best edition.",
+   "alternative": "Set has_fulltext = public_scan_b (only public), which satisfies the stated sentence but would flip has_fulltext to False for inlibrary/printdisabled-only works if those tests assert True (assertions not visible in patch).",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

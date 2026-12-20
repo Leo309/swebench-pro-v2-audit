@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-f6509a537660ea2bce0e57958db762edd3a36702",
+ "summary": "Add normalizeHomeDirPathForWindows in scanner.go expanding ~ via userprofile env var with backslash separators.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestNormalizedForWindows",
+   "test_evidence": "os.Setenv(\"userprofile\", `C:\\Users\\test-user`); path := normalizeHomeDirPathForWindows(\"~/.ssh/known_hosts\") == \"C:\\\\Users\\\\test-user\\\\.ssh\\\\known_hosts\"",
+   "unstated_detail": "Env var name case (lowercase userprofile) and exact joined result.",
+   "instruction_check": "Instruction states `userprofile` env var, name of helper, file, and Windows separators; everything needed is present.",
+   "alternative": "Reading USERPROFILE (uppercase) would fail on Linux, but the instruction explicitly says `userprofile`.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

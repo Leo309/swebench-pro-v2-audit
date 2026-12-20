@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-fd18df1dd4e4360f8932bc4b894bd8b40d654e7c",
+ "summary": "Make trivy v2 parser derive ServerName/Family/Release from report metadata and drop trivy-target Optional.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

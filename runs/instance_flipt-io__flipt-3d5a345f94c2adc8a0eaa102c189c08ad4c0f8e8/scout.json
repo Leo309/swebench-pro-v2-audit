@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-3d5a345f94c2adc8a0eaa102c189c08ad4c0f8e8",
+ "summary": "Add tracing samplingRatio and propagators config with validation, ratio sampler in NewProvider, propagator from config in gRPC server, semconv v1.24.0.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

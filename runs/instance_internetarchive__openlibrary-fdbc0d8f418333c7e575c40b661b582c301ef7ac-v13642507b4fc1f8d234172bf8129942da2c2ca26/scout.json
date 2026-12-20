@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-fdbc0d8f418333c7e575c40b661b582c301ef7ac-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+ "summary": "normalize_import_record must drop publishers==[\"????\"], authors==[{\"name\":\"????\"}], publish_date==\"????\" and nothing else.",
+ "hypotheses": [
+  {
+   "test": "TestNormalizeImportRecord::test_dummy_data_to_satisfy_parse_data_is_removed[rec0-expected0]",
+   "test_evidence": "normalize_import_record(rec=rec); assert rec == {\"title\": \"first title\", \"source_records\": [\"ia:someid\"]}  (no \"authors\" key)",
+   "unstated_detail": "The result must have no \"authors\" key at all, which depends on the placeholder removal running AFTER the existing step `rec[\"authors\"] = uniq(rec.get(\"authors\", []), dicthash)` that always (re)creates authors as [].",
+   "instruction_check": "Instruction says remove the field and \"must not introduce any additional changes beyond removing those fields\"; it never says where in normalize_import_record to do it, nor that the existing unconditional authors=[] assignment is the last step.",
+   "alternative": "Place the placeholder removal near the top of normalize_import_record (e.g. right after required-field validation, before dedupe); authors is then re-added as [] and rec != expected.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

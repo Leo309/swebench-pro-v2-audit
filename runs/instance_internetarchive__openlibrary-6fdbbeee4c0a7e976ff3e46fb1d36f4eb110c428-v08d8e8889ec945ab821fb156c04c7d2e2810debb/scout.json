@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-6fdbbeee4c0a7e976ff3e46fb1d36f4eb110c428-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+ "summary": "Add ListRecord.normalize_input_seed normalizing subject pseudo-keys, subject strings and key paths into canonical seeds.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

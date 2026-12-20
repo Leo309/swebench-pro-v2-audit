@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-aaea15e516ece43978cf98e09e52080478b1d39f",
+ "summary": "Make WordPress searchCache take the map by value (returning value, ok) and make removeInactives drop packages with Status 'inactive'.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

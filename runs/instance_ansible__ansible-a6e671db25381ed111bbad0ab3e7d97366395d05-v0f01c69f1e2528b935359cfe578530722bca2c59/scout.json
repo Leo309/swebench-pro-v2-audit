@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-a6e671db25381ed111bbad0ab3e7d97366395d05-v0f01c69f1e2528b935359cfe578530722bca2c59",
+ "summary": "Fix AIX get_cpu_facts so processor is a list, processor_count is 1, cores counted from lsdev, threads from smt_threads, vcpus = cores*threads.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_aix_processor.py::test_get_cpu_info[scenario0/1]",
+   "test_evidence": "module.run_command = mocker.Mock(side_effect=[(0, lsdev_output,''),(0, lsattr_type_output,''),(0, lsattr_smt_threads_output,'')])",
+   "unstated_detail": "Exactly three run_command calls in the order lsdev, lsattr type, lsattr smt_threads (side_effect list is positional; a 4th call raises StopIteration, a different order mis-parses).",
+   "instruction_check": "Searched for lsdev, lsattr, run_command, order: instruction only says values derive from 'device list output' and 'device attributes'; no command sequence given. The existing repo code already uses this same three-call order, so a minimal fix keeps it.",
+   "alternative": "Fetch type and smt_threads in one call (lsattr -El procN -a type -a smt_threads) or query smt_threads before type, or add an extra lsattr call.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

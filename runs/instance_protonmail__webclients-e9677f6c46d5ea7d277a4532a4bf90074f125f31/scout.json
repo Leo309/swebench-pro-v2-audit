@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-e9677f6c46d5ea7d277a4532a4bf90074f125f31",
+ "summary": "Extract Dialog.tsx module and swap it for a div in jest.setup.js so ModalTwo children are reachable by getByRole under JSDOM.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

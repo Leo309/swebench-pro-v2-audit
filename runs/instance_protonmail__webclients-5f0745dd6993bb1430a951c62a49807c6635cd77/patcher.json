@@ -1,0 +1,21 @@
+{
+ "instance_id": "instance_protonmail__webclients-5f0745dd6993bb1430a951c62a49807c6635cd77",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the hidden test 'should check the token every 10 seconds' depends on how much flushPromises drains under jest fake timers; the instruction only says it must resolve once 'currently pending microtasks' are flushed and must not use a timer primitive that legacy fake timers replace.",
+ "alt_design": "Identical to gold for the product code (Bitcoin.tsx, BitcoinInfoMessage, QR code, modals, constants, testing index export) so only the hypothesis varies. flushPromises is implemented with pure promise-job scheduling: new Promise(resolve => Promise.resolve().then(() => resolve())). This literally satisfies the New Interface text: it returns a Promise, is exported from @proton/testing, resolves after the microtasks pending at call time, and uses no setTimeout/setImmediate/process.nextTick (which is what the instruction says to avoid), so it never stalls under fake timers.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["containers/payments/Bitcoin.test.tsx | should check the token every 10 seconds"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []},
+  {"name": "alt_deep (extra probe: 100 chained await Promise.resolve() hops, still no timer primitive)", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "flushPromises must drain not just the microtasks pending at call time but the whole subsequent chain (async api mock -> createToken resolve -> setModel -> effect -> wait(10000) registration, and later getTokenStatus -> onTokenValidated). The gold does this by resolving on a real macrotask (setImmediate captured at module load, before jest.useFakeTimers in beforeAll); a deep microtask loop also works. The instruction describes only 'currently pending microtasks' and forbids timer primitives, which points toward a shallow microtask flush.",
+   "failing_tests": ["containers/payments/Bitcoin.test.tsx | should check the token every 10 seconds"],
+   "failing_assertion": "expect(onTokenValidated).toHaveBeenCalledTimes(1) -> Expected number of calls: 1, Received number of calls: 0",
+   "minimal_fix": "In packages/testing/lib/flush-promises.ts only: replace `Promise.resolve().then(() => resolve())` with `scheduler(() => resolve())` where `const scheduler = typeof setImmediate === 'function' ? setImmediate : setTimeout;` is captured at module load (alt_fixed.patch). Alternative fix that also passes: 100 chained `await Promise.resolve()` hops (alt_deep.patch)."
+  }
+ ],
+ "notes": "The other two tests (render, loader) pass with alt. The extra alt_deep probe shows the grade-flipping detail is flush DEPTH, not macrotask-vs-microtask: a deep enough microtask-only flush passes, so a careful engineer could pass without the gold trick. This weakens but does not remove the finding: the one-hop version is a faithful reading of 'resolves once currently pending microtasks have been flushed' and of the 'no legacy-faked timer primitive' constraint, and nothing in the instruction states how many chained hops the test's API mock + React effect chain needs. Also note the test exercises a test helper (flushPromises) the agent must write, so the agent's own helper determines whether the component test passes. Infra: first gold attempt failed with 'no space left on device' during image pull (shared disk full); retried after space freed, gold=1."
+}

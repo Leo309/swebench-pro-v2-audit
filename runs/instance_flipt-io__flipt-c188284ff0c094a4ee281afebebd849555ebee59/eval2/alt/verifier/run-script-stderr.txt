@@ -1,0 +1,9 @@
+# go.flipt.io/flipt/internal/oci [go.flipt.io/flipt/internal/oci.test]
+internal/oci/options_test.go:17:10: undefined: AuthenticationTypeStatic
+internal/oci/options_test.go:18:10: undefined: AuthenticationTypeAWSECR
+internal/oci/options_test.go:43:17: undefined: AuthenticationTypeStatic
+internal/oci/options_test.go:44:17: undefined: AuthenticationTypeAWSECR
+# go.flipt.io/flipt/internal/config [go.flipt.io/flipt/internal/config.test]
+internal/config/config_test.go:844:22: undefined: oci.AuthenticationTypeStatic
+internal/config/config_test.go:866:22: undefined: oci.AuthenticationTypeStatic
+internal/config/config_test.go:888:18: undefined: oci.AuthenticationTypeAWSECR

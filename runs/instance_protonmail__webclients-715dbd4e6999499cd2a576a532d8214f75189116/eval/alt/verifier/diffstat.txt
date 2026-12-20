@@ -1,0 +1,10 @@
+ .../contacts/email/ContactEmailSettingsModal.tsx         | 12 ++++++++----
+ .../containers/contacts/email/ContactPGPSettings.tsx     | 12 ++++++++----
+ packages/shared/lib/contacts/constants.ts                | 10 +++++++++-
+ packages/shared/lib/contacts/keyProperties.ts            |  5 +++--
+ packages/shared/lib/contacts/vcard.ts                    |  2 +-
+ packages/shared/lib/interfaces/EncryptionPreferences.ts  |  3 ++-
+ packages/shared/lib/interfaces/contacts/VCard.ts         |  2 ++
+ packages/shared/lib/keys/publicKeys.ts                   | 16 ++++++++++++++--
+ packages/shared/lib/mail/encryptionPreferences.ts        |  6 ++++--
+ 9 files changed, 51 insertions(+), 17 deletions(-)

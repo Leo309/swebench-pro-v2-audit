@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-eea46a0d1b99a6dadedbb6a3502d599235fa7ec3-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+ "summary": "Add the eric_eccli_command Ansible module and eric_eccli run_commands module_utils.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "all TestEccliCommandModule tests (load_fixtures side_effect)",
+   "test_evidence": "module, commands = args ... for item in commands: ... json.loads(item['command'])",
+   "unstated_detail": "run_commands must be called with exactly two positional args (module, commands) and each command item must be a dict with a 'command' key (as transform_commands yields)",
+   "instruction_check": "Instruction says 'normalized list of command items' and run_commands(module, commands, check_rc=True) but never says items are dicts keyed 'command' or that check_rc is not passed positionally; existing network modules use transform_commands which a reader of the repo would likely reuse",
+   "alternative": "parse_commands returns plain command strings, or main calls run_commands(module, commands, True) positionally, breaking the fixture mock's unpacking / item['command'] lookup",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

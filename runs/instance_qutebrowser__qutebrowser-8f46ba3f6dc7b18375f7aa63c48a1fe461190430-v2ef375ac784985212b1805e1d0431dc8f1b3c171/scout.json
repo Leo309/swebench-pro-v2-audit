@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-8f46ba3f6dc7b18375f7aa63c48a1fe461190430-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Add --untrusted-args flag and _validate_untrusted_args(argv) called from main before get_argparser.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

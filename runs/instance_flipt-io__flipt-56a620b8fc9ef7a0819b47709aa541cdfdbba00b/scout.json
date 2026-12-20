@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-56a620b8fc9ef7a0819b47709aa541cdfdbba00b",
+ "summary": "Add webhook audit sink (config, HTTP client with retry/HMAC signing, sink) and add context to Sink.SendAudits.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestHTTPClient_Failure, TestHTTPClient_Success, TestHTTPClient_Success_WithSignedPayload",
+   "test_evidence": "gock.New(\"https://respond.io\").MatchHeader(...).Post(\"/webhook\").Reply(200); hclient := NewHTTPClient(zap.NewNop(), \"https://respond.io/webhook\", \"\", WithMaxBackoffDuration(5*time.Second))",
+   "unstated_detail": "gock only intercepts http.DefaultTransport; the client must use the default transport (gold: &http.Client{Timeout: 5s} with nil Transport). A client built with its own *http.Transport (custom dial/TLS/idle settings) bypasses gock, makes a real network call and the success tests fail.",
+   "instruction_check": "Searched 'transport', 'http.Client', 'DefaultClient', 'timeout': instruction only mentions posting JSON, headers, retry; nothing about which HTTP transport/client to use (interface note mentions 'default 5s timeout').",
+   "alternative": "NewHTTPClient builds &http.Client{Transport: &http.Transport{MaxIdleConns:..., TLSHandshakeTimeout:...}, Timeout: 5s}; satisfies every stated requirement but gock cannot intercept it.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

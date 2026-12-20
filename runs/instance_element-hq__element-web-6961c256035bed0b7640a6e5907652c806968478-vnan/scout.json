@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-6961c256035bed0b7640a6e5907652c806968478-vnan",
+ "summary": "Add RegistrationTokenAuthEntry for m.login.registration_token (and unstable variant) in Element InteractiveAuth.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "RegistrationToken-test: Should successfully complete a registration token flow / unstable flow",
+   "test_evidence": "const formNode = wrapper.find(\"form\").at(0); ... act(() => { formNode.simulate(\"submit\"); });",
+   "unstated_detail": "The token field and button must be rendered inside a <form> element whose onSubmit submits the auth dict; the test submits via the form, not by clicking the button.",
+   "instruction_check": "Searched for 'form', 'submit', 'enter': instruction only says text field name=registrationTokenField, AccessibleButton kind=primary disabled while empty, and 'Upon submission' returns {type, token}. No mention of a form element or Enter-key submission.",
+   "alternative": "Render the Field and an AccessibleButton with onClick={submit} but no <form>; satisfies every stated requirement yet formNode.simulate on an empty wrapper throws and makeRequest is never called.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

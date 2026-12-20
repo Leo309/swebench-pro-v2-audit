@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-40ade1f84b8bb10a63576b0ac320c13f57c87d34-v6382ea168a93d80a64aab1fbd8c4f02dc5ada5bf",
+ "summary": "Create the new mount_facts Ansible module that gathers mounts from static/dynamic files and the mount binary with filtering, dedup, timeouts and UUID lookup.",
+ "hypotheses": [
+  {
+   "test": "test_list_mounts[gen_aix_filesystems_entries-...]",
+   "test_evidence": "expected attributes: {'mount': 'false', 'vol': '\"OS\"', 'check': 'false'} (quotes kept in value) for stanza 'default:'",
+   "unstated_detail": "AIX attribute values are kept verbatim including surrounding double quotes (vol = \"OS\" -> '\"OS\"').",
+   "instruction_check": "Searched 'quote', 'attr = value': only 'attributes holds every attr = value pair in the stanza'; nothing about quote handling.",
+   "alternative": "Strip surrounding quotes from attribute values, giving vol: 'OS'.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

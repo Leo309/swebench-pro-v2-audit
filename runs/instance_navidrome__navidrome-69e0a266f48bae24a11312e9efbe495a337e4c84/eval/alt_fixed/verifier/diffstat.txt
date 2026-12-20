@@ -1,0 +1,6 @@
+ core/artwork/artwork.go           | 33 +++++++++++++++++++----
+ core/artwork/reader_resized.go    |  4 +++
+ server/public/public_endpoints.go | 57 +++++++++------------------------------
+ server/subsonic/helpers.go        | 16 ++++++-----
+ server/subsonic/searching.go      |  2 +-
+ 5 files changed, 56 insertions(+), 56 deletions(-)

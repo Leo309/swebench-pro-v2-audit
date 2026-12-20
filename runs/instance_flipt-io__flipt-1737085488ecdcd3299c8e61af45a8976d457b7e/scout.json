@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-1737085488ecdcd3299c8e61af45a8976d457b7e",
+ "summary": "Importer must use yaml.v3 decoding for nested metadata and skip a single leading \"#\" line for JSON import.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

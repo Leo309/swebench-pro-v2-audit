@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+ "summary": "Refactor Solr update code into SolrUpdateState plus per-record-type updaters (update_key/update_keys) with redirect/delete handling from the in-memory data provider.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Test_update_keys::test_redirects",
+   "test_evidence": "assert update_state.deletes == ['/books/OL23M', '/books/OL24M']; assert update_state.adds == []",
+   "unstated_detail": "Exact ordered list for deletes when a /books/ redirect points to a /type/delete target (redirect source first, then target).",
+   "instruction_check": "Searched for 'redirect', 'ahead of', 'deletions'. Requirement states the redirect contributes its own key and 'standing ahead of that target when the target is itself deleted', and delete-type keys all end up in deletions. So order and content are covered.",
+   "alternative": "A solution that dedups/sorts deletes or appends target first would fail, but that contradicts the stated ordering; no natural conforming alternative.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

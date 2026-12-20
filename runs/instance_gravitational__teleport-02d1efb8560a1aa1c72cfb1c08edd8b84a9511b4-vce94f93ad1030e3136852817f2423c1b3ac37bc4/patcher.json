@@ -1,0 +1,41 @@
+{
+ "instance_id": "instance_gravitational__teleport-02d1efb8560a1aa1c72cfb1c08edd8b84a9511b4-vce94f93ad1030e3136852817f2423c1b3ac37bc4",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: test only populates unexported server.localAuthClient; a localSite that takes its client from srv.Config.LocalAuthClient would fail.",
+ "alt_design": "newlocalSite(srv, domainName, authServers) takes client, access point and peer client consistently from the embedded Config (srv.Config.LocalAuthClient / LocalAccessPoint / PeerClient) -- exactly the values the old caller passed in (cfg.LocalAuthClient, srv.PeerClient); removes server.newAccessPoint and the per-site cache. Gold instead uses the unexported srv.localAuthClient (same value in production, set from cfg in NewServer).",
+ "evals": [
+  {
+   "name": "gold",
+   "reward": 1,
+   "failed_required_tests": []
+  },
+  {
+   "name": "alt",
+   "reward": 1,
+   "failed_required_tests": []
+  },
+  {
+   "name": "alt_validate",
+   "reward": 0,
+   "failed_required_tests": [
+    "TestLocalSiteOverlap"
+   ]
+  },
+  {
+   "name": "alt_fixed",
+   "reward": 1,
+   "failed_required_tests": []
+  }
+ ],
+ "unstated_details": [
+  {
+   "detail": "Which server field is the source of the auth client (unexported srv.localAuthClient vs embedded srv.Config.LocalAuthClient). Only matters if the constructor validates the client is non-nil.",
+   "failing_tests": [
+    "TestLocalSiteOverlap"
+   ],
+   "failing_assertion": "require.NoError(t, err) after newlocalSite -> 'missing local auth client' (only in alt_validate, which adds a nil check on the client)",
+   "minimal_fix": "client := srv.localAuthClient instead of srv.Config.LocalAuthClient (alt_validate -> alt_fixed, one line)"
+  }
+ ],
+ "notes": "Plain alt (Config fields, no validation) passes: the test never dereferences the site's client (periodicFunctions exits immediately on the cancelled ctx; addConn/getRemoteConn do not use client/accessPoint), so a nil client is harmless and the scout's predicted panic does not occur. Failure only appears if the patch additionally adds a defensive nil check on the auth client (plausible given the requirement 'construction must succeed when the server provides a usable local auth client', but not required). That conditional result (gold=1, alt_validate=0, alt_fixed=1) is a weak, two-choice-dependent finding; not counted as CANDIDATE. Patches: alt.patch, alt_validate.patch, alt_fixed.patch. 4 evals used."
+}

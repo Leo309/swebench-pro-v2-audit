@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-f631cd4422744160d9dcf7a0455da532ce973315-v35616345bb8052ea303186706cec663146f0f184",
+ "summary": "Classify qutebrowser version changes with a VersionChange enum, matches_filter, and warn on unparseable stored version.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-9b71c1ea67a9e7eb70dd83214d881c2031db6541-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Add _get_locale_pak_path and _get_lang_override to qtargs.py to work around QtWebEngine 5.15.3 locale crash, gated by qt.workarounds.locale.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "all tests in test_qtargs_locale_workaround.py",
+   "test_evidence": "@pytest.fixture(autouse=True) def enable_workaround(config_stub): config_stub.val.qt.workarounds.locale = True",
+   "unstated_detail": "The option qt.workarounds.locale must be newly defined in configdata.yml (Bool, QtWebEngine backend); the instruction refers to it as an existing setting 'that enables the workaround' and never says to add it.",
+   "instruction_check": "Searched 'qt.workarounds.locale': only mentioned as a setting that when disabled yields None; no 'add/define setting' requirement or default.",
+   "alternative": "Implement the helpers reading config.val.qt.workarounds.locale without adding the setting; config_stub then rejects the unknown option. A competent engineer would likely notice it is missing from configdata.yml, so weak.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

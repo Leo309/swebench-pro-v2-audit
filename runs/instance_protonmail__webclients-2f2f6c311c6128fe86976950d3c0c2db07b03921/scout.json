@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-2f2f6c311c6128fe86976950d3c0c2db07b03921",
+ "summary": "Add queryUnmigratedShares/queryMigrateLegacyShares and a useShareActions.migrateShares that batches legacy share key-packet migration.",
+ "hypotheses": [
+  {
+   "test": "useShareActions migrateShares (all 5 hook tests)",
+   "test_evidence": "jest.mock('../_api'); const mockedDebounceRequest = jest.fn().mockResolvedValue(true); jest.mocked(useDebouncedRequest).mockReturnValue(mockedDebounceRequest); mockedDebounceRequest.mockResolvedValueOnce({ ShareIDs: ['shareId'] }); jest.mock('@proton/components', () => ({ usePreventLeave: ... }))",
+   "unstated_detail": "The test feeds the ShareIDs response and the 404 rejection only through useDebouncedRequest from '../_api' and mocks @proton/components down to usePreventLeave only. The instruction never says which request function to use, so an implementation that issues the requests with useApi/useApi-like hooks from @proton/components (or another request hook) would receive nothing from the mocks and fail.",
+   "instruction_check": "Searched for 'debounced', 'useDebouncedRequest', 'useApi', '_api'. Only says 'issue its requests directly, without registering them with the page leave-prevention guard (preventLeave)'. Existing useShareActions.ts already uses useDebouncedRequest for createShare/deleteShare, so a careful agent following the file's convention would match.",
+   "alternative": "Implement migrateShares with useApi() (from @proton/components) or a different request wrapper instead of the existing debouncedRequest from useDebouncedRequest.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

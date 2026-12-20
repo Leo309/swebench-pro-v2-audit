@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-2eac0df47b5ecc8bb05002d80383ceb08ab3620a",
+ "summary": "Telemetry flipt.ping payload version bumped to 1.5 and gains an optional analytics.storage ('clickhouse') section when analytics is enabled.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

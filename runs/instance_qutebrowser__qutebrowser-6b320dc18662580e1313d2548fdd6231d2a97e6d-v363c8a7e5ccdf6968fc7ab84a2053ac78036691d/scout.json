@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-6b320dc18662580e1313d2548fdd6231d2a97e6d-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Scale hue percentages to 0-359 in QtColor._parse_value and validate function name/arg count.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestQtColor::test_valid[hsv(10%,10%,10%)-expected8], [hsva(10%,20%,30%,40%)-expected9]",
+   "test_evidence": "('hsv(10%,10%,10%)', QColor.fromHsv(35, 25, 25)), ('hsva(10%,20%,30%,40%)', QColor.fromHsv(35, 51, 76, 102))",
+   "unstated_detail": "10% of 359 = 35.9 must be truncated to 35 (int()), not rounded to 36.",
+   "instruction_check": "Searched for round/truncat/floor: absent. Instruction only says 100% hue is 359 and hue scales to 0-359. Existing code truncates int(float*mult), and existing test for s=10% expects 25 (25.5), which constrains rounding, but the removed old test comment said 'should be (36, 25, 25)'.",
+   "alternative": "Use round() or ceil for the hue (35.9 -> 36), giving fromHsv(36, 25, 25) - though that would also break the existing saturation 25.5->25 expectation unless applied to hue only.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

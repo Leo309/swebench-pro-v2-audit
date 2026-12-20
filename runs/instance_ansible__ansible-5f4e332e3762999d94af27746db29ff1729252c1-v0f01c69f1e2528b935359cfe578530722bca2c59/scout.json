@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-5f4e332e3762999d94af27746db29ff1729252c1-v0f01c69f1e2528b935359cfe578530722bca2c59",
+ "summary": "Fix unquoting of INI-sourced string config values by adding an origin_ftype parameter to ensure_type and only unquoting when it is 'ini'.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestConfigManager::test_ensure_type_unquoting[*]",
+   "test_evidence": "actual_value = ensure_type(value, value_type, origin, origin_ftype)  with params like ('\"value\"','value','str', cfg_file, 'ini') and ('\"value\"','\"value\"','str','env: ENVVAR', None)",
+   "unstated_detail": "origin_ftype must be the 4th positional parameter, directly after origin (test passes it positionally).",
+   "instruction_check": "Instruction says 'signature must include an origin_ftype parameter' without giving position; existing signature is ensure_type(value, value_type, origin=None), so appending after origin is the natural reading.",
+   "alternative": "Declare ensure_type(value, value_type, origin_ftype=None, origin=None) or make origin_ftype keyword-only.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

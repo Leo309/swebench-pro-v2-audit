@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b3cd920bbb25e01fdb2dab66a5a913363bc62f6c",
+ "summary": "Add sortByKey parameter to NewExporter and --sort-by-key flag sorting namespaces, flags, segments and variants by key.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

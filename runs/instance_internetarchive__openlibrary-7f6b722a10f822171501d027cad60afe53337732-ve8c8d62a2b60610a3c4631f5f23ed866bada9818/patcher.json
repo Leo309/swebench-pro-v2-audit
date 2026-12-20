@@ -1,0 +1,20 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-7f6b722a10f822171501d027cad60afe53337732-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: 'Spaced colons in query' expects 'flatland\\: a ...' (space before colon dropped); an alternative that escapes ':' in place keeping the space would fail.",
+ "alt_design": "Independent refactor from the instruction: new schemes package (SearchScheme base with is_search_field/process_user_sort/process_user_query/transform_user_query/build_q_from_params/q_to_solr_params; WorkSearchScheme, AuthorSearchScheme, SubjectSearchScheme), run_solr_query takes a scheme, facet param rewrites as a scheme table, author/subject search routed through run_solr_query, q_to_solr_params gets an optional cur_solr_params arg (instead of gold's approach) to mirror facet fq onto editions, trailing-hyphen fix done by pre-escaping a final '-' before parsing. Colon escaping reuses the repo's existing escape_unknown_fields (luqum-based), which is what an engineer refactoring existing code would do.",
+ "evals": [
+  {
+   "name": "gold",
+   "reward": 1,
+   "failed_required_tests": []
+  },
+  {
+   "name": "alt",
+   "reward": 1,
+   "failed_required_tests": []
+  }
+ ],
+ "unstated_details": [],
+ "notes": "The base commit's process_user_query already returns 'flatland\\: a romance of many dimensions' for 'flatland : a romance of many dimensions' (verified in the task image), and the base repo's own test_worksearch.py already contained the identical 'Spaced colons in query' case. So the detail is pre-existing, previously-tested repo behaviour, not an unstated requirement; the H1 alternative (rewriting the escaper so the space is kept) would contradict existing repo conventions, so it was not adopted as a legitimate alt. The only genuinely new behaviour (trailing hyphen) was implemented differently from gold and accepted by the tests. No other hypotheses in scout.json. 2 evals used."
+}

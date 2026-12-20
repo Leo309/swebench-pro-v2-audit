@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-6dcf0d0b0f7965ad94be3f84971afeb437f25b02",
+ "summary": "Split Pass bridge default-vault lookup from creation (getDefault never creates, new createDefaultVault) and extract usePassAliasesSetup hook and helpers for the Security Center aliases drawer.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "PassBridgeFactory.test.ts vault.createDefaultVault creates a vault named Personal...",
+   "test_evidence": "expect(mockCreateVault).toHaveBeenCalledWith({ content: { name: 'Personal', description: 'Personal vault (created from Mail)', display: {} } })",
+   "unstated_detail": "createVault must be called with exactly content {name, description, display: {}}; 'display: {}' is not mentioned, and the test mocks specific modules (vault.requests createVault, vault.predicates isActiveVault/isWritableVault/isOwnVault, share.requests requestShares).",
+   "instruction_check": "Searched 'display': absent; instruction gives only name and description. display: {} already exists in the pre-existing getDefault code so a refactor keeps it.",
+   "alternative": "Call createVault with {content:{name, description}} (omitting display) or use a different predicate helper than the mocked ones.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

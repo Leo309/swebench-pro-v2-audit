@@ -1,0 +1,16 @@
+{
+ "task": "instance_navidrome__navidrome-fa85e2a7816a6fe3829a4c0d8e893e982b0985da",
+ "patch": "runs/instance_navidrome__navidrome-fa85e2a7816a6fe3829a4c0d8e893e982b0985da/alt_fixed.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_navidrome__navidrome-fa85e2a7816a6fe3829a4c0d8e893e982b0985da",
+ "seconds": 39.5,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 2,
+ "f2p_total": 2,
+ "p2p_total": 0,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

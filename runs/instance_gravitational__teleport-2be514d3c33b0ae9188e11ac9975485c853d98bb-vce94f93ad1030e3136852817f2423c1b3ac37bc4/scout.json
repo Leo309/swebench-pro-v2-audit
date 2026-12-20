@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-2be514d3c33b0ae9188e11ac9975485c853d98bb-vce94f93ad1030e3136852817f2423c1b3ac37bc4",
+ "summary": "Add native.PrecomputeKeys() that starts, at most once, a background goroutine filling the package-level precomputedKeys channel with RSA key pairs.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

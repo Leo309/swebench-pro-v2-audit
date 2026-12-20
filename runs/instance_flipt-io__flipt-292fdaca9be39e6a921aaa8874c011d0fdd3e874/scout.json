@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-292fdaca9be39e6a921aaa8874c011d0fdd3e874",
+ "summary": "Add optional validated version field (only '1.0') to Flipt Config with error 'invalid version: <v>'.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

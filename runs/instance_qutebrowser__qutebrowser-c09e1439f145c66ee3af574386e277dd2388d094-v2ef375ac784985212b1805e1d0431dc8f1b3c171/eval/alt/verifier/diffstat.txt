@@ -1,0 +1,4 @@
+ qutebrowser/browser/qutescheme.py           |  3 +++
+ qutebrowser/completion/models/miscmodels.py |  3 ++-
+ qutebrowser/misc/guiprocess.py              | 34 ++++++++++++++++++++++++-----
+ 3 files changed, 33 insertions(+), 7 deletions(-)

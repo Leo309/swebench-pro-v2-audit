@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_element-hq__element-web-53a9b6447bd7e6110ee4a63e2ec0322c250f08d1-vnan",
+ "summary": "Make the edit-history diff renderer not crash on complex content and handle missing nodes / attribute diffs.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test/utils/MessageDiffUtils-test.tsx | editBodyDiffToHtml | renders attribute additions / attribute deletions / attribute modifications / handles complex transformations (all toMatchSnapshot)",
+   "test_evidence": "Snapshot for 'attribute additions': outer deletion span wraps <span> containing deletion <a rel=...> and insertion <a href=\"undefined\" rel=...>, and the outer insertion span wraps a <span target=\"undefined\"> with the same nested pair; snapshot for 'complex transformations' keeps the OLD emoji span (title=\":snowman:\") inside the insertion span and a raw data-mx-maths string with an embedded <span class='mx_Emoji'>.",
+   "unstated_detail": "The exact full DOM tree, wrapper nesting, which element receives the 'undefined' attribute (a wrapper span gets target=\"undefined\"), and the leftover unchanged emoji inside the insertion copy are byproducts of the reference algorithm and are all asserted by whole-container snapshots; the instruction gives only the prose 'show the element twice ... added attribute with value \"undefined\"'.",
+   "instruction_check": "Searched for 'undefined', 'twice', 'span', 'wrapper', 'target', 'insertion', 'deletion'. It says the element is shown twice (original attrs, and with diff applied) and added attribute has literal value 'undefined', but never specifies wrapper spans, that the duplication is nested inside both deletion and insertion containers, or the target=\"undefined\" on a wrapper span, nor the emoji content in the insertion side.",
+   "alternative": "An implementation that renders the attribute-diff element once inside a single deletion/insertion pair (or as a sibling pair without the extra nested wrapper), or that correctly applies the data-mx-maths change so the insertion shows the new emoji, satisfies every stated requirement but produces a different DOM and fails all snapshot comparisons.",
+   "confidence": 3
+  },
+  {
+   "id": "H2",
+   "test": "all 15 renders-* tests incl. 'deduplicates diff steps' and 'handles non-html input'",
+   "test_evidence": "expect(container).toMatchSnapshot() with committed .snap file (e.g. non-html case: '<span>who knows what's going on &lt;strong&gt;<span class=mx_EditHistoryMessage_insertion>t</span>here&lt;/strong&gt;</span>')",
+   "unstated_detail": "Character-level word-diff granularity, class names mx_EditHistoryMessage_insertion/deletion, wrapper <span> placement and the mx_EventTile_body markdown-body outer span are unstated in instruction.",
+   "instruction_check": "Searched for mx_EditHistoryMessage, class, granularity: none appear; instruction only talks about errors and attribute diffs. Class names pre-exist in repo, so only the granularity/wrapper structure is truly unstated.",
+   "alternative": "Different diff-match-patch cleanup (e.g. semantic cleanup) giving word-level rather than char-level splits.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 3
+}

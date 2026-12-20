@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_navidrome__navidrome-bf2bcb12799b21069f137749e0c331f761d1f693",
+ "summary": "Add generic gg.P/gg.V helpers and make Album/Artist.ExternalInfoUpdatedAt and Share.ExpiresAt/LastVisitedAt nullable pointers.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "core Share timestamps tests; persistence ShareRepository Get with NULL columns",
+   "test_evidence": "repo.stored = &model.Share{ID: \"abc\", ExpiresAt: &future}; Expect(share.ExpiresAt).To(BeNil()); Expect(loaded.LastVisitedAt).ToNot(BeNil())",
+   "unstated_detail": "Fields must be *time.Time specifically (not sql.NullTime or other nullable wrapper).",
+   "instruction_check": "Instruction says P returns a pointer and 'Assignments to timestamp fields using P', 'Reads ... using V' with nil pointer, which implies *time.Time; hardly any gap.",
+   "alternative": "Use sql.NullTime / null.Time for the nullable columns.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

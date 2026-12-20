@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_protonmail__webclients-715dbd4e6999499cd2a576a532d8214f75189116",
+ "summary": "Support X-PM-ENCRYPT-UNTRUSTED for WKD/untrusted keys: model/preferences logic, advanced PGP settings UI, warning, and save format.",
+ "hypotheses": [
+  {
+   "test": "ContactEmailSettingsModal 'should enable encryption by default if WKD keys are found'",
+   "test_evidence": "expect(signedCardContent).toBe(`...ITEM1.EMAIL;PREF=1:jdoe@example.com\\nITEM1.X-PM-ENCRYPT-UNTRUSTED:true\\nITEM1.X-PM-SIGN:true\\nEND:VCARD`) with no ITEM1.X-PM-MIMETYPE line",
+   "unstated_detail": "For a WKD-key external contact the saved card must contain no X-PM-MIMETYPE line; the gold patch removes the existing `isPGPExternalWithWKDKeys -> isMimeTypeFixed = true` branch, which otherwise forces/saves a text/plain mime type. The instruction never mentions MIME type handling.",
+   "instruction_check": "Searched 'MIME', 'mimetype', 'plain text': no mention anywhere in the requirements.",
+   "alternative": "Keep the existing WKD isMimeTypeFixed=true behaviour while adding the new toggle and properties; saved card would add ITEM1.X-PM-MIMETYPE:text/plain and fail the exact toBe.",
+   "confidence": 2,
+   "id": "H1"
+  },
+  {
+   "test": "same test (input vcard has ITEM1.X-PM-ENCRYPT:true)",
+   "test_evidence": "input 'ITEM1.X-PM-ENCRYPT:true' but expected output contains only X-PM-ENCRYPT-UNTRUSTED:true, no X-PM-ENCRYPT",
+   "unstated_detail": "An existing X-PM-ENCRYPT on a contact with no pinned keys must be dropped/replaced (not preserved) when saving.",
+   "instruction_check": "Requirement says record against pinned when pinned keys exist and untrusted otherwise; never says the stale X-PM-ENCRYPT is removed.",
+   "alternative": "Preserve unrelated existing properties such as X-PM-ENCRYPT while adding the untrusted one.",
+   "confidence": 1,
+   "id": "H2"
+  }
+ ],
+ "best_confidence": 2
+}

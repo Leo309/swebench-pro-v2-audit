@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-3aeec6afed9198d734b7ee1293f03ca94ff970e1-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+ "summary": "Consolidate Wikipedia/Wikidata/social profile access into WikidataEntity.get_external_profiles with private helpers.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_get_external_profiles",
+   "test_evidence": "'icon_url': '/static/images/identifier_icons/wikipedia.svg' ... 'icon_url': '/static/images/identifier_icons/wikidata.svg', 'label': 'Wikidata'",
+   "unstated_detail": "Exact icon file names wikipedia.svg / wikidata.svg and the label 'Wikidata' for the Wikidata entry.",
+   "instruction_check": "Searched for 'wikipedia.svg', 'wikidata.svg': absent. Instruction gives the Wikipedia labels and the Wikidata URL, and the icon_url prefix, but not the file names or the Wikidata label.",
+   "alternative": "Pick a different existing icon name or label such as 'Wikidata entry' for the Wikidata item. However, the existing repo method get_wiki_profiles_to_render already hard-codes these values, so a reader of the repo will most likely reuse them.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-8afd9ce04c8dde9e150e1c2b50d32e7ee2efa3e7",
+ "summary": "Replace isIndeterminate with a SelectionState enum (NONE/ALL/SOME) exposed as selectionState from useSelectionControls.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

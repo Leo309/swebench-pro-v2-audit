@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-b8fbb2d1e90ffcde88ed5fe9920015c1be075788-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "summary": "Add a context-cancelable ContextReader (NewContextReader, ReadContext, Close, Stdin singleton) in lib/utils/prompt/stdin.go so prompts can be cancelled without losing input.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

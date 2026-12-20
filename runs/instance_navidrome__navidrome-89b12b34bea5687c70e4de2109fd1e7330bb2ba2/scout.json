@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-89b12b34bea5687c70e4de2109fd1e7330bb2ba2",
+ "summary": "Add MBID fallback (error code 6 or '[unknown]' artist) to Last.fm agent, typed lastfm.Error, and wrapper return types for similar/top tracks.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

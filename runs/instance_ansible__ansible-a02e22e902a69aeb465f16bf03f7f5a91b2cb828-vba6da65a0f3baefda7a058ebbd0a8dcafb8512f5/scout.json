@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-a02e22e902a69aeb465f16bf03f7f5a91b2cb828-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "summary": "Add an opt-in --offline flag to ansible-galaxy collection install, threaded through install_collections/_resolve_depenency_map/resolver/MultiGalaxyAPIProxy to avoid Galaxy API calls.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_download_collections_resolver_uses_offline_false",
+   "test_evidence": "def mock_resolve(*args, **kwargs): captured_kwargs.update(kwargs) ... assert captured_kwargs.get('offline') is False",
+   "unstated_detail": "download_collections must pass offline to _resolve_depenency_map as a KEYWORD argument; a positional pass-through leaves kwargs empty and fails.",
+   "instruction_check": "Instruction says 'download_collections(..., offline=False) must invoke the resolver with offline=False' (keyword-like wording) and the existing call there already uses keyword args (include_signatures=False), but it never says keyword vs positional while stating that _resolve_depenency_map takes offline as its final positional parameter.",
+   "alternative": "Call _resolve_depenency_map(requirements, galaxy_apis, ..., False, False, False) passing offline positionally from download_collections.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

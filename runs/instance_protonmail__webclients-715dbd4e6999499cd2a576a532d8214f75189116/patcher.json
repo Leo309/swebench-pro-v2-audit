@@ -1,0 +1,10 @@
+{"instance_id": "instance_protonmail__webclients-715dbd4e6999499cd2a576a532d8214f75189116",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: keeping the existing isPGPExternalWithWKDKeys -> isMimeTypeFixed=true branch would add ITEM1.X-PM-MIMETYPE:text/plain to the saved WKD card and fail the exact toBe in 'should enable encryption by default if WKD keys are found'.",
+ "alt_design": "Independent implementation from the instruction: keeps the WKD isMimeTypeFixed=true branch in ContactEmailSettingsModal (gold removes it); computes encrypt via a getEncrypt() helper using ?? true; extractEncryptionPreferences WKD branch sets sign = encrypt (gold passes model.sign through); separate noUntrustedKeyCanSend flag (only when no pinned keys); encrypt/sign rows shown for isPGPExternal while scheme row kept on its original !isPGPInternal condition; save logic guarded by isPGPExternal per property rather than one block. All requirements covered.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [],
+ "notes": "H1 is wrong on mechanism: with isMimeTypeFixed=true and no PGP/Inline scheme, the modal's effect resets mimeType to AUTOMATIC, which getMimeTypeVcard does not serialize, so no X-PM-MIMETYPE line is written. H2 not tested: existing handleSubmit already strips every VCARD_KEY_FIELDS property of the email's group before re-adding, so preserving a stale X-PM-ENCRYPT would require contradicting existing repo code (contrived). The graded f2p tests are only the 3 modal tests; the shared publicKeys/encryptionPreferences spec changes are not in the f2p/p2p lists. Note: during fetch the host disk briefly hit 100% (other agents' images); it recovered on its own."}

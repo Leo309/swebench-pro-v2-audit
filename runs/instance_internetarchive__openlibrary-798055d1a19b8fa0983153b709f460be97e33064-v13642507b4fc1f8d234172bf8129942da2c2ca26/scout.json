@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-798055d1a19b8fa0983153b709f460be97e33064-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+ "summary": "Make Standard Ebooks import map_data work on dict feed entries, hardcoding publisher/language and requiring absolute https cover URLs.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "scripts/tests/test_import_standard_ebooks.py::test_map_data",
+   "test_evidence": "\"publish_date\": \"2022\" from entry published \"2022-01-01T22:32:49Z\"",
+   "unstated_detail": "publish_date must be the first 4 characters (year) of entry['published'].",
+   "instruction_check": "Searched for 'publish_date'/'year' in instruction.md: only says the key 'published' must be accessed with brackets; truncation to year is not stated but is existing behaviour (dc_issued[0:4]) in the repo.",
+   "alternative": "Store the full published timestamp (or a date) as publish_date.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

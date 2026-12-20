@@ -1,0 +1,5 @@
+ doc/help/commands.asciidoc                  |  2 ++
+ qutebrowser/browser/qutescheme.py           |  3 +++
+ qutebrowser/completion/models/miscmodels.py |  3 ++-
+ qutebrowser/misc/guiprocess.py              | 37 +++++++++++++++++++++++------
+ 4 files changed, 37 insertions(+), 8 deletions(-)

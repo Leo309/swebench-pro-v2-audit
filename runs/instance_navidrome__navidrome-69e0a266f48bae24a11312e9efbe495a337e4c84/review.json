@@ -1,0 +1,28 @@
+{
+ "instance_id": "instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84",
+ "verdict": "CONFIRMED",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "EncodeArtworkID encodes only the id (string claim), no size", "satisfied": true, "evidence": "alt.patch core/artwork/artwork.go: auth.CreatePublicToken(map[string]any{\"id\": artID.String()}) - same line as gold"},
+  {"requirement": "Encode/Decode round-trip for NewArtworkID(KindArtistArtwork, \"1234\")", "satisfied": true, "evidence": "DecodeArtworkID ends in model.ParseArtworkID(id); spec 'returns a reversible string representation' passes in the alt run (19 of 20 specs passed, the only failure is the PNG spec)"},
+  {"requirement": "DecodeArtworkID: decode, require id claim, check string, parse, error on invalid/unauthorized/missing claim/invalid type/invalid id", "satisfied": true, "evidence": "alt.patch: TokenAuth.Decode -> nil token 'unauthorized' -> jwt.Validate(WithRequiredClaim(\"id\")) -> token.Get -> string type check 'invalid id type' -> ParseArtworkID; same sequence as gold (gold uses AsMap instead of Get)"},
+  {"requirement": "MatchError(\"invalid JWT\") for \"xx-123\"", "satisfied": true, "evidence": "error from auth.TokenAuth.Decode returned unchanged, as in gold; spec passes in alt run"},
+  {"requirement": "MatchError(\"invalid artwork id\") for token of empty ArtworkID{}", "satisfied": true, "evidence": "error from model.ParseArtworkID returned unchanged, as in gold; spec passes in alt run"},
+  {"requirement": "non-nil error for a valid token with no id claim", "satisfied": true, "evidence": "jwt.Validate with WithRequiredClaim(\"id\") plus explicit 'missing id claim'; spec passes in alt run"},
+  {"requirement": "Resizing preserves source format; PNG stays PNG", "satisfied": true, "evidence": "base resizeImage already does png.Encode when format == image/png (core/artwork/reader_resized.go); alt leaves it unchanged. alt_fixed, which changes only the read-back helper and not the bytes produced, passes Expect(format).To(Equal(\"image/png\"))"},
+  {"requirement": "PNG source resized to 15 returns a PNG decoding to 15x15", "satisfied": true, "evidence": "fixture tests/fixtures/front.png is 16x16, 3949 bytes, so the resizer's own asImageReader call on the source succeeds in alt; imaging.Resize gives 15x15. alt_fixed passes the 15x15 bounds assertions with identical production output"},
+  {"requirement": "New interfaces artwork.EncodeArtworkID / artwork.DecodeArtworkID in core/artwork/artwork.go with stated signatures", "satisfied": true, "evidence": "alt.patch defines both with (artID model.ArtworkID) string and (tokenString string) (model.ArtworkID, error)"}
+ ],
+ "failing_tests": [
+  {
+   "test": "TestArtwork :: Artwork resizedArtworkReader [It] returns a PNG if original image is a PNG",
+   "assertion": "artwork_internal_test.go:185 Expect(format).To(Equal(\"image/png\")) - got empty string. The test reads the image returned by aw.Get(..., 15) back through the package-internal helper asImageReader, which does bufio Peek(512) and returns io.EOF for any stream shorter than 512 bytes; a 15x15 PNG is shorter than that. The test therefore demands that asImageReader tolerate short inputs.",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "none. Closest text: 'When resizing a PNG source to a requested size of `15`, the returned image must be a PNG decoding to bounds of `15` x `15` pixels.' - this describes the returned image, which alt produces; the instruction contains no mention of asImageReader, 512 bytes, short/small inputs, or content sniffing (grep for 512|small|short|asImageReader|upscal: no hits)",
+   "forced_by_repo": false
+  }
+ ],
+ "reasonableness": "The alternative is natural, not contrived: it implements the token API almost line for line like gold, moves size to a ?size= query parameter, and leaves the resizer alone because the base code already keeps PNG as PNG and already yields 15x15 for the 16x16 fixture. Nothing in the instruction points at the sniffing helper. Caveat (why this is not a maximal-strength finding): the visible base spec for this scenario already reads the result through asImageReader (with size 300), and the instruction names size 15 explicitly, so a solver who edits that existing spec from 300 to 15 to check the bullet would hit the io.EOF and probably fix the helper. That is a discoverable hint, not a stated requirement; a solver who verifies the stated behaviour directly (image.Decode of the output) sees it satisfied. Gold's other resize change (no upscaling) is likewise unstated but is not what the test checks.",
+ "category": "structure/mocking",
+ "one_line": "The only failing spec inspects the resized 15x15 PNG through the internal helper asImageReader, which errors on streams under 512 bytes; the instruction requires only that the returned image be a 15x15 PNG and never says this helper must accept short inputs, so a patch that returns a correct 15x15 PNG is rejected."
+}

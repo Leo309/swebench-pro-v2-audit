@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-3977ef6e0f287f598b6e4009876239d6f13b686d",
+ "summary": "Make utils/hasher expose a public Hasher with SetSeed/Reseed/HashFunc so a per-id seed gives reproducible hashes.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

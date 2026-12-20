@@ -1,0 +1,16 @@
+{
+ "task": "instance_element-hq__element-web-53a9b6447bd7e6110ee4a63e2ec0322c250f08d1-vnan",
+ "patch": "runs/instance_element-hq__element-web-53a9b6447bd7e6110ee4a63e2ec0322c250f08d1-vnan/alt_fixed.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_element-hq__element-web-53a9b6447bd7e6110ee4a63e2ec0322c250f08d1-vnan",
+ "seconds": 57.9,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 355,
+ "f2p_total": 15,
+ "p2p_total": 337,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

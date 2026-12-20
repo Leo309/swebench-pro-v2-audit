@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-aeabf3b18896ac1eb7ae9757e66ce886120f8309-vnan",
+ "summary": "Extract message-preview and type prefix into a shared EventPreview component (mx_EventPreview classes, event_preview i18n) used by PinnedMessageBanner.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

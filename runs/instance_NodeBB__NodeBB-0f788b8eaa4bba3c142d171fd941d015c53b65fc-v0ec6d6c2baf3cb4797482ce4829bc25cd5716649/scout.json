@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-0f788b8eaa4bba3c142d171fd941d015c53b65fc-v0ec6d6c2baf3cb4797482ce4829bc25cd5716649",
+ "summary": "Topic thumbs delete accepts arrays, decrements numThumbs, adds deleteAll, and purge cleans thumbs.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

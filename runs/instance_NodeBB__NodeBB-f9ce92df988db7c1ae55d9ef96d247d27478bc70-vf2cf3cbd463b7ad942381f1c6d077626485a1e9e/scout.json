@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "summary": "Admin upload endpoint must reject a non-existent target folder with [[error:invalid-path]].",
+ "hypotheses": [
+  {
+   "test": "test/uploads.js | admin uploads should fail to upload regular file if directory does not exist",
+   "test_evidence": "assert.equal(response.statusCode, 500); assert.strictEqual(body.error, '[[error:invalid-path]]');",
+   "unstated_detail": "HTTP status code 500 for the rejection.",
+   "instruction_check": "Searched for 500/status/code: none. Instruction only says 'rejected with an error response [[error:invalid-path]]'. However the repo's existing wrong-directory path in the same handler uses next(new Error(...)) which yields 500, so convention forces it.",
+   "alternative": "res.status(400).json({error:'[[error:invalid-path]]'}) or helpers.formatApiResponse(400,...) would fail the 500 assertion.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

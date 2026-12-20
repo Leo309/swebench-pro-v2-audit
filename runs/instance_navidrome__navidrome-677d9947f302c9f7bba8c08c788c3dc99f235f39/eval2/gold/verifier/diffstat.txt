@@ -1,0 +1,9 @@
+ cmd/root.go                     |  3 +--
+ cmd/wire_gen.go                 | 36 ++++++++++++++++--------------------
+ cmd/wire_injectors.go           | 23 +++++++----------------
+ core/playback/playbackserver.go |  7 ++-----
+ core/wire_providers.go          |  2 ++
+ scanner/scanner.go              | 27 +++++++++++++++------------
+ server/subsonic/api.go          |  6 +++++-
+ server/subsonic/jukebox.go      |  3 +--
+ 8 files changed, 49 insertions(+), 58 deletions(-)

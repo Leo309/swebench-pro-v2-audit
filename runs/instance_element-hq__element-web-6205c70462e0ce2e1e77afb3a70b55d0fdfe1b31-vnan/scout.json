@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-6205c70462e0ce2e1e77afb3a70b55d0fdfe1b31-vnan",
+ "summary": "Derive voice broadcast liveness solely from broadcast info state via new determineVoiceBroadcastLiveness util.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

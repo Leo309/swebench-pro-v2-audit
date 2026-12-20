@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-e57b6e0eeeb656eb2c84d6547d5a0a7333ecee85-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Convert BlocklistDownloads from callbacks to a QObject with single_download_finished/all_downloads_finished signals.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

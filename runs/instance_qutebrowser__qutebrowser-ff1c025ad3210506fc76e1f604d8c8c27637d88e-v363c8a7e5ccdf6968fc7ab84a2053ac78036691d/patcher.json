@@ -1,0 +1,22 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-ff1c025ad3210506fc76e1f604d8c8c27637d88e-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: String(regex=...) must use full-match semantics; instruction only says 'validate the value against the regex and raise ValidationError if the value does not match'.",
+ "alt_design": "Independent implementation covering all requirements: fonts.default_size (String with regex, default 10pt, regex self-anchored with '$'), String regex kwarg (appended at end of signature, included in repr), Font.default_size class attr, Font.set_defaults(family, size), default_size token in font_regex size group with span-based substitution in Font.to_py, QtFont default_size handling, configinit _update_font_defaults emitting changed for fonts using default_family or default_size, all UI font defaults switched to default_size, changelog entry. Only deviation where instruction is silent: regex check uses re.match (Python's 'match' = anchored at start, the literal reading of 'does not match') instead of re.fullmatch.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": [
+    "tests/unit/config/test_configtypes.py::TestString::test_to_py_invalid[String-kwargs8-abc]",
+    "tests/unit/config/test_configtypes.py::TestString::test_to_py_invalid[UniqueCharString-kwargs8-abc]"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "String regex validation must require the regex to match the entire value (re.fullmatch), not just a prefix (re.match).",
+   "failing_tests": [
+    "tests/unit/config/test_configtypes.py::TestString::test_to_py_invalid[String-kwargs8-abc]",
+    "tests/unit/config/test_configtypes.py::TestString::test_to_py_invalid[UniqueCharString-kwargs8-abc]"],
+   "failing_assertion": "with pytest.raises(configexc.ValidationError): klass(regex='[aA]').to_py('abc')  -> DID NOT RAISE (re.match('[aA]','abc') matches prefix 'a')",
+   "minimal_fix": "one token: re.match(self.regex, value) -> re.fullmatch(self.regex, value)"}
+ ],
+ "notes": "H2 (Font.default_size attribute name) not tested separately: alt used the natural analog Font.default_size and all configinit tests passed. Caveat for reviewer: the surrounding repo code (Font.font_regex) consistently uses fullmatch, so a reviewer could argue fullmatch is the repo convention; however that is for a class-owned regex, and the instruction's wording 'does not match' maps literally to re.match. Strength is moderate: one-token difference, 2 F2P tests, flips reward 1->0."
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-8659668177f1feb65963db7a967347a79c5f9c40",
+ "summary": "Make the five VulnInfos filters return (VulnInfos, number of excluded entries).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

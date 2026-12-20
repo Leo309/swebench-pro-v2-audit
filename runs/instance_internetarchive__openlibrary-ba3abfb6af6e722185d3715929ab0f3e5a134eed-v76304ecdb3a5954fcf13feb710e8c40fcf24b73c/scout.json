@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-ba3abfb6af6e722185d3715929ab0f3e5a134eed-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+ "summary": "Add override_validation flag to validate_record and an is_promise_item helper.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_validate_record[Can handle default case of None for web_input]",
+   "test_evidence": "validate_record(rec, web_input) with web_input=None",
+   "unstated_detail": "Second argument may be None (not a bool) and must behave as no override.",
+   "instruction_check": "Instruction says boolean arg default False; None not mentioned.",
+   "alternative": "An implementation using `override_validation is False` or a strict bool check would mis-handle None; very unlikely.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

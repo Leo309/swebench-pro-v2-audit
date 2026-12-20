@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_future-architect__vuls-0ec945d0510cdebf92cdd8999f94610772689f14",
+ "summary": "Make rpm -qa line parsing split on single spaces (empty release) and accept non-standard '-arch.rpm' source filenames.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

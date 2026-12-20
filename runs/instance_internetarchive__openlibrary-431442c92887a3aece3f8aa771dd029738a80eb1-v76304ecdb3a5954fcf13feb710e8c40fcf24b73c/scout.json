@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-431442c92887a3aece3f8aa771dd029738a80eb1-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+ "summary": "Add luqum_replace_child helper to replace a child node in a luqum parse tree.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_luqum_replace_child[Complex replace], [Deeply nested]",
+   "test_evidence": "'title:foo OR (id:1 OR id:2)' replacing 'id:2' with '(subject:horror)' expected 'title:foo OR (id:1 OR(subject:horror))' via luqum_replace_child(parents[-1], node, luqum_parser(replace_with))",
+   "unstated_detail": "Exact serialized string including whitespace ('OR(' with no space, '...)OR id:1') and which parent node types are supported are not stated.",
+   "instruction_check": "Searched for expected strings/whitespace; instruction only says rebuild children preserving order/type, replace occurrences equal to old_child, reassign to parent, ValueError for unsupported parents. Output formatting is determined by luqum's own str() of the tree, so any in-place child substitution yields the same result.",
+   "alternative": "Replace by identity or copy the new node (e.g. wrapping/stripping its head/tail whitespace) so str() differs, or support a narrower set of parent types than luqum_remove_child.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,4 @@
+ openlibrary/core/bookshelves.py            |   9 +-
+ openlibrary/plugins/worksearch/code.py     | 709 ++++-------------------------
+ openlibrary/plugins/worksearch/subjects.py |   2 +
+ 3 files changed, 85 insertions(+), 635 deletions(-)

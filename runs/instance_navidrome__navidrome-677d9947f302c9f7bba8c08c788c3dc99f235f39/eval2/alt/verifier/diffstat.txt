@@ -1,0 +1,5 @@
+ cmd/wire_gen.go            | 4 +++-
+ core/wire_providers.go     | 2 ++
+ server/subsonic/api.go     | 5 ++++-
+ server/subsonic/jukebox.go | 6 ++++--
+ 4 files changed, 13 insertions(+), 4 deletions(-)

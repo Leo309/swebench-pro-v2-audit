@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-05d7234fa582df632f70a7cd10194d61bd7043b9",
+ "summary": "Add per-namespace etag/version to fs snapshots, Etag on object FileInfo/File, EtagInfo interface, Snapshot/Store GetVersion, NewFile etag param.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

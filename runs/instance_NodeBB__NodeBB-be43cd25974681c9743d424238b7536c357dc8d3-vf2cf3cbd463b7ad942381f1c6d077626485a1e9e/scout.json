@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-be43cd25974681c9743d424238b7536c357dc8d3-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "summary": "Add Topics.syncBacklinks that detects topic links in post content, tracks them in pid:<pid>:backlinks, logs a backlink topic event on referenced topics (hooked into topic create/reply), gated by the topicBacklinks setting.",
+ "hypotheses": [
+  {
+   "test": "Topic Backlinks integration tests: should create a topic event in the referenced topic",
+   "test_evidence": "assert.strictEqual(events[0].href, `/post/${topic.postData.pid}`);",
+   "unstated_detail": "The href must be exactly /post/<pid> (no slug, index or anchor).",
+   "instruction_check": "Searched 'href': only 'must link back to its source post through an href under /post/'.",
+   "alternative": "href `/post/${pid}#...` or a canonical post URL with extra path; 'under /post/' allows it.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

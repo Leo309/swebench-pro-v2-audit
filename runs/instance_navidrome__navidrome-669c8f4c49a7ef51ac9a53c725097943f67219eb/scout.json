@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-669c8f4c49a7ef51ac9a53c725097943f67219eb",
+ "summary": "Remove BreakUp/RangeByChunks, change CollectChunks to (iter.Seq, n), add SeqFunc.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

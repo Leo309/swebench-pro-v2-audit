@@ -1,0 +1,18 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: hidden test calls private slot TabbedBrowser._on_pinned_changed by name; the name is not in the instruction or New Interfaces.",
+ "alt_design": "Implements every requirement (AbstractTab.pinned_changed signal + set_pinned, all callers in commands/tabbedbrowser/sessions use tab.set_pinned, TabWidget.set_tab_pinned removed with no shim, assert idx != -1 in update_tab_title). TabbedBrowser connects tab.pinned_changed to a private slot named _on_tab_pinned_changed(tab, _pinned) that uses _tab_index with the TabDeletedError guard (as _on_icon_changed/_on_audio_changed do) and calls update_tab_favicon(tab) and update_tab_title(idx). Only the private slot name differs from gold in observable ways.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["tests/unit/mainwindow/test_tabwidget.py::TestTabWidget::test_on_pinned_changed_updates_tab"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "Name of the private TabbedBrowser slot handling pinned_changed must be exactly _on_pinned_changed.",
+   "failing_tests": ["tests/unit/mainwindow/test_tabwidget.py::TestTabWidget::test_on_pinned_changed_updates_tab"],
+   "failing_assertion": "AttributeError: type object 'TabbedBrowser' has no attribute '_on_pinned_changed'",
+   "minimal_fix": "Rename _on_tab_pinned_changed -> _on_pinned_changed (2 lines: def and the functools.partial connect)."}
+ ],
+ "notes": "The test is otherwise deliberately lenient (accepts (tab) or (tab, pinned) signatures, indexOf or _tab_index). Weakness: _on_pinned_changed is the name the sibling convention (_on_title_changed/_on_icon_changed for title_changed/icon_changed) strongly suggests, so many solvers would pick it; the overspecification is real but low-severity. 3 evals used."
+}

@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_flipt-io__flipt-756f00f79ba8abf9fe53f3c6c818123b42eb7355",
+ "summary": "Change config.Load to return *Result{Config, Warnings}, compute deprecation warnings only from keys present in the file (before defaults), and add a ui.enabled deprecation.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestLoad (all YAML cases)",
+   "test_evidence": "warnings = tt.warnings (nil when unspecified); assert.Equal(t, warnings, res.Warnings)",
+   "unstated_detail": "Result.Warnings must be a nil slice (not an empty non-nil []string{}) when there are no warnings, since assert.Equal uses reflect.DeepEqual semantics for nil vs empty slices.",
+   "instruction_check": "Searched instruction for nil/empty: only 'list of warnings'; nothing on nil vs empty.",
+   "alternative": "Result{Config: cfg, Warnings: []string{}} (or make([]string, 0)) - then cases without warnings fail.",
+   "confidence": 1
+  },
+  {
+   "id": "H2",
+   "test": "TestLoad/deprecated - database migrations path (and legacy)",
+   "test_evidence": "warnings: []string{\"\\\"db.migrations.path\\\" is deprecated ... no longer required on disk.\"} for both database_migrations_path.yml and database_migrations_path_legacy.yml",
+   "unstated_detail": "Both the db.migrations.path and legacy db.migrations_path spellings must yield the db.migrations.path warning.",
+   "instruction_check": "Instruction mentions only a `db.migrations.path` entry; but pre-existing database.go already handles the legacy key, so an agent that leaves it intact passes.",
+   "alternative": "Rewrite the DB deprecation check to v.InConfig(\"db.migrations.path\") only, dropping the legacy key.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+ "summary": "Add a new icx_linkagg Ansible module for declarative LAG management on Ruckus ICX switches.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "all five TestICXLinkaggModule tests (esp. test_icx_linkage_modify_LAG, test_icx_linkage_purge_LAG)",
+   "test_evidence": "def load_from_file(*args, **kwargs): ... if arg.params['check_running_config'] is True: return load_fixture('lag_running_config.txt').strip() else: return ''  (running config only returned when check_running_config is True; tests never pass check_running_config except in the _compare test)",
+   "unstated_detail": "check_running_config must default to True (fixture running config with LAG1/LAG2 is only served when the param is True). With default False, modify_LAG yields 'ports ethernet 1/1/4 to 1/1/7' without the no-ports/diff commands and purge_LAG never emits 'no lag LAG2 dynamic id 200'.",
+   "instruction_check": "Searched for 'default', 'True', 'check_running_config'. Instruction only says the parameter 'must control whether the desired state is compared with the device running configuration, and must support an environment-driven default'; the default value (True) and env var name are never given. Other icx modules in repo may use default True, which is the only hint.",
+   "alternative": "Declare check_running_config=dict(type='bool', default=False, fallback=(env_fallback, ['ANSIBLE_CHECK_ICX_RUNNING_CONFIG'])) - satisfies 'environment-driven default' but the fixture is never loaded so purge/modify tests fail.",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "all five tests (setUp patches)",
+   "test_evidence": "patch('ansible.modules.network.icx.icx_linkagg.get_config'); patch('ansible.modules.network.icx.icx_linkagg.load_config'); get_config.side_effect gets the AnsibleModule as first positional arg",
+   "unstated_detail": "get_config and load_config must be module-level names in icx_linkagg, the running config must be read via get_config(module, ...) (not run_commands('show running-config') or an attribute-access import such as icx.get_config), and commands applied via load_config. patch() raises AttributeError / mock is bypassed otherwise.",
+   "instruction_check": "Only exec_command is explicitly required as a module-level attribute; get_config/load_config are never mentioned, nor is the way the running config is fetched.",
+   "alternative": "Import the helper module (from ansible.module_utils.network.icx import icx as icx_utils) and call icx_utils.get_config / load_config, or fetch config with run_commands(module, 'show running-config').",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,22 @@
+/work/patch.diff:278: trailing whitespace.
+                'description': 'What is the pace of this book?' 
+/work/patch.diff:280: trailing whitespace.
+                'values': [ 
+/work/patch.diff:320: trailing whitespace.
+    
+/work/patch.diff:345: trailing whitespace.
+ 
+/work/patch.diff:386: trailing whitespace.
+                
+Checking patch conf/openlibrary.yml...
+Checking patch openlibrary/core/observations.py...
+Checking patch openlibrary/core/schema.sql...
+Checking patch openlibrary/plugins/openlibrary/api.py...
+Checking patch openlibrary/plugins/openlibrary/js/patron-metadata/index.js...
+Applied patch conf/openlibrary.yml cleanly.
+Applied patch openlibrary/core/observations.py cleanly.
+Applied patch openlibrary/core/schema.sql cleanly.
+Applied patch openlibrary/plugins/openlibrary/api.py cleanly.
+Applied patch openlibrary/plugins/openlibrary/js/patron-metadata/index.js cleanly.
+warning: squelched 3 whitespace errors
+warning: 8 lines add whitespace errors.

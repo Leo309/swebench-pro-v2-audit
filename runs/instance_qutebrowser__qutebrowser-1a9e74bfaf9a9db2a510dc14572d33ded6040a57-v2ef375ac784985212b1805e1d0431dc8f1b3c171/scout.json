@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-1a9e74bfaf9a9db2a510dc14572d33ded6040a57-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Merge user-supplied --enable-features flags (CLI and config qt.args) with qutebrowser's own into a single --enable-features argument.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestQtArgs::test_overlay_features_flag[*]",
+   "test_evidence": "(True, 'CustomFeature1,CustomFeature2', 'CustomFeature1,CustomFeature2,OverlayScrollbar'); assert combined_flag in args  (exact string match of '--enable-features=CustomFeature1,CustomFeature2,OverlayScrollbar')",
+   "unstated_detail": "Exact ordering inside the combined value: user features first (in given order), then qutebrowser's OverlayScrollbar appended.",
+   "instruction_check": "Searched for 'order'/'append'/'after': absent. Instruction says user features are preserved 'verbatim' and combined 'with' config-required features, and that _qtwebengine_enabled_features strips prefix and splits user flags; implies but never states user-first ordering.",
+   "alternative": "Build the combined list with OverlayScrollbar first, or via a set/sorted-by-other-key, giving '--enable-features=OverlayScrollbar,CustomFeature'.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

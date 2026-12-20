@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-dfe5604193d63bfcb91ce60d62db2f805c43bf11",
+ "summary": "Extract move-to-folder notification text, scheduled-search and unsubscribe-prompt logic into helpers/moveToFolder.ts.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

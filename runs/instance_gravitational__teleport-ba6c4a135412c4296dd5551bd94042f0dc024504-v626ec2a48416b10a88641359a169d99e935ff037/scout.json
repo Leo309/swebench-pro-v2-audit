@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-ba6c4a135412c4296dd5551bd94042f0dc024504-v626ec2a48416b10a88641359a169d99e935ff037",
+ "summary": "Make readiness per-component (processState.states, getState, componentStateEnum) driven by component-named OK/Degraded events.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestMonitor (first waitForStatus(endpoint, 200) before any subtest)",
+   "test_evidence": "go func(){ process.Run() }(); err = waitForStatus(endpoint, http.StatusOK) with only Auth enabled; no test event is broadcast before this",
+   "unstated_detail": "The test needs the auth service to reach overall OK on its own, i.e. real components must emit TeleportOKEvent with a component-name payload (gold does it from heartbeat OnHeartbeat callbacks with teleport.ComponentAuth; it also stops listening to TeleportReadyEvent). The instruction never says where/when components report or that heartbeats drive it.",
+   "instruction_check": "Searched for heartbeat, Ready, ComponentAuth, rotation: absent. Only says components 'report their condition' and /readyz should update 'promptly'.",
+   "alternative": "Keep the 10-minute rotation sync as the source of Ok/Degraded events (with a component payload), or only mark OK from TeleportReadyEvent; initial wait for 200 or later fake-clock-based expectations could then time out/behave differently.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

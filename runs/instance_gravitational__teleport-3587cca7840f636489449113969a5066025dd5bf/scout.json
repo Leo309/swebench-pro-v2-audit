@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-3587cca7840f636489449113969a5066025dd5bf",
+ "summary": "Always track top backend requests in Reporter using a fixed-size LRU keyed cache (TopRequestsCount) that deletes evicted labels from the requests metric.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

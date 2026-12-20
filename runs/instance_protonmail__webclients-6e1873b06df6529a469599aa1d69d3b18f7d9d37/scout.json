@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-6e1873b06df6529a469599aa1d69d3b18f7d9d37",
+ "summary": "Redesign composer external-encryption flow (Encrypt/Edit encryption dialog, default 28-day expiry, edit/remove dropdown) behind EORedesign flag.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Composer.outsideEncryption: should set outside encryption with a default expiration time",
+   "test_evidence": "draftFlags: { expiresIn: 25 * 3600 } with no password; clicks getByTestId('composer:password-button'); getByText('Edit encryption'); getByText('Your message will expire tomorrow.')",
+   "unstated_detail": "The lock button (composer:password-button) must still be shown when the draft has expiresIn but no password; 'encryption active' (dropdown shown) must be keyed on the password, not on expiration.",
+   "instruction_check": "Instruction says dropdown replaces lock 'when external encryption is active' and that a draft with expiration opens 'Edit encryption' from the encryption settings; it never defines 'active' as password-set vs expiresIn.",
+   "alternative": "Treat expiresIn!==undefined as encryption active and show composer:encryption-options-button instead of the lock button.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

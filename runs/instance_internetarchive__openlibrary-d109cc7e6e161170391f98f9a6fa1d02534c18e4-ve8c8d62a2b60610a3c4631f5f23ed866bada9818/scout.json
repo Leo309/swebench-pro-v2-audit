@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-d109cc7e6e161170391f98f9a6fa1d02534c18e4-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+ "summary": "Rename SeedDict to ThingReferenceDict and add Seed.from_json plus a Seed(list, value) constructor.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "openlibrary/tests/core/test_lists_model.py::test_from_json_with_subject_string",
+   "test_evidence": "seed = Seed.from_json(lst, \"subject:Cooking\"); assert seed.key == \"subject:Cooking\"; assert seed.value == \"subject:Cooking\"; assert seed.type == \"subject\"",
+   "unstated_detail": "from_json given a bare subject string must return a subject Seed (value==key==string, type 'subject'). The requirements only describe from_json for a ThingReferenceDict.",
+   "instruction_check": "Searched for 'from_json' and 'subject'. Requirements describe from_json only for a ThingReferenceDict; the New Interfaces signature does list SeedSubjectString as an accepted input, and the constructor requirement describes the subject-string result, so a subject string input is strongly implied.",
+   "alternative": "An implementation whose from_json only handles dicts (e.g. calls seed_json['key']) would crash on a string; but the signature makes this unlikely.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

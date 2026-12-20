@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-36ade4bba504eb96f05d32ceab9972df7eb17bcc-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Add --disable-features support to qt_args and expose _ENABLE_FEATURES/_DISABLE_FEATURES constants.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_overlay_features_flag[*]",
+   "test_evidence": "combined_flag = qtargs._ENABLE_FEATURES + expected_features, expected e.g. 'CustomFeature,OverlayScrollbar' / 'CustomFeature1,CustomFeature2,OverlayScrollbar'",
+   "unstated_detail": "Order of items in the merged --enable-features list (user-supplied first, config-injected such as OverlayScrollbar last).",
+   "instruction_check": "Searched for order/first/append: instruction only says user-provided values are combined with config-injected ones into a single comma-separated string; no order stated. Pre-existing code and pre-existing test already use user-first order, so a natural implementation keeps it.",
+   "alternative": "Prepend config-injected features (e.g. 'OverlayScrollbar,CustomFeature') while still emitting exactly one --enable-features= entry.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

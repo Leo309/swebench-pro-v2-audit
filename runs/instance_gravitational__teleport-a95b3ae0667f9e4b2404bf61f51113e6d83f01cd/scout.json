@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-a95b3ae0667f9e4b2404bf61f51113e6d83f01cd",
+ "summary": "Add setEnvFlags to tsh so TELEPORT_KUBE_CLUSTER, TELEPORT_CLUSTER/SITE and TELEPORT_HOME populate CLIConf with CLI precedence.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestEnvFlags/kube_cluster_env/* and, via compile failure, all tool/tsh tests (TestFailedLogin, TestKubeConfigUpdate, ...)",
+   "test_evidence": "envMap: map[string]string{ kubeClusterEnvVar: \"a.example.com\" }  (test refers to the package-level constant kubeClusterEnvVar)",
+   "unstated_detail": "The test references a Go constant named `kubeClusterEnvVar` in package main (tool/tsh). Its name is never given; the instruction only gives the env var string TELEPORT_KUBE_CLUSTER. If the constant is not defined under exactly that name the whole tsh test package fails to compile.",
+   "instruction_check": "Searched instruction.md for kubeClusterEnvVar / constant / identifier: absent. It names `setEnvFlags` and the literal TELEPORT_KUBE_CLUSTER only; 'New Interfaces' says none. siteEnvVar, clusterEnvVar, homeEnvVar already exist in the repo (visible in the gold context) but the kube one does not.",
+   "alternative": "Read TELEPORT_KUBE_CLUSTER via an inline string literal or a constant named differently (e.g. kubeEnvVar); behaviour fully satisfies the instruction, but the test package fails to compile because kubeClusterEnvVar is undefined.",
+   "confidence": 3
+  }
+ ],
+ "best_confidence": 3
+}

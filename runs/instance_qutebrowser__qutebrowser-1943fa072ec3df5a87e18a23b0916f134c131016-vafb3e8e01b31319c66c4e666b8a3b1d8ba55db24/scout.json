@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24",
+ "summary": "Move pinning onto AbstractTab.set_pinned with a pinned_changed signal; remove TabWidget.set_tab_pinned; assert in update_tab_title.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_on_pinned_changed_updates_tab",
+   "test_evidence": "tabbedbrowser.TabbedBrowser._on_pinned_changed(browser, tab); browser.widget.update_tab_favicon.assert_called_once_with(tab); browser.widget.update_tab_title.assert_called_once_with(3)",
+   "unstated_detail": "Private handler name TabbedBrowser._on_pinned_changed is not stated or in New Interfaces; also that update_tab_title is called with the index only (no field arg) and update_tab_favicon with the tab.",
+   "instruction_check": "Searched instruction for '_on_pinned_changed' and handler name: absent; it only says TabbedBrowser 'must listen for tab-level pinned-state notifications and update favicon and title'. Sibling handlers _on_title_changed/_on_icon_changed give a convention.",
+   "alternative": "Connect tab.pinned_changed to a differently named slot (e.g. _on_tab_pinned) or a lambda, or call update_tab_title(idx, 'pinned'); test raises AttributeError / assertion mismatch.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

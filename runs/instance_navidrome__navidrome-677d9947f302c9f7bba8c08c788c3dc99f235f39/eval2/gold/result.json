@@ -1,0 +1,16 @@
+{
+ "task": "instance_navidrome__navidrome-677d9947f302c9f7bba8c08c788c3dc99f235f39",
+ "patch": "gold",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_navidrome__navidrome-677d9947f302c9f7bba8c08c788c3dc99f235f39",
+ "seconds": 68.0,
+ "docker_rc": 0,
+ "docker_err": "61: Pulling fs layer\nca513cad200b: Pulling fs layer\n0e1e7813c831: Pulling fs layer\n697bd7fff4e7: Pulling fs layer\ncbf8842459eb: Pulling fs layer\n4e0ad52126ab: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\n693c70fcf9db: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\nf0ffe8b56538: Pulling fs layer\n927f8190729d: Pulling fs layer\nfed2d2f6a8c2: Pulling fs layer\nd2de879d345f: Pulling fs layer\n73aad7bfcd25: Pulling fs layer\n27d284e0773d: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\n51e6f3382a99: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\nc2b3f734adb0: Download complete\na9984258df29: Download complete\ne7a51c885a61: Download complete\n63964a8518f5: Download complete\ncbf8842459eb: Download complete\n0e1e7813c831: Download complete\ncf05a52c0235: Download complete\ncf05a52c0235: Pull complete\n92b00dc8dfba: Download complete\n693c70fcf9db: Download complete\n4e0ad52126ab: Download complete\n4f4fb700ef54: Download complete\n63964a8518f5: Pull complete\n697bd7fff4e7: Download complete\nca513cad200b: Download complete\n927f8190729d: Download complete\nca513cad200b: Pull complete\nf0ffe8b56538: Download complete\nfed2d2f6a8c2: Download complete\nbb27318808bd: Download complete\nd2de879d345f: Download complete\n51e6f3382a99: Download complete\nbb27318808bd: Pull complete\n73aad7bfcd25: Download complete\na9984258df29: Pull complete\ne7a51c885a61: Pull complete\n92b00dc8dfba: Pull complete\n4f4fb700ef54: Pull complete\nf0ffe8b56538: Pull complete\nfed2d2f6a8c2: Pull complete\n73aad7bfcd25: Pull complete\ncbf8842459eb: Pull complete\n693c70fcf9db: Pull complete\n4e0ad52126ab: Pull complete\n51e6f3382a99: Pull complete\n0e1e7813c831: Pull complete\n927f8190729d: Pull complete\nd2de879d345f: Pull complete\n27d284e0773d: Download complete\n27d284e0773d: Pull complete\n697bd7fff4e7: Pull complete\nDigest: sha256:042e2a6e108f622cdcdb1ecfeb249f6842f4486f3849a7f4e80244cfb57e174c\nStatus: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_navidrome__navidrome-677d9947f302c9f7bba8c08c788c3dc99f235f39\n",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 58,
+ "f2p_total": 2,
+ "p2p_total": 0,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

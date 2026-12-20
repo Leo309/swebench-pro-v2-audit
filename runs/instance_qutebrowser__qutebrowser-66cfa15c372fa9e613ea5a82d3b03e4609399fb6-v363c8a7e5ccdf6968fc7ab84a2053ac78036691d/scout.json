@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-66cfa15c372fa9e613ea5a82d3b03e4609399fb6-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Add qt.workarounds.locale setting and _get_lang_override/_get_pak_name/_get_locale_pak_path helpers in qtargs to pass --lang for QtWebEngine 5.15.3 on Linux.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_non_linux / test_different_qt_version (fake_os)",
+   "test_evidence": "@pytest.mark.fake_os('windows') def test_non_linux(qtwe_version): assert qtargs._get_lang_override(qtwe_version, 'de-CH') is None",
+   "unstated_detail": "The Linux gate must go through utils.is_linux (which the fake_os marker patches), not sys.platform/platform.system.",
+   "instruction_check": "Instruction says 'only consider an override on Linux' without naming utils.is_linux; repo convention (utils.is_linux/is_mac used elsewhere in qtargs/configinit) makes it the obvious choice.",
+   "alternative": "Check `sys.platform.startswith('linux')`; on a Linux CI host test_non_linux then does not return None when the fake OS is windows.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

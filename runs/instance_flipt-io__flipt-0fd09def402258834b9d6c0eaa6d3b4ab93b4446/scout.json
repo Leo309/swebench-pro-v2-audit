@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-0fd09def402258834b9d6c0eaa6d3b4ab93b4446",
+ "summary": "Add Kubernetes authentication method config with defaults, METHOD_KUBERNETES enum value, and kubernetes.yml / advanced.yml fixtures.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

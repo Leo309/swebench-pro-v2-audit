@@ -1,0 +1,12 @@
+{
+ "instance_id": "instance_future-architect__vuls-457a3a9627fb9a0800d0aecf1d4713fb634a9011",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: exact KB numbers/revisions/sets per release are external data not in the instruction, so tests are overspecified.",
+ "alt_design": "Adds only the entries the instruction scopes: Win10 22H2 (19045) Mar-Jun 2023 incl. optional previews (8 KBs), Win11 22H2 (22621) from Feb 28 2023 (22621.1344) through Jun 2023 (9 KBs), Server 2022 (20348) Mar-Jun monthly (4 KBs), in chronological/revision order, taken from Microsoft's published update history. Unlike gold it does not touch the other ~15 release blocks (Win7/8.1/older Win10/Win11 21H2/other Servers) which the instruction does not ask for. 21 lines vs gold's ~180.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [],
+ "notes": "The KB ids/revisions are not free design choices: they are facts uniquely determined by Microsoft's update history, which the instruction explicitly points to ('updates Microsoft published ... between February 2023 and June 2023', with the Win11 start anchored at 22621.1344). Any correct implementation reproduces the same values, so the test checks exactly the stated requirement; this is a knowledge-dependent task, not an overspecified test. Caveat: the patcher had seen the gold patch before writing alt, so alt's data values coincide with gold; the independent part is the scope/structure difference, which the tests accept. H2 not tested as a separate eval: Server 2022 revision gaps (1547->1607->1668->1726->1787, ~60 each, same cadence as Win10's B+preview pairs) indicate no optional preview builds existed for Server 2022 in that window, so 'include Server 2022 previews' has nothing to add; and dropping Win10 previews would contradict 'every ... cumulative update published'. Hypotheses relying on the model not knowing the facts are not overspecification."
+}

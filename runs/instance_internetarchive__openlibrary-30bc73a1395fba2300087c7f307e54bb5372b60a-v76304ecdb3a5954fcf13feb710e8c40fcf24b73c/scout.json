@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-30bc73a1395fba2300087c7f307e54bb5372b60a-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+ "summary": "Add Batch.get_relpath, CoverDB._get_batch_end_id and Cover.id_to_item_and_batch_id helpers to coverstore archive.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

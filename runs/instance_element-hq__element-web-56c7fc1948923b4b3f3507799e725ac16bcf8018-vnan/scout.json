@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-56c7fc1948923b4b3f3507799e725ac16bcf8018-vnan",
+ "summary": "ResetIdentityPanel must enter an in-progress state on Continue (disabled button with spinner and \"Reset in progress...\", no Cancel, red-class warning span in the emphasised container).",
+ "hypotheses": [
+  {
+   "test": "ResetIdentityPanel-test: should reset the encryption when the continue button is clicked; EncryptionUserSettingsTab-test: should display the reset identity panel...",
+   "test_evidence": "expect(continueButton).toHaveAttribute(\"aria-disabled\", \"false\"); ... expect(continueButton).toHaveAttribute(\"aria-disabled\", \"true\");",
+   "unstated_detail": "The idle Continue button must carry an explicit aria-disabled=\"false\" attribute (i.e. the disabled prop must be passed as a real boolean false rather than omitted/undefined).",
+   "instruction_check": "Searched for aria-disabled/disabled: only 'must remain in a non-disabled accessible state when idle so its disabled state is consistently represented in the rendered UI', which hints at it tersely but never names the attribute or value.",
+   "alternative": "Pass disabled={inProgress ? true : undefined} or guard double-submits with a ref/early return plus disabled only when in progress; idle button then has no aria-disabled attribute.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

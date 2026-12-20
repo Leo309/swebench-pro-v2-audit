@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-f48ed3658aab7be0f1165d4c1f89af48d7865189-v0495b863a912fbff5749c67e860612b91825407c",
+ "summary": "Add PUT /api/v3/chats/:roomId/:mid to edit chat messages with 400 errors for invalid mid, empty content, and non-permitted edits, plus Messaging.messageExists.",
+ "hypotheses": [
+  {
+   "test": "Messaging Library edit/delete should fail to edit message with invalid data",
+   "test_evidence": "callv3API('put', `/chats/1/10000`, {message:'foo'}, 'foo') -> 400 invalid-mid; callv3API('put', `/chats/${roomId}/${mid}`, {}, 'foo') -> 400 invalid-chat-message",
+   "unstated_detail": "Precedence among checks (route-level room assertion for roomId 1, mid existence, permission, content) when several could fail; the missing-body case must not be a missing-parameter error.",
+   "instruction_check": "Instruction explicitly says invalid-mid is reported instead of any permission error and that empty/absent message gives invalid-chat-message, not a missing-parameter error. Only room-check ordering vs mid is not stated.",
+   "alternative": "Apply a room/membership assertion or checkRequired middleware before the mid check so a nonexistent mid in room 1 yields a different error; largely covered by instruction.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

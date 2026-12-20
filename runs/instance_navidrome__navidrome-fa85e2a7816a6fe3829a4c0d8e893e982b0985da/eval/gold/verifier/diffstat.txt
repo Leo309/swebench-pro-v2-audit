@@ -1,0 +1,5 @@
+ core/players.go                  | 10 +++++-----
+ core/scrobbler/play_tracker.go   |  2 +-
+ model/player.go                  |  8 +++++---
+ persistence/player_repository.go | 27 +++++++++++++++++----------
+ 4 files changed, 28 insertions(+), 19 deletions(-)

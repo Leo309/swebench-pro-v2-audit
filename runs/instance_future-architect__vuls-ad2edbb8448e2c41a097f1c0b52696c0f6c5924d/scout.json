@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-ad2edbb8448e2c41a097f1c0b52696c0f6c5924d",
+ "summary": "Refactor Ubuntu gost into free functions convertToModel and detect returning []cveContent, with fixed/open handling and kernel/linux-meta rules.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Test_detect/fixed, linux-signed, linux-meta",
+   "test_evidence": "ReleasePatches: []gostmodels.UbuntuReleasePatch{{ReleaseName: \"jammy\", Status: \"released\", Note: \"0.0.0-2\"}} expecting FixedIn \"0.0.0-2\"",
+   "unstated_detail": "The patched version is read from ReleasePatch.Note.",
+   "instruction_check": "Searched 'Note': absent. Instruction speaks of 'patched version' and the Status field literals 'released'/'open' but never names the Note field; existing repo code (old Ubuntu detection) already reads Note, so mostly forced.",
+   "alternative": "Read the version from another UbuntuReleasePatch field or parse it from elsewhere.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

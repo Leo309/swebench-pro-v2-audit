@@ -1,0 +1,11 @@
+ model/mediafile.go                         |  1 +
+ scanner/mapping.go                         |  1 +
+ scanner/metadata/ffmpeg/ffmpeg.go          | 23 ++++++++++++++++++++---
+ scanner/metadata/metadata.go               | 13 +++++++------
+ scanner/metadata/taglib/taglib_wrapper.cpp |  1 +
+ ui/src/album/AlbumSongs.js                 |  3 ++-
+ ui/src/common/SongDetails.js               |  1 +
+ ui/src/i18n/en.json                        |  1 +
+ ui/src/playlist/PlaylistSongs.js           |  3 ++-
+ ui/src/song/SongList.js                    | 12 +++++++++++-
+ 10 files changed, 47 insertions(+), 12 deletions(-)

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+ "summary": "Parse MARC $4/$e roles, normalize through a ROLES map, and carry the role into work authors in new_work.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_parse.py::test_binary[lesnoirsetlesrou0000garl_meta.mrc], [ithaca_college_75002321.mrc] and other expected-JSON tests",
+   "test_evidence": "expected JSON: \"role\": \"Author\" and \"role\": \"Translator\" (lesnoirs), \"role\": \"Editor\" (ithaca), \"Compiler\", where the MARC input carries $4/$e values not shown in the patch",
+   "unstated_detail": "Which exact $4 codes / $e terms must be mapped (the fixture presumably uses aut, trl, edt style codes). The instruction gives only ed. and comp. as examples and says 'such as'; the full ROLES contents are not listed.",
+   "instruction_check": "Instruction lists ed.->Editor and comp.->Compiler and says recognized values yield Editor, Compiler, Translator, Author; relator codes are standard MARC 21 so aut/trl/edt/com are derivable, but an implementer mapping only the examples or using other abbreviations (e.g. 'tr.' vs 'trl') could leave raw values.",
+   "alternative": "A ROLES map covering only the two named $e abbreviations and a subset of codes, leaving e.g. $4 'aut' or 'trl' raw, fails the lesnoirs expectation.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-0c81642997ea1d827dbd02c311db9d4976112cd4-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "summary": "Add posts.updateQueuedPostsTopic and call it from topic merge so queued posts follow the merged topic.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Post's post queue should update queued post's topic if target topic is merged",
+   "test_evidence": "const result = await socketPosts.reply({ uid: uid }, { content: 'the moved queued post', tid: result1.tid });  (socket object has no emit function)",
+   "unstated_detail": "The test calls socketPosts.reply with a socket lacking an emit method; the repo's postReply calls socket.emit('event:new_post', result) unguarded, so the reference patch had to wrap it in `if (socket.emit)`. The instruction never asks for socket.io reply to tolerate a socket without emit.",
+   "instruction_check": "Searched instruction for 'emit', 'socket', 'reply': nothing. Requirements only cover updateQueuedPostsTopic, merge updating tid, and exempt-group bypass.",
+   "alternative": "Implement updateQueuedPostsTopic and hook it into Topics.merge only, leaving src/socket.io/posts.js untouched; the test then throws TypeError: socket.emit is not a function before the merge is even reached.",
+   "confidence": 3
+  },
+  {
+   "id": "H2",
+   "test": "same merge test",
+   "test_evidence": "postData = await posts.getQueuedPosts(); postData.filter(p => p.data.tid === result2.tid); assert.strictEqual(postData[0].data.tid, result2.tid)",
+   "unstated_detail": "Strict-equality on tid type (number as passed in options.mainTid) and that the in-memory 'post-queue' cache is invalidated after writing, otherwise getQueuedPosts returns stale data.",
+   "instruction_check": "Instruction says 'persist the updated queued-post data' and types newTid as string|number but says nothing about cache invalidation or keeping the type.",
+   "alternative": "Write the new data with db.setObject but do not clear the post-queue cache, or coerce newTid to a string/int, so getQueuedPosts still returns the old tid or a mismatching type.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 3
+}

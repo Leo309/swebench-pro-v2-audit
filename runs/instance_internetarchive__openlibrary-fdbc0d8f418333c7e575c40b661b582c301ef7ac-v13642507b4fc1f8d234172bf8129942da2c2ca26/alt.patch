@@ -1,0 +1,49 @@
+diff --git a/openlibrary/catalog/add_book/__init__.py b/openlibrary/catalog/add_book/__init__.py
+index 3cb3bb9..65a0d4e 100644
+--- a/openlibrary/catalog/add_book/__init__.py
++++ b/openlibrary/catalog/add_book/__init__.py
+@@ -762,6 +762,23 @@ def load_data(
+     return reply
+ 
+ 
++PLACEHOLDER_VALUES = {
++    'publishers': ["????"],
++    'authors': [{"name": "????"}],
++    'publish_date': "????",
++}
++
++
++def remove_placeholder_values(rec: dict) -> None:
++    """
++    Remove fields whose value is exactly one of the throw-away placeholder
++    values used to satisfy validation when real data are unavailable.
++    """
++    for field, placeholder in PLACEHOLDER_VALUES.items():
++        if field in rec and rec[field] == placeholder:
++            del rec[field]
++
++
+ def normalize_import_record(rec: dict) -> None:
+     """
+     Normalize the import record by:
+@@ -769,7 +786,8 @@ def normalize_import_record(rec: dict) -> None:
+         - Ensuring source_records is a list
+         - Splitting subtitles out of the title field
+         - Cleaning all ISBN and LCCN fields ('bibids'), and
+-        - Deduplicate authors.
++        - Deduplicate authors, and
++        - Removing placeholder ("????") publishers, authors, and publish_date.
+ 
+         NOTE: This function modifies the passed-in rec in place.
+     """
+@@ -801,6 +819,10 @@ def normalize_import_record(rec: dict) -> None:
+     # deduplicate authors
+     rec['authors'] = uniq(rec.get('authors', []), dicthash)
+ 
++    # Drop throw-away placeholder data (only after all other normalization,
++    # so nothing re-creates the removed fields).
++    remove_placeholder_values(rec)
++
+ 
+ def validate_record(rec: dict) -> None:
+     """

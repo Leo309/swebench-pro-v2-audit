@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "verdict": "REFUTED",
+ "execution_ok": true,
+ "requirements_check": [
+  {"requirement": "Groups.removeCover clears cover:url, cover:thumb:url, cover:position and removes local upload files", "satisfied": true, "evidence": "alt.patch src/groups/cover.js: deletes files under upload_path/files for URLs starting with relative_path/assets/uploads/files/, then db.deleteObjectFields of the three keys; f2p 'Groups groups cover should remove cover' passes"},
+  {"requirement": "SocketUser.removeUploadedPicture delegates to user image layer; uploadedpicture empty and file gone", "satisfied": true, "evidence": "alt.patch src/socket.io/user/picture.js calls user.removeProfileImage(data.uid); f2p 'should remove uploaded picture' passes"},
+  {"requirement": "SocketUser.removeCover calls user image removal, clears cover:url/cover:position, removes file, rejects invalid uid", "satisfied": true, "evidence": "alt.patch src/socket.io/user/profile.js adds invalid-uid check; User.removeCoverPicture deletes local file then fields; f2p 'should remove cover image' passes"},
+  {"requirement": "Account deletion (src/user/delete.js) removes all profile image files for the user from upload_path/profile ... so that no profile cover or avatar files remain for the deleted user", "satisfied": false, "evidence": "alt deleteImages only deletes the two currently referenced files plus {uid}-profilecover.{ext}/{uid}-profileavatar.{ext} names that the base repo never writes (base src/user/picture.js writes `${uid}-profilecover-${Date.now()}${extension}` and `${uid}-profileavatar-${Date.now()}...`). With the existing admin setting profile:keepAllUserImages (base src/user/picture.js:163, install/data/defaults.json:66) older uploads stay on disk unreferenced and alt leaves them: eval/alt log shows 3 files still present for the deleted uid."},
+  {"requirement": "User.removeProfileImage(uid) clears uploadedpicture and removes avatar file", "satisfied": true, "evidence": "alt.patch src/user/picture.js User.removeProfileImage"},
+  {"requirement": "Expose User.removeCoverPicture and User.removeProfileImage; 0 image files remain after removal", "satisfied": true, "evidence": "alt.patch src/user/picture.js; related f2p tests pass"},
+  {"requirement": "User.getLocalCoverPath / getLocalAvatarPath return local path or false", "satisfied": true, "evidence": "alt.patch src/user/picture.js getLocalImagePath returns false when value does not start with relative_path/assets/uploads/profile/"},
+  {"requirement": "ENOENT handled gracefully on delete", "satisfied": true, "evidence": "uses existing file.delete helper (src/file.js)"}
+ ],
+ "failing_tests": [
+  {"test": "test/user.js | User socket methods should clean profile images after account deletion",
+   "assertion": "test/user.js:1736 assert.strictEqual(deletedUserImages.length, 0) -> 3 !== 0, where deletedUserImages = files in upload_path/profile starting with `${delUid}-profilecover` or `${delUid}-profileavatar` after two avatar and two cover uploads with profile:keepAllUserImages=1",
+   "stated_in_instruction": true,
+   "instruction_quote_or_none": "\"ensure that all profile image files for the user are removed from `upload_path/profile`, covering both cover and avatar variants ... so that no profile cover or avatar files remain for the deleted user\"; also \"Account deletion should remove all associated profile images (both cover and avatar files)\" and \"exactly 0 image files should remain\"",
+   "forced_by_repo": true}
+ ],
+ "reasonableness": "The alt is not contrived, and the instruction's literal pattern `{uid}-profile{type}.{ext}` is genuinely inaccurate (real names carry a -timestamp suffix). But the base repo's deleteImages already deletes exactly those literal names, so reading the requirement that way makes it a no-op; the stated outcome ('no profile cover or avatar files remain for the deleted user') is explicit, and upload code in the same file the solver must edit shows timestamped names and the keepAllUserImages branch that leaves old files behind. A careful engineer would sweep by uid prefix. Additionally alt left 3 files, not the 2 its design predicts, so it also failed to remove one of the currently referenced files during deletion (cause not investigated), which is a plain bug against the stated requirement. Execution facts are clean: gold 1, alt 0, alt_fixed 1, patches applied cleanly, real assertion failure, no p2p regressions; alt vs alt_fixed diff is limited to the readdir prefix sweep in src/user/delete.js.",
+ "category": "other",
+ "one_line": "Not a benchmark defect: the test checks that no {uid}-profilecover*/{uid}-profileavatar* files remain after account deletion, which the instruction states as the required outcome; the only blemish is that the instruction's filename pattern omits the -timestamp suffix the repo actually uses."
+}

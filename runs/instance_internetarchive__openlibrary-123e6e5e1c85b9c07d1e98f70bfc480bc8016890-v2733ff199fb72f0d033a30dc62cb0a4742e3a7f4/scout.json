@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-123e6e5e1c85b9c07d1e98f70bfc480bc8016890-v2733ff199fb72f0d033a30dc62cb0a4742e3a7f4",
+ "summary": "Rename PrioritizedISBN to PrioritizedIdentifier with identifier attr, identifier-based hash/eq, and to_dict().",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_prioritized_identifier_equality_set_uniqueness / _serialize_to_json",
+   "test_evidence": "PrioritizedIdentifier(identifier=\"1111111111\") and PrioritizedIdentifier(identifier=\"1111111111\", priority=Priority.HIGH)",
+   "unstated_detail": "stage_import must have a default (True) so construction with only identifier works.",
+   "instruction_check": "New Interfaces lists Input 'identifier, stage_import, priority, timestamp' with no defaults, but requirements say it 'can be constructed by passing an identifier string'.",
+   "alternative": "Declare `stage_import: bool` with no default (as the interface signature suggests) -> TypeError in both tests.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

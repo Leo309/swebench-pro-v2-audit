@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-de01db08d00c8d2438e1ba5989c313ba16a145b0-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "summary": "Make ansible pip module use the interpreter's pip module (argv launcher) when no executable/virtualenv given; list/freeze returns joined string.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-b112069e31e0553b2d374abb5f9c5e05e8f3dbbe-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+ "summary": "Make import validator accept either a complete record or a title+source_records+strong-identifier record, and stop normalization from stripping placeholder authors/publish_date (only publishers ['????'] popped).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84",
+ "summary": "Replace size-carrying public artwork JWT with EncodeArtworkID/DecodeArtworkID (id claim only) and pass size as a query parameter; resizing keeps PNG format.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestArtwork (internal spec 'returns a PNG if original image is a PNG')",
+   "test_evidence": "r, _, err := aw.Get(ctx, alMultipleCovers.CoverArtID().String(), 15); br, format, err := asImageReader(r); Expect(err).ToNot(HaveOccurred()); ... bounds 15x15",
+   "unstated_detail": "The test feeds the resized output back through the existing helper asImageReader, which currently does br.Peek(512) and returns the error on short input. A 15x15 PNG is under 512 bytes, so the helper must be changed to accept short (io.EOF) reads. The instruction does not mention asImageReader or small-image handling.",
+   "instruction_check": "Searched for 'asImageReader', 'Peek', 'short', 'small', '512': absent. Instruction only says a PNG source resized to 15 must be returned as a PNG decoding to 15x15.",
+   "alternative": "Implement EncodeArtworkID/DecodeArtworkID and resizing exactly as stated (PNG in, 15x15 PNG out) but leave asImageReader unchanged; the spec then fails with EOF from asImageReader.",
+   "confidence": 3
+  },
+  {
+   "id": "H2",
+   "test": "TestArtwork (resize spec at 15)",
+   "test_evidence": "size changed from 300 to 15 in the PNG spec",
+   "unstated_detail": "Gold stops upscaling (returns original when source <= requested size); instruction says nothing, but both behaviours pass the test at size 15.",
+   "instruction_check": "No mention of upscaling; not a failure cause for the tests.",
+   "alternative": "Upscaling implementation still passes; far-fetched.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 3
+}

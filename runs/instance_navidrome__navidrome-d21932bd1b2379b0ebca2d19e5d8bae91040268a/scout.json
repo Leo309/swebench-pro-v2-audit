@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-d21932bd1b2379b0ebca2d19e5d8bae91040268a",
+ "summary": "Refactor playlist track rewriting into a central helper, drop PlaylistTrackRepository.Update, and replace SmartPlaylist.AddFilters with AddCriteria/OrderBy that qualifies the sort column.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,16 @@
+{
+ "task": "instance_future-architect__vuls-457a3a9627fb9a0800d0aecf1d4713fb634a9011",
+ "patch": "runs/instance_future-architect__vuls-457a3a9627fb9a0800d0aecf1d4713fb634a9011/alt.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_future-architect__vuls-457a3a9627fb9a0800d0aecf1d4713fb634a9011",
+ "seconds": 76.4,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 10,
+ "f2p_total": 9,
+ "p2p_total": 1,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

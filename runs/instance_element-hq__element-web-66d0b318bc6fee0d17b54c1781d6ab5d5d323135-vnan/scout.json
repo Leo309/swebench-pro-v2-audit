@@ -1,0 +1,16 @@
+{
+ "summary": "Add a SeekBar to voice broadcast playback with skipTo, position/duration tracking, getLengthTo and findByTime.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "VoiceBroadcastPlayback-test: 'and listening for position and duration updates', 'and the chunk playback progresses', 'and skipping to ...'",
+   "test_evidence": "chunk1Playback.clockInfo.liveData.update([5]) must yield PositionChanged 5000; chunk2Playback.clockInfo.liveData.update([3]) -> timeSeconds (chunk1Length+3000)/1000 after skipTo",
+   "unstated_detail": "Where the clockInfo listener is attached. Instruction says attach it 'when each chunk's Playback is created (in getPlaybackForEvent)', but in the repo the Playbacks are created in enqueueChunk; getPlaybackForEvent is a lookup. Following the text literally (lazily creating/attaching in getPlaybackForEvent) conflicts with existing creation flow and mock expectations.",
+   "instruction_check": "Searched for getPlaybackForEvent / onUpdate: stated, but the stated location does not match where Playbacks are created.",
+   "alternative": "Create the Playback lazily inside getPlaybackForEvent and attach the listener there; chunks enqueued earlier would not report progress until first looked up.",
+   "confidence": 1
+  }
+ ],
+ "instance_id": "instance_element-hq__element-web-66d0b318bc6fee0d17b54c1781d6ab5d5d323135-vnan",
+ "best_confidence": 1
+}

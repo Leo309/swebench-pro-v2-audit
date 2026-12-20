@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-427f1f4eddfc54735ca451779d4f95bf683d1b0e-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+ "summary": "Rename work-search Solr params to userWorkQuery/userEdQuery and emit unescaped edition key filters.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_q_to_solr_params_edition_key[*]",
+   "test_evidence": "assert params_d['userEdQuery'] == edQuery  # e.g. '+key:\"/books/OL123M\"'",
+   "unstated_detail": "exact leading '+' and exact string form of the edition query (no wrapping/extra clauses) in userEdQuery",
+   "instruction_check": "Searched for '+key' / '+' : instruction only says userEdQuery equals the output of convert_work_query_to_edition_query and the filter targets key with /books/{id} and plain double quotes; '+' comes from pre-existing converter behaviour",
+   "alternative": "An implementation that sets userEdQuery to the converted query but normalises edition_key without the '+' prefix would still satisfy the prose",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

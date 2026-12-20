@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-50efac08f623644a85441bbe02ab9347d2b71a9d-v9f8e9d96c85c85a605e382f1510bd08563afc566",
+ "summary": "On Qt 6.4 emit ForegroundBrightnessThreshold instead of TextBrightnessThreshold for colors.webpage.darkmode.threshold.text.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

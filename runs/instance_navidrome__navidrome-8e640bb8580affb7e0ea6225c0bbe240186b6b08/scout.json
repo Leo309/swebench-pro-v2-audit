@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-8e640bb8580affb7e0ea6225c0bbe240186b6b08",
+ "summary": "Add model.Albums.ToAlbumArtist aggregating album data (counts, sizes, deduped sorted genres, most frequent MBZ id) into an Artist.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

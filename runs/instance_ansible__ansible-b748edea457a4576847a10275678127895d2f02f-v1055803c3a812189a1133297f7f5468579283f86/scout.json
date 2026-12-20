@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-b748edea457a4576847a10275678127895d2f02f-v1055803c3a812189a1133297f7f5468579283f86",
+ "summary": "Add prepare_multipart to ansible.module_utils.urls producing a multipart/form-data body byte-identical to a fixture.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_prepare_multipart",
+   "test_evidence": "b_data.rstrip(b'\\r\\n') == b_expected.rstrip(b'\\r\\n') against fixtures/multipart.txt (CRLF, blank line after base64 parts, file5 Content-Type application/pgp-keys from guess_type)",
+   "unstated_detail": "Exact byte layout of the stdlib MIMEMultipart/HTTP-policy output including header order and blank-line quirks; fixture is hidden from the agent.",
+   "instruction_check": "Instruction does say byte-identical to email.mime.multipart serialised with policy.HTTP, header order, 76-col base64, octet-stream default, so most is covered; residual risk is hand-rolled output differing in blank-line/CRLF details.",
+   "alternative": "Hand-rolled body builder using LF or no trailing blank line after base64 parts.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

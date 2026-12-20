@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-c616e54a6e23fa5616a1d56d243f69576164ef9b-v1055803c3a812189a1133297f7f5468579283f86",
+ "summary": "Refactor module_common.recursive_finder to a 4-arg signature that always includes ansible/__init__.py and ansible/module_utils/__init__.py, reports parser errors, and maps six imports to the base six module.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_recursive_finder.py::test_no_module_utils, test_import_six*, test_from_import_six",
+   "test_evidence": "assert frozenset(finder_containers.zf.namelist()) == MODULE_UTILS_BASIC_FILES (exact set equality of the zip contents)",
+   "unstated_detail": "Exact zip file list must equal a fixed set (basic.py transitive imports plus the two __init__ files); any extra synthesized package __init__ or extra file breaks equality.",
+   "instruction_check": "Instruction states ansible/__init__.py, ansible/module_utils/__init__.py and six/__init__.py with 'no additional synthetic six submodule entries', but does not state no other synthetic package __init__ files should be added; the rest is derived from repo basic.py imports.",
+   "alternative": "Also emit synthesized __init__.py for intermediate packages (e.g. ansible/module_utils/common/__init__.py) differently or add extra files; weakly plausible since the existing finder behaviour is the baseline.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

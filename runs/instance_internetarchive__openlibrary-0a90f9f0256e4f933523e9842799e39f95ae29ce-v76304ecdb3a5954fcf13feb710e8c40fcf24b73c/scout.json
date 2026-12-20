@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-0a90f9f0256e4f933523e9842799e39f95ae29ce-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+ "summary": "Split IA publisher strings into publish_places and publishers via new get_location_and_publisher/get_colon_only_loc_pub helpers and move get_isbn_10_and_13 to openlibrary.utils.isbn.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_get_location_and_publisher; test_get_ia_record_splits_location_and_publisher",
+   "test_evidence": "assert utils.get_location_and_publisher(\"Londres ; [New York] ; Paris : Berlitz Publishing\") == ([\"Londres\", \"New York\", \"Paris\"], [\"Berlitz Publishing\"])",
+   "unstated_detail": "Whitespace around ';' separated locations must be trimmed (and in what order trimming vs bracket removal happens); the instruction only states trimming of ',', quotes and space for get_colon_only_loc_pub and the no-colon case, not for locations that precede a ';'. Also behaviour for a trailing ';' segment with no ':' after the last colon segment is not stated.",
+   "instruction_check": "Searched for strip/trim/whitespace: only STRIP_CHARS for get_colon_only_loc_pub and no-colon publisher; the worked example 'London ; New York ; Paris : Berlitz Publishing' gives clean names, which implies trimming.",
+   "alternative": "Split on ';' and only strip brackets, leaving 'Londres ' with trailing space; but the worked example in the instruction already shows clean output, so this is weak.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

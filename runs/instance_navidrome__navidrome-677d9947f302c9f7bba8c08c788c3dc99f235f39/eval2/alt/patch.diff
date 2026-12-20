@@ -1,0 +1,91 @@
+diff --git a/cmd/wire_gen.go b/cmd/wire_gen.go
+index cb5197a..805b6ae 100644
+--- a/cmd/wire_gen.go
++++ b/cmd/wire_gen.go
+@@ -14,6 +14,7 @@ import (
+ 	"github.com/navidrome/navidrome/core/agents/listenbrainz"
+ 	"github.com/navidrome/navidrome/core/artwork"
+ 	"github.com/navidrome/navidrome/core/ffmpeg"
++	"github.com/navidrome/navidrome/core/playback"
+ 	"github.com/navidrome/navidrome/core/scrobbler"
+ 	"github.com/navidrome/navidrome/db"
+ 	"github.com/navidrome/navidrome/persistence"
+@@ -62,7 +63,8 @@ func CreateSubsonicAPIRouter() *subsonic.Router {
+ 	broker := events.GetBroker()
+ 	playlists := core.NewPlaylists(dataStore)
+ 	playTracker := scrobbler.GetPlayTracker(dataStore, broker)
+-	router := subsonic.New(dataStore, artworkArtwork, mediaStreamer, archiver, players, externalMetadata, scanner, broker, playlists, playTracker, share)
++	playbackServer := playback.GetInstance()
++	router := subsonic.New(dataStore, artworkArtwork, mediaStreamer, archiver, players, externalMetadata, scanner, broker, playlists, playTracker, share, playbackServer)
+ 	return router
+ }
+ 
+diff --git a/core/wire_providers.go b/core/wire_providers.go
+index d7ee2b6..f423181 100644
+--- a/core/wire_providers.go
++++ b/core/wire_providers.go
+@@ -4,6 +4,7 @@ import (
+ 	"github.com/google/wire"
+ 	"github.com/navidrome/navidrome/core/agents"
+ 	"github.com/navidrome/navidrome/core/ffmpeg"
++	"github.com/navidrome/navidrome/core/playback"
+ 	"github.com/navidrome/navidrome/core/scrobbler"
+ )
+ 
+@@ -18,4 +19,5 @@ var Set = wire.NewSet(
+ 	agents.New,
+ 	ffmpeg.New,
+ 	scrobbler.GetPlayTracker,
++	playback.GetInstance,
+ )
+diff --git a/server/subsonic/api.go b/server/subsonic/api.go
+index f7134e8..ae8bffa 100644
+--- a/server/subsonic/api.go
++++ b/server/subsonic/api.go
+@@ -12,6 +12,7 @@ import (
+ 	"github.com/navidrome/navidrome/conf"
+ 	"github.com/navidrome/navidrome/core"
+ 	"github.com/navidrome/navidrome/core/artwork"
++	"github.com/navidrome/navidrome/core/playback"
+ 	"github.com/navidrome/navidrome/core/scrobbler"
+ 	"github.com/navidrome/navidrome/log"
+ 	"github.com/navidrome/navidrome/model"
+@@ -39,11 +40,12 @@ type Router struct {
+ 	broker           events.Broker
+ 	scrobbler        scrobbler.PlayTracker
+ 	share            core.Share
++	playback         playback.PlaybackServer
+ }
+ 
+ func New(ds model.DataStore, artwork artwork.Artwork, streamer core.MediaStreamer, archiver core.Archiver,
+ 	players core.Players, externalMetadata core.ExternalMetadata, scanner scanner.Scanner, broker events.Broker,
+-	playlists core.Playlists, scrobbler scrobbler.PlayTracker, share core.Share) *Router {
++	playlists core.Playlists, scrobbler scrobbler.PlayTracker, share core.Share, playback playback.PlaybackServer) *Router {
+ 	r := &Router{
+ 		ds:               ds,
+ 		artwork:          artwork,
+@@ -56,6 +58,7 @@ func New(ds model.DataStore, artwork artwork.Artwork, streamer core.MediaStreame
+ 		broker:           broker,
+ 		scrobbler:        scrobbler,
+ 		share:            share,
++		playback:         playback,
+ 	}
+ 	r.Handler = r.routes()
+ 	return r
+diff --git a/server/subsonic/jukebox.go b/server/subsonic/jukebox.go
+index c7881e4..1ec2391 100644
+--- a/server/subsonic/jukebox.go
++++ b/server/subsonic/jukebox.go
+@@ -43,8 +43,10 @@ func (api *Router) JukeboxControl(r *http.Request) (*responses.Subsonic, error)
+ 		return nil, err
+ 	}
+ 
+-	pbServer := playback.GetInstance()
+-	pb, err := pbServer.GetDeviceForUser(user.UserName)
++	if api.playback == nil {
++		return nil, newError(responses.ErrorGeneric, "Jukebox is not available")
++	}
++	pb, err := api.playback.GetDeviceForUser(user.UserName)
+ 	if err != nil {
+ 		return nil, err
+ 	}

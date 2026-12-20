@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-5fdc83e5da6222fe61163395baaad7ae57fa2cb4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Replace parse_font_families with a configutils.FontFamilies class (from_str, __iter__, __str__).",
+ "hypotheses": [
+  {
+   "test": "TestFontFamilies::test_to_str[families1-family1, family2]",
+   "test_evidence": "(['family1', 'family2'], 'family1, family2') ... assert str(configutils.FontFamilies(families)) == expected",
+   "unstated_detail": "The exact separator in __str__ is comma followed by a single space (', ').",
+   "instruction_check": "Searched for 'comma-separated', 'separator', ', '. Instruction only says __str__ 'must return a comma-separated string of the family names preserving the input order'; no spacing is specified. Repo previously used ', '.join in configtypes.py but that is not the FontFamilies contract.",
+   "alternative": "return ','.join(self._families), which is a legitimate comma-separated string and parses back identically via from_str, but yields 'family1,family2'.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

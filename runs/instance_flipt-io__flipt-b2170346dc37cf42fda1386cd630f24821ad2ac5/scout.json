@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b2170346dc37cf42fda1386cd630f24821ad2ac5",
+ "summary": "Add token as a recognized resource type (token:created/deleted) to flipt's audit event checker.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

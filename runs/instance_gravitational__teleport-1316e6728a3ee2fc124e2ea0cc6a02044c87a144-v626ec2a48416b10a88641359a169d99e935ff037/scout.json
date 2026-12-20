@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_gravitational__teleport-1316e6728a3ee2fc124e2ea0cc6a02044c87a144-v626ec2a48416b10a88641359a169d99e935ff037",
+ "summary": "Add a CreatedAtDate attribute and a timesearchV2 GSI to the DynamoDB audit-events backend, with daysBetween, migrateDateAttribute, indexExists and date-range search.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestRFD24MigrateMakesLegacySearchable (and TestEventMigration, not graded)",
+   "test_evidence": "require.NoError(t, l.migrateDateAttribute(context.TODO())) then SearchEvents(from,to,...) expects Len 3; fake.putLegacy stores CreatedAt = d.Unix() for 08:05 UTC times",
+   "unstated_detail": "Whether the migrated CreatedAtDate is the UTC day or the process-local-timezone day of the creation timestamp is not stated; the search side uses the caller's (UTC) days.",
+   "instruction_check": "Searched for 'UTC', 'timezone', 'local' in instruction.md: absent. It only says 'derived from each event's creation timestamp formatted as yyyy-mm-dd'.",
+   "alternative": "Use time.Unix(ts,0).Format(...) (local zone) vs .UTC().Format(...). The two differ only if the test host TZ is not UTC and the time is near midnight; 08:05 UTC makes failure unlikely.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

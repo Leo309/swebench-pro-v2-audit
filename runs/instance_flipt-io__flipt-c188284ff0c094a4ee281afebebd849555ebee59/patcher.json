@@ -1,0 +1,20 @@
+{
+ "instance_id": "instance_flipt-io__flipt-c188284ff0c094a4ee281afebebd849555ebee59",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: hidden tests reference exported constants oci.AuthenticationTypeStatic / oci.AuthenticationTypeAWSECR, whose names the instruction never states (it names only the type AuthenticationType, its IsValid method, and the string values 'static' / 'aws-ecr').",
+ "alt_design": "Full independent implementation of every Requirement and New Interface: AuthenticationType with IsValid, WithCredentials(kind,user,pass) (Option, error) with exact 'unsupported auth type %s' error, WithStaticCredentials, WithAWSECRCredentials, StoreOptions.auth of type func(string) auth.CredentialFunc, internal/oci/ecr with Client interface, ECR{client}, fetchCredential (StdEncoding, strings.Cut), mockery mock, config Type field + static default when username/password set + exact validation error, 3 testdata yml files, schema cue/json, go.mod deps (copied from gold, as dependency bookkeeping). Only difference on the hypothesis axis: constants are named StaticAuthenticationType / AWSECRAuthenticationType, following the repo's existing <Name><Kind>Type convention in the config package (OCIStorageType, DatabaseStorageType, S3ObjectSubStorageType). Values are exactly 'static' and 'aws-ecr'.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["TestAuthenicationTypeIsValid", "TestLoad", "TestWithCredentials", "TestWithManifestVersion"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Exported constant names in package oci must be AuthenticationTypeStatic and AuthenticationTypeAWSECR (instruction gives only the type name and string values).",
+   "failing_tests": ["TestLoad", "TestWithCredentials", "TestWithManifestVersion", "TestAuthenicationTypeIsValid"],
+   "failing_assertion": "build failure: internal/config/config_test.go:844: undefined: oci.AuthenticationTypeStatic; :888 undefined: oci.AuthenticationTypeAWSECR; internal/oci/options_test.go:17-18,43-44 undefined: AuthenticationTypeStatic / AuthenticationTypeAWSECR. Whole test packages internal/config and internal/oci fail to compile, so even TestWithManifestVersion (behaviour unchanged) fails.",
+   "minimal_fix": "Rename StaticAuthenticationType -> AuthenticationTypeStatic and AWSECRAuthenticationType -> AuthenticationTypeAWSECR (pure identifier rename via sed; 7 changed lines, no behavioural change)."
+  }
+ ],
+ "notes": "TestECRCredential and TestCredentialFunc (internal/oci/ecr) passed with alt, so the ECR implementation itself is accepted; H2 (base64 encoding variant) was not tested since H1 already produced a clean candidate and alt used StdEncoding. First gold run got reward 0 only because env.sh (container proxy + CA bundle) had not been sourced, so Go module download failed TLS; after `source env.sh` gold=1. Caveat for reviewers: the failure is compile-level (identifier names), i.e. an interface-naming overspecification rather than a behavioural one; the instruction lists New Interfaces in detail but omits these two constants. Evals used: 4 (gold x2, alt, alt_fixed)."
+}

@@ -1,0 +1,22 @@
+diff --git a/packages/components/containers/offers/operations/summer2023/eligibility.ts b/packages/components/containers/offers/operations/summer2023/eligibility.ts
+index a1afbec..1f54544 100644
+--- a/packages/components/containers/offers/operations/summer2023/eligibility.ts
++++ b/packages/components/containers/offers/operations/summer2023/eligibility.ts
+@@ -1,3 +1,5 @@
++import { fromUnixTime, isAfter, subMonths } from 'date-fns';
++
+ import { APPS } from '@proton/shared/lib/constants';
+ import { isManagedExternally, isTrial } from '@proton/shared/lib/helpers/subscription';
+ import { ProtonConfig, Subscription, UserModel } from '@proton/shared/lib/interfaces';
+@@ -11,7 +13,10 @@ interface Props {
+ 
+ const isEligible = ({ user, subscription, protonConfig, lastSubscriptionEnd = 0 }: Props) => {
+     const isValidApp = protonConfig?.APP_NAME === APPS.PROTONMAIL || protonConfig?.APP_NAME === APPS.PROTONCALENDAR;
+-    const isFreeSinceAtLeastOneMonth = user.isFree && lastSubscriptionEnd > 0;
++    // lastSubscriptionEnd is a Unix timestamp in seconds; 0 means the user never had a paid subscription
++    const oneMonthAgo = subMonths(new Date(), 1);
++    const hasRecentSubscriptionEnd = lastSubscriptionEnd > 0 && isAfter(fromUnixTime(lastSubscriptionEnd), oneMonthAgo);
++    const isFreeSinceAtLeastOneMonth = user.isFree && !hasRecentSubscriptionEnd;
+ 
+     if (!isValidApp) {
+         return false;

@@ -1,0 +1,39 @@
+{
+ "task": "instance_qutebrowser__qutebrowser-cf06f4e3708f886032d4d2a30108c2fddb042d81-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "patch": "runs/instance_qutebrowser__qutebrowser-cf06f4e3708f886032d4d2a30108c2fddb042d81-v2ef375ac784985212b1805e1d0431dc8f1b3c171/alt_bullet8.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_qutebrowser__qutebrowser-cf06f4e3708f886032d4d2a30108c2fddb042d81-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "seconds": 27.7,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 0,
+ "status": "exit=1",
+ "n_tests_reported": 42,
+ "f2p_total": 4,
+ "p2p_total": 38,
+ "f2p_failed": [
+  "tests/unit/misc/test_guiprocess.py::test_live_stderr_cr_handling[cr-multiple-lines]",
+  "tests/unit/misc/test_guiprocess.py::test_live_stderr_cr_handling[simple-cr]",
+  "tests/unit/misc/test_guiprocess.py::test_start_output_message[True-False]",
+  "tests/unit/misc/test_guiprocess.py::test_start_output_message[True-True]"
+ ],
+ "p2p_failed": [
+  "tests/unit/misc/test_guiprocess.py::test_live_messages_output[cr-after-newline]",
+  "tests/unit/misc/test_guiprocess.py::test_live_messages_output[cr-middle-of-string]",
+  "tests/unit/misc/test_guiprocess.py::test_live_messages_output[cr-multiple-lines]",
+  "tests/unit/misc/test_guiprocess.py::test_live_messages_output[simple-cr]",
+  "tests/unit/misc/test_guiprocess.py::test_live_messages_output[simple-output]",
+  "tests/unit/misc/test_guiprocess.py::test_start_output_message[False-True]"
+ ],
+ "failed_status": {
+  "tests/unit/misc/test_guiprocess.py::test_live_messages_output[cr-after-newline]": "FAILED",
+  "tests/unit/misc/test_guiprocess.py::test_live_messages_output[cr-middle-of-string]": "FAILED",
+  "tests/unit/misc/test_guiprocess.py::test_live_messages_output[cr-multiple-lines]": "FAILED",
+  "tests/unit/misc/test_guiprocess.py::test_live_messages_output[simple-cr]": "FAILED",
+  "tests/unit/misc/test_guiprocess.py::test_live_messages_output[simple-output]": "FAILED",
+  "tests/unit/misc/test_guiprocess.py::test_live_stderr_cr_handling[cr-multiple-lines]": "FAILED",
+  "tests/unit/misc/test_guiprocess.py::test_live_stderr_cr_handling[simple-cr]": "FAILED",
+  "tests/unit/misc/test_guiprocess.py::test_start_output_message[False-True]": "FAILED",
+  "tests/unit/misc/test_guiprocess.py::test_start_output_message[True-False]": "FAILED",
+  "tests/unit/misc/test_guiprocess.py::test_start_output_message[True-True]": "FAILED"
+ }
+}

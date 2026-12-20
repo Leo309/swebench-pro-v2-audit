@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-8142704f447df6e108d53cab25451c8a94976b92",
+ "summary": "Refactor: move CALENDAR_TYPE, CALENDAR_DISPLAY etc. into packages/shared/lib/calendar/constants.ts.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "helpers.spec.ts, CalendarSidebar.spec.tsx and others that import CALENDAR_SUBSCRIPTION_STATUS",
+   "test_evidence": "import { CALENDAR_SUBSCRIPTION_STATUS, VisualCalendar } from '../../../lib/interfaces/calendar';",
+   "unstated_detail": "CALENDAR_SUBSCRIPTION_STATUS must remain exported from interfaces/calendar, while CALENDAR_TYPE/DISPLAY must be exported from calendar/constants.",
+   "instruction_check": "Title/Expected behavior say the constants module exposes 'subscription states', but the Requirements list omits CALENDAR_SUBSCRIPTION_STATUS.",
+   "alternative": "Move CALENDAR_SUBSCRIPTION_STATUS into constants.ts without a re-export, breaking the test imports.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

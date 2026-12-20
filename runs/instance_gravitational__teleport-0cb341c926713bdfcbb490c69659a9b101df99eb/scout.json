@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-0cb341c926713bdfcbb490c69659a9b101df99eb",
+ "summary": "Fix Roles.Check to reject unknown and duplicate roles and Roles.Equals to compare deduplicated sets (nil == empty).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-de90152a7173039677ac808f5bfb1e644d761336",
+ "summary": "Move album play-count normalisation and discs handling into dbAlbum.PostScan/PostMapArgs and add dbAlbums.toModels().",
+ "hypotheses": [],
+ "best_confidence": 0
+}

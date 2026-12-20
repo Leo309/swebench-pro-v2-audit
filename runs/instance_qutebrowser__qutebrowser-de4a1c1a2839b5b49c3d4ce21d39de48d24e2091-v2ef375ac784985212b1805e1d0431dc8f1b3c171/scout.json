@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-de4a1c1a2839b5b49c3d4ce21d39de48d24e2091-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Move Qt arg construction, dark mode helper and env var init from configinit into new config/qtargs.py.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "tests/unit/config/test_qtargs.py (TestQtArgs, TestDarkMode, TestEnvVars; e.g. test_basics, test_autoplay, test_overlay_scrollbar, test_shared_workers)",
+   "test_evidence": "monkeypatch.setattr(qtargs.qtutils, 'version_check', lambda version, exact=False, compiled=True: new_qt); monkeypatch.setattr(qtargs.objects, 'backend', ...); monkeypatch.setattr(qtargs.utils, 'is_mac', is_mac)",
+   "unstated_detail": "qtargs must expose module attributes named qtutils, objects and utils, and must decide Qt version via qtutils.version_check and backend via objects.backend (called through the module attribute at call time).",
+   "instruction_check": "Searched instruction.md for qtutils, version_check, objects, is_mac: no hits. It only says logic is moved and Qt-version dependent keys differ (<5.15 vs >=5.15).",
+   "alternative": "A solution that does `from qutebrowser.utils.qtutils import version_check` or detects the Qt version via version.qtwebengine_versions / QLibraryInfo, or imports objects.backend by value, satisfies the instruction but the monkeypatches have no effect or raise AttributeError.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

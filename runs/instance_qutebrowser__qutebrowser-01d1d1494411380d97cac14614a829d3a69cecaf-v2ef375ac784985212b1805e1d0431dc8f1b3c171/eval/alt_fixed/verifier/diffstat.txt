@@ -1,0 +1,2 @@
+ qutebrowser/utils/version.py | 35 ++++++++++++++++++++---------------
+ 1 file changed, 20 insertions(+), 15 deletions(-)

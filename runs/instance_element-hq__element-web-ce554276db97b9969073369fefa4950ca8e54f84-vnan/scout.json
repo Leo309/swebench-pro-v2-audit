@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-ce554276db97b9969073369fefa4950ca8e54f84-vnan",
+ "summary": "Make VoiceBroadcastPreRecordingPip's Go live button latch disabled and call start() only once.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

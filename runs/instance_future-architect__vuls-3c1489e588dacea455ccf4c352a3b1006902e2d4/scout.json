@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-3c1489e588dacea455ccf4c352a3b1006902e2d4",
+ "summary": "Vuls: severity-derived CVSS3 scores, CVSS2 source reorder, max CVSS3 first, Critical bucket.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestMaxCvssScores / TestFormatMaxCvssScore (tie cases)",
+   "test_evidence": "expected '8.0 HIGH (redhat)' and CVSS3 maxima typed Nvd/RedHat in TestMaxCvssScores",
+   "unstated_detail": "Enumeration order of CVSS3 sources (gold: RedHatAPI, RedHat, Nvd, Jvn, then severity sources, then Vendor) decides tie winners and Cvss3Scores output order.",
+   "instruction_check": "CVSS2 order is stated (Red Hat API, Red Hat, NVD, JVN) but no order is given for the CVSS3 list; repo's existing CVSS3 order is Nvd, RedHatAPI, RedHat, Jvn.",
+   "alternative": "Keep existing CVSS3 order Nvd, RedHatAPI, RedHat, Jvn; on equal scores Nvd would be reported instead of RedHat.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,16 @@
+{
+ "task": "instance_flipt-io__flipt-b433bd05ce405837804693bebd5f4b88d87133c8",
+ "patch": "gold",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-b433bd05ce405837804693bebd5f4b88d87133c8",
+ "seconds": 35.8,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 9,
+ "f2p_total": 4,
+ "p2p_total": 0,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

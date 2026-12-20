@@ -1,0 +1,16 @@
+{
+ "summary": "MARC parser must read alternate-script names from linked 880 fields (via $6) for 100/700/720 authors into alternate_names, and add name_from_list.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_alternate_names[880_Nihon_no_chasho.mrc], [880_arabic_french_many_linkages.mrc]",
+   "test_evidence": "assert [a.get('alternate_names') for a in edition['authors']] == [['林屋 辰三郎'], ['横井 清.'], ['楢林 忠男']] and [['مودن، عبد الرحيم']]",
+   "unstated_detail": "Exactly one alternate name per author is expected. The reference reads only the first $6 value and only subfield $a of the linked 880; an implementation that builds the 880 name from $a/$b/$c (as the instruction says 'same name construction rules') or follows every $6 / all 880s sharing the tag would yield extra or different strings for records with multiple linkages or b/c subfields.",
+   "instruction_check": "Searched for 'same name construction rules', 'multiple alternate-script names ... all must be included without duplicates'. Instruction says all linked names go into alternate_names, which actually points toward collecting more than the single name the test expects for the 'many_linkages' file.",
+   "alternative": "Collect every 880 linked from every $6 subfield of the author field (deduplicated), with a/b/c concatenated; for the many_linkages record this can produce more than one entry or a different string than the expected single name.",
+   "confidence": 1
+  }
+ ],
+ "instance_id": "instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+ "best_confidence": 1
+}

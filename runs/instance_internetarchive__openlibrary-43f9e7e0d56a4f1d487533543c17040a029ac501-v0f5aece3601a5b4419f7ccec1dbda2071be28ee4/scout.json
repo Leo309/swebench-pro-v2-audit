@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-43f9e7e0d56a4f1d487533543c17040a029ac501-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+ "summary": "For wikisource source records, build_pool/matching must only match editions with the same identifiers.wikisource and never fall back to title/ISBN etc.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_force_new_wikisource_edition",
+   "test_evidence": "pool = build_pool(ws_rec); assert pool == {}",
+   "unstated_detail": "Pool must be exactly an empty dict (no keys) when no wikisource match exists.",
+   "instruction_check": "Searched for 'empty': requirements say 'matching pool for Wikisource records should remain empty' and 'must not fall back'; this covers the assertion.",
+   "alternative": "build_pool returning {'wikisource': []} style dict with an empty list value.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

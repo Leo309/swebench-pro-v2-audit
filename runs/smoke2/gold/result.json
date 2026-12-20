@@ -1,0 +1,16 @@
+{
+ "task": "instance_NodeBB__NodeBB-00c70ce7b0541cfc94afe567921d7668cdc8f4ac-vnan",
+ "patch": "gold",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-00c70ce7b0541cfc94afe567921d7668cdc8f4ac-vnan",
+ "seconds": 352.2,
+ "docker_rc": 0,
+ "docker_err": "Unable to find image 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-00c70ce7b0541cfc94afe567921d7668cdc8f4ac-vnan' locally\ninstance_NodeBB__NodeBB-00c70ce7b0541cfc94afe567921d7668cdc8f4ac-vnan: Pulling from scaleapi/swe-bench_pro-v2\n37927ed901b1: Pulling fs layer\n3e6b9d1a9511: Pulling fs layer\n40d21e450ad4: Pulling fs layer\n9e680ca9b646: Pulling fs layer\n6fe428ca425f: Pulling fs layer\nf08ec959832b: Pulling fs layer\nfaedd708daa8: Pulling fs layer\n79b2f47ad444: Pulling fs layer\n7d6d25ad524d: Pulling fs layer\ne23f099911d6: Pulling fs layer\na6855481146c: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\ncda7f44f2bdd: Pulling fs layer\n41f8f8511f1e: Pulling fs layer\n461077a72fb7: Pulling fs layer\nfb438edb5b2a: Pulling fs layer\n84a6f238eb61: Pulling fs layer\nc6b30c3f1696: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\n3697be50c98b: Pulling fs layer\ndbca6c2de80f: Pulling fs layer\nf7845cb5f805: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\n3e6b9d1a9511: Already exists\nf08ec959832b: Already exists\ncda7f44f2bdd: Already exists\n461077a72fb7: Already exists\nfb438edb5b2a: Already exists\nc6b30c3f1696: Already exists\n3697be50c98b: Already exists\n37927ed901b1: Already exists\ne23f099911d6: Already exists\na6855481146c: Already exists\n84a6f238eb61: Already exists\n9e680ca9b646: Already exists\n6fe428ca425f: Already exists\n79b2f47ad444: Already exists\n4f4fb700ef54: Already exists\n41f8f8511f1e: Already exists\ndbca6c2de80f: Already exists\n40d21e450ad4: Already exists\n7d6d25ad524d: Already exists\nf7845cb5f805: Already exists\n4f4fb700ef54: Pull complete\nfaedd708daa8: Download complete\nfaedd708daa8: Pull complete\nDigest: sha256:59acd02e331ac2cd1fb9f3d4d72e8922b01b4e7c1dc1e9130c3cd2cf44c9786d\nStatus: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_NodeBB__NodeBB-00c70ce7b0541cfc94afe567921d7668cdc8f4ac-vnan\n",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 681,
+ "f2p_total": 2,
+ "p2p_total": 0,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

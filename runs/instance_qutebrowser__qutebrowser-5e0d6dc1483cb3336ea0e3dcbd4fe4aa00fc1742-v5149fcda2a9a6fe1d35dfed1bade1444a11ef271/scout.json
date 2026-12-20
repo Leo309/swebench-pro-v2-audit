@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-5e0d6dc1483cb3336ea0e3dcbd4fe4aa00fc1742-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271",
+ "summary": "Polyfill Array.prototype.at via a site-specific quirk for LinkedIn and test.qutebrowser.org on older QtWebEngine.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "tests/unit/javascript/test_js_quirks.py::test_js_quirks[array-at]",
+   "test_evidence": "QUrl(\"https://test.qutebrowser.org/linkedin\"), '[1, 2, 3].at(1)', 2 with config_stub.val.content.site_specific_quirks.skip = []",
+   "unstated_detail": "The test only passes if the polyfill is injected for https://test.qutebrowser.org/* and the quirk predicate is true for the installed QtWebEngine; the version threshold (gold: < 6.3) and quirk/config naming (array_at, js-array-at in configdata valid_values) are not stated.",
+   "instruction_check": "Instruction says active on LinkedIn and qutebrowser test domains when .at is not native, but gives no version cutoff or registration details.",
+   "alternative": "Predicate set to an older cutoff (e.g. < 6.2 or < 5.15.3) than the test environment's QtWebEngine needs, so the polyfill is not injected; or a quirk not registered in configdata skip valid values. Unconditional feature-detected polyfill would pass, so this is far-fetched.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

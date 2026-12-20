@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba",
+ "summary": "Rename :repeat-command to :cmd-repeat-last (function cmd_repeat_last), keeping behaviour and the \"You didn't do anything yet.\" error.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_cmd_repeat_last_repeats_command / test_cmd_repeat_last_honors_count",
+   "test_evidence": "mocker.patch('qutebrowser.commands.runners.CommandRunner', return_value=mock_runner); mock_runner.run.assert_called_once_with(cmd_text, passed_count)",
+   "unstated_detail": "Implementation must look up runners.CommandRunner through the module and call run(text, count) positionally with the stored/supplied count; likely already how the existing repeat_command is written, so forced by pre-existing code.",
+   "instruction_check": "'preserving the existing repeat behavior (including honoring a supplied count)' covers it only if the old code has this shape.",
+   "alternative": "Rewrite using `from qutebrowser.commands.runners import CommandRunner` or run(text, count=count) keyword; unlikely when merely renaming.",
+   "confidence": 1
+  },
+  {
+   "id": "H2",
+   "test": "end2end features (not in graded fail_to_pass/pass_to_pass)",
+   "test_evidence": "test patch renames :set-cmd-text -> :cmd-set-text, :edit-command -> :cmd-edit, :later -> :cmd-later, :run-with-count -> :cmd-run-with-count",
+   "unstated_detail": "Other renames beyond repeat-command; instruction lists only repeat-command.",
+   "instruction_check": "Proposed Changes lists a single rename; but graded tests are only tests/unit/misc/test_utilcmds.py, so no grading effect.",
+   "alternative": "Only renaming repeat-command would fail end2end scenarios if they were graded.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 1
+}

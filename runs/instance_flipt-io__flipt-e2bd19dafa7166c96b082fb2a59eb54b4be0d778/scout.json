@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-e2bd19dafa7166c96b082fb2a59eb54b4be0d778",
+ "summary": "Split flag caching into a storage-layer GetFlag cache plus CacheControl no-store interceptor and renamed EvaluationCacheUnaryInterceptor.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

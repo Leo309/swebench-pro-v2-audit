@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_element-hq__element-web-ad26925bb6628260cfe0fcf90ec0a8cba381f4a4-vnan",
+ "summary": "Refactor Pill into a functional component with a usePermalink hook and named exports.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TextualBody 'pillification of MXIDs...' inline snapshot",
+   "test_evidence": "<a class=\"mx_Pill mx_UserPill mx_UserPill_me\" href=\"https://matrix.to/#/@user:example.com\">",
+   "unstated_detail": "Exact class attribute string order: mx_Pill, then type class, then mx_UserPill_me.",
+   "instruction_check": "Searched for mx_UserPill_me: instruction says 'also include' it and mx_Pill is 'base class'; no explicit order. Old Pill in repo uses classNames in that order.",
+   "alternative": "classNames({mx_UserPill_me, mx_Pill, mx_UserPill}) giving a different class order that breaks the snapshot string.",
+   "confidence": 1
+  },
+  {
+   "id": "H2",
+   "test": "Pill-test 'should render the expected pill for a room alias'",
+   "test_evidence": "client.getRooms.mockReturnValue([room1]); url = permalinkPrefix + '#room1:example.com'; snapshot expects text 'Room 1'",
+   "unstated_detail": "Alias must be resolved locally by scanning client.getRooms() for canonical alias, not via client.getRoomIdForAlias.",
+   "instruction_check": "Instruction says prefer resolved display name for aliases but not how to resolve; old Pill code in repo does the local lookup.",
+   "alternative": "Resolve via async getRoomIdForAlias, leaving text as the alias in the synchronous snapshot.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

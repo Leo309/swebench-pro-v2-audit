@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_flipt-io__flipt-3b2c25ee8a3ac247c3fad13ad8d64ace34ec8ee7",
+ "summary": "OFREP bulk evaluation without context.flags lists namespace flags from an injected store (boolean + enabled variant flags) instead of erroring.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestEvaluateBulkSuccess/without_flags_in_the_evaluation_request (and the failure subtest)",
+   "test_evidence": "store.On(\"ListFlags\", mock.Anything, storage.ListWithOptions(storage.NewNamespace(\"default\"))).Return(... NextPageToken: \"YmFy\").Once()",
+   "unstated_detail": "The store call must be ListFlags with a request exactly equal to storage.ListWithOptions(storage.NewNamespace(ns)), i.e. no extra list options (page size/limit, order, page token). The mock matches arguments by equality, so any added option makes the call unmatched and panics/fails.",
+   "instruction_check": "Searched for ListFlags, ListWithOptions, options, limit, page: instruction only says 'list flags for the resolved namespace via an injected store dependency' and 'EXACTLY ONE call to the store's List method ... first page only'. Method name and request shape are not given; ListFlags/ListWithOptions/NewNamespace are however pre-existing in the repo's storage.Store and StoreMock, so a natural solution matches.",
+   "alternative": "Call ListFlags with storage.ListWithOptions(storage.NewNamespace(ns), storage.ListWithQueryParamOptions(storage.WithLimit(N))) to try to fetch many flags in one page; satisfies the instruction, fails the mock match.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

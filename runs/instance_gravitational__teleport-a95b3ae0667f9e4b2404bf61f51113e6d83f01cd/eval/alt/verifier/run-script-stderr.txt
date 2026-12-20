@@ -1,0 +1,3 @@
+# github.com/gravitational/teleport/tool/tsh [github.com/gravitational/teleport/tool/tsh.test]
+tool/tsh/tsh_test.go:680:5: undefined: kubeClusterEnvVar
+tool/tsh/tsh_test.go:691:5: undefined: kubeClusterEnvVar

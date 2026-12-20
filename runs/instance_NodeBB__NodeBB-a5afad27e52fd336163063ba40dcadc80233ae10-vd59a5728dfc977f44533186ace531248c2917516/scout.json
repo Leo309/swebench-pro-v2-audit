@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-a5afad27e52fd336163063ba40dcadc80233ae10-vd59a5728dfc977f44533186ace531248c2917516",
+ "summary": "Add per-user chatAllowList/chatDenyList settings honored by Messaging.canMessageUser with deny precedence and admin/mod bypass.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

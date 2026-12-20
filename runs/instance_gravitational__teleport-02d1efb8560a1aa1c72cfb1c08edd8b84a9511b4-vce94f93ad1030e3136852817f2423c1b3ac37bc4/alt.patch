@@ -1,0 +1,59 @@
+diff --git a/lib/reversetunnel/localsite.go b/lib/reversetunnel/localsite.go
+index c1bd98f..f529a78 100644
+--- a/lib/reversetunnel/localsite.go
++++ b/lib/reversetunnel/localsite.go
+@@ -43,16 +43,18 @@ import (
+ 	"golang.org/x/exp/slices"
+ )
+ 
+-func newlocalSite(srv *server, domainName string, authServers []string, client auth.ClientI, peerClient *proxy.Client) (*localSite, error) {
++func newlocalSite(srv *server, domainName string, authServers []string) (*localSite, error) {
+ 	err := utils.RegisterPrometheusCollectors(localClusterCollectors...)
+ 	if err != nil {
+ 		return nil, trace.Wrap(err)
+ 	}
+ 
+-	accessPoint, err := srv.newAccessPoint(client, []string{"reverse", domainName})
+-	if err != nil {
+-		return nil, trace.Wrap(err)
+-	}
++	// The local site reuses the clients and the (already caching) access point
++	// of the proxy that owns the reverse tunnel server instead of creating a
++	// second cache watching the same resources.
++	client := srv.Config.LocalAuthClient
++	accessPoint := srv.Config.LocalAccessPoint
++	peerClient := srv.Config.PeerClient
+ 
+ 	// instantiate a cache of host certificates for the forwarding server. the
+ 	// certificate cache is created in each site (instead of creating it in
+diff --git a/lib/reversetunnel/srv.go b/lib/reversetunnel/srv.go
+index 6a302ef..a820b76 100644
+--- a/lib/reversetunnel/srv.go
++++ b/lib/reversetunnel/srv.go
+@@ -97,9 +97,6 @@ type server struct {
+ 	// via reverse tunnels
+ 	clusterPeers map[string]*clusterPeers
+ 
+-	// newAccessPoint returns new caching access point
+-	newAccessPoint auth.NewRemoteProxyCachingAccessPoint
+-
+ 	// cancel function will cancel the
+ 	cancel context.CancelFunc
+ 
+@@ -307,7 +304,6 @@ func NewServer(cfg Config) (Server, error) {
+ 		Config:           cfg,
+ 		localAuthClient:  cfg.LocalAuthClient,
+ 		localAccessPoint: cfg.LocalAccessPoint,
+-		newAccessPoint:   cfg.NewCachingAccessPoint,
+ 		limiter:          cfg.Limiter,
+ 		ctx:              ctx,
+ 		cancel:           cancel,
+@@ -317,7 +313,7 @@ func NewServer(cfg Config) (Server, error) {
+ 		offlineThreshold: offlineThreshold,
+ 	}
+ 
+-	localSite, err := newlocalSite(srv, cfg.ClusterName, cfg.LocalAuthAddresses, cfg.LocalAuthClient, srv.PeerClient)
++	localSite, err := newlocalSite(srv, cfg.ClusterName, cfg.LocalAuthAddresses)
+ 	if err != nil {
+ 		return nil, trace.Wrap(err)
+ 	}

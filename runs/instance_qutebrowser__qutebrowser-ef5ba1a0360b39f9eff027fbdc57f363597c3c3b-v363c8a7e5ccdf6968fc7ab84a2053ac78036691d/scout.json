@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-ef5ba1a0360b39f9eff027fbdc57f363597c3c3b-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+ "summary": "Add qtargs._get_lang_override / _get_locale_pak_path workaround for QtWebEngine 5.15.3 locale .pak fallback on Linux.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "all tests (autouse fixture config_stub.val.qt.workarounds.locale = True)",
+   "test_evidence": "@pytest.fixture(autouse=True) def enable_workaround(config_stub): config_stub.val.qt.workarounds.locale = True",
+   "unstated_detail": "The setting qt.workarounds.locale (Bool, backend QtWebEngine) must be newly registered in configdata.yml; config_stub raises NoOptionError otherwise.",
+   "instruction_check": "Setting is named many times ('optional boolean setting', config.val.qt.workarounds.locale) as if it exists, but instruction never says to add it to configdata.yml (nor its default) and forbids doc/changelog edits.",
+   "alternative": "Read the setting via config.val.qt.workarounds.locale in the function but not declare it (treating it as pre-existing), or declare it in a different place.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

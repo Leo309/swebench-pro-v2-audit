@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1",
+ "summary": "Add DefaultConfig(), exported DecodeHooks, pointer Local/Git storage and a #FliptSpec CUE definition so the default config validates; extend advanced.yml.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

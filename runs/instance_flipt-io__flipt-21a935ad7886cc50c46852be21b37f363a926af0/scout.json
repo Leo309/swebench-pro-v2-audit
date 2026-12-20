@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-21a935ad7886cc50c46852be21b37f363a926af0",
+ "summary": "Add LogConfig.GRPCLevel (log.grpc_level, default \"ERROR\") to the config loader.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

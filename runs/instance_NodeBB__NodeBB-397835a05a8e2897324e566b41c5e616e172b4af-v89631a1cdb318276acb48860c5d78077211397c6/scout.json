@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-397835a05a8e2897324e566b41c5e616e172b4af-v89631a1cdb318276acb48860c5d78077211397c6",
+ "summary": "Make the DB list removal method (listRemoveAll) accept an array of values and remove each.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,3 @@
+ qutebrowser/components/braveadblock.py | 23 ++++++-----
+ qutebrowser/utils/version.py           | 72 +++++++++++++++++++---------------
+ 2 files changed, 54 insertions(+), 41 deletions(-)

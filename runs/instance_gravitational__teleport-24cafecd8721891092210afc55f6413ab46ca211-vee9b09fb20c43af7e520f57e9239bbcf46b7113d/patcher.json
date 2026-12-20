@@ -1,0 +1,18 @@
+{
+ "instance_id": "instance_gravitational__teleport-24cafecd8721891092210afc55f6413ab46ca211-vee9b09fb20c43af7e520f57e9239bbcf46b7113d",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: tests require a non-nil error for out-of-range username/database offsets; a parser that treats such fields as empty and returns nil error would fail.",
+ "alt_design": "alt.patch: single generic helper decodeUCS2Field(data, offset, length) instead of gold's readUsername/readDatabase; int arithmetic bounds check; error is trace.BadParameter with a different message (no errInvalidPacket sentinel); errors wrapped with field context. This is what a competent engineer writes from the instruction, and it passes. Probe alt_h1_empty.patch: identical except an out-of-range field yields (\"\", nil) -> fails all 8 F2P tests on require.Error. alt.patch differs from the probe in exactly that one return statement and gets reward 1, so it doubles as the causal control.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 1, "failed_required_tests": []},
+  {"name": "alt_h1_empty", "reward": 0, "failed_required_tests": ["FuzzMSSQLLogin", "FuzzMSSQLLogin/seed#1", "FuzzMSSQLLogin/seed#2", "FuzzMSSQLLogin/seed#3", "FuzzMSSQLLogin/seed#4", "FuzzMSSQLLogin/seed#5", "FuzzMSSQLLogin/seed#6", "FuzzMSSQLLogin/seed#7"]}
+ ],
+ "unstated_details": [
+  {"detail": "Malformed (out-of-range) Login7 field must make ReadLogin7Packet return an error rather than an empty field with nil error.",
+   "failing_tests": ["FuzzMSSQLLogin/seed#1..#7", "FuzzMSSQLLogin"],
+   "failing_assertion": "require.Error(t, err) inside require.NotPanics in fuzz_test.go",
+   "minimal_fix": "return a non-nil error instead of (\"\", nil) when the range exceeds len(pkt.Data) (alt.patch, reward 1)"}
+ ],
+ "notes": "The instruction indeed never states the return value for malformed input, and the tests do discriminate on it. But silently accepting a malformed authentication packet as an empty username/database is not a design a competent engineer would choose for a security-hardening fix titled as a vulnerability; returning an error is the default reading. The natural alternative (different structure, error type and message) passes, so the tests are not overspecified on any legitimate free choice. At most a weak/borderline note: 'must return an error' is implicit, not explicit. 3 of 6 evals used."
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_navidrome__navidrome-fa85e2a7816a6fe3829a4c0d8e893e982b0985da",
+ "summary": "Switch Player ownership from username to user ID (UserId, Username, IP fields), with permission rules and DB migration.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestPersistence: PlayerRepository Update (all 'per context' Update entries)",
+   "test_evidence": "err := repo.Update(clone.ID, &clone, \"ip\") ... Expect(*new).To(Equal(clone)) with clone.IP = \"192.168.1.1\"",
+   "unstated_detail": "The DB column / structs tag for the IP field must be named exactly \"ip\" (Update's cols argument is a column name). The instruction only names the Go field IP and never gives the column name; the old column was ip_address.",
+   "instruction_check": "Searched for 'ip' / column: only says the field is renamed from IPAddress to IP and writes via Save/Update/Register must persist into it. No column name or structs tag stated; no mention of a migration.",
+   "alternative": "Rename Go field to IP but keep `structs:\"ip_address\"` and the existing ip_address column (or name the column client_ip); Update(..., \"ip\") then updates nothing/errors and the IP assertion fails.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

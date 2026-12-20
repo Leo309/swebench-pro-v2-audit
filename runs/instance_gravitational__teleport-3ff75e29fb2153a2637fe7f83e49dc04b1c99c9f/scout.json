@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-3ff75e29fb2153a2637fe7f83e49dc04b1c99c9f",
+ "summary": "Reject deleting the user's last MFA device in DeleteMFADevice when second_factor is on.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

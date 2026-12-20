@@ -1,0 +1,20 @@
+{
+ "instance_id": "instance_gravitational__teleport-e6681abe6a7113cfd2da507f05581b7bdf398540-v626ec2a48416b10a88641359a169d99e935ff037",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1 (AsyncEmitterConfig field names Inner/BufferSize unstated) and H2 (Backoff test mutates writer.cfg after construction) assessed; independent alt implementation evaluated",
+ "alt_design": "Independent implementation: own backoff helpers (inBackoff/startBackoff/dropEvent with a separate mutex, fresh time.NewTimer instead of a sync.Pool timer, no stats API), separate defaults (AuditBackoffDuration=30s, AsyncEmitterBufferSize), AsyncEmitter with different internals (queue chan, run loop, rejects after Close, drops on full buffer), different error messages in ProtoStream Complete/Close, async emitter wired into node and proxy in service.go only (kube forwarder not rewired, no StreamEmitter field). Field names Inner/BufferSize kept because every *Config in lib/events/emitter.go uses 'Inner Emitter/Streamer' with the same comment and lib/backend/memory uses BufferSize; the instruction's 'wrapped inner emitter and optional buffer size' plus repo convention make these the natural names. Backoff values read lazily from a.cfg because the existing AuditWriter stores cfg and reads a.cfg.* everywhere.",
+ "evals": [
+  {
+   "name": "gold",
+   "reward": 1,
+   "failed_required_tests": []
+  },
+  {
+   "name": "alt",
+   "reward": 1,
+   "failed_required_tests": []
+  }
+ ],
+ "unstated_details": [],
+ "notes": "H1 not tested with a renamed field: choosing e.g. 'Emitter' or 'Wrapped' instead of 'Inner' would contradict the established convention of the same file, which the patcher rules forbid; it would be a contrived alternative. H2 not tested: copying BackoffTimeout/BackoffDuration into private fields at construction is non-idiomatic given the existing stored cfg; the test is white-box (mutates unexported writer.cfg post-construction) and therefore mildly brittle, but a natural implementation satisfies it. Alt patch differs substantially from gold in structure, messages, defaults and wiring and still gets reward 1, so tests are not overspecified for a good-faith implementation. Only 2 of 6 evals used."
+}

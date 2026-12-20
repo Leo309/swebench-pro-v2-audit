@@ -1,0 +1,6 @@
+ src/groups/cover.js           |  9 +++++++++
+ src/socket.io/user/picture.js | 17 +----------------
+ src/socket.io/user/profile.js |  3 +++
+ src/user/delete.js            | 16 +++++++++++-----
+ src/user/picture.js           | 39 +++++++++++++++++++++++++++++++++++----
+ 5 files changed, 59 insertions(+), 25 deletions(-)

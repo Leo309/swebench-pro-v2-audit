@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_element-hq__element-web-5dfde12c1c1c0b6e48f17e3405468593e39d9492-vnan",
+ "summary": "Prune stale client-information account data for removed devices, block voice broadcast start/pre-record on sync error with an info dialog, and make chunk sequence numbering start at 1 with stopped/paused/resumed reporting last sent chunk.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "startNewVoiceBroadcastRecording / setUpVoiceBroadcastPreRecording 'no connection' tests",
+   "test_evidence": "mocked(client.getSyncState).mockReturnValue(SyncState.Error); expect(Modal.createDialog).toMatchSnapshot()",
+   "unstated_detail": "That 'connection error state' is detected as client.getSyncState() === SyncState.Error (and that the dialog is the only Modal.createDialog call).",
+   "instruction_check": "Searched for 'SyncState', 'getSyncState', 'sync'. Instruction only says 'while the client is in a connection error state'; the mechanism is not named.",
+   "alternative": "Detect via client.isSyncing()/a stored sync flag or treat Reconnecting too; the test only mocks getSyncState, so those would not trigger the dialog.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-e1fab805afcfc92a2a615371d0ec1e667503c254-v264a82e2f4818e30f5a25e4da53b27ba119f62b5",
+ "summary": "Scope Debian/Ubuntu kernel packages to the running kernel inside parseInstalledPackages, add models.IsKernelSourcePackage/RenameKernelSourcePackageName, and simplify Ubuntu detect().",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Test_debian_parseInstalledPackages (ubuntu kernel / debian kernel cases)",
+   "test_evidence": "wantSrc 'linux' BinaryNames ['linux-headers-5.15.0-69','linux-headers-5.15.0-69-generic','linux-modules-5.15.0-69-generic'] and wantBin excludes linux-tools-common, linux-doc and every linux-meta binary; Debian case keeps 'linux-headers-6.1.0-18-common' and 'linux-image-amd64' but drops group (linux,6.1.90-1)",
+   "unstated_detail": "Exact retention semantics (per (name,version) group, binaries of retained group kept even if not release-specific, meta groups dropped, key by unrenamed source name).",
+   "instruction_check": "Instruction spells out per-group retention, the list of running-kernel binary patterns, key by unrenamed name, and 'unflavored binaries such as linux-headers-5.15.0-69 are kept'; the test outputs follow from it.",
+   "alternative": "Per-binary filtering instead of per-group would drop linux-headers-6.1.0-18-common; but the instruction explicitly says per group, so this is not a real gap.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

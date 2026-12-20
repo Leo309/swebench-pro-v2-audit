@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e",
+ "summary": "Add drive_download_mechanism_success_rate_total metric and selectMechanismForDownload, emitted from useDownloadMetrics.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "useDownloadMetrics: should record sw mechanism ... / memory_fallback mechanism ...",
+   "test_evidence": "jest.mock('../fileSaver/download', () => ({ initDownloadSW, openDownloadStream, isUnsupported: jest.fn().mockReturnValue(false) })); (isUnsupported as jest.Mock).mockReturnValueOnce(true) expects mechanism 'memory_fallback'",
+   "unstated_detail": "Service-worker capability must be determined by calling the existing isUnsupported() exported from fileSaver/download (imported into fileSaver.ts), since that is the only thing the test controls.",
+   "instruction_check": "Instruction says 'consults service-worker capability ... unsupported' without naming isUnsupported or its module.",
+   "alternative": "Check 'serviceWorker' in navigator (or another capability probe) directly; in jsdom this yields memory_fallback for the 500MB case where the test expects 'sw'.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

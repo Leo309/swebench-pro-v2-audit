@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_future-architect__vuls-01441351c3407abfc21c48a38e28828e1b504e0c",
+ "summary": "Make snmp2cpe Convert emit hardware, OS and _firmware CPEs for Fortinet FS_/FortiSwitch (and other product lines).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestConvert/FortiSwitch-108E",
+   "test_evidence": "EntPhysicalSoftwareRev: \"FortiSwitch-108E v6.4.6,build0000,000000 (GA)\"; want ...:o:fortinet:fortiswitch:6.4.6:... and ...fortiswitch_firmware:6.4.6...",
+   "unstated_detail": "Version token is 'v6.4.6,build0000,000000' and must be cut at ',build'; instruction only shows 'FortiSwitch-108E v6.4.6'. Also lowercase of model ('108e') is not stated.",
+   "instruction_check": "Searched for 'build', 'lowercase': absent. Existing repo FortiGate branch already does the ',build' cut and ToLower so a reader of the repo would likely follow it.",
+   "alternative": "Take the second whitespace field with 'v' trimmed (6.4.6,build0000,000000) or keep model case '108E' in the hardware CPE.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

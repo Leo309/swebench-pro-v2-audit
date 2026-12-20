@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_protonmail__webclients-863d524b5717b9d33ce08a0f0535e3fd8e8d1ed8",
+ "summary": "Make usePollEvents poll eventManager.call up to 5 times at 5000ms intervals, optionally subscribing to a property/action and stopping early and unsubscribing when a matching event arrives.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "usePollEvents.test.ts | should run call() 2 times (also 'should subscribe if there are parameters', 'should stop polling if the event is found')",
+   "test_evidence": "await jest.advanceTimersByTimeAsync(interval * 2); expect(mockEventManager.call).toHaveBeenCalledTimes(2);",
+   "unstated_detail": "The first eventManager.call() must happen only after the first full interval (wait-then-call), so that exactly 2 calls occur by t=2*interval. A call-immediately-then-wait loop would yield 3 calls by 2*interval.",
+   "instruction_check": "Searched for 'immediately', 'first', 'delay', 'before'. Instruction only says call() 'must run once per interval' and 'fixed intervals of 5000 ms up to a maximum of 5 attempts'; it does not say whether the first call is at t=0 or t=interval. The existing repo usePollEvents already waits before calling, which a competent engineer extending it would likely preserve.",
+   "alternative": "Loop that calls eventManager.call() immediately, then waits interval between subsequent calls (still max 5 calls, one per interval); gives 3 calls at 2*interval and fails the toHaveBeenCalledTimes(2) assertions.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

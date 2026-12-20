@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-b7fea97bb68c6628a644580076f840109132f074-vnan",
+ "summary": "Introduce shared EncryptionCardButtons component (div.mx_EncryptionCard_buttons) used by ChangeRecoveryKey and ResetIdentityPanel.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

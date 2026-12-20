@@ -1,0 +1,4 @@
+realdb_check.py run inside the task image (web.py sqlite database instead of the test's _FakeStore), same four scenarios as test_observations_persistence.py
+== alt        : PASS syncs, PASS no-dup, PASS work-scope-1, PASS work-scope-2, PASS patron-scope-alice, PASS patron-scope-bob -> ALL_OK
+== gold       : PASS x6 -> ALL_OK
+== alt_fixed  : PASS x6 -> ALL_OK

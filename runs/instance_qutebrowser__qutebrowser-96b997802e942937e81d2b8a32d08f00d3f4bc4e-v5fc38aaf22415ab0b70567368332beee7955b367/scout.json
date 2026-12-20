@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-96b997802e942937e81d2b8a32d08f00d3f4bc4e-v5fc38aaf22415ab0b70567368332beee7955b367",
+ "summary": "Add utils.parse_duration returning milliseconds for XhYmZs / plain-seconds strings and -1 for invalid input.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

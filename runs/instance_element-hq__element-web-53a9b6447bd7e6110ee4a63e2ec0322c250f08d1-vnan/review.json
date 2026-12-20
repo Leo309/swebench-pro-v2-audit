@@ -1,0 +1,63 @@
+{
+ "instance_id": "instance_element-hq__element-web-53a9b6447bd7e6110ee4a63e2ec0322c250f08d1-vnan",
+ "verdict": "WEAK",
+ "execution_ok": true,
+ "requirements_check": [
+  {
+   "requirement": "Rendering must not raise for any pair of contents",
+   "satisfied": true,
+   "evidence": "alt.patch: findRefNodes uses optional chaining; renderDifferenceInDOM returns false before touching absent nodes. alt log shows 3 snapshot mismatches, no thrown errors (Tests: 3 failed, 394 passed)."
+  },
+  {
+   "requirement": "Attribute diff shows element twice (as-is, and with diff applied; added attr = literal 'undefined', changed = new value, removed absent, others kept)",
+   "satisfied": true,
+   "evidence": "Attribute case in alt.patch is unchanged from base: delNode = clone, updatedNode = clone + setAttribute(name, diff.newValue)/removeAttribute. 'renders attribute modifications' passes under alt. Note alt applies the 2nd attribute diff to the updated <a> copy, gold applies it to the wrapper <span>; the wording 'that element' fits alt at least as well."
+  },
+  {
+   "requirement": "Replace/remove/modify (incl. attribute) diff must be abandoned when the node it applies to is absent",
+   "satisfied": true,
+   "evidence": "Guard `!refNode?.parentNode` -> return false. ARGUABLE: alt first rewrites the routes of later diffs under an attribute-diffed element (adjustRoutes splice [1,0]), so diffs whose reported position no longer exists are re-targeted and applied rather than abandoned (emoji title/text diffs in the complex case). Literal reading is satisfied; the PR description's framing ('point at a position that no longer exists' -> abandon) leans the other way."
+  },
+  {
+   "requirement": "Insert diffs still applied to last parent when the before-node is absent; abandoned only if parent absent",
+   "satisfied": true,
+   "evidence": "isInsertion ? !refParentNode -> abandon; else insertBefore(refParentNode!, refNode ?? null, insNode)."
+  },
+  {
+   "requirement": "Abandoned diff leaves output unchanged and does not block remaining diffs",
+   "satisfied": true,
+   "evidence": "return false before any DOM mutation; loop does `if (!applied) continue;`."
+  },
+  {
+   "requirement": "New interfaces: none",
+   "satisfied": true,
+   "evidence": "Only src/utils/MessageDiffUtils.tsx touched; no exported API change."
+  }
+ ],
+ "failing_tests": [
+  {
+   "test": "editBodyDiffToHtml | renders attribute deletions",
+   "assertion": "expect(container).toMatchSnapshot() at test/utils/MessageDiffUtils-test.tsx:54; snapshot demands outer deletion AND outer insertion each wrapping an identical <span> holding the inner del/ins pair of <a> (i.e. the 2nd attribute diff applied to the synthetic wrapper span, where removing 'target' is a no-op). alt: outer deletion = original <a>, outer insertion = nested pair with href then target removed from the <a>.",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "none (nearest: 'the rendered output must show that element twice: once with its attributes as they already are, and once with the difference applied')",
+   "forced_by_repo": false
+  },
+  {
+   "test": "editBodyDiffToHtml | renders attribute additions",
+   "assertion": "expect(container).toMatchSnapshot() at test/utils/MessageDiffUtils-test.tsx:54; snapshot demands `<span target=\"undefined\">` wrapper (attribute added to the wrapper span, not the <a>) with the inner pair duplicated in both outer wrappers. alt puts target=\"undefined\" on the <a>.",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "none ('an added attribute must be present with the literal text \"undefined\" as its value' is stated, but not that it lands on a wrapper span)",
+   "forced_by_repo": false
+  },
+  {
+   "test": "editBodyDiffToHtml | handles complex transformations",
+   "assertion": "expect(container).toMatchSnapshot() at test/utils/MessageDiffUtils-test.tsx:88; snapshot demands the insertion copy still contain `<span class=\"mx_Emoji\" title=\":snowman:\">☃️</span>` (nested title/text diffs abandoned). alt renders the nested title :snowman:->:smiley: and ☃️->😃 changes inside the insertion copy.",
+   "stated_in_instruction": false,
+   "instruction_quote_or_none": "none explicit; arguably implied by 'some of the reported differences point at a position that no longer exists by the time they are applied' + 'must be abandoned when the node it applies to is absent'",
+   "forced_by_repo": false
+  }
+ ],
+ "reasonableness": "Execution facts are clean (gold 1, alt 0 with three genuine toMatchSnapshot mismatches, alt_fixed 1; alt vs alt_fixed differs only by the attribute branch of adjustRoutes plus its isRoutePrefix helper). The snapshots do pin accidental stale-route output (target=\"undefined\" on a synthetic span, old emoji left in the 'inserted' copy) that no sentence of the instruction states. But the alternative is not a neutral restatement of the fix: it adds a new route re-targeting feature that the task never asks for, and thereby changes rendered output for inputs (attribute additions/deletions) that did not crash before and that the instruction gives no reason to touch. The instruction describes the problem as stale positions and prescribes abandoning such differences; a careful engineer doing this crash fix would add guards and leave route bookkeeping alone, which passes. Base adjustRoutes only handles remove actions, so the repo neither forces nor forbids the alt. The patcher's own caveat says the same. Not verified by me: patcher's claim that base passes 14/15 (no eval re-run).",
+ "category": "unrelated-behaviour",
+ "one_line": "Whole-container snapshots for attribute additions/deletions and the maths/emoji case pin the reference's stale-route artefacts (attribute applied to a wrapper span, old emoji kept in the inserted copy) that the instruction never states, but they only reject a solution that additionally re-targets later diffs, which goes beyond the requested abandon-on-missing-node fix."
+}

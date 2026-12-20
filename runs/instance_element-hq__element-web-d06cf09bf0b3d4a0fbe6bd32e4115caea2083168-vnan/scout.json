@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-d06cf09bf0b3d4a0fbe6bd32e4115caea2083168-vnan",
+ "summary": "Introduce ReactRootManager (createRoot) in src/utils/react.tsx and use it in pillifyLinks/tooltipifyLinks, removing unmount helpers.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

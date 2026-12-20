@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_ansible__ansible-e0c91af45fa9af575d10fd3e724ebc59d2b2d6ac-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+ "summary": "Make env lookup use os.environ.get and make py3compat.environ a deprecated module __getattr__ with module-level display.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_env.py::test_env_var_value, test_utf8_env_var_value",
+   "test_evidence": "monkeypatch.setattr('os.environ.get', lambda x, y: exp_value)",
+   "unstated_detail": "The patched get accepts exactly two positional args, so run must call os.environ.get(var, default) positionally (default as keyword or one-arg call would raise TypeError).",
+   "instruction_check": "Instruction says 'os.environ.get together with the configured default value' but not positional vs keyword; positional is the overwhelmingly natural form and matches the prior code.",
+   "alternative": "os.environ.get(var, default=d)",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

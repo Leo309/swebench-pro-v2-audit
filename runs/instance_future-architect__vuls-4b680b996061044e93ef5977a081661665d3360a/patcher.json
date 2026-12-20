@@ -1,0 +1,18 @@
+{
+ "instance_id": "instance_future-architect__vuls-4b680b996061044e93ef5977a081661665d3360a",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: parsePkgInfo must be a method on *bsd (test calls d.parsePkgInfo); instruction never says method vs package-level function.",
+ "alt_design": "Implements all requirements: parsePkgInfo(stdout string) models.Packages splitting on last hyphen via strings.LastIndex, skipping lines with <2 fields; scanInstalledPackages uses `pkg info` then overlays `pkg version -v`; isDisplayUpdatableNum returns false for FreeBSD. Only difference that matters: parsePkgInfo is a package-level function in scan/freebsd.go rather than a method on *bsd (it uses no receiver state). 'New Interfaces: none' and the requirement text name only the function, its input and output.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt", "reward": 0, "failed_required_tests": ["TestParsePkgInfo"]},
+  {"name": "alt_fixed", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "parsePkgInfo must be declared as a method with receiver *bsd, not a package-level function",
+   "failing_tests": ["TestParsePkgInfo"],
+   "failing_assertion": "compile error: scan/freebsd_test.go:239:15: d.parsePkgInfo undefined (type *bsd has no field or method parsePkgInfo) -> scan package [build failed]",
+   "minimal_fix": "func parsePkgInfo(...) -> func (o *bsd) parsePkgInfo(...); call site parsePkgInfo(r.Stdout) -> o.parsePkgInfo(r.Stdout) (2 lines)"}
+ ],
+ "notes": "Weak-to-moderate candidate. The instruction says the helper 'must be added to the FreeBSD scanner', and the sibling parsePkgVersion is a method on *bsd, so a careful engineer following repo convention would likely write a method; the free-function reading is legitimate but not the most natural. Parsing logic (LastIndex vs Split/Join) differed from gold and was accepted. The compile failure takes down the whole scan test package, though the grader only reports TestParsePkgInfo as a failed required test."
+}

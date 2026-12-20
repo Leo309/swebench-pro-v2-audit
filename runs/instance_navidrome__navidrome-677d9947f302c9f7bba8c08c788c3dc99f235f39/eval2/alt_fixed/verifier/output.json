@@ -1,0 +1,236 @@
+{
+  "tests": [
+    {
+      "name": "TestSubsonicApi",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaAnnotationController Scrobble submit all scrobbles with only the id",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaAnnotationController Scrobble submit all scrobbles with respective times",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaAnnotationController Scrobble checks if number of ids match number of times",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaAnnotationController Scrobble submission=false does not scrobble",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaAnnotationController Scrobble submission=false registers a NowPlaying",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares ParsePostForm converts any filed in a x-www-form-urlencoded POST into query params",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares ParsePostForm adds repeated params",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares ParsePostForm overrides query params with same key",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares CheckParams passes when all required params are available (subsonicauth case)",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares CheckParams passes when all required params are available (reverse-proxy case)",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares CheckParams fails when user is missing",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares CheckParams fails when version is missing",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares CheckParams fails when client is missing",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares Authenticate passes authentication with correct credentials",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares Authenticate fails authentication with wrong password",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares GetPlayer returns a new player in the cookies when none is specified",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares GetPlayer does not add the cookie if there was an error",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares GetPlayer PlayerId specified in Cookies stores the player in the context",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares GetPlayer PlayerId specified in Cookies returns the playerId in the cookie",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares GetPlayer Player has transcoding configured stores the player in the context",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares validateCredentials Plaintext password authenticates with plaintext password",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares validateCredentials Plaintext password fails authentication with wrong password",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares validateCredentials Encoded password authenticates with simple encoded password",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares validateCredentials Token based authentication authenticates with token based authentication",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares validateCredentials Token based authentication fails if salt is missing",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares validateCredentials JWT based authentication authenticates with JWT token based authentication",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares validateCredentials JWT based authentication fails if JWT token is invalid",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Middlewares validateCredentials JWT based authentication fails if JWT token sub is different than username",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/JukeboxController playback injection routes JukeboxControl through the playback server injected into the router",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Album Lists GetAlbumList should return list of the type specified",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Album Lists GetAlbumList should fail if missing type parameter",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Album Lists GetAlbumList should return error if call fails",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Album Lists GetAlbumList2 should return list of the type specified",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Album Lists GetAlbumList2 should fail if missing type parameter",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/Album Lists GetAlbumList2 should return error if call fails",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/sendResponse when format is JSON should set Content-Type to application/json and return the correct body",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/sendResponse when format is JSONP should set Content-Type to application/javascript and return the correct callback body",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/sendResponse when format is XML or unspecified should set Content-Type to application/xml and return the correct body",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/sendResponse when an error occurs during marshalling should return a fail response",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/helpers fakePath when TrackNumber is not available does not add any number to the filename",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/helpers fakePath when TrackNumber is available adds the trackNumber to the path",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/helpers mapSlashToDash maps / to _",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/helpers buildDiscTitles should return nil when album has no discs",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/helpers buildDiscTitles should return correct disc titles when album has discs with valid disc numbers",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/helpers toItemDate 1994-02-04",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/helpers toItemDate 1994-02",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/helpers toItemDate 1994",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/helpers toItemDate 19940201",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/helpers toItemDate",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaRetrievalController GetCoverArt should return data for that id",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaRetrievalController GetCoverArt should return placeholder if id parameter is missing (mimicking Subsonic)",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaRetrievalController GetCoverArt should fail when the file is not found",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaRetrievalController GetCoverArt should fail when there is an unknown error",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaRetrievalController GetLyrics should return data for given artist & title",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaRetrievalController GetLyrics should return empty subsonic response if the record corresponding to the given artist & title is not found",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaRetrievalController getLyricsBySongId should return mixed lyrics",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestSubsonicApi/MediaRetrievalController getLyricsBySongId should parse lrc metadata",
+      "status": "PASSED"
+    }
+  ]
+}

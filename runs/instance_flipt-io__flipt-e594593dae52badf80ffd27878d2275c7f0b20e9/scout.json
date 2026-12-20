@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-e594593dae52badf80ffd27878d2275c7f0b20e9",
+ "summary": "Add WithSchemaExtension option to the CUE FeaturesValidator and resolve each error's line from the source YAML via the error path (longest existing prefix), shipping extended.cue.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

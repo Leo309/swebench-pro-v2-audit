@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-7c8dc180281491ccaa1b4b43518506323750d1e4-v298a7a812ceed28c4c18355a091f1b268fe56d86",
+ "summary": "Simplify MARC read_subjects, remove find_aspects, and stop double counting 610 org subjects.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

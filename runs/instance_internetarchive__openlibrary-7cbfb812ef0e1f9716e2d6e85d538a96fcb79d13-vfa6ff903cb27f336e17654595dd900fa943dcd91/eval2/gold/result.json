@@ -1,0 +1,16 @@
+{
+ "task": "instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+ "patch": "gold",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+ "seconds": 37.5,
+ "docker_rc": 0,
+ "docker_err": "s layer\n4f4fb700ef54: Pulling fs layer\n4fc5668ae782: Pulling fs layer\nadb35bb15da1: Pulling fs layer\n3b451f4fe8aa: Pulling fs layer\n41c6ba6e0827: Pulling fs layer\n23117ce137ce: Pulling fs layer\nf0778f9620ce: Pulling fs layer\n12de92b120ca: Pulling fs layer\n9899eaa38055: Pulling fs layer\nbf1c141a0068: Pulling fs layer\n651c45d3424d: Pulling fs layer\n97a89d5b1300: Pulling fs layer\n38529783a282: Pulling fs layer\n621bae07d106: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\n4f4fb700ef54: Already exists\nec33171339a0: Already exists\nb73a592742ab: Download complete\n710d06b8662f: Download complete\n3a36dc9f4d24: Download complete\n61320b01ae5e: Download complete\n3b451f4fe8aa: Download complete\n41c6ba6e0827: Download complete\n473b19263b17: Download complete\n61320b01ae5e: Pull complete\nb73a592742ab: Pull complete\nadb35bb15da1: Download complete\nf0778f9620ce: Download complete\n710d06b8662f: Pull complete\n4f4fb700ef54: Pull complete\nec33171339a0: Pull complete\n3a36dc9f4d24: Pull complete\n12de92b120ca: Download complete\n9899eaa38055: Download complete\nbf1c141a0068: Download complete\n651c45d3424d: Download complete\n97a89d5b1300: Download complete\n38529783a282: Download complete\n23117ce137ce: Download complete\ne6e83b77e652: Download complete\n4fc5668ae782: Download complete\n621bae07d106: Download complete\n4fc5668ae782: Pull complete\nadb35bb15da1: Pull complete\n3b451f4fe8aa: Pull complete\n41c6ba6e0827: Pull complete\n23117ce137ce: Pull complete\nf0778f9620ce: Pull complete\n12de92b120ca: Pull complete\n9899eaa38055: Pull complete\nbf1c141a0068: Pull complete\n651c45d3424d: Pull complete\n97a89d5b1300: Pull complete\n38529783a282: Pull complete\n621bae07d106: Pull complete\n473b19263b17: Pull complete\nDigest: sha256:9ca80535c15f9f626284eb1ff07fc5297cf9bd5f557861691d60f38fa52bcbdf\nStatus: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91\n",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 8,
+ "f2p_total": 8,
+ "p2p_total": 0,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

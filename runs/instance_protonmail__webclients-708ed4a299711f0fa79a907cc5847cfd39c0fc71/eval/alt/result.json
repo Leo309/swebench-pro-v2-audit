@@ -1,0 +1,16 @@
+{
+ "task": "instance_protonmail__webclients-708ed4a299711f0fa79a907cc5847cfd39c0fc71",
+ "patch": "runs/instance_protonmail__webclients-708ed4a299711f0fa79a907cc5847cfd39c0fc71/alt.patch",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_protonmail__webclients-708ed4a299711f0fa79a907cc5847cfd39c0fc71",
+ "seconds": 107.3,
+ "docker_rc": 0,
+ "docker_err": "",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 7,
+ "f2p_total": 3,
+ "p2p_total": 4,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

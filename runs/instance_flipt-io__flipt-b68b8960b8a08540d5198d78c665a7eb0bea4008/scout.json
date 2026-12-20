@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-b68b8960b8a08540d5198d78c665a7eb0bea4008",
+ "summary": "Add unmodifiable.Store wrapper that rejects all mutating methods with errReadOnly.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

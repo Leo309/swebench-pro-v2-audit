@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-ecea15c508f0e081525be036cf76bbb56dbcdd9d-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "summary": "Let ansible-galaxy install -r install both roles and collections, with warning/vvv messages when one kind is skipped, and _require_one_of_collections_requirements returning a dict.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

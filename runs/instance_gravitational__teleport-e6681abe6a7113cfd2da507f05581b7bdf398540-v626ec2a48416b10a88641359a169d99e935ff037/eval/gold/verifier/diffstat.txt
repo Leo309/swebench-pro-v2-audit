@@ -1,0 +1,9 @@
+ lib/defaults/defaults.go    |   7 ++
+ lib/events/auditwriter.go   | 207 +++++++++++++++++++++++++++++++++++++++-----
+ lib/events/emitter.go       |  82 +++++++++++++++++-
+ lib/events/stream.go        |  12 ++-
+ lib/kube/proxy/forwarder.go |  12 ++-
+ lib/service/kubernetes.go   |  24 +++++
+ lib/service/service.go      |  47 +++++++---
+ lib/srv/sess.go             |   2 +-
+ 8 files changed, 355 insertions(+), 38 deletions(-)

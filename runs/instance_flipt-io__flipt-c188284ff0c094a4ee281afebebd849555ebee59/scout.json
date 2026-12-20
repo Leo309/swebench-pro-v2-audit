@@ -1,0 +1,25 @@
+{
+ "instance_id": "instance_flipt-io__flipt-c188284ff0c094a4ee281afebebd849555ebee59",
+ "summary": "Add AWS ECR authentication mode for OCI storage (config type static/aws-ecr, oci.WithCredentials, internal/oci/ecr credential provider with injectable client).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestLoad (OCI cases), TestWithCredentials, TestAuthenicationTypeIsValid",
+   "test_evidence": "Type: oci.AuthenticationTypeStatic ; Type: oci.AuthenticationTypeAWSECR ; kind: AuthenticationType(\"unknown\")",
+   "unstated_detail": "The exported Go constant names AuthenticationTypeStatic and AuthenticationTypeAWSECR in package oci (and the type name AuthenticationType) are required by tests but the instruction never names the constants.",
+   "instruction_check": "grep of instruction.md for 'AuthenticationType' finds only the type name and the IsValid method; the constants are only described as 'the static authentication mode' / 'AWS-ECR authentication mode' with string values static and aws-ecr. New Interfaces lists IsValid, WithStaticCredentials, WithAWSECRCredentials, ECR but no constants.",
+   "alternative": "Define constants AuthenticationTypeStaticCredentials/AuthenticationTypeAWSECRCredentials (or AuthenticationTypeAwsEcr) with values 'static' and 'aws-ecr'; satisfies every stated behaviour but config_test.go and options_test.go fail to compile, failing all F2P tests in those packages.",
+   "confidence": 3
+  },
+  {
+   "id": "H2",
+   "test": "TestECRCredential/invalid base64 token",
+   "test_evidence": "token: ptr(\"invalid\"), err: base64.CorruptInputError(4)",
+   "unstated_detail": "Decoding must use padded standard base64 (StdEncoding) so that 'invalid' yields CorruptInputError(4).",
+   "instruction_check": "Instruction says only 'invalid base64 returns the base64 decoding error'.",
+   "alternative": "Decode with base64.RawStdEncoding (tolerant of missing padding); 'invalid' then decodes without error and the test sees a different error (not-found sentinel).",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 3
+}

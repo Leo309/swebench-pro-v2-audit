@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-ee21f3957e0de91624427e93c62b8ee390de72e3",
+ "summary": "Add userId as first param of UserPropsRepository Put/Get/Delete/DefaultGet and thread it through LastFM session keys, agent and auth router; signatures given explicitly.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

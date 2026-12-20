@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_tutao__tutanota-51818218c6ae33de00cbea3a4d30daac8c34142e-vc4e41fd0029957297843cb9dec4a25c7c756f029",
+ "summary": "Rewrite DesktopDownloadManager.downloadNative to use DesktopNetworkClient.request events and a write stream with cleanup, removing executeRequest.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "DesktopDownloadManagerTest::downloadNative, error gets cleaned up",
+   "test_evidence": "o(ws.on.callCount).equals(2); o(ws.removeAllListeners.callCount).equals(2); o(mocks.fsMock.promises.unlink.callCount).equals(1) after the response 404 callback and ws.callbacks['finish']() on a mocked WriteStream",
+   "unstated_detail": "The error path must trigger the fresh 'close' listener through whatever call the mocked WriteStream wires to fire close callbacks (gold uses stream.end()); the instruction only says 'finalize the stream so that listener runs' while elsewhere using stream.close() for the finish handler",
+   "instruction_check": "Searched for 'end(' / 'finalize': says 'finalize the stream so that listener runs' and 'close the write stream ... via stream.close()' for the finish path; never says which of end()/close() the error path must call",
+   "alternative": "On error call fileStream.close() (or destroy()) instead of .end(); with the test's mock WriteStream the registered close listener may never be invoked, so unlink is not called and the promise never rejects",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

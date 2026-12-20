@@ -1,0 +1,16 @@
+{
+ "summary": "Make WinRM kinit use only subprocess.Popen (new session, password via communicate on stdin), dropping pexpect, with new error message format.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_kinit_error_subprocess, test_kinit_error_pass_in_output_subprocess",
+   "test_evidence": "assert str(err.value) == \"Kerberos auth failure for principal username: Error with kinit\\n<redacted>\"",
+   "unstated_detail": "Redaction token must be exactly <redacted> with no quotes.",
+   "instruction_check": "Requirements bullet garbles the token as `\\\"<redacted>\\\"` (with escaped quotes) while the description says `<redacted>`; the test wants the unquoted form. Contradictory wording.",
+   "alternative": "Replace the password with the quoted string \"<redacted>\" as one bullet literally reads; the exact-equality assertion fails.",
+   "confidence": 1
+  }
+ ],
+ "instance_id": "instance_ansible__ansible-e9e6001263f51103e96e58ad382660df0f3d0e39-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+ "best_confidence": 1
+}

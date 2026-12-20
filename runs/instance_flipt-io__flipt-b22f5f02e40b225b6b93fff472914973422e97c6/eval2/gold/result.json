@@ -1,0 +1,16 @@
+{
+ "task": "instance_flipt-io__flipt-b22f5f02e40b225b6b93fff472914973422e97c6",
+ "patch": "gold",
+ "image": "ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-b22f5f02e40b225b6b93fff472914973422e97c6",
+ "seconds": 157.6,
+ "docker_rc": 0,
+ "docker_err": "e 'ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-b22f5f02e40b225b6b93fff472914973422e97c6' locally\ninstance_flipt-io__flipt-b22f5f02e40b225b6b93fff472914973422e97c6: Pulling from scaleapi/swe-bench_pro-v2\nbdc3c0b39532: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\nd92c1da5d971: Pulling fs layer\na93957145348: Pulling fs layer\nb4d326b11317: Pulling fs layer\n79b2f47ad444: Pulling fs layer\n9835ef05ddec: Pulling fs layer\n39a137dd7ddf: Pulling fs layer\nb26390c1a635: Pulling fs layer\n3726a883853c: Pulling fs layer\n92b00dc8dfba: Pulling fs layer\n1b85806abf1c: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\n0a60be1f19f2: Pulling fs layer\n2da67214e06f: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\n97c54e531349: Pulling fs layer\ne7e3b309ec0e: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\n3e6b9d1a9511: Pulling fs layer\n37927ed901b1: Pulling fs layer\na2e6d78b7d55: Download complete\na93957145348: Download complete\nbdc3c0b39532: Download complete\n4f4fb700ef54: Download complete\nd92c1da5d971: Download complete\nb4d326b11317: Download complete\n9835ef05ddec: Download complete\nb26390c1a635: Download complete\n79b2f47ad444: Download complete\n3726a883853c: Download complete\n39a137dd7ddf: Download complete\n92b00dc8dfba: Download complete\n2da67214e06f: Download complete\n0a60be1f19f2: Download complete\ne7e3b309ec0e: Download complete\n97c54e531349: Download complete\n3e6b9d1a9511: Download complete\n37927ed901b1: Download complete\n3e6b9d1a9511: Pull complete\n37927ed901b1: Pull complete\n79b2f47ad444: Pull complete\n3726a883853c: Pull complete\n97c54e531349: Pull complete\nd92c1da5d971: Pull complete\nb26390c1a635: Pull complete\ne7e3b309ec0e: Pull complete\n1b85806abf1c: Download complete\n1b85806abf1c: Pull complete\n4f4fb700ef54: Pull complete\n0a60be1f19f2: Pull complete\nDigest: sha256:ad15e8f4f74bef897f65abe1264dda1341713f186a98b240daceab2009ea0f73\nStatus: Downloaded newer image for ghcr.io/scaleapi/swe-bench_pro-v2:instance_flipt-io__flipt-b22f5f02e40b225b6b93fff472914973422e97c6\n",
+ "reward": 1,
+ "status": "exit=0",
+ "n_tests_reported": 7,
+ "f2p_total": 2,
+ "p2p_total": 0,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "failed_status": {}
+}

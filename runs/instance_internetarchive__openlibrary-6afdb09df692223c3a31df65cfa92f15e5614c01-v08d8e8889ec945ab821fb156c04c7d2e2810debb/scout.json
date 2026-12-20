@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-6afdb09df692223c3a31df65cfa92f15e5614c01-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+ "summary": "Extend FnToCLI to support Path, list[int|float|Path], parse_args(tokens) and returning run() results.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

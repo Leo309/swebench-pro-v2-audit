@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-0a650de357babdcc8ce910fe37fee84acf4ed2fe",
+ "summary": "Change Subsonic Artist response to *Artists with IndexID3 and drop omitempty on MBID/SortName.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_ansible__ansible-be59caa59bf47ca78a4760eb7ff38568372a8260-v1055803c3a812189a1133297f7f5468579283f86",
+ "summary": "Add match_set and match_set_flags options to the iptables module producing -m set --match-set <name> <flags> in a fixed argument order.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-fd2959260ef56463ad8afa4c973f47a50306edd4",
+ "summary": "Add proxy_service.kube_listen_addr (Proxy.KubeAddr) with conflict handling against legacy nested kubernetes section and a warning in applyKubeConfig.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

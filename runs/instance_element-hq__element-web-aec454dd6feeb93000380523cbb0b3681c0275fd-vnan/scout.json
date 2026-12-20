@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_element-hq__element-web-aec454dd6feeb93000380523cbb0b3681c0275fd-vnan",
+ "summary": "Add LruCache, UserProfilesStore with membership invalidation, SdkContext getter/onLoggedOut, and use the store for pills/permalinks.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

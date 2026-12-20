@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-96019ce0be7a2c8e36363f359eb7c943b41dde70",
+ "summary": "Make teleport kube proxy authenticate return AccessDenied only for authorization failures and preserve other error kinds.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

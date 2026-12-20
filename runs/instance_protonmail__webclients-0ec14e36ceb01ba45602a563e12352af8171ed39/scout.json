@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_protonmail__webclients-0ec14e36ceb01ba45602a563e12352af8171ed39",
+ "summary": "Add getMinExpirationTime returning next 30-minute slot at least 30 min ahead for today, else undefined.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

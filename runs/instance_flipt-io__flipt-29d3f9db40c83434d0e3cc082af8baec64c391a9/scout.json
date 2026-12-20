@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_flipt-io__flipt-29d3f9db40c83434d0e3cc082af8baec64c391a9",
+ "summary": "Add an optional audit.sinks field (log, webhook) to anonymous telemetry and bump telemetry schema version to 1.3.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_navidrome__navidrome-97434c1789a6444b30aae5ff5aa124a96a88f504",
+ "summary": "Replace Player.Type/FindByName/Register(typ) with UserAgent/FindMatch(userName, client, typ)/Register(userAgent).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

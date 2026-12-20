@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_gravitational__teleport-78b0d8c72637df1129fb6ff84fc49ef4b5ab1288",
+ "summary": "Add unexported fnCache(ttl) in lib/cache with Get(ctx,key,loadfn) that memoizes, dedupes concurrent loads and survives caller cancellation.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

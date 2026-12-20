@@ -1,0 +1,16 @@
+{
+ "instance_id": "instance_NodeBB__NodeBB-0e07f3c9bace416cbab078a30eae972868c0a8a3-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "summary": "Add meta.config.systemTags; validateTags takes uid and rejects system tags for non-privileged users with [[error:cant-use-system-tag]].",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Topic's tags should allow admin user to use system tags / not allow regular user",
+   "test_evidence": "topics.post({uid: adminUid, tags:['locked']}) succeeds; fooUid fails with err.message === '[[error:cant-use-system-tag]]'",
+   "unstated_detail": "Definition of 'privileged' (admin vs global mod vs category mod) is not specified.",
+   "instruction_check": "Searched 'privileged': only 'users with elevated privileges (such as administrators)'. Tests only use a plain user and an admin, so any reasonable definition passes.",
+   "alternative": "Check admin only via user.isAdministrator; still passes both tests.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

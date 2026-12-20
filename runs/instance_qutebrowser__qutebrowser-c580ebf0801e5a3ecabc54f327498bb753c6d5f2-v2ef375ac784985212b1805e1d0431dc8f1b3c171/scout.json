@@ -1,0 +1,6 @@
+{
+ "instance_id": "instance_qutebrowser__qutebrowser-c580ebf0801e5a3ecabc54f327498bb753c6d5f2-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "summary": "Make qutebrowser hosts blocking also block subdomains of a blocked parent domain via new urlutils.widened_hostnames, with whitelist checked first.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

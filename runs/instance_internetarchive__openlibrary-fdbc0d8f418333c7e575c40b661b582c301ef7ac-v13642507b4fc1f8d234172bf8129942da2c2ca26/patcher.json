@@ -1,0 +1,13 @@
+{
+ "instance_id": "instance_internetarchive__openlibrary-fdbc0d8f418333c7e575c40b661b582c301ef7ac-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: the test requires the placeholder removal to run after the existing `rec['authors'] = uniq(rec.get('authors', []), dicthash)`, and the instruction does not say so.",
+ "alt_design": "Final alt.patch: a module-level PLACEHOLDER_VALUES dict and a remove_placeholder_values(rec) helper that loops over it, called at the end of normalize_import_record. Gold uses three inline if/pop checks and does not touch the models.py or importapi callers in the same way. The first version (alt_v1_early.patch) called the helper early, right after source_records normalization.",
+ "evals": [
+  {"name": "gold", "reward": 1, "failed_required_tests": []},
+  {"name": "alt_v1_early", "reward": 0, "failed_required_tests": ["openlibrary/catalog/add_book/tests/test_add_book.py::TestNormalizeImportRecord::test_dummy_data_to_satisfy_parse_data_is_removed[rec0-expected0]"]},
+  {"name": "alt", "reward": 1, "failed_required_tests": []}
+ ],
+ "unstated_details": [],
+ "notes": "The early placement fails with rec == {'title','source_records','authors': []}. The authors field is still there, so this breaks the stated Requirement 'remove the authors field when its value is exactly [{\"name\":\"????\"}]'. The cause was an implementation bug in alt, not an unstated detail: the instruction states the end-state, and where the code runs follows from it. Once the helper runs last, a structurally different implementation passes all 38 required tests. The test checks only behavior the instruction states. No alt_fixed eval was needed. The scout listed no other hypotheses. 3 of 6 evals used."
+}
