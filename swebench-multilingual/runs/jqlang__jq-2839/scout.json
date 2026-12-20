@@ -1,0 +1,17 @@
+{
+ "instance_id": "jqlang__jq-2839",
+ "summary": "Comparing decNumber numbers with extreme exponents (e.g. 3E506760210 < 63E-6855002263) overflows and segfaults in jv_cmp; it should not crash.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "tests/jqtest (jq.test)",
+   "test_evidence": "(1e999999999, 10e999999999) > (1e-1147483648, 0.1e-1147483648) -> true,true,true,true; plus 9999999999E999999990 -> 9.999999999E+999999999",
+   "unstated_detail": "Literal-boundary cases tuned to the gold's decContext digits change; correct comparison and canonical printing at those extremes.",
+   "issue_check": "Issue gives only two crashing comparisons and asks for no crash; new test literals not in the issue.",
+   "alternative": "Fix jvp_number_cmp to compare by adjusted exponent / double fallback without changing context digits; likely still passes, but literal parsing at Etiny boundaries could differ.",
+   "guessable": "Any correct comparison yields the same booleans, so most fixes pass; unverified without repo.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

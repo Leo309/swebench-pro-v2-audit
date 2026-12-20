@@ -1,0 +1,17 @@
+{
+ "instance_id": "redis__redis-13115",
+ "summary": "Lua number like 1e9 is passed as scientific notation to HINCRBY; should be integer string.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "EVAL - Lua number -> Redis integer conversion",
+   "test_evidence": "hincrby 'hash' 'field' 200000000 ... {number 200000000}",
+   "unstated_detail": "Nothing unusual.",
+   "issue_check": "Issue gives expected behaviour clearly.",
+   "alternative": "none",
+   "guessable": "Any fix converting integral doubles passes.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

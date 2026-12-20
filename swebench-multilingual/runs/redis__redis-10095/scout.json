@@ -1,0 +1,17 @@
+{
+ "instance_id": "redis__redis-10095",
+ "summary": "LPOP/RPOP with count on missing key should return null array (*-1) not null bulk.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "LPOP/RPOP with <count> against non existing key in RESP2",
+   "test_evidence": "verify_resp_response $resp [r lpop non_existing_key 0] {*-1} {_}",
+   "unstated_detail": "none; issue states *-1 for LPOP count. RESP3 and RPOP follow shared code.",
+   "issue_check": "Issue explicitly expects *-1.",
+   "alternative": "none",
+   "guessable": "Stated in issue.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

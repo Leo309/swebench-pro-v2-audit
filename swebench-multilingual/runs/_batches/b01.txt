@@ -1,0 +1,10 @@
+apache__lucene-13301
+apache__lucene-13494
+apache__lucene-13704
+astral-sh__ruff-15309
+astral-sh__ruff-15330
+astral-sh__ruff-15356
+astral-sh__ruff-15394
+astral-sh__ruff-15443
+astral-sh__ruff-15543
+astral-sh__ruff-15626

@@ -1,0 +1,24 @@
+{
+ "task": "facebook__docusaurus-10309",
+ "patch": "runs/facebook__docusaurus-10309/alt.patch",
+ "seconds": 20.8,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "getActiveDocContext",
+  "getActiveVersion for regular docs versions",
+  "getActiveVersion is not sensitive to version order",
+  "getActiveVersion is not sensitive to isLast attribute"
+ ],
+ "p2p_failed": [
+  "getActiveVersion matches first version when same paths",
+  "getActiveVersion without trailing slash",
+  "getActiveVersion with trailing slash",
+  "getActiveVersion - docs only without trailing slash",
+  "getActiveVersion - docs only with trailing slash"
+ ],
+ "f2p_total": 4,
+ "p2p_total": 8
+}

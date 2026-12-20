@@ -1,0 +1,17 @@
+{
+ "instance_id": "facebook__docusaurus-9897",
+ "summary": "CRLF line endings break mdx-code-block unwrapping, causing TabItem not defined.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "can unwrap a simple mdx code block with CRLF",
+   "test_evidence": "expected output keeps \\r on every remaining line (\"# Title\\r\\nimport Comp...\\r\\n\")",
+   "unstated_detail": "CR characters preserved in output; fix located inside unwrapMdxCodeBlocks",
+   "issue_check": "Issue only says CRLF fails; nothing on output line endings.",
+   "alternative": "Inside unwrapMdxCodeBlocks normalise \\r\\n to \\n before matching: fixes bug but output lacks \\r, failing toBe.",
+   "guessable": "Regex-with-optional-\\r is the obvious fix and preserves endings; normalisation is less likely.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

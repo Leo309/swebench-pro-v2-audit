@@ -1,0 +1,17 @@
+{
+ "instance_id": "caddyserver__caddy-6350",
+ "summary": "Multiple client_ip (and remote_ip) matcher lines inside one matcher block should be merged instead of only the first being honoured.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestCaddyfileAdaptToJSON",
+   "test_evidence": "@matcher14 { client_ip 1.1.1.1\n client_ip 2.2.2.2 } -> ranges [1.1.1.1, 2.2.2.2]",
+   "unstated_detail": "Merge into one matcher with ranges in order; remote_ip merged too",
+   "issue_check": "Issue shows multiple client_ip lines being ignored, notes remote_ip \"used to work\" with merging; expected merged ranges is the obvious result.",
+   "alternative": "Alternative output shapes (e.g. separate matchers OR-ed) would change semantics inside `not` and are unnatural.",
+   "guessable": "Merge-into-ranges is the established behaviour for sibling matchers; nearly all fixes match.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

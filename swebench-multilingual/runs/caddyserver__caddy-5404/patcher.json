@@ -1,0 +1,20 @@
+{
+ "instance_id": "caddyserver__caddy-5404",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: TestLexer requires heredoc token text to drop its trailing newline (with NumLineBreaks adjusted), a behaviour change the oss-fuzz crash report never mentions.",
+ "alt_design": "Fixes the panic at its root the same way gold does: finalizeHeredoc converts val to a string once and does all LastIndex/slicing on that string, so byte offsets are never used to index the []rune slice (the cause of 'slice bounds out of range [4:2]' on multi-byte/invalid UTF-8 input). Heredoc output semantics are otherwise unchanged (token text keeps its trailing newline, as in the existing tests and heredoc.txt). This is the minimal crash fix a maintainer would plausibly merge given an issue that is only a fuzz crash report.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["TestLexer"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Heredoc token Text must no longer end with the trailing newline (and Token.NumLineBreaks adds 2 instead of 1 for heredocs to keep line accounting consistent).",
+   "failing_tests": ["TestLexer"],
+   "failing_assertion_or_compile_error": "lexer_test.go:441: Test case 26 token 1: expected text 'content' but was 'content\\n' (test uses t.Fatalf, so later cases incl. the fuzz reproducers are not reached)",
+   "minimal_fix": "In finalizeHeredoc, strip a final '\\n' from out before returning; in NumLineBreaks change lineBreaks++ to lineBreaks += 2 for wasQuoted == '<'. Identical to gold's extra hunks; the crash-fix hunk is unchanged from alt."
+  }
+ ],
+ "notes": "Crash fix in alt is byte-for-byte equivalent in effect to gold's (string-based indexing); the only delta alt->alt_fixed is the trailing-newline removal + NumLineBreaks adjustment. heredoc.txt integration test is not in FAIL_TO_PASS/PASS_TO_PASS, so the grade is decided by TestLexer alone. 3 evals used, no image modifications."
+}

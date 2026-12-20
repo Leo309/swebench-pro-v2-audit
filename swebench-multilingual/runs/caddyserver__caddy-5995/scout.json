@@ -1,0 +1,17 @@
+{
+ "instance_id": "caddyserver__caddy-5995",
+ "summary": "uri replace with escaped closing brace \\} not unescaped (unlike \\{).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestReplacer",
+   "test_evidence": "input `\\}` expect `}` ; input `\\\\}` expect `\\}`",
+   "unstated_detail": "Replacer.ReplaceAll itself must unescape \\} even when input has no '{', and \\\\} -> \\}",
+   "issue_check": "Issue shows only Caddyfile `uri replace \"\\}\"` behaviour; not the Replacer layer. But \\{ works via Replacer in existing code, so symmetric fix is natural.",
+   "alternative": "Fix in rewrite handler/uri replace only (unescape find/replace there), leaving Replacer's `\\}` unchanged; TestReplacer expectation `}` fails.",
+   "guessable": "Replacer is the obvious place since \\{ is handled there; most land on it.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

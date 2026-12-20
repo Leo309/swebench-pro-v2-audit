@@ -1,0 +1,17 @@
+{
+ "instance_id": "caddyserver__caddy-6051",
+ "summary": "Heredoc should allow blank lines without leading whitespace matching the closing marker indentation.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestLexer",
+   "test_evidence": "whitespace-only line \"\\t\" under unindented heredoc expected kept as \"\\n\\t\\n\"; indented heredoc with one-tab blank line expects error `mismatched leading whitespace ... line #3 [\\t]`",
+   "unstated_detail": "Only truly empty lines skip stripping; whitespace-only lines still checked/preserved",
+   "issue_check": "Issue says 'blank line' / 'skip stripping on a blank line' and complains caddy fmt strips whitespace; does not define whitespace-only lines.",
+   "alternative": "Treat lines with strings.TrimSpace(line)==\"\" as blank (emit \"\\n\"); resolves issue but loses the \"\\t\" preserved and the expected error cases.",
+   "guessable": "Literal empty-line check is likely for many, but TrimSpace interpretation of 'blank' is plausible.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

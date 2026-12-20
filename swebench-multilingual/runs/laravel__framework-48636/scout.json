@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-48636",
+ "summary": "Model::replicate() should also exclude unique ID columns (uniqueIds()).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Clone model ... uuid/ulid",
+   "test_evidence": "`$this->assertNull($clone->uuid)` with uniqueIds() returning ['uuid']",
+   "unstated_detail": "none significant",
+   "issue_check": "Issue names uniqueIds() and shows the expected behaviour.",
+   "alternative": "None realistic.",
+   "guessable": "Obvious fix.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

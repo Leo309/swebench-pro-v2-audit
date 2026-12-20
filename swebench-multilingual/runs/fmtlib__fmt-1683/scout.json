@@ -1,0 +1,17 @@
+{
+ "instance_id": "fmtlib__fmt-1683",
+ "summary": "fmt::sprintf ignores the minus flag for %c; should left-align.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "PrintfTest.MinusFlag",
+   "test_evidence": "EXPECT_PRINTF(\"a    \", \"%-5c\", 'a')",
+   "unstated_detail": "Left alignment for char with '-'.",
+   "issue_check": "Issue states printf output 'a    '.",
+   "alternative": "none",
+   "guessable": "Directly specified.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,13 @@
+{
+ "instance_id": "gin-gonic__gin-1957",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1 (BindHeader unstated) and H2 (lowercase tag canonicalization unstated), assessed against a good-faith, convention-following implementation",
+ "alt_design": "Own binding/header.go with a different structure from gold: the request headers are copied into a lowercase-keyed map and the tag value is lowercased (case-insensitive matching per RFC 7230) instead of gold's textproto.CanonicalMIMEHeaderKey on the tag; binding.Header var; Context.BindHeader + Context.ShouldBindHeader. BindHeader was added because base context.go pairs every binder (JSON/XML/Query/YAML/Uri) with a Bind*/ShouldBind* method, so omitting it (H1) would go against repo convention; verbatim case-sensitive lookup (H2) would be a bug for Go headers, which are stored canonicalized, so it is not a good-faith alternative.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [],
+ "gold_adds_graded_test_dependencies": "The FAIL_TO_PASS tests (TestContextBindHeader, TestContextShouldBindHeader in context_test.go) need Context.BindHeader, Context.ShouldBindHeader and binding.Header, all of which are the feature itself and come from gold.patch (binding/header.go, binding/binding.go, context.go). No test data/fixture files are added by gold.patch; test.patch contains all test code. TestHeaderBinding (binding package, added by test.patch) is not graded.",
+ "notes": "Only 2 evals used. H1's alternative (ShouldBindHeader only) would fail to compile the root package tests, but it departs from the repo's strict Bind*/ShouldBind* pairing convention, so it does not qualify as a legitimate alternative under the patcher rules; H2's alternative is a correctness bug (header keys are canonical in http.Header), not an unstated detail. A convention-following alt with different internals passes all F2P and P2P."
+}

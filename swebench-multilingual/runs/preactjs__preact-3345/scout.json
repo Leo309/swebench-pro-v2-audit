@@ -1,0 +1,6 @@
+{
+ "instance_id": "preactjs__preact-3345",
+ "summary": "Effect cleanup throwing during unmount must not stop other cleanups/DOM removal.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

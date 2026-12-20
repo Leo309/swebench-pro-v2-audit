@@ -1,0 +1,26 @@
+{
+ "instance_id": "briannesbitt__carbon-3041",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "Create from date strings with timezones: Carbon\\Exceptions\\InvalidPeriodParameterException: Invalid constructor parameters. /testbed/src/Carbon/CarbonPeriod.php:679 ... /testbed/tests/CarbonPeriod/CreateTest.php:509 (the call $periodClass::create('2024-01-01','2024-01-05','Australia/Melbourne')). All earlier assertions (lines 491-507, incl. the issue's CarbonTimeZone-object case with 00:00:00 Australia/Melbourne) passed. ('Start and end fallback' also fails, but identically under gold and alt_fixed: clock-dependent, not in F2P/P2P.)",
+ "issue_quotes": [
+  "echo CarbonPeriodImmutable::create('2024-01-01', '2024-01-05', CarbonTimeZone::create('Australia/Melbourne'))->first()->timezone",
+  "I expected to get: Australia/Melbourne ... But I actually get: UTC",
+  "In Carbon v2, the same code returns `Australia/Melbourne` as expected."
+ ],
+ "attack": {
+  "a": "Yes. alt applies any DateTimeZone argument before parsing date strings and re-applies it after, so first()/last()/getStartDate()/getEndDate() report Australia/Melbourne at 00:00 wall time for both period classes; it passes every test assertion derived from the issue (test lines 494-507). It violates no sentence of the issue and is a plain, mergeable fix, not built to fail: it simply leaves the pre-existing 'unrecognised string -> InvalidPeriodParameterException' contract alone.",
+  "b": "No. The issue's only example passes a CarbonTimeZone object. Nothing mentions or implies passing the timezone as a bare string identifier to CarbonPeriod::create.",
+  "c": "No. At base the constructor (CarbonPeriod.php:641 `if ($argument instanceof DateTimeZone)` ... :670 `throw new InvalidPeriodParameterException('Invalid constructor parameters.')`) accepts timezones only as DateTimeZone objects and explicitly throws for any other unparsable string; no base test or source call passes a timezone-name string to a period constructor (git grep found none). The only pull the other way is that setTimezone(DateTimeZone|string|int) takes strings, which is a setter, not the heuristic positional constructor.",
+  "d": "No. A solver fixing the reported object case has no reason to add a new string-timezone fallback branch plus re-parsing of earlier string dates; that is a feature extension the maintainer chose to add in the same commit.",
+  "e": "Yes. alt_fixed = alt + a private makeTimezone(string) helper, tracking of original start/end arguments, and one new elseif branch accepting a timezone-name string; nothing else differs.",
+  "f": "Dismissal: 'Carbon accepts timezone names as strings throughout, so accepting one here is the natural completion of the fix.' Does not hold: the constructor rejected such strings at base and in v2, the issue never asks for it, and the reported bug is fully fixed without it; the test bundles a new feature into the single F2P test so a correct fix of the reported bug fails."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "The issue reports that a CarbonPeriod created with a CarbonTimeZone object loses that timezone on first(). The single FAIL_TO_PASS test additionally calls create('2024-01-01','2024-01-05','Australia/Melbourne') with the timezone as a plain string, which the base constructor (and Carbon v2) rejects with InvalidPeriodParameterException and which the issue never mentions. A patch that completely fixes the reported behaviour, including the 00:00 wall-clock values the test checks for the object case, fails only at that call (CreateTest.php:509); adding a string-timezone fallback branch makes it pass. Reproduced: gold true, alt false, alt_fixed true.",
+ "one_line": "The F2P test requires CarbonPeriod::create to accept a timezone-name string as a positional argument (new feature in the gold patch), which the issue, showing only a CarbonTimeZone object, never asks for; a fix of the reported bug fails with InvalidPeriodParameterException."
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "sharkdp__bat-2650",
+ "summary": "--map-syntax globs should match case-insensitively.",
+ "hypotheses": [
+  {
+   "test": "highlighting_independant_from_map_syntax_case",
+   "test_evidence": "--map-syntax=*.Config:JSON on map-syntax_case.Config must equal output of *.config:JSON",
+   "unstated_detail": "Case-insensitivity on all platforms (test runs on Linux)",
+   "issue_check": "Issue titled 'on Windows' but expects coloring regardless of case",
+   "alternative": "Make matching case-insensitive only on Windows via cfg; fails on Linux",
+   "guessable": "Platform-independent fix is the natural one",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

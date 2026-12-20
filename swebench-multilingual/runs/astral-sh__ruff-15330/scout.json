@@ -1,0 +1,17 @@
+{
+ "instance_id": "astral-sh__ruff-15330",
+ "summary": "ERA001 should not flag lines inside an inline script metadata block when extra comments follow the closing ///.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "ERA001 snapshot test",
+   "test_evidence": "new fixture block ends with `# ///\\n#\\n# Foobar` and expects no diagnostics",
+   "unstated_detail": "none beyond issue",
+   "issue_check": "Issue example is the same shape.",
+   "alternative": "First-/// termination also passes.",
+   "guessable": "n/a",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

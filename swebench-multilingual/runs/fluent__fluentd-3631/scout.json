@@ -1,0 +1,17 @@
+{
+ "instance_id": "fluent__fluentd-3631",
+ "summary": "Records passed to @ERROR label should be the filtered (modified) records, not the originals.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "can pass records modified by filters to handle_emits_error",
+   "test_evidence": "mock(emit_handler).handle_emits_error('test', modified_es, is_a(RuntimeError)) with stub(filter).filter_stream { modified_es }",
+   "unstated_detail": "Error handler must receive the stream returned by the filter chain, with a RuntimeError instance.",
+   "issue_check": "Issue states expected output contains modified record.",
+   "alternative": "Any fix that tracks processed stream and passes it to handle_emits_error passes.",
+   "guessable": "Behavior directly follows issue.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

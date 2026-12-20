@@ -1,0 +1,13 @@
+{
+ "task": "caddyserver__caddy-6411",
+ "patch": "gold",
+ "seconds": 36.3,
+ "resolved": true,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 1
+}

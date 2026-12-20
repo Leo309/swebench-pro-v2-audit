@@ -1,0 +1,17 @@
+{
+ "instance_id": "caddyserver__caddy-6370",
+ "summary": "A config such as .serve/Caddyfile.preview should be recognised as a Caddyfile instead of failing with an ambiguous-format error.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Test_isCaddyfile/prefix_of_Caddyfile_..._with_any_extension_is_Caddyfile",
+   "test_evidence": "configFile: \"./Caddyfile.prd\", adapterName: \"\" -> want true, wantErr false",
+   "unstated_detail": "Any extension after a Caddyfile prefix (e.g. .prd) with no adapter must be treated as Caddyfile; the test also drops the Caddyfile.yaml ambiguity-error case",
+   "issue_check": "Issue only shows Caddyfile.preview and speculates about filepath.Base; it does not state the rule for arbitrary extensions.",
+   "alternative": "Whitelist only a few extensions (e.g. .preview/.dev) or keep the error for known foreign extensions like .yaml; still fixes the issue but fails Caddyfile.prd.",
+   "guessable": "Simplest fix is to remove the ambiguity error entirely, which is what most solvers would do; the .yaml case was already removed from tests.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

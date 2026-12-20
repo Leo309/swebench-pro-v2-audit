@@ -1,0 +1,27 @@
+{
+ "instance_id": "caddyserver__caddy-5404",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "lexer_test.go:441: Test case 26 token 1: expected text 'content' but was 'content\\n'  --- FAIL: TestLexer (real assertion; patch applied, p2p_failed 0, no timeout)",
+ "issue_quotes": [
+  "fuzz-tokenizer: Slice bounds out of range · caddyfile.(*lexer).next",
+  "panic: runtime error: slice bounds out of range [4:2]",
+  "caddyfile.(*lexer).finalizeHeredoc(...) caddyconfig/caddyfile/lexer.go:295",
+  "(The issue is only an oss-fuzz crash report; it contains no sentence about heredoc token content or trailing newlines.)"
+ ],
+ "attack": {
+  "a": "Yes. alt.patch's hunk is the same root-cause fix as gold's first hunk (convert val to a string once and do LastIndex/slicing on the string, so a byte offset is never used to index the []rune slice; lexer.go finalizeHeredoc, base lines ~286-295). It violates no sentence of the issue, changes nothing else, and is the minimal crash fix a maintainer would merge; it was not built to fail. alt_fixed (same hunk + gold's two extra hunks) passes every case including both fuzz reproducers, so the crash fix itself is sufficient.",
+  "b": "No. Dropping the heredoc's trailing newline is not stated, shown or derivable; the issue has only stack traces and links to reproducer attachments.",
+  "c": "No; the repository forces the opposite. At the base commit lexer_test.go lines 259, 270, 281 and 297 expect \"content\\n\" / \"...content\\n\", and caddytest/integration/caddyfile_adapt/heredoc.txt:34 expects the body to end in \\n. test.patch rewrites those four existing expectations. A solver who keeps the existing tests green is the one who fails.",
+  "d": "No. A solver fixing a slice-bounds panic has no reason to alter token text; the default (and the behaviour pinned by the base tests) keeps the newline. Because the test patch also switches t.Errorf to t.Fatalf, the run dies at case 26 before the fuzz reproducers are even reached.",
+  "e": "Yes. alt -> alt_fixed adds exactly gold's two remaining hunks: strip one trailing '\\n' in finalizeHeredoc, and lineBreaks++ -> lineBreaks += 2 in Token.NumLineBreaks. The crash-fix hunk is byte-identical between the two.",
+  "f": "Strongest dismissal: 'the test encodes the maintainers' chosen fix, which also dropped the trailing newline'. It does not hold: the newline change is not part of fixing the reported crash but a separate behaviour change bundled into the same PR, it contradicts tests that exist at the base commit, and nothing in the issue lets a solver know it is wanted."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "The problem statement is purely an oss-fuzz crash report (slice bounds out of range in finalizeHeredoc on multi-byte/invalid UTF-8 input). The gold PR fixes the crash and, in the same commit, changes heredoc semantics so the token text no longer ends with a newline (plus a NumLineBreaks adjustment). The only FAIL_TO_PASS test, TestLexer, has four pre-existing expectations rewritten from \"content\\n\" to \"content\" and now uses t.Fatalf, so a patch that fixes the panic exactly as gold does but preserves the existing, base-test-pinned output fails at case 26 on a string comparison unrelated to the crash. Reproduced: gold resolved, crash-only fix not resolved, crash-only fix plus gold's newline hunks resolved.",
+ "one_line": "TestLexer requires heredoc tokens to drop their trailing newline, a behaviour change bundled into the gold PR that the crash-report issue never mentions and that contradicts the lexer tests present at the base commit, so a correct panic-only fix is rejected."
+}

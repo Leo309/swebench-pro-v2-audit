@@ -1,0 +1,17 @@
+{
+ "instance_id": "javaparser__javaparser-4538",
+ "summary": "PostOrderIterator throws EmptyStackException when root has no children.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "NodeTest (nested Pre/PostOrder iterator tests)",
+   "test_evidence": "assertEquals(Arrays.asList(CompilationUnit.class), classesOf(nodes))",
+   "unstated_detail": "Standard pre/post-order traversal orders; no non-standard details.",
+   "issue_check": "Issue gives expected output for childless root.",
+   "alternative": "Any correct post-order iterator passes.",
+   "guessable": "Fully guessable.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

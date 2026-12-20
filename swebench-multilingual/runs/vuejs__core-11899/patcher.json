@@ -1,0 +1,20 @@
+{
+ "instance_id": "vuejs__core-11899",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: hidden test requires comments to be moved together with declarations into the '&' wrapper rule; the issue only discusses declarations.",
+ "alt_design": "Same approach as gold (helper that wraps a container's direct declarations in a '&' rule, applied to the rule and to each direct child at-rule such as @media/@container), named wrapDeclsInNestingRule. It wraps only declarations, exactly as the issue's expected output and the pre-existing code did (the original code filtered node.type === 'decl'); comments stay at their original position among the remaining children. Comments have no effect on CSS semantics, so the issue's bug (lost specificity in @media) is fully fixed.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > nesting selector with atrule and comment"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Comments that are direct children of the rule (or at-rule) must be moved into the '&[data-v-x]' wrapper together with the declarations. The issue never mentions comments; its expected output contains none.",
+   "failing_tests": ["packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > nesting selector with atrule and comment"],
+   "failing_assertion_or_compile_error": "AssertionError: expected 'h1 {\\n&[data-v-test] {\\ncolor: red\\n}…' to match 'h1 {\\n&[data-v-test] {\\ncolor: red\\n/…' -- the only diff is that '/*background-color: pink;*/' sits after the closing '}' of the & block instead of inside it.",
+   "minimal_fix": "In wrapDeclsInNestingRule change the filter from node.type === 'decl' to node.type === 'decl' || node.type === 'comment' (one line)."
+  }
+ ],
+ "notes": "All 25 PASS_TO_PASS tests pass for alt; the @media wrapping part of the F2P assertion matches exactly. The output CSS of alt is semantically identical to gold's (only comment position differs). 3 evals used."
+}

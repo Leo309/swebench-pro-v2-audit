@@ -1,0 +1,17 @@
+{
+ "instance_id": "redis__redis-11631",
+ "summary": "GEORADIUS WITHDIST returns mangled distance (uninitialised bytes) for small distances like 0.0001.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "GEOSEARCH with small distance",
+   "test_evidence": "assert_equal {{1 0.0001} {2 9.8182}} [r GEORADIUS ... WITHDIST]",
+   "unstated_detail": "Exact 4-decimal formatting 0.0001 / 9.8182.",
+   "issue_check": "Issue expected [1, 0.0001]; 4-decimals is existing behaviour.",
+   "alternative": "none",
+   "guessable": "Forced by existing formatting.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

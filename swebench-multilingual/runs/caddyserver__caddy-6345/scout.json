@@ -1,0 +1,17 @@
+{
+ "instance_id": "caddyserver__caddy-6345",
+ "summary": "Asks to expose the JSON sign_with_root option of the acme_server handler in the Caddyfile.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestCaddyfileAdaptToJSON",
+   "test_evidence": "acme_server { ca internal\n sign_with_root }",
+   "unstated_detail": "Keyword spelling and arg-less flag form",
+   "issue_check": "Issue names `sign_with_root` literally and links the JSON option; test uses exactly that name.",
+   "alternative": "None plausible; any other keyword spelling contradicts the issue.",
+   "guessable": "Fully determined by the issue title and body.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

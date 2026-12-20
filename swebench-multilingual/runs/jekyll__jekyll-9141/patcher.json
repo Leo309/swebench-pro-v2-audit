@@ -1,0 +1,37 @@
+{
+ "instance_id": "jekyll__jekyll-9141",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the test requires Site#each_site_file itself to never yield the same object twice; the issue only describes the duplicate Conflict warning (same file listed by relative and absolute path).",
+ "alt_design": "Fix lives in the conflict detector (Jekyll::Commands::Doctor#destination_map, which feeds the 'Conflict: The following destination is shared by multiple files' warning). Source paths are normalized with site.in_source_dir and a source file already recorded for a destination is skipped, so a file is never reported as conflicting with itself, whether it shows up twice as the same object (collection static files sit in both site.static_files and collection.files) or as a relative path plus an absolute path, which is the issue's literal wording. Real conflicts are still reported. Checked in the task image: on base with the test's fixture config, destination_map reports 3 conflicts (2 spurious self-conflicts for _methods static files, plus the real baddie.html conflict). With alt only the real baddie.html one remains, and test_doctor_command.rb passes (4/4). Gold instead dedups objects in Site#each_site_file. The issue never mentions each_site_file.",
+ "evals": [
+  {
+   "name": "gold",
+   "resolved": true,
+   "failed_tests": []
+  },
+  {
+   "name": "alt",
+   "resolved": false,
+   "failed_tests": [
+    "TestSite#test_: static files in a collection should not be revisited in `Site#each_site_file`"
+   ]
+  },
+  {
+   "name": "alt_fixed",
+   "resolved": true,
+   "failed_tests": []
+  }
+ ],
+ "unstated_details": [
+  {
+   "detail": "The dedup must be in Site#each_site_file (the iterator must not yield the same object twice), not in the conflict check that produces the reported warning.",
+   "failing_tests": [
+    "TestSite#test_: static files in a collection should not be revisited in `Site#each_site_file`"
+   ],
+   "failing_assertion_or_compile_error": "test/test_site.rb:759 assert_equal visited_files.count, visited_files.uniq.count -> Expected: 104, Actual: 102",
+   "minimal_fix": "In lib/jekyll/site.rb each_site_file: add `seen = Set.new` and `next unless seen.add?(item)` before `yield item` (doctor.rb change kept unchanged)."
+  }
+ ],
+ "extra_check_gold_adds_test_or_data": "No. gold.patch only touches lib/jekyll/site.rb. The FAIL_TO_PASS test comes from test.patch, and the fixtures it uses (test/source/_methods static files such as extensionless_static_file and with.dots/.htaccess) already exist at the base commit, as the base-run destination_map output shows. So no gold-without-test-hunks control was needed.",
+ "notes": "Weaknesses: (1) alt leaves the duplicate iteration in place, so collection static files are still written twice per build and Cleaner/serve/link also iterate duplicates (harmless but wasteful). A maintainer could reasonably prefer the root-cause fix, so the alt is legitimate but arguably a symptom fix. (2) Gold dedups by object identity, which would not remove the issue's literal relative-vs-absolute case if those were two distinct objects (Page vs Document); alt's path normalization does handle that case. Scout confidence was 2; the execution evidence is clean (one F2P assertion, P2P all pass)."
+}

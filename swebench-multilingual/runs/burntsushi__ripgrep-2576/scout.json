@@ -1,0 +1,6 @@
+{
+ "instance_id": "burntsushi__ripgrep-2576",
+ "summary": "-w with a capture-group regex reports wrong (offset-by-one) match start; expected match as with \\b wrapping.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

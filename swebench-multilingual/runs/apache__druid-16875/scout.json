@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__druid-16875",
+ "summary": "WorkerTaskCountStatsMonitor fails to construct on Peon nodes because it looks up IndexerTaskCountStatsProvider.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "WorkerTaskCountStatsMonitorTest#testMonitorWithPeon",
+   "test_evidence": "new WorkerTaskCountStatsMonitor(injectorForPeon, ImmutableSet.of(NodeRole.PEON)); doMonitor emits 0 events",
+   "unstated_detail": "Monitor emits nothing on Peon and constructor/signature unchanged.",
+   "issue_check": "Issue shows the Guice error and wants the monitor not to break Peons; signature is existing.",
+   "alternative": "Emit some metrics on peon instead of none (unlikely, no providers bound).",
+   "guessable": "Yes; no provider is bound so emitting nothing is forced.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

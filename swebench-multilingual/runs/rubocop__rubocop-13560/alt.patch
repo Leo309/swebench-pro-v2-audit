@@ -1,0 +1,52 @@
+diff --git a/changelog/fix_false_positives_for_style_file_null.md b/changelog/fix_false_positives_for_style_file_null.md
+new file mode 100644
+index 0000000..39c0a98
+--- /dev/null
++++ b/changelog/fix_false_positives_for_style_file_null.md
+@@ -0,0 +1 @@
++* [#13556](https://github.com/rubocop/rubocop/issues/13556): Fix false positives for `Style/FileNull` when using `'nul'` string. ([@koic][])
+diff --git a/lib/rubocop/cop/style/file_null.rb b/lib/rubocop/cop/style/file_null.rb
+index 140f388..2e7a186 100644
+--- a/lib/rubocop/cop/style/file_null.rb
++++ b/lib/rubocop/cop/style/file_null.rb
+@@ -4,10 +4,14 @@ module RuboCop
+   module Cop
+     module Style
+       # Use `File::NULL` instead of hardcoding the null device (`/dev/null` on Unix-like
+-      # OSes, `NUL` or `NUL:` on Windows), so that code is platform independent.
++      # OSes, `NUL:` on Windows), so that code is platform independent.
+       # Only looks for full string matches, substrings within a longer string are not
+       # considered.
+       #
++      # The bare string `'NUL'` is not detected, because it is commonly used for
++      # other purposes (e.g. the name of the ASCII NUL character) and cannot be
++      # reliably distinguished from the Windows null device.
++      #
+       # NOTE: Uses inside arrays and hashes are ignored.
+       #
+       # @safety
+@@ -25,12 +29,14 @@ module RuboCop
+       # @example
+       #   # bad
+       #   '/dev/null'
+-      #   'NUL'
+       #   'NUL:'
+       #
+       #   # good
+       #   File::NULL
+       #
++      #   # ok - `NUL` is ambiguous
++      #   'NUL'
++      #
+       #   # ok - inside an array
+       #   null_devices = %w[/dev/null nul]
+       #
+@@ -39,7 +45,7 @@ module RuboCop
+       class FileNull < Base
+         extend AutoCorrector
+ 
+-        REGEXP = %r{\A(/dev/null|NUL:?)\z}i.freeze
++        REGEXP = %r{\A(/dev/null|NUL:)\z}i.freeze
+         MSG = 'Use `File::NULL` instead of `%<source>s`.'
+ 
+         def on_str(node)

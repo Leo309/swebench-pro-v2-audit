@@ -1,0 +1,26 @@
+{
+ "instance_id": "prometheus__prometheus-14861",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "--- FAIL: TestEngine_Close/nil_engine: panic: runtime error: invalid memory address or nil pointer dereference at promql.(*Engine).Close /testbed/promql/engine.go:438, called from promql/engine_test.go:3025 (var ng *promql.Engine; require.NoError(t, ng.Close()))",
+ "issue_quotes": [
+  "Ran Prometheus (built from `main`) in agent mode and then shut it down.",
+  "An orderly shutdown.",
+  "github.com/prometheus/prometheus/promql.(*Engine).Close(...)\n\t.../promql/engine.go:438\nmain.main.func10()\n\t.../cmd/prometheus/main.go:1048 +0x33d"
+ ],
+ "attack": {
+  "a": "Yes. alt.patch guards all three queryEngine.Close() call sites in cmd/prometheus/main.go (base lines 1015, 1024, 1048) via a closeQueryEngine helper that returns when queryEngine is nil; queryEngine is only created under `if !agentMode` (main.go:809-826), so the reported agent-mode shutdown crash is fully fixed. It violates no sentence of the issue and is a mergeable, non-contrived fix.",
+  "b": "Not stated. The issue asks only for 'An orderly shutdown' in agent mode. The stack trace does show the fault inside promql.(*Engine).Close at engine.go:438, which points at that function as one obvious place for a guard, but nothing says a nil *Engine must be a valid receiver.",
+  "c": "Not forced. No Engine method at base guards a nil receiver (git grep over promql/engine.go finds only field/argument nil checks, e.g. engine.go:512, 685). The sibling precedent in the same file goes the other way: the query_engine reloader at main.go:908-913 does `if agentMode { // No-op in Agent mode. return nil }` before touching queryEngine, i.e. caller-side guarding.",
+  "d": "Largely yes. The panic's top frame is Engine.Close at engine.go:438 and the smallest fix is a 3-line nil guard there versus editing three call sites in main.go; I expect a majority of solvers to put the guard in Close (or in both places). A meaningful minority would fix only main.go and fail.",
+  "e": "Yes. alt_fixed = alt plus exactly the 4-line `if ng == nil { return nil }` hunk in promql/engine.go; main.go hunks are byte-identical.",
+  "f": "Dismissal: 'The issue's stack trace names promql.(*Engine).Close at engine.go:438 as the crash site, and the test simply checks that this exact function no longer crashes on the nil engine the issue describes.' This largely holds: the test exercises the precise frame shown in the report, so it is hard to call the requirement hidden, even though a caller-side fix is equally correct for the user-visible behaviour."
+ },
+ "category": "structure",
+ "reason_one_paragraph": "Reproduced: gold and alt_fixed resolve, alt fails only TestEngine_Close/nil_engine with a genuine nil-pointer panic in the test's direct call to (*Engine)(nil).Close(). The alt patch is a legitimate, complete fix of the reported agent-mode shutdown crash made at the caller, consistent with the existing agentMode no-op convention in main.go, and the issue never says a nil *Engine must be a valid receiver. However the issue's stack trace puts the crash in Engine.Close at engine.go:438, the minimal and most common fix is a nil guard exactly there, and a maintainer can dismiss the report in one sentence by pointing at that frame. So the finding is true but the tested detail is the natural default: MINOR, not reportable as hard.",
+ "one_line": "The hidden test requires (*promql.Engine)(nil).Close() to return nil, so a correct fix that guards the nil engine at the call sites in cmd/prometheus/main.go (fully fixing the agent-mode shutdown crash) is rejected."
+}

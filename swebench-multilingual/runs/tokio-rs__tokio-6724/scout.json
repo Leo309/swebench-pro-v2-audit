@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__tokio-6724",
+ "summary": "write_all_buf should use vectored writes when writer supports it.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "graded tests",
+   "test_evidence": "",
+   "unstated_detail": "none found",
+   "issue_check": "Test writer panics in poll_write and enables is_write_vectored; the issue asks exactly this, any impl using poll_write_vectored passes.",
+   "alternative": "none",
+   "guessable": "yes",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

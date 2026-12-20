@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__axum-1119",
+ "summary": "Remove trailing slash redirects; such requests go to the fallback (404).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "not_found_for_extra_trailing_slash, not_found_for_missing_trailing_slash, wildcard_with_trailing_slash",
+   "test_evidence": "assert_eq!(res.status(), StatusCode::NOT_FOUND);",
+   "unstated_detail": "None; issue says treat as not found/fallback.",
+   "issue_check": "Issue explicitly says 'treat such requests as not found and send them to the fallback'.",
+   "alternative": "none plausible",
+   "guessable": "Stated in the issue.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

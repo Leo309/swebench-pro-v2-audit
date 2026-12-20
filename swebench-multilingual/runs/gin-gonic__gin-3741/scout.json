@@ -1,0 +1,17 @@
+{
+ "instance_id": "gin-gonic__gin-3741",
+ "summary": "Logger should colour 1xx status codes white instead of red.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestColorForStatus",
+   "test_evidence": "assert.Equal(t, white, colorForStatus(http.StatusContinue), \"1xx should be white\")",
+   "unstated_detail": "Colour white for 1xx; the issue proposes exactly this.",
+   "issue_check": "Issue title/body: '< 200 to be white?'.",
+   "alternative": "none reasonable",
+   "guessable": "Stated in issue.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "prometheus__prometheus-10633",
+ "summary": "puppetdb_sd should emit labels for numeric (int/float) parameters.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestPuppetDBRefreshWithParameters",
+   "test_evidence": "__meta_puppetdb_parameter_port = \"22\", _pi = \"3.141592653589793\", _buckets = \"0,2,5\", _coordinates = \"60.13464726551357,-2.0513768021728893\"",
+   "unstated_detail": "The expected labels depend on new entries (port, pi, buckets, coordinates) added to discovery/puppetdb/fixtures/vhosts.json, which is in gold.patch only, not test.patch; eval restores only puppetdb_test.go. Also requires numeric arrays rendered comma-joined with separators and float format 'g'/-1.",
+   "issue_check": "Issue shows only a scalar port 25 -> \"25\"; never mentions fixtures, arrays of numbers, or float formatting.",
+   "alternative": "Any fix that converts numbers to labels (even identical to gold code) fails, because the fixture lacks the new params so expected labels are absent from output. Even adding own fixture fields would need exactly port=22, pi, buckets [0,2,5], coordinates values.",
+   "guessable": "Impossible to guess the fixture values; solver cannot see the test.",
+   "confidence": 3
+  }
+ ],
+ "best_confidence": 3
+}

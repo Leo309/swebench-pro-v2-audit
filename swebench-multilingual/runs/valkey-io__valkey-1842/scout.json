@@ -1,0 +1,17 @@
+{
+ "instance_id": "valkey-io__valkey-1842",
+ "summary": "ACL LOAD on a replica crashes.",
+ "hypotheses": [
+  {
+   "test": "Test ACL LOAD works on replica",
+   "test_evidence": "$replica ACL load; $replica AUTH joe anything",
+   "unstated_detail": "none beyond not crashing and loading users",
+   "issue_check": "Issue states expected: users loaded on replica",
+   "alternative": "none",
+   "guessable": "Yes",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

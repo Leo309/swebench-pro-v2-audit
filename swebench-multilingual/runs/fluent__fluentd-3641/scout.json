@@ -1,0 +1,27 @@
+{
+ "instance_id": "fluent__fluentd-3641",
+ "summary": "Make rpc_endpoint accept IPv6 addresses such as [::]:24444.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_invalid_rpc_endpoint[no_port], [invalid_addr]",
+   "test_evidence": "assert_raise(Fluent::ConfigError.new(\"Invalid rpc_endpoint: #{endpoint}\")) do server.run_rpc_server end with endpoints \"127.0.0.1\" and \"*:24447\"",
+   "unstated_detail": "New validation: ConfigError with exact message 'Invalid rpc_endpoint: <endpoint>' for missing port and for '*' host, raised from run_rpc_server/initialization.",
+   "issue_check": "Searched issue for validation, error, invalid, ConfigError, message: nothing. Issue is only about IPv6 bracket address failing.",
+   "alternative": "Fix parsing of '[::]:24444' (e.g. rpartition on ':' and strip brackets) without adding validation; the invalid-endpoint tests fail (no ConfigError, or different message/class).",
+   "guessable": "No; exact error class and message plus rejection of '*:port' are not derivable from the issue.",
+   "confidence": 3
+  },
+  {
+   "id": "H2",
+   "test": "test_rpc_server[localhost_ipv4]",
+   "test_evidence": "rpc_endpoint \"localhost:24447\" fetched via 127.0.0.1",
+   "unstated_detail": "Bind to 'localhost' must serve 127.0.0.1.",
+   "issue_check": "Not in issue; probably existing behavior.",
+   "alternative": "n/a",
+   "guessable": "Likely already works.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 3
+}

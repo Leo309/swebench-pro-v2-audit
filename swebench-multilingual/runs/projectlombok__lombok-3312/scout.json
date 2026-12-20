@@ -1,0 +1,6 @@
+{
+ "instance_id": "projectlombok__lombok-3312",
+ "summary": "ExtensionMethod must ignore non-static methods of extension classes.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

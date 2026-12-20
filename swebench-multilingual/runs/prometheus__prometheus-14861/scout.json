@@ -1,0 +1,17 @@
+{
+ "instance_id": "prometheus__prometheus-14861",
+ "summary": "Engine.Close nil-pointer panic on agent-mode shutdown.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestEngine_Close/nil_engine",
+   "test_evidence": "var ng *promql.Engine; require.NoError(t, ng.Close())",
+   "unstated_detail": "Nil receiver must be handled inside Engine.Close.",
+   "issue_check": "Issue stack trace shows panic in engine.go Close called from main.go; says nothing about where to guard.",
+   "alternative": "Guard in cmd/prometheus/main.go (only close queryEngine when not nil / not agent mode); agent shutdown fixed but nil-engine test panics.",
+   "guessable": "Many solvers would patch Close (stack top frame), but a main.go fix is equally plausible and mergeable.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,20 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-3570",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: test demands array-spill result [[7,8,7]] for an array index_number, while the issue explicitly asks that only the first value of the index array be taken.",
+ "alt_design": "In LookupBase::validateIndexLookup (the exact function the issue names), reduce an array index_number to its first value via the existing Functions::flattenSingleValue helper, then validate as before. Covers both VLOOKUP and HLOOKUP. This is a literal implementation of the issue's stated expected behavior ('only the first value in the array should be taken', 'Return the data in the 12th column'). Gold instead routes array index_number through evaluateArrayArgumentsIgnore, producing one lookup per index element (Excel dynamic-array spill semantics), which the issue never mentions.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["VLookup > V lookup array with data set \"issue 3561\""]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "An array index_number must produce an array of results, one per index element (spill), not the scalar result for the first index.",
+   "failing_tests": ["VLookup > V lookup array with data set \"issue 3561\""],
+   "failing_assertion_or_compile_error": "7 does not match expected type \"array\". (VLookupTest.php:64, expected [[7,8,7]])",
+   "minimal_fix": "In VLookup::lookup and HLookup::lookup change `if (is_array($lookupValue))` to `if (is_array($lookupValue) || is_array($indexNumber))` so array index args go through evaluateArrayArgumentsIgnore. (alt's flatten in LookupBase left in place; it becomes a no-op.)"
+  }
+ ],
+ "notes": "The cell-based data-provider test 'issue 3561' (expects scalar 7 with a range index) PASSES under alt, i.e. the test suite itself accepts first-value semantics in one test and rejects them in the array test. Under alt, the F2P set contains only the VLookup array test; the HLookup array 'issue 3561' case is not in F2P but would have the same behavior. 3 evals used."
+}

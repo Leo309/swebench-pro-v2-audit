@@ -1,0 +1,83 @@
+diff --git a/src/Carbon/CarbonPeriod.php b/src/Carbon/CarbonPeriod.php
+index 9863b9a..a10243a 100644
+--- a/src/Carbon/CarbonPeriod.php
++++ b/src/Carbon/CarbonPeriod.php
+@@ -504,6 +504,15 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
+         }
+     }
+ 
++    private static function makeTimezone(string $input): ?CarbonTimeZone
++    {
++        try {
++            return CarbonTimeZone::create($input) ?: null;
++        } catch (Throwable) {
++            return null;
++        }
++    }
++
+     /**
+      * Register a custom macro.
+      *
+@@ -634,12 +643,22 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
+ 
+         $optionsSet = false;
+         $sortedArguments = [];
++        $timezone = null;
++        $originalArguments = [];
++
++        // Apply the timezone first, so date strings given before it are parsed in this timezone.
++        foreach ($arguments as $argument) {
++            if ($argument instanceof DateTimeZone) {
++                $timezone = $argument;
++                $this->setTimezone($timezone);
++            }
++        }
+ 
+         foreach ($arguments as $argument) {
+             $parsedDate = null;
+ 
+             if ($argument instanceof DateTimeZone) {
+-                $this->setTimezone($argument);
++                continue;
+             } elseif (!isset($sortedArguments['interval']) &&
+                 (
+                     (\is_string($argument) && preg_match(
+@@ -655,8 +674,10 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
+                 $sortedArguments['interval'] = $parsedInterval;
+             } elseif (!isset($sortedArguments['start']) && $parsedDate = $this->makeDateTime($argument)) {
+                 $sortedArguments['start'] = $parsedDate;
++                $originalArguments['start'] = $argument;
+             } elseif (!isset($sortedArguments['end']) && ($parsedDate = $parsedDate ?? $this->makeDateTime($argument))) {
+                 $sortedArguments['end'] = $parsedDate;
++                $originalArguments['end'] = $argument;
+             } elseif (!isset($sortedArguments['recurrences']) &&
+                 !isset($sortedArguments['end']) &&
+                 (\is_int($argument) || \is_float($argument))
+@@ -666,6 +687,15 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
+             } elseif (!$optionsSet && (\is_int($argument) || $argument === null)) {
+                 $optionsSet = true;
+                 $sortedArguments['options'] = (((int) $this->options) | ((int) $argument));
++            } elseif (\is_string($argument) && ($parsedTimezone = self::makeTimezone($argument))) {
++                $timezone = $parsedTimezone;
++                $this->setTimezone($timezone);
++
++                foreach (['start', 'end'] as $key) {
++                    if (\is_string($originalArguments[$key] ?? null)) {
++                        $sortedArguments[$key] = $this->makeDateTime($originalArguments[$key]);
++                    }
++                }
+             } else {
+                 throw new InvalidPeriodParameterException('Invalid constructor parameters.');
+             }
+@@ -687,6 +717,11 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
+ 
+         $this->setFromAssociativeArray($sortedArguments);
+ 
++        if ($timezone !== null) {
++            // Also bring date objects given with their own timezone into the period timezone.
++            $this->setTimezone($timezone);
++        }
++
+         if ($this->startDate === null) {
+             $dateClass = $this->dateClass;
+             $this->setStartDate($dateClass::now());

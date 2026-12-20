@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__druid-14092",
+ "summary": "DruidLeaderClient should invalidate its leader cache and retry when it receives non-200 responses such as 503.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "DruidLeaderClientTest#test503ResponseFromServerAndCacheRefresh",
+   "test_evidence": "druidLeaderClient.go(request).getContent() equals \"hello\" after a mocked 503; discovery getAllNodes expected exactly times(2)",
+   "unstated_detail": "Default go(request) must itself retry with cache invalidation on 503 (gold also 504), with no caller-supplied status set.",
+   "issue_check": "Issue proposes an opt-in API where callers pass the statuses they handle; says anything else is retried. Does not say default go(request) retries 503.",
+   "alternative": "Add go(request, handler, Set<status>) overload with the proposed semantics and leave go(request) unchanged; the test then gets the 503 back.",
+   "guessable": "Mostly: the bug is that a 503 does not refresh the cache, so most solvers retry on 503 by default. A literal reading of the proposed API could diverge.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

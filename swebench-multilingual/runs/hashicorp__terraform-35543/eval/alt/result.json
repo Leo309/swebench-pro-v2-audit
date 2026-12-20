@@ -1,0 +1,20 @@
+{
+ "task": "hashicorp__terraform-35543",
+ "patch": "runs/hashicorp__terraform-35543/alt.patch",
+ "seconds": 27.5,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [],
+ "p2p_failed": [
+  "TestContext2Plan_importIntoModuleWithGeneratedConfig",
+  "TestContext2Plan_importResourceConfigGen",
+  "TestContext2Plan_importResourceConfigGen/test_object.a",
+  "TestContext2Plan_importResourceConfigGenWithAlias",
+  "TestContext2Plan_importResourceConfigGenWithAlias/test_object.a",
+  "TestContext2Plan_importWithSensitives"
+ ],
+ "f2p_total": 6,
+ "p2p_total": 29
+}

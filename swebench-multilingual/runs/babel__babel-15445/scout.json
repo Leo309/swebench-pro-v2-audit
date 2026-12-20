@@ -1,0 +1,17 @@
+{
+ "instance_id": "babel__babel-15445",
+ "summary": "Generator crashes when inputSourceMap lacks sourcesContent.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "inputSourceMap without sourcesContent",
+   "test_evidence": "\"sourcesContent\": Array [ undefined ] in inline snapshot",
+   "unstated_detail": "Resulting map must have sourcesContent [undefined], not [null] or omitted",
+   "issue_check": "Issue only reports TypeError reading '0'; output shape not mentioned",
+   "alternative": "`this._inputMap.sourcesContent?.[i] ?? null` or skipping setSourceContent yields [null] and fails the snapshot",
+   "guessable": "Mostly: `?.[i]` is the minimal fix, but null coalescing is plausible given gen-mapping's string|null type",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

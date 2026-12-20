@@ -1,0 +1,17 @@
+{
+ "instance_id": "google__gson-1100",
+ "summary": "DefaultDateTypeAdapter throws NPE when serializing a null Date; it should write null.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "DefaultDateTypeAdapterTest#testNullValue",
+   "test_evidence": "DefaultDateTypeAdapter adapter = new DefaultDateTypeAdapter(Date.class); assertNull(adapter.fromJson(\"null\")); assertEquals(\"null\", adapter.toJson(null));",
+   "unstated_detail": "The adapter class itself must be null-safe (write and read), not merely the Gson-level wiring.",
+   "issue_check": "Issue shows GsonBuilder.setDateFormat toJson on a pojo with a null field; stack trace points at DefaultDateTypeAdapter.write.",
+   "alternative": "Wrap the adapter with .nullSafe() where GsonBuilder registers it; the pojo case works but the direct adapter test still NPEs.",
+   "guessable": "Fixing write() in the adapter named by the stack trace is the obvious fix; nullSafe wrapper less likely.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "facebook__docusaurus-10309",
+ "summary": "docsVersionDropdown stays on current version when current version path is '/'; getActiveVersion must pick the most specific matching version.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "getActiveDocContext; getActiveVersion for regular docs versions; ... not sensitive to isLast attribute",
+   "test_evidence": "const versions = [globalVersion({name:\"next\",path:\"/docs/next\"}), ...] (no isLast set); getActiveVersion(fromPartial({versions}), path)",
+   "unstated_detail": "getActiveVersion must not depend on isLast / getLatestVersion; fixtures omit isLast so any use of the latest version crashes",
+   "issue_check": "Issue concerns path \"/\" for the current version; it never mentions isLast or changes to ordering logic.",
+   "alternative": "Keep getLatestVersion-based ordering and additionally push the \"/\" (match-all) version to the end (or exclude it from first pass); fixes the report but throws on undefined lastVersion in fixtures.",
+   "guessable": "Most would rewrite ordering by path specificity, which also drops isLast, but a minimal targeted patch plausibly keeps it.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

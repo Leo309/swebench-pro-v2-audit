@@ -1,0 +1,24 @@
+{
+ "instance_id": "projectlombok__lombok-3350",
+ "verdict": "MINOR",
+ "reproduced": {"gold": true, "alt": false, "alt_fixed": true},
+ "alt_failure_text": "[FAIL] javac-NullLibrary3.java(lombok.transform.TestWithDelombok) -- Problem on directive line: Error while parsing the value for 'lombok.addNullAnnotations' value 'jakarta' (should be none | javax | eclipse | jetbrains | netbeans | androidx | android.support | checkerframework | findbugs | spring | jml | CUSTOM:com.foo.my.nonnull.annotation:com.foo.my.nullable.annotation) at conf line #1 (lombok.addNullAnnotations = jakarta)",
+ "issue_quotes": [
+  "[FEATURE]  Support Jakarta Nonnull/Nullable annotations",
+  "lombok.addNullAnnotations = CUSTOM:jakarta.annotation.Nonnull:jakarta.annotation.Nullable",
+  "And it seems to partially work (e.g. for return values), but when using `@Builder` the  `@Nullable` is not copied to the parameter of the generated method `first()` on the Builder.",
+  "as a builder method, but currently the `@Nullable` is not copied (it does work for `javax` and `checkerframework` as expected)",
+  "So it seems some annotations are copied by default, regardless of the value of `lombok.addNullAnnotations`"
+ ],
+ "attack": {
+  "a": "alt.patch is byte-for-byte gold's HandlerUtil.java change (jakarta.annotation.Nonnull in NONNULL_ANNOTATIONS, Nonnull/Nullable in the copyable list). It fully fixes the only behaviour the issue describes (builder parameter copy) and the reporter's CUSTOM config keeps working. It violates no sentence of the issue and is not contrived; maintainers would merge it but would probably also ask for the flavor, since gold adds one.",
+  "b": "Not stated and not shown. The issue never mentions a built-in `jakarta` value for lombok.addNullAnnotations; its only config example is CUSTOM:..., and its closing paragraph says copying is independent of that key. Only the title ('Support Jakarta Nonnull/Nullable annotations') hints at broader support.",
+  "c": "Not forced. No interface or base-commit test needs the flavor. Weak pull only: NullAnnotationLibrary.java:65 (JAVAX) is one of just three source hits for javax.annotation.Nonnull (others HandlerUtil.java:106,164-165), and flavors are registered by reflection over public static fields, so adding one is a one-liner next to JAVAX. Not every library in the copy lists has a flavor (e.g. io.micrometer, io.reactivex, libcore are in HandlerUtil but have no NullAnnotationLibrary entry), so the copy-list-only fix has precedent.",
+  "d": "Mixed. A solver grepping for javax.annotation.Nonnull sees the JAVAX flavor line and many will mirror it; if added, the key `jakarta` and the two class names are the only natural choice (javax -> jakarta). A solver who fixes exactly the reported symptom will not add it. Roughly a coin flip, not 'most'.",
+  "e": "Yes. alt_fixed = alt plus exactly one line: public static final NullAnnotationLibrary JAKARTA = new NullAnnotationLibrary(\"jakarta\", \"jakarta.annotation.Nonnull\", \"jakarta.annotation.Nullable\", false);",
+  "f": "Dismissal: 'The issue is a feature request titled Support Jakarta Nonnull/Nullable annotations, and in this repo supporting a null-annotation library means the copy lists plus the flavor table right beside javax, with the obvious name jakarta.' This holds partially: it is a plausible reading of the title, though the body asks for neither a flavor nor that name. It is strong enough that the finding cannot be called undismissable."
+ },
+ "category": "new-symbol",
+ "reason_one_paragraph": "Reproduced exactly (gold pass, alt fail, alt_fixed pass) with a real test failure: the single FAIL_TO_PASS test NullLibrary3 sets `//CONF: lombok.addNullAnnotations = jakarta`, a new built-in config value the issue never mentions; the issue body only asks that jakarta @Nullable be copied to builder parameters and uses the CUSTOM: form throughout. A patch identical to gold's HandlerUtil change, which fixes everything the body describes, is rejected solely for lacking the one-line NullAnnotationLibrary.JAKARTA flavor. However, the title is the broad 'Support Jakarta Nonnull/Nullable annotations', the JAVAX flavor line is one of only three places javax.annotation.Nonnull appears in the source, and `jakarta` is the only natural key if a flavor is added, so a maintainer can plausibly argue the flavor is implied and many solvers will add it by mirroring javax. True and reproduced, but a natural default: note-level, not a hard report.",
+ "one_line": "The only FAIL_TO_PASS test requires a new built-in `lombok.addNullAnnotations = jakarta` flavor that the issue never requests (it asks only for jakarta @Nullable to be copied to builder parameters, using CUSTOM:), so a fix of the reported symptom alone fails."
+}

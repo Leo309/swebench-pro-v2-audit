@@ -1,0 +1,27 @@
+diff --git a/lib/jekyll/commands/doctor.rb b/lib/jekyll/commands/doctor.rb
+index 7e01293..0e4fc4a 100644
+--- a/lib/jekyll/commands/doctor.rb
++++ b/lib/jekyll/commands/doctor.rb
+@@ -123,12 +123,22 @@ module Jekyll
+ 
+         private
+ 
++        # Map each destination path to the source files that would be written to it.
++        #
++        # The same source file may be referenced more than once (e.g. by a relative
++        # and an absolute path), so source paths are normalized against the site
++        # source before comparison to avoid reporting a file as conflicting with itself.
+         def destination_map(site)
++          seen = {}
+           {}.tap do |result|
+             site.each_site_file do |thing|
+               next if allow_used_permalink?(thing)
+ 
+               dest_path = thing.destination(site.dest)
++              source_path = site.in_source_dir(thing.path)
++              next if (seen[dest_path] ||= Set.new).include?(source_path)
++
++              seen[dest_path] << source_path
+               (result[dest_path] ||= []) << thing.path
+             end
+           end

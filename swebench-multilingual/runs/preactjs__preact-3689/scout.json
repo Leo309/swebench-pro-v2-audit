@@ -1,0 +1,17 @@
+{
+ "instance_id": "preactjs__preact-3689",
+ "summary": "Pass errorInfo as second arg to useErrorBoundary callback.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "see meta FAIL_TO_PASS",
+   "test_evidence": "expect(spy).to.be.calledWith(error, {});",
+   "unstated_detail": "calledWith(error, {})",
+   "issue_check": "Issue asks for errorInfo as componentDidCatch gets; test expects {} which is what componentDidCatch passes in base code (forwarding it yields same).",
+   "alternative": "none realistic",
+   "guessable": "Forwarding the componentDidCatch arg is the only sane fix.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

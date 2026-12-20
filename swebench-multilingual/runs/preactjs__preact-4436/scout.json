@@ -1,0 +1,17 @@
+{
+ "instance_id": "preactjs__preact-4436",
+ "summary": "Support cleanup functions returned from callback refs.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "refs > should call ref cleanup when ref changes",
+   "test_evidence": "ref={() => cleanup} ... render(<App show count={1} />) expect(cleanup).to.be.calledOnce",
+   "unstated_detail": "Cleanup must run when the ref function identity changes, not only on removal",
+   "issue_check": "Issue only requests cleanup when element removed from DOM; links React 19 behaviour",
+   "alternative": "Run cleanup only on unmount",
+   "guessable": "React 19 semantics linked in issue; natural for ref swap handling",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

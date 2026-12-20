@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13680",
+ "summary": "Fix false positive in Style/RedundantLineContinuation for a method call followed by ::Const argument.",
+ "hypotheses": [
+  {
+   "test": "does not register an offense ... constant base",
+   "test_evidence": "foo = do_something \\\n  ::ARGUMENT",
+   "unstated_detail": "none",
+   "issue_check": "Issue shows ::B argument after backslash; expected no offense",
+   "alternative": "none",
+   "guessable": "Any fix passes",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

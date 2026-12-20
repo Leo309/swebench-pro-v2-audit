@@ -1,0 +1,17 @@
+{
+ "instance_id": "caddyserver__caddy-5404",
+ "summary": "Fix slice-bounds panic in lexer finalizeHeredoc found by fuzzing.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestLexer (and heredoc.txt adapt)",
+   "test_evidence": "{Line: 1, Text: \"content\"} (was \"content\\n\"); heredoc.txt body now ends \"</html\\u003e\" without trailing \\n",
+   "unstated_detail": "Heredoc tokens must no longer include the trailing newline (plus NumLineBreaks adjusted), a behaviour change unrelated to the panic",
+   "issue_check": "Issue is solely an oss-fuzz crash report (slice bounds out of range [4:2]); no mention of trailing newline or heredoc content format.",
+   "alternative": "Guard the slice indices in finalizeHeredoc so no panic occurs, leaving heredoc output unchanged; fails every existing-case expectation changed to drop \"\\n\" and the integration JSON body.",
+   "guessable": "Not guessable: removing trailing newline is an incidental semantic change; a pure crash fix keeps it.",
+   "confidence": 3
+  }
+ ],
+ "best_confidence": 3
+}

@@ -1,0 +1,23 @@
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 7c982fa..a23ccd4 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -229,6 +229,18 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+ 
+     // Parse url
+     const fullPath = buildFullPath(config.baseURL, config.url);
++
++    // Protocol-relative URLs ("//host/path") have no protocol to be relative to on the server side.
++    // Resolving them against the placeholder base would silently request an arbitrary host (SSRF),
++    // so reject them explicitly.
++    if (/^\/\//.test(fullPath)) {
++      return reject(new AxiosError(
++        'Protocol-relative URLs are not supported in Node.js: ' + fullPath,
++        AxiosError.ERR_INVALID_URL,
++        config
++      ));
++    }
++
+     const parsed = new URL(fullPath, 'http://localhost');
+     const protocol = parsed.protocol || supportedProtocols[0];
+ 

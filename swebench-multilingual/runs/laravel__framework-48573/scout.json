@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-48573",
+ "summary": "ArrayStore keys expire up to a full second early because of integer timestamps.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Cache Array Store > Cache ttl",
+   "test_evidence": "`Carbon::setTestNow('2000-01-01 00:00:01.500'); assertNull($store->get('hello'));` after put at .500 with ttl 1",
+   "unstated_detail": "Millisecond precision via Carbon now(), and expiry exactly at put time + ttl (>=)",
+   "issue_check": "Issue suggests either microtime(true) precision or `>` comparison; base already uses `>`. No exact boundary stated.",
+   "alternative": "Use microtime(true)/microsecond floats (ignores Carbon test now) or keep `>` boundary: fails at exact equality.",
+   "guessable": "Boundary and Carbon-based clock are guesses; many would use microtime or >.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

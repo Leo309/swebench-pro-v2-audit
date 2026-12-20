@@ -1,0 +1,13 @@
+{
+ "instance_id": "fluent__fluentd-4311",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "test_system_config.rb:163 <\"daily\"> expected but was <:daily> (also weekly, monthly)",
+ "category": "contradiction",
+ "one_line": "The tests only check that SystemConfig#log.rotate_age is a String, which the issue never states and which reverses a base test ('symbols for rotate_age'); a fix that converts Symbol to String in the only consumer is rejected, but deleting the to_sym conversion is the default fix most solvers would write.",
+ "note": "The reviewer agent reported this verdict but did not leave review.json on disk; this file was reconstructed by the main session from the reviewer's hand-back report. eval2/ results are the reviewer's own re-runs."
+}

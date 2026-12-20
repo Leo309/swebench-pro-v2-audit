@@ -1,0 +1,15 @@
+{
+ "task": "astral-sh__ruff-15394",
+ "patch": "runs/astral-sh__ruff-15394/alt.patch",
+ "seconds": 102.9,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "rules::flake8_pie::tests::rules::rule_unnecessaryspread_path_new_pie800_py_expects"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 8
+}

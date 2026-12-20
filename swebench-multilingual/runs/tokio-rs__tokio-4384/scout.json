@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__tokio-4384",
+ "summary": "Make tokio::net::UdpSocket UnwindSafe/RefUnwindSafe.",
+ "hypotheses": [
+  {
+   "test": "net_types_are_unwind_safe, unix_net_types_are_unwind_safe",
+   "test_evidence": "is_unwind_safe::<tokio::net::TcpListener/TcpSocket/TcpStream/UnixDatagram/...>()",
+   "unstated_detail": "All net types, not only UdpSocket, must be UnwindSafe+RefUnwindSafe",
+   "issue_check": "Issue title and body only name UdpSocket",
+   "alternative": "impl UnwindSafe only on UdpSocket",
+   "guessable": "Root cause in the error chain (PollEvented/Registration) is shared, so root fixes cover all; UdpSocket-only fix unlikely",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,88 @@
+diff --git a/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs b/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs
+index 15dd9b8..1a09b12 100644
+--- a/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs
++++ b/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs
+@@ -1,8 +1,9 @@
+ use ruff_diagnostics::{Diagnostic, Edit, Fix, FixAvailability, Violation};
+ use ruff_macros::{derive_message_formats, ViolationMetadata};
++use ruff_python_ast::parenthesize::parenthesized_range;
+ use ruff_python_ast::{self as ast, Expr};
+ use ruff_python_trivia::{SimpleTokenKind, SimpleTokenizer};
+-use ruff_text_size::{Ranged, TextSize};
++use ruff_text_size::{Ranged, TextRange, TextSize};
+ 
+ use crate::checkers::ast::Checker;
+ use crate::Locator;
+@@ -54,7 +55,17 @@ pub(crate) fn unnecessary_spread(checker: &mut Checker, dict: &ast::ExprDict) {
+             // inside a dict.
+             if let Expr::Dict(inner) = value {
+                 let mut diagnostic = Diagnostic::new(UnnecessarySpread, value.range());
+-                if let Some(fix) = unnecessary_spread_fix(inner, prev_end, checker.locator()) {
++                // The spread dictionary may be wrapped in (redundant) parentheses, e.g.
++                // `**({"a": 1})`. Those need to be removed along with the braces.
++                let range = parenthesized_range(
++                    value.into(),
++                    dict.into(),
++                    checker.comment_ranges(),
++                    checker.locator().contents(),
++                )
++                .unwrap_or(value.range());
++                if let Some(fix) = unnecessary_spread_fix(inner, range, prev_end, checker.locator())
++                {
+                     diagnostic.set_fix(fix);
+                 }
+                 checker.diagnostics.push(diagnostic);
+@@ -67,6 +78,7 @@ pub(crate) fn unnecessary_spread(checker: &mut Checker, dict: &ast::ExprDict) {
+ /// Generate a [`Fix`] to remove an unnecessary dictionary spread.
+ fn unnecessary_spread_fix(
+     dict: &ast::ExprDict,
++    parenthesized_range: TextRange,
+     prev_end: TextSize,
+     locator: &Locator,
+ ) -> Option<Fix> {
+@@ -83,23 +95,40 @@ fn unnecessary_spread_fix(
+                     edits.push(Edit::range_deletion(tok.range()));
+                 }
+                 SimpleTokenKind::RBrace => {
+-                    edits.push(Edit::range_deletion(tok.range()));
++                    // Delete the closing `}`, along with any closing parentheses.
++                    for tok in SimpleTokenizer::new(
++                        locator.contents(),
++                        TextRange::new(tok.start(), parenthesized_range.end()),
++                    )
++                    .skip_trivia()
++                    {
++                        edits.push(Edit::range_deletion(tok.range()));
++                    }
+                     break;
+                 }
+                 _ => {}
+             }
+         }
++        // Delete the opening `{`, along with any opening parentheses.
++        for tok in SimpleTokenizer::new(
++            locator.contents(),
++            TextRange::new(doublestar.end(), dict.start() + TextSize::from(1)),
++        )
++        .skip_trivia()
++        {
++            edits.push(Edit::range_deletion(tok.range()));
++        }
+         Some(Fix::safe_edits(
+-            // Delete the first `**{`
+-            Edit::deletion(doublestar.start(), dict.start() + TextSize::from(1)),
+-            // Delete the trailing `}`
++            // Delete the first `**`
++            Edit::range_deletion(doublestar.range()),
++            // Delete the trailing `}` (or `})`)
+             edits,
+         ))
+     } else {
+         // Ex) `**{}`
+         Some(Fix::safe_edit(Edit::deletion(
+             doublestar.start(),
+-            dict.end(),
++            parenthesized_range.end(),
+         )))
+     }
+ }

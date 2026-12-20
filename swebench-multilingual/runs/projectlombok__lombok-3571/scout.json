@@ -1,0 +1,17 @@
+{
+ "instance_id": "projectlombok__lombok-3571",
+ "summary": "@Builder on a nested record inside a generic class wrongly adds enclosing type params; nested records are implicitly static.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "javac-WithOnNestedRecord.java",
+   "test_evidence": "`@With public record Nested` in `record WithOnNestedRecord<T>()` expects `WithOnNestedRecord.Nested` return type without type args",
+   "unstated_detail": "@With on nested records is graded but the issue only mentions @Builder",
+   "issue_check": "Issue mentions only @Builder (and #3140)",
+   "alternative": "Fix only in HandleBuilder passes Builder test but fails With test",
+   "guessable": "A root-cause fix in shared helper/isStatic fixes both; most engineers would do that",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

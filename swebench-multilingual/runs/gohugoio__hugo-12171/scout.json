@@ -1,0 +1,17 @@
+{
+ "instance_id": "gohugoio__hugo-12171",
+ "summary": "Page.Pages of a section wrongly includes pages of a sibling section whose name shares a prefix (s1 vs s1-foo).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestPagesSimilarSectionNames",
+   "test_evidence": "b.AssertFileContent(\"public/index.html\", \"/: Pages: /s1-foo/|/s1/|$\")",
+   "unstated_detail": "Ordering /s1-foo/ before /s1/ (default page sort by filename/path), plus a draft section; both forced by existing sorting, not by the fix.",
+   "issue_check": "Issue shows expected set s1, s1-foo; order comes from default Pages sort which is existing behaviour.",
+   "alternative": "Any correct prefix-matching fix yields the same set and the existing default order.",
+   "guessable": "Behavioural and forced by existing code.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

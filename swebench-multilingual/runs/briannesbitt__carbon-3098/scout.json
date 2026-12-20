@@ -1,0 +1,6 @@
+{
+ "instance_id": "briannesbitt__carbon-3098",
+ "summary": "CarbonInterval::make('PT13.000001S') should parse high-precision fractional seconds without exception.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

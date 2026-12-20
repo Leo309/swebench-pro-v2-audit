@@ -1,0 +1,17 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-7663",
+ "summary": "statement_indentation should indent brace-less control structure bodies.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "if-elseif-else/nested/mixed/empty-if without braces data sets",
+   "test_evidence": "'else if (true)\\n            while (true)...else\\n            do\\n                echo 4;\\n            while (true);'",
+   "unstated_detail": "Exact indentation for nested else-if chains, do-while, else after braced if on its own line, empty-if semicolons",
+   "issue_check": "Issue only shows while + if/break 2 with 4-space indent expected implicitly",
+   "alternative": "Fix handling simple single-level bodies only",
+   "guessable": "Mostly forced by indentation conventions; edge cases follow standard style",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

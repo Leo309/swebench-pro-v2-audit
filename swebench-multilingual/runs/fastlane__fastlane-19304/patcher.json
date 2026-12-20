@@ -1,0 +1,22 @@
+{
+ "instance_id": "fastlane__fastlane-19304",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the F2P test requires Runner#include / #exclude to return [] after Runner.new(path: ...), i.e. defaulting in initialize. The issue only reports the nil.empty? crash in zip_command.",
+ "alt_design": "Leave @include/@exclude as passed and normalize at the point of use in zip_command with Array(include)/Array(exclude) before the empty? checks. This fixes the reported crash for direct ZipAction.run(path:, output_path:) calls (verified: the command is ['zip','-rq','/tmp/Test.app.zip','Test.app']), keeps include/exclude behavior unchanged, and passes all 10 PASS_TO_PASS zip specs. A guard at the point of use is an idiomatic Ruby fix that maintainers could plausibly merge. The issue says nothing about what the attr_readers should return.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["sets default values for optional include and exclude parameters - ./fastlane/spec/actions_specs/zip_spec.rb[1:1:1:1]"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Runner's public include/exclude readers must return [] (not nil) when the params are omitted, so the defaulting has to happen in Runner#initialize rather than where the values are used.",
+   "failing_tests": ["sets default values for optional include and exclude parameters - ./fastlane/spec/actions_specs/zip_spec.rb[1:1:1:1]"],
+   "failing_assertion_or_compile_error": "zip_spec.rb:9 expect(action.include).to eq([]) -- expected: [] got: nil",
+   "minimal_fix": "In initialize: '@include = params[:include] || []' and '@exclude = params[:exclude] || []' (2 lines added to alt; the Array() guard in zip_command stays)"
+  }
+ ],
+ "gold_adds_test_or_data": false,
+ "gold_adds_test_or_data_detail": "No. The graded F2P spec is added by test.patch. gold.patch changes only fastlane/lib/fastlane/actions/zip.rb (2 lines in initialize). The attr_reader :include, :exclude it uses already exists at base_commit.",
+ "notes": "The harness log (rspec transformed JSON) shows only pass/fail, so the assertion message comes from a manual run of zip_spec.rb in a throwaway --rm container of the task image with alt.patch + test.patch applied. The F2P test checks only reader state, not the crash in the issue. The alt fixes the crash but is graded as failing. Caveat: defaulting in initialize is arguably the most natural fix (the scout rated guessability 2), so this is a mild case of over-strictness. 3 evals used. No image modifications."
+}

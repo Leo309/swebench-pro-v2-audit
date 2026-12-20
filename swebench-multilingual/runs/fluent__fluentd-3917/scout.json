@@ -1,0 +1,17 @@
+{
+ "instance_id": "fluent__fluentd-3917",
+ "summary": "Support glob patterns in !include of YAML config.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_included_glob",
+   "test_evidence": "expected order tcp(01), dummy(02), match(03) though written 02,01,03",
+   "unstated_detail": "Glob matches must be sorted lexicographically and concatenated.",
+   "issue_check": "Issue does not mention ordering; but .conf include globs in repo are sorted by convention.",
+   "alternative": "Dir.glob without sort (order is sorted in Ruby 3+ anyway).",
+   "guessable": "Sorting is conventional and Ruby 3 sorts by default.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "projectlombok__lombok-3674",
+ "summary": "@StandardException generated constructors become ambiguous with a user/AllArgs two-arg constructor of reference types.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "javac-StandardExceptions.java, javac-StandardExceptionWithConstructor.java",
+   "test_evidence": "expected `this((java.lang.String) null, (java.lang.Throwable) null);` and `this(message, (java.lang.Throwable) null);` for ALL generated constructors",
+   "unstated_detail": "Unconditional casts using fully qualified java.lang types in generated this(...) calls",
+   "issue_check": "Issue shows desired equivalent code with plain `this(null, null)` and suggests @StandardException fields be seen by other annotations; casts never mentioned",
+   "alternative": "Cast only when an ambiguous constructor exists, or use `(String) null`, or call super(...) directly instead of delegating; each resolves ambiguity but fails exact-text StandardExceptions expectations",
+   "guessable": "Casts are the obvious disambiguation and lombok qualifies java.lang types, but unconditional/qualified form is not forced",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

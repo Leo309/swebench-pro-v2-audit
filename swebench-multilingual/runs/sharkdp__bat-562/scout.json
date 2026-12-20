@@ -1,0 +1,17 @@
+{
+ "instance_id": "sharkdp__bat-562",
+ "summary": "Prefixes of the 'cache' subcommand (bat c, cach) must not be treated as the subcommand.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "does_not_print_unwanted_file_named_cache",
+   "test_evidence": "bat_with_config().arg(\"cach\").assert().failure();",
+   "unstated_detail": "none significant; 'cach' as a nonexistent file fails",
+   "issue_check": "Issue describes the prefix bug and suggests --cache; any fix that stops prefix matching or moves to a flag fails on missing file 'cach'.",
+   "alternative": "Replace subcommand by --cache flag; bat cach then errors as missing file, test passes.",
+   "guessable": "Yes, forced by behaviour.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

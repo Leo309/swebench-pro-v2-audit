@@ -1,0 +1,17 @@
+{
+ "instance_id": "preactjs__preact-3062",
+ "summary": "tabIndex undefined/null should remove the attribute rather than set 0.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "see meta FAIL_TO_PASS",
+   "test_evidence": "render(<div tabindex={undefined} />...); expect(tabIndex).to.equal(-1)",
+   "unstated_detail": "also tests lowercase tabindex reset",
+   "issue_check": "Issue only names tabIndex/tabindex attribute removal; lowercase already works via attribute path in base code, so any fix passes.",
+   "alternative": "none realistic",
+   "guessable": "Natural.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

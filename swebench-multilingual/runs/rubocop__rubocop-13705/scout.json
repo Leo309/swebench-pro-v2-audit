@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13705",
+ "summary": "Lint/OutOfRangeRegexpRef false positive when match is called with safe navigation.",
+ "hypotheses": [
+  {
+   "test": "matching with #{method} using safe navigation",
+   "test_evidence": "\"foobar\"&.match(/(foo)(bar)/); puts $3 flagged",
+   "unstated_detail": "none",
+   "issue_check": "Issue: `foo&.match(/(f)/) { $1 }` should give no warning",
+   "alternative": "none",
+   "guessable": "Any fix handling csend passes",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

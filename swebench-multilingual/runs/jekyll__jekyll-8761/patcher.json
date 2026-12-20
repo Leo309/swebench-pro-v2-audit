@@ -1,0 +1,19 @@
+{
+ "instance_id": "jekyll__jekyll-8761",
+ "outcome": "GOLD_ONLY_TEST",
+ "hypothesis_tested": "found by static scan (gold.patch edits features/post_data.feature, test.patch does not), not by the scout",
+ "evals": [
+  {
+   "name": "gold",
+   "resolved": true
+  },
+  {
+   "name": "gold_nofeature",
+   "resolved": false,
+   "failed_tests": [
+    "features/post_data.feature:30  Scenario: Use page.name variable"
+   ]
+  }
+ ],
+ "notes": "The only FAIL_TO_PASS scenario is added by gold.patch (features/post_data.feature); test.patch only touches test/test_filters.rb. Gold's library code without the feature-file hunk (gold_nofeature.patch) is graded unresolved by the official harness. Run by the main session, no alt patch, no reviewer."
+}

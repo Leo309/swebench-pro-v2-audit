@@ -1,0 +1,17 @@
+{
+ "instance_id": "projectlombok__lombok-3479",
+ "summary": "@ExtensionMethod rejects records with an error on javac; it should be allowed.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "javac-ExtensionMethodOnRecord.java",
+   "test_evidence": "before: @ExtensionMethod on record, `\"1\".intValue()`; after: `ExtensionMethodOnRecord.Extensions.intValue(\"1\")`",
+   "unstated_detail": "Nothing beyond accepting records",
+   "issue_check": "Issue states exactly that records should work; error text is not tested",
+   "alternative": "Any fix allowing records passes",
+   "guessable": "Forced",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

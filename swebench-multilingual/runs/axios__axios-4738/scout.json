@@ -1,0 +1,6 @@
+{
+ "instance_id": "axios__axios-4738",
+ "summary": "Node http adapter ignores config.timeoutErrorMessage on timeout; it should use the custom message.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

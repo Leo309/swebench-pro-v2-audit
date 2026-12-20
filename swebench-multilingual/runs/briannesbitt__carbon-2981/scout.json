@@ -1,0 +1,6 @@
+{
+ "instance_id": "briannesbitt__carbon-2981",
+ "summary": "After adding seconds to a diff-derived CarbonInterval, totalSeconds must reflect the change (130).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

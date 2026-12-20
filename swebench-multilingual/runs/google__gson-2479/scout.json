@@ -1,0 +1,17 @@
+{
+ "instance_id": "google__gson-2479",
+ "summary": "GsonBuilder.registerTypeAdapter/registerTypeHierarchyAdapter should throw for Object/JsonElement types.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "GsonBuilderTest#testRegisterTypeAdapterForObjectAndJsonElements, #testRegisterTypeHierarchyAdapterJsonElements",
+   "test_evidence": "assertThat(e).hasMessageThat().isEqualTo(ERROR_MESSAGE + type);  with ERROR_MESSAGE = \"Cannot override built-in adapter for \"",
+   "unstated_detail": "Exact exception message \"Cannot override built-in adapter for \" + type (plus exact string form of the Type), and IllegalArgumentException as the class.",
+   "issue_check": "Searched issue for \"message\", \"IllegalArgumentException\", \"Cannot override\": none present; it only says \"should throw an exception\" and asks docs to be extended.",
+   "alternative": "Throw IllegalArgumentException(\"Registering adapters for Object or JsonElement is not supported: \" + type) in both methods; fully resolves the issue, but isEqualTo on message fails.",
+   "guessable": "Exception class is a natural default (sibling checkArgument throws IAE) but the exact message text is arbitrary and cannot be guessed.",
+   "confidence": 3
+  }
+ ],
+ "best_confidence": 3
+}

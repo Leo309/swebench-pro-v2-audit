@@ -1,0 +1,17 @@
+{
+ "instance_id": "projectlombok__lombok-3486",
+ "summary": "@SuperBuilder should generate setter Javadoc in the builder as @Builder does.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "javac-SuperBuilderJavadoc.java",
+   "test_evidence": "expected setters carry field javadoc with `@param tag is moved to the setter.` and `@return {@code this}.`; predef/predefWithJavadoc setters get none/untouched",
+   "unstated_detail": "Exact javadoc transformation (tag moving, @return added)",
+   "issue_check": "Issue says javadoc is generated correctly with @Builder; format is existing Builder behaviour (copyJavadoc SETTER)",
+   "alternative": "A fix copying raw field javadoc unchanged would fail, but reusing Builder's helper is the obvious route",
+   "guessable": "Forced by existing Builder convention readable in repo",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

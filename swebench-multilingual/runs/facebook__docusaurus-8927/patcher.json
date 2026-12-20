@@ -1,0 +1,27 @@
+{
+ "instance_id": "facebook__docusaurus-8927",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1 (stray spaces inside link parentheses), plus a second unstated detail surfaced by execution: angle-bracketed external URLs ending in .md must be skipped",
+ "alt_design": "Minimal one-regex fix in markdownLinks.ts: keep the existing mdRegex but add a lookahead (?=[>)\\s?#]|$) so the .md/.mdx extension must end the link URL (allowing a closing >/), a title, a query or a hash). ./file.md__static_image_assets__/image.png and ./file.md_asset/1.png are no longer treated as Markdown links, which is exactly the issue. Gold instead rewrote the whole link parser (CommonMark-like link/title/query/hash/angle-bracket grammar), which incidentally added stray-space support and fixed the <https://...> lookahead-order bug. Alt keeps all existing behaviour and passes all 12 PASS_TO_PASS tests (including link titles, query/hash, links with spaces).",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["does not replace non-Markdown links", "handles stray spaces"]},
+  {"name": "alt_fixed (1st try, lookahead placement bug in my control edit)", "resolved": false, "failed_tests": ["does not replace non-Markdown links"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Links with a leading space inside the parentheses, e.g. `[URL]( ./file.md )`, must be resolved (spaces preserved). Pre-existing limitation of the old regex, unrelated to the issue.",
+   "failing_tests": ["handles stray spaces"],
+   "failing_assertion_or_compile_error": "toMatchSnapshot: expected `[URL]( /docs/file )`, received `[URL]( ./file.md )`",
+   "minimal_fix": "`\\]\\(` -> `\\]\\(\\s*` in the regex prefix"
+  },
+  {
+   "detail": "Angle-bracketed absolute URLs, e.g. `[URL](<https://example.com/file_(1).md>)`, must not be reported as broken Markdown links. Pre-existing bug (the https lookahead ran before the optional `<`), unrelated to the issue's directory-name problem.",
+   "failing_tests": ["does not replace non-Markdown links"],
+   "failing_assertion_or_compile_error": "toEqual: expected brokenMarkdownLinks: [], received one entry with link 'https://example.com/file_(1).md' (newContent itself was unchanged, so the issue's `[asset](./file.md_asset/1.png)` line passed)",
+   "minimal_fix": "`(?!https?:\\/\\/|@site\\/)<?` -> `(?!<?(?:https?:\\/\\/|@site\\/))<?`"
+  }
+ ],
+ "notes": "Both F2P tests fail for alt only because of behaviours outside the issue; the issue's own case (./file.md_asset/1.png) is handled by alt (newContent unchanged in that test). The F2P test 'does not replace non-Markdown links' mixes the issue case with the unrelated angle-bracket-https case. 4 evals used; no docker image changes."
+}

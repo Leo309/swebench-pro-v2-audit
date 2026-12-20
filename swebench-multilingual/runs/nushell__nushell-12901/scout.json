@@ -1,0 +1,17 @@
+{
+ "instance_id": "nushell__nushell-12901",
+ "summary": "Child processes must not inherit env vars hidden via hide-env.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "shell::environment::env::hides_environment_from_child",
+   "test_evidence": "assert!(actual.err.contains(\"cannot find column\"))",
+   "unstated_detail": "Specific error text for missing env var",
+   "issue_check": "Issue expects 'an error saying TEST could not be found'; message is existing engine behaviour for $env.TEST",
+   "alternative": "Any env-clear or per-var removal fix yields the same existing error",
+   "guessable": "Error text produced by existing code, not by the fix",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

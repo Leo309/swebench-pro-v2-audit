@@ -1,0 +1,65 @@
+diff --git a/cmd/prometheus/main.go b/cmd/prometheus/main.go
+index ee6cd0c..3128ed4 100644
+--- a/cmd/prometheus/main.go
++++ b/cmd/prometheus/main.go
+@@ -1009,21 +1009,28 @@ func main() {
+ 		})
+ 	}
+ 
+-	listeners, err := webHandler.Listeners()
+-	if err != nil {
+-		level.Error(logger).Log("msg", "Unable to start web listeners", "err", err)
++	// closeQueryEngine closes the query engine, if any. In Agent mode no query
++	// engine is created, so there is nothing to close.
++	closeQueryEngine := func() {
++		if queryEngine == nil {
++			return
++		}
+ 		if err := queryEngine.Close(); err != nil {
+ 			level.Warn(logger).Log("msg", "Closing query engine failed", "err", err)
+ 		}
++	}
++
++	listeners, err := webHandler.Listeners()
++	if err != nil {
++		level.Error(logger).Log("msg", "Unable to start web listeners", "err", err)
++		closeQueryEngine()
+ 		os.Exit(1)
+ 	}
+ 
+ 	err = toolkit_web.Validate(*webConfig)
+ 	if err != nil {
+ 		level.Error(logger).Log("msg", "Unable to validate web configuration file", "err", err)
+-		if err := queryEngine.Close(); err != nil {
+-			level.Warn(logger).Log("msg", "Closing query engine failed", "err", err)
+-		}
++		closeQueryEngine()
+ 		os.Exit(1)
+ 	}
+ 
+@@ -1045,9 +1052,7 @@ func main() {
+ 				case <-cancel:
+ 					reloadReady.Close()
+ 				}
+-				if err := queryEngine.Close(); err != nil {
+-					level.Warn(logger).Log("msg", "Closing query engine failed", "err", err)
+-				}
++				closeQueryEngine()
+ 				return nil
+ 			},
+ 			func(err error) {
+diff --git a/promql/engine.go b/promql/engine.go
+index dd855c6..e55f154 100644
+--- a/promql/engine.go
++++ b/promql/engine.go
+@@ -435,6 +435,10 @@ func NewEngine(opts EngineOpts) *Engine {
+ 
+ // Close closes ng.
+ func (ng *Engine) Close() error {
++	if ng == nil {
++		return nil
++	}
++
+ 	if ng.activeQueryTracker != nil {
+ 		return ng.activeQueryTracker.Close()
+ 	}

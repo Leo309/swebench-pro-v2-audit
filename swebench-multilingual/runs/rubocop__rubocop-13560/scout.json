@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13560",
+ "summary": "Style/FileNull should not flag arbitrary 'nul' strings.",
+ "hypotheses": [
+  {
+   "test": "does not register an offense when the entire string is `NUL` without '/dev/null' (plus P2P 'registers an offense ... `NUL` or '/dev/null'', 'is case insensitive')",
+   "test_evidence": "expect_no_offenses( path = 'NUL' ) alongside expect_offense with CONST = '/dev/null' then path = 'NUL' flagged",
+   "unstated_detail": "Test requires a specific heuristic: bare NUL is flagged only if the file also contains the string '/dev/null'; NUL: always flagged. Issue only says to ignore 'nul'.",
+   "issue_check": "Searched issue for /dev/null, uppercase, case: only lowercase 'nul' in foo('nul') is mentioned; no heuristic stated.",
+   "alternative": "(a) make NUL match case-sensitive/lowercase-exempt: fixes issue but 'NUL' uppercase still flagged, fails F2P; (b) stop flagging NUL entirely: fails P2P test expecting 'NUL' offense alongside '/dev/null'.",
+   "guessable": "Not guessable: file-level co-occurrence rule is an unusual design; solvers likely pick (a) or (b).",
+   "confidence": 3,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 3
+}

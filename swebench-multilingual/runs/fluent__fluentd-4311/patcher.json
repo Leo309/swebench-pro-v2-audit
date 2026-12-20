@@ -1,0 +1,22 @@
+{
+ "instance_id": "fluent__fluentd-4311",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: SystemConfig#log.rotate_age must return a String ('daily'), not a Symbol; the issue never states the config value's type.",
+ "alt_design": "Leave SystemConfig unchanged (rotate_age stays :daily/:weekly/:monthly, as the pre-existing test 'symbols for rotate_age' asserted) and normalize at the single consumer: in Supervisor#setup_global_logger, convert a Symbol @log_rotate_age to String before passing it as shift_age to Fluent::LogDeviceIO/Logger. This removes the ArgumentError from the issue, keeps the existing public config value type and existing tests intact, and matches the CLI path (fluentd.rb already passes strings). A 3-line change a maintainer could plausibly merge.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["strings for rotate_age[daily]", "strings for rotate_age[weekly]", "strings for rotate_age[monthly]"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "SystemConfig log.rotate_age must hold the String 'daily'/'weekly'/'monthly' instead of the Symbol it returned before (and that the old test asserted).",
+   "failing_tests": ["strings for rotate_age[daily]", "strings for rotate_age[weekly]", "strings for rotate_age[monthly]"],
+   "failing_assertion_or_compile_error": "test/config/test_system_config.rb:163 assert_equal(age, sc.log.rotate_age): <\"daily\">(UTF-8) expected but was <:daily>",
+   "minimal_fix": "lib/fluent/system_config.rb line 65: `v.to_sym` -> `v` (only change between alt.patch and alt_fixed.patch)."
+  }
+ ],
+ "f2p_added_by_gold_not_test_patch": false,
+ "f2p_notes": "All 3 FAIL_TO_PASS tests come from test.patch (it renames 'symbols for rotate_age' to 'strings for rotate_age' and flips the assertion). gold.patch touches only lib/fluent/system_config.rb; it adds no tests or data. Because the tests were renamed, the F2P IDs do not exist before test.patch is applied, and the old test that asserted Symbols is deleted.",
+ "notes": "End-to-end check in the image: the image's logger gem is 1.7.0, which accepts the Symbol :daily (Logger::Period.next_rotate_time(Time.now, :daily) works, and running fluentd with the issue's config starts fine even at base). So the reported ArgumentError cannot be reproduced in this image at all; it came from older logger versions. The graded tests check only the config value's type, not the rotation behavior. With alt applied, fluentd starts and logs rotate_age=\"daily\". The scout's guessability point still stands: the error message hints at dropping to_sym, so many solvers would match gold. 3 evals used."
+}

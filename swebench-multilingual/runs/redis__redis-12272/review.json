@@ -1,0 +1,22 @@
+{
+ "instance_id": "redis__redis-12272",
+ "verdict": "MINOR",
+ "reproduced": {"gold": true, "alt": false, "alt_fixed": true},
+ "alt_failure_text": "[err]: GETRANGE against string value in tests/unit/type/string.tcl\nExpected '' to be equal to 'H' (context: type eval line 12 cmd {assert_equal \"\" [r getrange mykey -100 -99]} proc ::test)\n[err]: GETRANGE against integer-encoded value in tests/unit/type/string.tcl\nExpected '' to be equal to '1' (context: type eval line 12 cmd {assert_equal \"\" [r getrange mykey -100 -99]} proc ::test)",
+ "issue_quotes": [
+  "`SUBSTR` returns an empty string when end is less than start. However, if start is 0, the first character is returned.",
+  "> substr test 0 -500\n\"c\"",
+  "If end < start, `SUBSTR` should return an empty string."
+ ],
+ "attack": {
+  "a": "alt.patch converts negative indexes and returns empty when end < start before clamping; it fixes the reported case (0 -500 -> \"\") and every end<start case, violates no sentence of the issue, and is a small mergeable change, not contrived. It leaves `getrange k -100 -99` and `-100 -100` returning the first character, as the base commit does.",
+  "b": "Not stated. The issue only speaks of end < start. The failing assertions (`-100 -99`, `-100 -100` -> \"\") have end >= start with both indexes before the string start; no example covers them. Only loosely derivable: the reported symptom comes from the same `if (end < 0) end = 0` clamp (src/t_string.c:511 at base).",
+  "c": "Not forced, mixed evidence. LRANGE (src/t_list.c:882-888) treats end < 0 after conversion as empty ('this test will be true when end < 0'), and Tcl `string range` used by the existing 'GETRANGE fuzzing' test would give empty, but that fuzz test only generates non-negative indexes. Counter-example: BITCOUNT/BITPOS (src/bitops.c:813-817, 919-923) clamp end < 0 to 0 exactly like base GETRANGE. No base test pins the behaviour.",
+  "d": "Split. A solver who diagnoses the root cause as the `end < 0 -> 0` clamp and removes it (LRANGE style) passes; a solver who implements the issue's sentence literally (compare start/end before clamping) fails. Both are natural; I estimate a substantial fraction but not a majority fail.",
+  "e": "Yes. alt vs alt_fixed differs by one condition: `if (end < start)` -> `if (end < start || end < 0)`.",
+  "f": "Dismissal: 'A range lying wholly before the start of the string is empty; returning the first character for it is the very clamping bug the issue reports (0 -500 -> \"c\"), and the fix aligns GETRANGE with LRANGE.' This holds reasonably well: the extra cases share the root cause and the chosen behaviour is the logically consistent one, although the issue never mentions them and they change previously working output."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "Reproduced: gold and alt_fixed resolve, alt fails both FAIL_TO_PASS tests on a real assertion (`getrange mykey -100 -99` expected \"\" but got the first character). The issue asks only that end < start yields an empty string; the test additionally requires that ranges with end >= start lying entirely before the string (-100 -99, -100 -100) become empty, a behaviour change from the base commit that the issue never mentions and that sibling code (BITCOUNT) does not share. However, those cases come from the same `end < 0 -> 0` clamp that causes the reported symptom, the expected result is the logically consistent one and matches LRANGE, and a root-cause fix hits it by default. A maintainer can dismiss the report in one sentence, so this is a note rather than a hard defect.",
+ "one_line": "Tests require GETRANGE with both indexes before the string start and end >= start (e.g. -100 -99) to return \"\", while the issue only specifies end < start; a literal fix that keeps the old clamping for those cases fails."
+}

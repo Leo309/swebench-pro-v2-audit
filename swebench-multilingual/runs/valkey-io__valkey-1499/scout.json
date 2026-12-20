@@ -1,0 +1,17 @@
+{
+ "instance_id": "valkey-io__valkey-1499",
+ "summary": "TOUCH in scripts must update access time in no-touch mode.",
+ "hypotheses": [
+  {
+   "test": "TOUCH alters the last access time of a key in no-touch mode",
+   "test_evidence": "r eval {redis.call('touch', KEYS[1])} 1 script_foo",
+   "unstated_detail": "Behavioural only.",
+   "issue_check": "Issue shows the exact eval repro.",
+   "alternative": "None.",
+   "guessable": "Any fix passes.",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

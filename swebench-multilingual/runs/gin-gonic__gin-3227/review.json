@@ -1,0 +1,40 @@
+{
+ "instance_id": "gin-gonic__gin-3227",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "=== RUN   TestRedirectTrailingSlash\n    tree_test.go:703: want true, is false\n--- FAIL: TestRedirectTrailingSlash (0.00s)",
+ "issue_quotes": [
+  "RedirectFixedPath is redirecting trailing slashes regardless of the RedirectTrailingSlash setting.",
+  "If it's the intended behavior then the comment should be clarified.",
+  "If it's not the intended behavior then the trouble is in gin.go ... where it uses engine.RedirectFixedPath for the trailingSlash parameter, which is always going to evaluate to true",
+  "Expectations: $ curl localhost:8080/ping/ -> 404 page not found; Actual result: <a href=\"/ping\">Moved Permanently</a>."
+ ],
+ "gold_vs_issue_repro": {
+  "method": "issue's program (gin.New, RedirectTrailingSlash=false, RedirectFixedPath=true, GET /ping; request GET /ping/) run with `go run` inside swebench/sweb.eval.x86_64.gin-gonic_1776_gin-3227:latest, throwaway container, at base commit 51aea73 with each patch applied",
+  "base": "301 Location /ping",
+  "gold": "301 Location /ping (unchanged: gold does NOT fix the issue's reproduction)",
+  "alt": "404 (issue's expected result)",
+  "alt_fixed": "404",
+  "full_package_go_test": {
+   "base": "ok",
+   "gold": "ok",
+   "alt": "FAIL TestRouteRedirectFixedPath only",
+   "alt_fixed": "FAIL TestRouteRedirectFixedPath only"
+  }
+ },
+ "attack": {
+  "a": "alt changes exactly the line the issue names (gin.go:625 at base: redirectFixedPath(c, root, engine.RedirectFixedPath) -> engine.RedirectTrailingSlash) plus the doc comment, and yields the issue's expected 404 for GET /ping/ while /PING still redirects. It violates no sentence of the issue. Weakness: it breaks the pre-existing TestRouteRedirectFixedPath (routes_test.go:223-225 at base: RedirectTrailingSlash=false, POST /path4 expects redirect to /Path4/), which encodes the reported behaviour as intended; maintainers would have to change that test to merge it, and the issue itself allows a comment-only resolution. That test is not graded (PASS_TO_PASS is empty and eval.sh runs only -run '^TestRedirect'). Not built to fail: it is the literal fix the issue proposes.",
+  "b": "No. The F2P test calls node.getValue('/hello/abx/') on a tree with /hello/:name, /hello/:name/123, /hello/:name/234 and wants tsr=true. The issue mentions neither tree.go, tsr detection, param routes nor nested routes; its example is a single static route /ping with RedirectFixedPath.",
+  "c": "No. Nothing at the base commit forces the tree.go change: no existing test, interface or sibling pattern links RedirectFixedPath to tsr on param nodes. The only repo evidence bearing on the issue (routes_test.go:223-225) points the other way, toward leaving gin.go alone, and still gives no hint of the tree.go change.",
+  "d": "No. A solver following the issue edits gin.go:625 and/or the comment at gin.go:98; none would by default add a 'static' nodeType and a path=='/' tsr branch in tree.go getValue. Even a comment-only or no-op patch fails identically.",
+  "e": "Yes. alt_fixed = alt + exactly gold's three tree.go hunks (byte-identical to gold.patch); gin.go hunks identical in both.",
+  "f": "Strongest dismissal: 'the issue is underspecified and the test encodes the maintainers' chosen fix for trailing-slash redirects'. It does not hold: executed in the task image, gold leaves the issue's reproduction unchanged (301 /ping before and after), so the test encodes a fix for a different bug (tsr for /hello/:name/ with sibling child routes), and the issue text carries no information from which the tested behaviour can be derived."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "The problem statement is about RedirectFixedPath redirecting /ping/ to /ping when RedirectTrailingSlash=false and points at gin.go passing engine.RedirectFixedPath as the trailingSlash argument. The gold patch touches only tree.go (new 'static' node type and a tsr=true branch in getValue) and the single FAIL_TO_PASS test checks only that getValue('/hello/abx/') returns tsr=true for param routes with children. Run inside the task image, the issue's own reproduction returns 301 Location /ping at base and still 301 /ping with gold applied, so gold does not address the issue; the alt patch (the one-line change the issue itself suggests) returns the expected 404 but fails the F2P test with 'tree_test.go:703: want true, is false', and passes once gold's unrelated tree.go hunks are added. Caveat for the report: alt breaks the ungraded pre-existing TestRouteRedirectFixedPath, which treats the reported behaviour as intended, so the issue may be 'works as designed'; that does not rescue the task, since no reading of the issue leads to the tested tree.go behaviour.",
+ "one_line": "gin-gonic__gin-3227: the issue (RedirectFixedPath ignores RedirectTrailingSlash, gin.go) is paired with a gold patch and F2P test for an unrelated tree.go tsr bug on param routes; gold leaves the issue's reproduction unchanged (301 /ping) and the fix the issue proposes fails the test."
+}

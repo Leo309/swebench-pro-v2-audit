@@ -1,0 +1,6 @@
+{
+ "instance_id": "google__gson-1093",
+ "summary": "JsonWriter.value(double) should allow NaN/Infinity when lenient.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

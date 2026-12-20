@@ -1,0 +1,6 @@
+{
+ "instance_id": "fmtlib__fmt-2317",
+ "summary": "Hex float ('a') should default to right alignment like other numbers.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

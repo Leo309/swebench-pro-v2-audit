@@ -1,0 +1,6 @@
+{
+ "instance_id": "nushell__nushell-13831",
+ "summary": "Add -n/--number flag to split column limiting number of columns.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

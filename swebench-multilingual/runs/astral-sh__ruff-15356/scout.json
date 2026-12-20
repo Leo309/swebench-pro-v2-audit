@@ -1,0 +1,17 @@
+{
+ "instance_id": "astral-sh__ruff-15356",
+ "summary": "E252 false positive/duplicate on `type X = Annotated[..., Foo(a='b')]`.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "E25 snapshot test",
+   "test_evidence": "type A = Annotated[ str, Foo(lorem='ipsum') ] expects no diagnostics",
+   "unstated_detail": "none",
+   "issue_check": "Issue shows the case and wants no E252.",
+   "alternative": "none",
+   "guessable": "n/a",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

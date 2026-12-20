@@ -1,0 +1,52 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-7875",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: issue names only multiline class constants; hidden tests also require multiline property declarations (public/protected/private/var/static/readonly) to get continuation indentation.",
+ "alt_design": "Fixes exactly what the issue reports: a T_CONST (not `use const`) opens an indented block_signature scope ending at the declaration's terminating ';' (found by skipping nested blocks), so continuation lines and comma-separated constants get one extra indent level; arrays inside a const value keep their relative indentation (skip statement scope). Differs from gold in not touching property declarations and keeping the existing method-modifier logic. All 5 const F2P tests, the 2 regression tests and all 78 P2P tests pass.",
+ "evals": [
+  {
+   "name": "gold",
+   "resolved": true,
+   "failed_tests": []
+  },
+  {
+   "name": "alt",
+   "resolved": false,
+   "failed_tests": [
+    "Statement Indentation Fixer > Fix with data set \"multiline class property\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline class property with default value\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline class typed property\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline class static property\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline comma-separated class properties\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline class property with array value\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline class property with semicolon on next line\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline class property with var\"",
+    "Statement Indentation Fixer > Fix php 81 with data set \"multiline class readonly property\""
+   ]
+  },
+  {
+   "name": "alt_fixed",
+   "resolved": true,
+   "failed_tests": []
+  }
+ ],
+ "unstated_details": [
+  {
+   "detail": "Multiline property declarations (public/protected/private/var, static, readonly; typed, with default, comma-separated, array value, semicolon on next line) must be indented like multiline constants. The issue mentions only `const`.",
+   "failing_tests": [
+    "Statement Indentation Fixer > Fix with data set \"multiline class property\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline class property with default value\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline class typed property\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline class static property\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline comma-separated class properties\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline class property with array value\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline class property with semicolon on next line\"",
+    "Statement Indentation Fixer > Fix with data set \"multiline class property with var\"",
+    "Statement Indentation Fixer > Fix php 81 with data set \"multiline class readonly property\""
+   ],
+   "failing_assertion_or_compile_error": "assertSame on the fixed code: e.g. expected '    public\\n        $foo;' from '  public\\n     $foo;'; alt leaves the property continuation line at the class-member indent (not +1 level).",
+   "minimal_fix": "In alt: (1) also open the same indented scope when isPropertyStart() (new helper: token is the last of a var/visibility/static/readonly modifier chain containing a visibility or var keyword, not followed by const/function); (2) end-finder also stops at an unmatched ')' so promoted constructor properties do not run past the parameter list. Nothing else changed."
+  }
+ ],
+ "notes": "Gold control resolved (14 F2P, 78 P2P). Alt fails only the 9 property F2P tests, P2P all pass. alt_fixed resolved. 3 evals used. The scope flag in alt keeps its name 'is_class_constant' in alt_fixed although it now also covers properties (cosmetic, left so the diff stays minimal). Generalising to properties is something a solver might guess (same bug class), so this is an over-strict test that some solvers would still pass."
+}

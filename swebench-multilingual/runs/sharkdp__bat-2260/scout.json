@@ -1,0 +1,17 @@
+{
+ "instance_id": "sharkdp__bat-2260",
+ "summary": "--map-syntax and --ignored-suffix should work together.",
+ "hypotheses": [
+  {
+   "test": "map_syntax_and_ignored_suffix_work_together",
+   "test_evidence": "--ignored-suffix=.suffix --ignored-suffix=.foo with test.demo.foo.suffix",
+   "unstated_detail": "Stripping multiple ignored suffixes in sequence before custom mapping lookup",
+   "issue_check": "Issue shows single suffix only; multi-suffix is existing ignored-suffix behaviour",
+   "alternative": "Strip only one suffix once before mapping lookup; fails second case",
+   "guessable": "Recursive reuse of existing suffix helper is natural; low risk",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,27 @@
+{
+ "instance_id": "fmtlib__fmt-3863",
+ "summary": "Support C++23 's' and '?s' specifiers formatting a char range as a string (P2286).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "ranges_test.format_vector",
+   "test_evidence": "EXPECT_EQ(fmt::format(\"{:s}\", vc), \"\\\"abc\\\"\"); EXPECT_EQ(fmt::format(\"{:s}\", vec), \"\\\"a\\n\\t\\\"\");",
+   "unstated_detail": "{:s} must output the string WITH surrounding double quotes, contradicting the issue.",
+   "issue_check": "Issue table: {:s} of {'H','\\t','l','l','o'} -> 'H    llo' (unquoted); only {:?s} is shown quoted \"H\\tllo\". Test expects quotes for plain 's'.",
+   "alternative": "Implement {:s} exactly as the issue table and P2286 say (unquoted abc); fails the assertion expecting \"abc\" in quotes.",
+   "guessable": "No: it directly contradicts the issue's stated output.",
+   "confidence": 3
+  },
+  {
+   "id": "H2",
+   "test": "ranges_test.format_vector",
+   "test_evidence": "EXPECT_EQ(fmt::format(\"{::s}\", vvc), \"[\\\"abc\\\", \\\"abc\\\"]\");",
+   "unstated_detail": "Nested 's' on inner ranges also quoted; also sets of quote brackets by default.",
+   "issue_check": "No nested example in issue.",
+   "alternative": "Unquoted inner strings [abc, abc].",
+   "guessable": "Follows from H1 only if quotes expected.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 3
+}

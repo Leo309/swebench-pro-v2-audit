@@ -1,0 +1,17 @@
+{
+ "instance_id": "prometheus__prometheus-12874",
+ "summary": "Duplicate sample not discarded when head chunk is cut at size limit; add maxTime>=t check.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestHeadDetectsDuplicateSampleAtSizeLimit",
+   "test_evidence": "require.Equal(t, numSamples/2, storedSampleCount)",
+   "unstated_detail": "Only behaviour: duplicates discarded; no new API.",
+   "issue_check": "Issue names the missing check in the size-limit branch.",
+   "alternative": "none",
+   "guessable": "Behavioural test; any correct fix passes.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

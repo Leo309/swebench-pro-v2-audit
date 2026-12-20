@@ -1,0 +1,15 @@
+{
+ "task": "fluent__fluentd-3466",
+ "patch": "runs/fluent__fluentd-3466/alt.patch",
+ "seconds": 19.6,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "test_should_replace_target_info"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 0
+}

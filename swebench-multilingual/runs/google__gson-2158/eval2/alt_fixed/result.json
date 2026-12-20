@@ -1,0 +1,13 @@
+{
+ "task": "google__gson-2158",
+ "patch": "runs/google__gson-2158/alt_fixed.patch",
+ "seconds": 55.5,
+ "resolved": true,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "f2p_total": 6,
+ "p2p_total": 4
+}

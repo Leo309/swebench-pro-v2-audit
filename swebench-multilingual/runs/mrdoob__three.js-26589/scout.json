@@ -1,0 +1,17 @@
+{
+ "instance_id": "mrdoob__three.js-26589",
+ "summary": "Object3D clone should clone material arrays rather than share the array.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Objects > Line/Mesh/Points > copy/material",
+   "test_evidence": "assert.notStrictEqual( mesh1.material, copy1.material ) for array; strictEqual for non-array",
+   "unstated_detail": "Cloning must happen in Mesh, Line and Points copy (not just Mesh)",
+   "issue_check": "Issue says Object3D.clone() should clone the material array, materials themselves not cloned",
+   "alternative": "Fix only in Mesh.copy; Line/Points tests fail",
+   "guessable": "Any sane fix covers all three classes holding material; slice() obvious",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-8075",
+ "summary": "PhpUnitAttributesFixer should convert multiple @group annotations of the same name.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

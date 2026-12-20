@@ -1,0 +1,26 @@
+diff --git a/src/PhpSpreadsheet/Calculation/LookupRef/LookupBase.php b/src/PhpSpreadsheet/Calculation/LookupRef/LookupBase.php
+index be5d81c..09e8460 100644
+--- a/src/PhpSpreadsheet/Calculation/LookupRef/LookupBase.php
++++ b/src/PhpSpreadsheet/Calculation/LookupRef/LookupBase.php
+@@ -3,6 +3,7 @@
+ namespace PhpOffice\PhpSpreadsheet\Calculation\LookupRef;
+ 
+ use PhpOffice\PhpSpreadsheet\Calculation\Exception;
++use PhpOffice\PhpSpreadsheet\Calculation\Functions;
+ use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
+ 
+ abstract class LookupBase
+@@ -17,9 +18,12 @@ abstract class LookupBase
+         }
+     }
+ 
+-    /** @param float|int|string $index_number */
++    /** @param array|float|int|string $index_number */
+     protected static function validateIndexLookup(array $lookup_array, $index_number): int
+     {
++        // If index_number is an array (e.g. {12,13,12}), only the first value is used.
++        $index_number = Functions::flattenSingleValue($index_number);
++
+         // index_number must be a number greater than or equal to 1.
+         // Excel results are inconsistent when index is non-numeric.
+         // VLOOKUP(whatever, whatever, SQRT(-1)) yields NUM error, but

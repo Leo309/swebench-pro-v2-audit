@@ -1,0 +1,26 @@
+{
+ "instance_id": "projectlombok__lombok-3594",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "Difference in SuperBuilderWithAnnotatedTypeParam.java on line 65 expected:<...arent.ParentBuilder<[@MyAnnotation ]String, C, B> {> but was:<...arent.ParentBuilder<[]String, C, B> {>",
+ "issue_quotes": [
+  "Expected ChildWithAnnotation class to build just like Child class.",
+  "public static abstract class ChildBuilder<C extends Child, B extends Child.ChildBuilder<C, B>> extends Parent.ParentBuilder<Double, C, B> {",
+  "The `ChildWithAnnotation.java` code is missing the `Double` generic type parameter for the `ParentBuilder`"
+ ],
+ "attack": {
+  "a": "alt.patch removes the compile error and violates no sentence of the issue, but it silently discards a TYPE_USE annotation the user wrote (the builder setter then accepts plain String/Double rather than @ValidDouble Double), which matters to nullness/validation checkers. Maintainers would be unlikely to merge a lossy unwrap when cloneType is available; not built to fail, but the weaker design.",
+  "b": "Not stated. The issue only shows the unannotated output shape <Double, C, B> and asks that the annotated child 'build just like Child'. Whether the annotation is carried into the builder's extends clause is not mentioned.",
+  "c": "Largely yes. JavacHandlerUtil.cloneType0 (base JavacHandlerUtil.java:2252-2255) explicitly copies JCAnnotatedType with its annotations, and the adjacent JCTypeApply branch in getTypeParamExpressions (HandleSuperBuilder.java ~1109) already goes through cloneType, so Parent<List<@Ann String>> keeps its annotation at base. Base golden files (e.g. after-delombok/BuilderSingularAnnotatedTypes.java:21,30) show the project convention of propagating type-use annotations into generated builder code. No counter-example found where a handler strips type annotations from a copied type argument.",
+  "d": "Yes for most solvers: the one-line natural fix is another branch calling cloneType, as the neighbouring branch does, which preserves the annotation. Stripping requires the extra deliberate step of calling getUnderlyingType.",
+  "e": "Yes. alt vs alt_fixed differ only in the 4 inserted lines: unwrap loop versus cloneType-and-continue. Same file, same function.",
+  "f": "Dismissal: 'Lombok copies types with cloneType, which keeps type annotations everywhere else in the builder handlers; dropping a user-written annotation is a regression in fidelity, so the golden file encodes the only reasonable fix.' This holds well enough: the detail is unstated but is the repository's established default."
+ },
+ "category": "exact-string",
+ "reason_one_paragraph": "Reproduced: gold and alt_fixed resolve, alt fails with a genuine golden-file text difference on line 65 (missing '@MyAnnotation '). The issue never says the annotation must be kept in ParentBuilder's type arguments, and alt does fix the reported compile error. However, the expected detail is the natural default in this codebase: cloneType preserves annotated types, the sibling JCTypeApply branch already uses it, and existing golden files propagate type-use annotations into builder code. A solver has to go out of its way to strip the annotation, and stripping is lossy for the user. A maintainer can dismiss the report in one sentence, so this is a true but minor note, not a hard finding.",
+ "one_line": "The F2P delombok golden file requires the type-use annotation to be kept in the generated builder's extends clause (ParentBuilder<@MyAnnotation String, C, B>), which the issue does not state; a fix emitting ParentBuilder<String, C, B> compiles and works but fails."
+}

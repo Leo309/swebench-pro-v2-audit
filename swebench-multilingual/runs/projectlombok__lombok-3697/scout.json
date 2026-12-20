@@ -1,0 +1,17 @@
+{
+ "instance_id": "projectlombok__lombok-3697",
+ "summary": "@SuperBuilder fails when the superclass type argument is an array type.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "javac-SuperBuilderWithArrayTypeParam.java",
+   "test_evidence": "expected `extends Parent.ParentBuilder<Integer[], C, B>`",
+   "unstated_detail": "Nothing beyond preserving the array type",
+   "issue_check": "Issue expects compile like non-array generics",
+   "alternative": "Any correct fix yields same text",
+   "guessable": "Forced",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "uutils__coreutils-6690",
+ "summary": "Fix zsh completion of cp so the destination path completes.",
+ "hypotheses": [
+  {
+   "test": "test_cp::test_cp_no_file",
+   "test_evidence": "stderr_contains(\"error: the following required arguments were not provided:\")",
+   "unstated_detail": "Test requires clap's required-argument error for zero args; issue only mentions completion.",
+   "issue_check": "Issue has no mention of errors or required args; only says mv completes fine.",
+   "alternative": "Add num_args(1..) (or a completion hint) without required(true); cp with no args then gives the existing 'missing file operand' error, failing the test.",
+   "guessable": "Sibling mv uses required(true)+num_args(1..), so many solvers copy it; but not stated.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

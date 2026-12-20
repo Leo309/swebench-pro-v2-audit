@@ -1,0 +1,27 @@
+{
+ "instance_id": "fmtlib__fmt-3863",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "/testbed/test/ranges-test.cc:64: Failure\nExpected equality of these values:\n  fmt::format(\"{:s}\", vc)\n    Which is: \"abc\"\n  \"\\\"abc\\\"\"\n(also :66 fmt::format(\"{:s}\", vec) gives a<LF><TAB> vs expected quoted; :67 fmt::format(\"{::s}\", vvc) gives [abc, abc] vs expected [\"abc\", \"abc\"]). The {:?s} assertion at :65 passes. Only ranges_test.format_vector fails; 0 P2P failures.",
+ "issue_quotes": [
+  "In C++23 it's possible to use the `s` formatter to format char ranges as strings",
+  "{:s} | vector<char>{'H', '\\t', 'l', 'l', 'o'} | H    llo",
+  "{:?s} | vector<char>{'H', '\\t', 'l', 'l', 'o'} | \"H\\tllo\"",
+  "[p2286r8](https://wg21.link/p2286r8)"
+ ],
+ "attack": {
+  "a": "Yes. alt.patch accepts 's' and '?s' in range_formatter::parse only for T == Char (same guard as gold), writes the chars as a string, unquoted for 's' and quoted+escaped for '?s'. That is exactly the issue's two-row table and C++23/P2286 behaviour; it violates no sentence of the issue. It has the same structure as gold (flags in range_formatter, buffer + detail::write, ranges.h includes format.h) and is not contrived: it is what a maintainer aiming at std::format conformance would write. Only the three plain-'s' assertions fail.",
+  "b": "The disputed detail is stated in the issue, but in the opposite direction from the test: the issue table shows {:s} output as H<TAB>llo with no quotes, and reserves quotes for {:?s}. The test requires fmt::format(\"{:s}\", vc) == \"\\\"abc\\\"\". The quoted form is not derivable from the issue; it contradicts it.",
+  "c": "Not forced. At the base commit range_formatter::parse (include/fmt/ranges.h, ~line 410) knows only 'n' and ':'; there is no prior 's' range handling and no base test for it. Existing precedents for the 's' presentation type point the other way: test/format-test.cc:1146-1147 ({:s} of bool -> true/false) and test/base-test.cc:704 ({:s} of \"foobar\") are all unquoted; quotes in fmt come only from the debug '?' presentation. No counter-example supporting quoted 's' was found.",
+  "d": "No. A solver following the issue example, the linked paper, or std::format produces unquoted output for {:s}. Only a solver who ignores the table would add quotes.",
+  "e": "Yes. diff alt.patch alt_fixed.patch changes only write_string: it emits Char('\"') before and after the string when not in '?s' mode (plus index/hunk-offset lines). Nothing else differs.",
+  "f": "Strongest dismissal: 'the test encodes the fix the maintainers merged, and issues are underspecified.' It does not hold: the issue is not underspecified here, it gives the exact expected output for {:s} and the test asserts a different output, so a patch that reproduces the issue's own example fails. (From memory, not verified offline: upstream fmt later changed {:s} on char ranges to be unquoted, i.e. the tested behaviour was treated as a bug.)"
+ },
+ "category": "contradiction",
+ "reason_one_paragraph": "The issue asks for C++23 char-range string formatting and gives a table in which {:s} of {'H','\\t','l','l','o'} prints H<TAB>llo without quotes and {:?s} prints the quoted, escaped form. The FAIL_TO_PASS test ranges_test.format_vector instead requires {:s} to wrap the output in double quotes (\"abc\", and [\"abc\", \"abc\"] for {::s}), which is what the merged gold patch does by setting the brackets to '\"'. A patch that implements exactly the issue's table and P2286 semantics, with the same structure as gold, fails only those three assertions; adding the two quote characters makes it pass. Nothing in the base repository forces quoting, and existing 's' formatting of strings and bools in fmt is unquoted. Gold true, alt false, alt_fixed true all reproduced with a real assertion failure.",
+ "one_line": "The test requires fmt::format(\"{:s}\", vector<char>{'a','b','c'}) to return \"abc\" in double quotes, while the issue's own example table (and C++23 P2286) shows {:s} output unquoted, so a fix that matches the issue fails."
+}

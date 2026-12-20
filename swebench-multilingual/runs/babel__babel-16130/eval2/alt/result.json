@@ -1,0 +1,15 @@
+{
+ "task": "babel__babel-16130",
+ "patch": "runs/babel__babel-16130/alt.patch",
+ "seconds": 73.4,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "declaration name conflict helper entrypoint"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 11
+}

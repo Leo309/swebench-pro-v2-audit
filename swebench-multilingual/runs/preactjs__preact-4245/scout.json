@@ -1,0 +1,17 @@
+{
+ "instance_id": "preactjs__preact-4245",
+ "summary": "useId yields duplicate ids when render() is called multiple times on the same root.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "useId > should return a unique id across invocations of render",
+   "test_evidence": "expect(...).to.equal('<div><div>My id is P0-0</div><div>My id is P0-1</div></div>')",
+   "unstated_detail": "Exact id strings P0-0/P0-1",
+   "issue_check": "Issue shows P0-0 / P0-1 as the unique-id format",
+   "alternative": "A fix using a different counter scheme could yield other suffixes",
+   "guessable": "Existing format and issue example force it",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

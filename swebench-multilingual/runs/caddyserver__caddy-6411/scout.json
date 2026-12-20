@@ -1,0 +1,17 @@
+{
+ "instance_id": "caddyserver__caddy-6411",
+ "summary": "file.* replacements should strip the trailing newline of the file contents so secrets from files work.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestReplacerNew",
+   "test_evidence": "file.caddytest/integration/testdata/foo_with_multiple_trailing_newlines.txt -> value: \"foo\" + getEOL()",
+   "unstated_detail": "Exactly one trailing newline (LF, optionally preceded by CR) is stripped; a file \"foo\\n\\n\" must yield \"foo\\n\"",
+   "issue_check": "Issue says \"always strip newline for file.* replacements\"; singular, never says one vs all trailing whitespace.",
+   "alternative": "strings.TrimSpace / TrimRight(body, \"\\r\\n\") on the content: removes trailing newline(s) and fixes the secret use case but returns \"foo\" for the multi-newline file.",
+   "guessable": "Many solvers would use TrimSpace or TrimRight; others strip a single newline. Singular wording slightly favours one, and a maintainer could argue it.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

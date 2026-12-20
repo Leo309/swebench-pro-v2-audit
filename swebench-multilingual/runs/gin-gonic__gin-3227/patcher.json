@@ -1,0 +1,20 @@
+{
+ "instance_id": "gin-gonic__gin-3227",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the hidden test TestRedirectTrailingSlash is a pure tree-level check that node.getValue('/hello/abx/') reports tsr=true for param routes. That is a separate tsr-detection bug, unrelated to the issue (RedirectFixedPath ignoring RedirectTrailingSlash in gin.go).",
+ "alt_design": "Fixes exactly what the issue points at: in gin.go handleHTTPRequest, redirectFixedPath is now called with engine.RedirectTrailingSlash as its trailingSlash argument, not engine.RedirectFixedPath (which is always true at that point). The doc comment on RedirectFixedPath now says that trailing slashes are only fixed when RedirectTrailingSlash is also enabled. tree.go is untouched. Checked locally: with the issue's repro (RedirectTrailingSlash=false, RedirectFixedPath=true, GET /ping/), the base commit returns 301 Location /ping, gold still returns 301 /ping (gold does not fix the issue), and alt returns 404 as the issue expects.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["TestRedirectTrailingSlash"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "The hidden test expects a tree.go change: getValue must set tsr=true when the remaining path is '/' at a static node below a param node (the new 'static' nodeType, plus the 'path == \"/\" && n.nType == static' check). The issue never mentions tsr detection, param routes or tree.go.",
+   "failing_tests": ["TestRedirectTrailingSlash"],
+   "failing_assertion_or_compile_error": "tree_test.go:703: want true, is false",
+   "minimal_fix": "Add gold's tree.go hunks (static nodeType = iota; nType: static on split child; tsr=true for path=='/' at a static node) on top of alt's gin.go change. No other change."
+  }
+ ],
+ "notes": "The F2P test is unrelated to the issue text, and gold does not fix the issue's repro (it still returns 301 /ping). alt does fix the repro, but it makes the existing TestRouteRedirectFixedPath fail at its last assertion (POST /path4 with RedirectTrailingSlash=false expects a redirect to /Path4/). That assertion encodes the exact behaviour the issue reports as a bug, so merging alt would mean updating it. The test is not in PASS_TO_PASS (the list is empty), so it does not affect grading. alt_fixed keeps alt's gin.go change and adds only gold's tree.go hunks. 3 evals used."
+}

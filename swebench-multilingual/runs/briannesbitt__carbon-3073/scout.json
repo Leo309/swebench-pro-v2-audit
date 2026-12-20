@@ -1,0 +1,17 @@
+{
+ "instance_id": "briannesbitt__carbon-3073",
+ "summary": "lte() on an absolute diff interval should use the absolute value (15 days > 30 minutes -> false).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Total > Absolute diff",
+   "test_evidence": "assertSame(-1296000000000.0, $diff->totalMicroseconds) for non-absolute and positive for absolute",
+   "unstated_detail": "totalMicroseconds sign semantics for absolute vs non-absolute diffs",
+   "issue_check": "Issue says lte ignores the absolute part; sign of total is implied",
+   "alternative": "Fix only in comparison code leaving total negative would fail the absolute assertion",
+   "guessable": "Mostly yes",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

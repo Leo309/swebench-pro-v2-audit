@@ -1,0 +1,17 @@
+{
+ "instance_id": "hashicorp__terraform-34580",
+ "summary": "Make terraform fmt accept .tfmock.hcl files.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestFmt_MockDataFiles",
+   "test_evidence": "args := []string{gotFile} ... c.Run(args) code 0, formatted output compared to *_out.tfmock.hcl",
+   "unstated_detail": "Nothing beyond the .tfmock.hcl extension, which the issue names.",
+   "issue_check": "Issue names .tfmock.hcl explicitly and proposes extending fmt to it.",
+   "alternative": "No differing fix plausible; any fix accepting the extension and using the normal HCL formatter passes.",
+   "guessable": "Fully guessable.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,27 @@
+{
+ "instance_id": "prometheus__prometheus-10633",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "puppetdb_test.go:157 require.Equal (args are swapped, so 'Expected' is the actual output): actual LabelSet len=15 vs wanted len=19; missing __meta_puppetdb_parameter_buckets=\"0,2,5\", __meta_puppetdb_parameter_coordinates=\"60.13464726551357,-2.0513768021728893\", __meta_puppetdb_parameter_pi=\"3.141592653589793\", __meta_puppetdb_parameter_port=\"22\". --- FAIL: TestPuppetDBRefreshWithParameters (0.00s). Real assertion failure, patch applied, no timeout.",
+ "issue_quotes": [
+  "It doesn't look like there is a case for `int` or `float` values in discovery/puppetdb/resources.go",
+  "All parameters converted to labels with the `__meta_puppetdb_parameter_<parametername>`",
+  "\"port\": 25, ... __meta_puppetdb_parameter_port=\"25\"",
+  "Any parameters that are not strings or booleans are ignored, so the `port` in the example is missing"
+ ],
+ "attack": {
+  "a": "Yes. alt.patch adds float64 cases for scalars and for []interface{} elements in discovery/puppetdb/resources.go toLabels, formatted with strconv.FormatFloat(v,'g',-1,64), identical to gold. It omits gold's int64 cases, which are unreachable: puppetdb.go:209 uses json.Unmarshal into map[string]interface{}, which yields float64 for every JSON number. It violates no sentence of the issue (port 25 -> \"25\"). Not built to fail: it is gold's code minus dead branches and minus test data; with gold's fixture hunk added and no code change it passes.",
+  "b": "No. The issue never mentions discovery/puppetdb/fixtures/vhosts.json, nor keys pi/buckets/coordinates, nor the value 22 (its example uses port 25). The exact fixture contents are not derivable.",
+  "c": "No. At base, puppetdb_test.go:43 serves fixtures/<query>.json and fixtures/ contains only vhosts.json with no numeric parameters. Nothing in the repo forces these keys or values; the data the test expects simply does not exist until gold.patch adds it. eval.sh checks out and patches only discovery/puppetdb/puppetdb_test.go.",
+  "d": "No. A solver may well add some numeric fixture data and a test, but would have to guess four exact key names and values (port=22, pi=3.141592653589793, buckets=[0,2,5], coordinates=[60.13464726551357,-2.0513768021728893]) placed in the right resource. Probability is effectively zero; every non-gold submission fails regardless of code correctness.",
+  "e": "Yes. diff alt.patch alt_fixed.patch = only gold's vhosts.json hunk prepended verbatim; resources.go hunks are byte-identical.",
+  "f": "Strongest dismissal: 'the fixture is part of the maintainers' fix, and the test encodes it.' It does not hold: the fixture is test input data, not behaviour; no implementation choice is being encoded, since code identical in behaviour to gold fails. The FAIL_TO_PASS test depends on a data file shipped only in the gold patch rather than the test patch, which is a packaging defect in the task, not issue underspecification."
+ },
+ "category": "other",
+ "reason_one_paragraph": "The graded test TestPuppetDBRefreshWithParameters expects four new labels (port=22, pi, buckets, coordinates) derived from parameters in discovery/puppetdb/fixtures/vhosts.json, but those parameters are added to the fixture only by gold.patch; test.patch and eval.sh touch only puppetdb_test.go. At evaluation time the fixture is whatever the solver left, so the mock PuppetDB server never returns the numeric parameters and the test fails for any fix that does not reproduce gold's exact fixture edit, which the issue gives no hint of (its example uses port 25). Reproduced: gold passes, a code-only fix with the same conversion logic as gold fails with a real assertion (15 vs 19 labels), and adding only gold's fixture hunk to it passes. The task is therefore unsolvable from the problem statement except by guessing arbitrary test data.",
+ "one_line": "FAIL_TO_PASS test TestPuppetDBRefreshWithParameters depends on fixture data (discovery/puppetdb/fixtures/vhosts.json: port, pi, buckets, coordinates) that exists only in the gold patch, not the test patch, so any correct code fix fails."
+}

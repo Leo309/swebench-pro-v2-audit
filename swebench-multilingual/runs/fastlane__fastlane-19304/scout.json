@@ -1,0 +1,17 @@
+{
+ "instance_id": "fastlane__fastlane-19304",
+ "summary": "ZipAction.run without include/exclude params raises NoMethodError on nil.empty?; optional params should work.",
+ "hypotheses": [
+  {
+   "test": "sets default values for optional include and exclude parameters",
+   "test_evidence": "expect(action.include).to eq([]); expect(action.exclude).to eq([])",
+   "unstated_detail": "Runner#include / #exclude readers must return [] after Runner.new(path: ...) (defaulting in initialize)",
+   "issue_check": "Issue only reports the nil.empty? crash and that include/exclude are optional; nothing about the reader values.",
+   "alternative": "Keep @include/@exclude nil and guard in zip_command (e.g. unless @include.nil? || @include.empty?) or use Array(@include); crash fixed, but readers return nil so the test fails.",
+   "guessable": "Defaulting to [] in initialize is the most natural fix and many would do it, but nil-guarding in zip_command is also plausible.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

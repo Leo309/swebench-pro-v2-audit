@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13375",
+ "summary": "Exit status should be 0 when --display-only-correctable shows no offenses.",
+ "hypotheses": [
+  {
+   "test": "returns 0 if there are no offenses shown (describe '--display-only-safe-correctable')",
+   "test_evidence": "expect(cli.run(['--display-only-safe-correctable','example.rb'])).to eq(0)",
+   "unstated_detail": "Same fix required for --display-only-safe-correctable flag",
+   "issue_check": "Issue mentions only --display-only-correctable",
+   "alternative": "Patch only the display_only_correctable branch",
+   "guessable": "Most solvers factor shared filter and fix both; some would not",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "gohugoio__hugo-12204",
+ "summary": "Embedded image render hook ignores Goldmark markdown attributes ({.foo #bar}) on images.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestEmbeddedImageRenderHookMarkdownAttributes",
+   "test_evidence": "`<img alt=\"alt\" class=\"foo\" id=\"bar\" src=\"a.jpg\">`",
+   "unstated_detail": "Attribute order alphabetical (alt, class, id, src), differing from issue's expected `src alt class`; also exact element text without extra attrs.",
+   "issue_check": "Issue expects `<img src=\"a.jpg\" alt=\"alt\" class=\"foo\">`; but the existing embedded template ranges over a dict (sorted keys), and existing tests already assert alt-before-src, so order is forced by repo.",
+   "alternative": "Hand-order attributes in the template as src, alt, class per the issue text; would fail, but breaks existing render-hook tests too.",
+   "guessable": "Yes: any solver editing render-image.html keeps the dict-range rendering.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

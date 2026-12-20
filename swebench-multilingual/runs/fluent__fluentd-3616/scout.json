@@ -1,0 +1,17 @@
+{
+ "instance_id": "fluent__fluentd-3616",
+ "summary": "Add application/x-ndjson content type support to in_http so newline-delimited JSON bodies are ingested.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_application_ndjson",
+   "test_evidence": "[\"tag2\", 1643935664, \"{\\\"a\\\":3}\\r\\n{\\\"b\\\":4}\"] ... assert_equal(expected, d.events)",
+   "unstated_detail": "Each line must become a separate event in order, and CRLF must be accepted as a separator.",
+   "issue_check": "Issue says 'newline delimited JSON objects'; no mention of CRLF but any split on newlines handles it.",
+   "alternative": "A split on \"\\n\" alone leaves a trailing \\r, which a JSON parser typically tolerates.",
+   "guessable": "Most solvers split per line and emit one event per object; expected outcome is natural.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

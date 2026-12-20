@@ -1,0 +1,6 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-3463",
+ "summary": "Xlsx FunctionPrefix wrongly turns NETWORKDAYS into NETWORK_xlfn.DAYS.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

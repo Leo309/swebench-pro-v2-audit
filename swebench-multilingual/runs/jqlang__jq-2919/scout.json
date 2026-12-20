@@ -1,0 +1,17 @@
+{
+ "instance_id": "jqlang__jq-2919",
+ "summary": "Make `--` terminate option parsing even when it comes before the jq program.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "tests/shtest",
+   "test_evidence": "`$JQ --args -rn 1 -- '$ARGS.positional[0]' bar` expects 1",
+   "unstated_detail": "Program given before `--` then later args positional",
+   "issue_check": "Issue title and example show program after `--`; the pre-`--` program case is natural.",
+   "alternative": "Almost any fix passes.",
+   "guessable": "Natural behaviour.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

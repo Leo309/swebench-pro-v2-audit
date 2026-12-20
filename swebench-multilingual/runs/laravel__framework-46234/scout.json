@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-46234",
+ "summary": "URL::previous() should use fallback when referer equals the current URL.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Routing Url Generator > When previous is equal to current",
+   "test_evidence": "`$url->getRequest()->headers->set('referer', 'http://www.foo.com/'); assertSame('http://www.foo.com', $url->previous());` and `?page=2` case",
+   "unstated_detail": "Equality must tolerate root trailing slash and compare including query string",
+   "issue_check": "Issue only says 'matches the current'; nothing on trailing slash or query handling.",
+   "alternative": "Compare `$url !== $this->request->fullUrl()` (root referer has trailing slash, fails) or compare against current() sans query (page=2 case fails).",
+   "guessable": "Careful solvers may normalize, but trailing slash and query detail are easy to miss.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

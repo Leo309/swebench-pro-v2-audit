@@ -1,0 +1,6 @@
+{
+ "instance_id": "projectlombok__lombok-3052",
+ "summary": "@Builder.Default initializer with generic target typing fails on javac 11.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

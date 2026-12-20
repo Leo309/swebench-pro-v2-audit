@@ -1,0 +1,27 @@
+{
+ "instance_id": "facebook__docusaurus-8927",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "(1) 'does not replace non-Markdown links' toEqual: expected brokenMarkdownLinks: [], received one entry {link: 'https://example.com/file_(1).md'}; newContent equal to input (the issue-style line `[asset](./file.md_asset/1.png)` is left untouched and not reported). (2) 'handles stray spaces' toMatchSnapshot: snapshot `[URL]( /docs/file )`, received `[URL]( ./file.md )`. Real jest assertion failures, 2 failed / 12 passed, no timeout, patch applied.",
+ "issue_quotes": [
+  "When referencing static images that are colocated with alongside the Markdown file, if the directory name has `<filename>.md` in it, the image can't be found.",
+  "[some image](./file.md__static_image_assets/image.png)",
+  "This is a legal directory name, so this should work.",
+  "Expected behavior: Should compile."
+ ],
+ "attack": {
+  "a": "Yes. alt.patch adds a lookahead `(?=[>)\\s?#]|$)` after `\\.mdx?` in mdRegex (packages/docusaurus-utils/src/markdownLinks.ts:105-106), so `.md` must end the URL; `./file.md__static_image_assets__/image.png` and the test's `./file.md_asset/1.png` are no longer matched (confirmed in eval2/alt/test_output.txt: that line unchanged and absent from brokenMarkdownLinks). It violates no sentence of the issue, keeps all 12 PASS_TO_PASS tests green (titles, query/hash, spaces), and is a natural minimal fix a maintainer could merge; not built to fail.",
+  "b": "No. The issue only talks about a directory name containing `<filename>.md`. It never mentions whitespace inside link parentheses (`[URL]( ./file.md )`) nor angle-bracketed absolute URLs ending in .md (`[URL](<https://example.com/file_(1).md>)`). Neither is shown in an example nor derivable.",
+  "c": "No. Both behaviours are pre-existing at the base commit: base regex `(?:\\]\\(|\\]:\\s*)(?!https?:\\/\\/|@site\\/)<?...` (markdownLinks.ts:105-106 at HEAD) allows no space after `](` and runs the https lookahead before the optional `<`. Base test file (10 tests, markdownLinks.test.ts) has no case with stray spaces or `<https://...md>`; git grep over packages/*/src and website/docs for `]( .` and `](<http` finds nothing. No interface, existing test or sibling pattern forces them.",
+  "d": "No. A solver fixing the reported bug would most naturally anchor the extension at the end of the URL in the existing regex; only a full link-grammar rewrite like gold's happens to add leading-space tolerance and the `<https` exclusion. Both F2P tests fail for the minimal fix, and there are only two F2P tests, so a targeted fix scores zero.",
+  "e": "Yes. alt vs alt_fixed differs in the one regex line only: `\\]\\(` -> `\\]\\(\\s*` (stray spaces) and `(?!https?:\\/\\/|@site\\/)<?` -> `(?!<?(?:https?:\\/\\/|@site\\/))<?` (angle-bracket external URL). Nothing else changed.",
+  "f": "Strongest dismissal: 'The issue is a symptom of a sloppy link regex; the maintainers fixed it by parsing links properly and the tests encode that parser.' It does not hold: the two failing assertions exercise inputs that were already mishandled before the issue, are not named in it, and the issue's own case is asserted in the same test and passes with alt; a solver has no way to know that leading-space links and `<https://…md>` links are in scope."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "The issue reports exactly one defect: a relative asset path whose directory name contains `<file>.md` is mistaken for a Markdown link. Both FAIL_TO_PASS tests additionally require two behaviours that the issue never mentions and that were already broken at the base commit: resolving links with whitespace after the opening parenthesis (`[URL]( ./file.md )`), and not reporting an angle-bracketed external URL ending in .md (`[URL](<https://example.com/file_(1).md>)`) as a broken Markdown link. A minimal, correct fix (require `.md`/`.mdx` to end the URL) handles the issue's case, passes all 12 PASS_TO_PASS tests, and fails both F2P tests solely on those two extra behaviours; adding them in a one-line regex change makes it pass. Reproduced: gold true, alt false, alt_fixed true. Nothing in the repository at the base commit forces either behaviour.",
+ "one_line": "Both FAIL_TO_PASS tests require behaviours absent from the issue (links with leading whitespace inside the parentheses must be resolved; `<https://….md>` must not be reported broken), so a fix that correctly stops treating `./file.md__assets/image.png` as a Markdown link is rejected."
+}

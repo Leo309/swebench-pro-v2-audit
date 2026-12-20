@@ -1,0 +1,21 @@
+{
+ "instance_id": "uutils__coreutils-6377",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the exact stderr text for the sigaction failure on SIGSTOP/SIGKILL ('env: failed to set signal action for signal <N>: Invalid argument') is not stated in the issue, which contains only the GNU help line for --ignore-signal.",
+ "alt_design": "Full --ignore-signal[=SIG] implementation in src/uu/env/src/env.rs: clap Append option, comma-separated list, case-insensitive names/numbers via uucore::signals::signal_by_name_or_value (rejects EXIT/0), empty entries skipped, de-duplicated, non-UTF8 or unknown name -> \"'<name>': invalid signal\" exit 125 (same wording as uu timeout), SIG_IGN installed via nix sigaction before exec, sigaction failure -> exit 125 with message \"cannot ignore signal SIGSTOP: Invalid argument\" (nix Signal Display name + errno description). Differs from gold only in structure (Vec<Signal>, sigaction instead of signal(), helper names) and in the wording of the sigaction-failure message, which the issue does not specify. Exit code 125 and the invalid-signal message follow repo convention and happen to match the tests.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["test_env::test_env_arg_ignore_signal_special_signals"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []},
+  {"name": "noop (test.patch only + comment-only source change; data-provenance check)", "resolved": false, "failed_tests": ["test_env::test_env_arg_ignore_signal_empty", "test_env::test_env_arg_ignore_signal_special_signals", "test_env::test_env_arg_ignore_signal_invalid_signals", "test_env::test_env_arg_ignore_signal_valid_signals"]}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Wording of the error when SIGSTOP/SIGKILL cannot be ignored: test requires 'failed to set signal action for signal <numeric signal>: <strerror>' (GNU env's text), with the signal given as a number, not a name.",
+   "failing_tests": ["test_env::test_env_arg_ignore_signal_special_signals"],
+   "failing_assertion_or_compile_error": "tests/by-util/test_env.rs:818: 'env: cannot ignore signal SIGSTOP: Invalid argument\\n' does not contain 'env: failed to set signal action for signal 19: Invalid argument'",
+   "minimal_fix": "One line: format!(\"cannot ignore signal {}: {}\", sig, err.desc()) -> format!(\"failed to set signal action for signal {}: {}\", sig as i32, err.desc())"
+  }
+ ],
+ "notes": "Extra check (by execution, eval/noop): with test.patch applied and no functional source change, the test crate compiles and all 4 FAIL_TO_PASS tests fail at runtime ('unexpected argument --ignore-signal'), all 58 PASS_TO_PASS pass. gold.patch touches only src/uu/env/src/env.rs and .vscode/cspell wordlist; all test helpers (UChild::delay/is_alive, run_no_wait, nix dev-dependency with signal feature) already exist at base. So no graded F2P test or its data is added by gold.patch. Caveat on guessability: both messages are verbatim GNU env messages (env.c: '%s: invalid signal', 'failed to set signal action for signal %d'), and uutils targets GNU compatibility, so a solver who mirrors GNU source would pass; the issue text itself gives none of this. Only 1 of 4 F2P tests depends on the unstated detail. 4 evals used."
+}

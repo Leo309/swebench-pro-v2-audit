@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__tokio-6838",
+ "summary": "Strip leading NUL when binding or connecting to abstract unix sockets.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "graded tests",
+   "test_evidence": "",
+   "unstated_detail": "none found",
+   "issue_check": "Test checks as_abstract_name equals b'aaa', which the issue describes as the correct address.",
+   "alternative": "none",
+   "guessable": "yes",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

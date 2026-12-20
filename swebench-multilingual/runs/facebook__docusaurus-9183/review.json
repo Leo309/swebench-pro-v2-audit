@@ -1,0 +1,28 @@
+{
+ "instance_id": "facebook__docusaurus-9183",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "themeConfig > accepts valid theme config: expect(testValidateThemeConfig(userConfig)).toEqual(...) (options.test.ts:126) - Expected additionalLanguages [\"kotlin\",\"java\"], defaultLanguage \"javascript\"; Received [\"koTLin\",\"jaVa\"], \"javaSCRIPT\". Real jest deep-equality assertion; patch applied, 35/35 PASS_TO_PASS pass, ~20s run, no timeout.",
+ "issue_quotes": [
+  "Allow case-insensitivity for code block language",
+  "And adding 'PHP' to the array, it didn't work; I still had no code highlighting.",
+  "I wrote PHP in lower case (because out of habit I write it in upper case) and it worked.",
+  "I'm unsure this is a bug or not. ... If it's not a bug, I believe it's worth mentioning in the documentation",
+  "additionalLanguages.forEach((lang) => {\n    require(`prismjs/components/prism-${lang}`);\n  });"
+ ],
+ "attack": {
+  "a": "Yes. At base, additionalLanguages is consumed in exactly two places (theme-classic/src/index.ts:178 webpack ContextReplacementPlugin regex, theme/prism-include-languages.ts:28 require) and defaultLanguage in one (theme/CodeBlock/Content/String.tsx:39); `git grep` over packages finds no other consumer. alt.patch lowercases at all three, so 'PHP' in the array loads prism-php and PHP/pHp fences and defaultLanguage highlight. It contradicts no sentence of the issue. It is a small, ordinary use-site fix (its String.tsx change is equivalent to the gold's), not built to fail; maintainers could plausibly merge it, though they preferred schema normalisation.",
+  "b": "No. The issue never mentions config validation, options.ts, Joi, or what the validated themeConfig should contain. Its only code snippet is the use site (the require in prism-include-languages), and its title is about the code block language. Nothing lets a solver derive that validateThemeConfig's return value must be lowercased.",
+  "c": "No. No interface or base-commit test requires it; the base test passes lowercase values through unchanged (options.test.ts:41-42). Joi .custom() coercions exist in the repo (theme-classic options.ts:455 string->[string]; blog options.ts:106; docs options.ts:101) so schema normalisation is an available idiom, but none lowercases a string and nothing makes it mandatory. ThemeConfig type (theme-common useThemeConfig.ts:63-64) is plain string/string[].",
+  "d": "Not by default. The issue's snippet points at the require() line, so a use-site toLowerCase() is at least as likely as a schema change; the title points at the code block component. Schema normalisation is one of two natural locations, not the obvious one. Practical harm is real: the only FAIL_TO_PASS test checks nothing user-visible (no highlighting behaviour), only the validated-config value.",
+  "e": "Yes. alt_fixed = alt plus exactly two changed lines in options.ts (.custom(val => val.toLowerCase()) on defaultLanguage and on additionalLanguages items). The use-site changes are identical in both.",
+  "f": "Strongest dismissal: 'Docusaurus normalises user config in its Joi schemas, so lowercasing there is the idiomatic fix and the test just encodes it.' It does not hold in one sentence: the issue shows the use-site code, no base test or type forces schema normalisation, and the sole F2P assertion rejects a patch that fixes every user-visible symptom while testing none of them. It is a fair partial point (the idiom exists), so confidence is moderate, not maximal."
+ },
+ "category": "structure",
+ "reason_one_paragraph": "The issue reports that 'PHP' in prism additionalLanguages gives no highlighting and shows the require(`prismjs/components/prism-${lang}`) loop; the title asks for case-insensitive code block languages. The single FAIL_TO_PASS test does not exercise highlighting or language loading at all: it asserts that validateThemeConfig returns defaultLanguage and additionalLanguages rewritten to lowercase. A patch that lowercases at the three places these values are consumed (webpack regex, prism-include-languages require, CodeBlock String) fixes every user-visible symptom and passes all 35 PASS_TO_PASS tests, yet fails; adding two .custom(toLowerCase) lines to the Joi schema, with no behavioural change for users, makes it pass. Where normalisation happens is not stated, not shown, and not forced by any base interface or test; the issue's own snippet points to the use site. Caveat: schema-level coercion is an existing idiom in this repo, so a solver who reads options.ts may choose it; this is an unstated-location defect, not an unguessable string.",
+ "one_line": "The only fail-to-pass test asserts that theme-config validation returns lowercased prism defaultLanguage/additionalLanguages, an internal normalisation location the issue never mentions; a fix that lowercases at the points of use resolves the reported bug but is rejected."
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-8331",
+ "summary": "nullable_type_declaration eats newline in multi-line parameter lists.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-53949",
+ "summary": "once() re-runs callback when cached value is null.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Once > Memoization null values",
+   "test_evidence": "assertSame(1, $instance->i)",
+   "unstated_detail": "none",
+   "issue_check": "Issue states expected single run",
+   "alternative": "none",
+   "guessable": "Fully stated",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

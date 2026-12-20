@@ -1,0 +1,26 @@
+{
+ "instance_id": "mrdoob__three.js-25687",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "not ok 1 Core > Object3D > toJSON -- message: JSON is as expected (assert.deepEqual). Actual has 'up':[1,0,0] on the root object only; expected also has 'up':[0,1,0] on the child and grandchild, which keep the default up vector. clone and copy pass (# pass 2, # fail 1).",
+ "issue_quotes": [
+  "When serializing a PerspectiveCamera and deserializing it with ObjectLoader the up-vector is not set correctly.",
+  "1. create a PerspectiveCamera where the up-vector is not the default (0,1,0)",
+  "3. the deserialized camera now has the default up-vector (0,1,0)"
+ ],
+ "attack": {
+  "a": "Yes for the reported case: alt emits 'up' when it differs from Object3D.DEFAULT_UP and ObjectLoader restores it (same loader line as gold), so the issue's camera.up=(1,0,0) round-trips. No sentence of the issue is violated. It is not contrived: it copies the omit-defaults style of src/core/Object3D.js:711-716,722. One real weakness: Object3D.DEFAULT_UP (Object3D.js:967) is a user-configurable static, so comparing against it can drop 'up' when the writing app and the loading app use different defaults; gold's always-emit avoids that. A maintainer could prefer gold for that reason.",
+  "b": "No. The issue only discusses round-trip behaviour of a non-default up vector; it says nothing about the JSON shape or whether default values are written.",
+  "c": "Not forced. Base toJSON has both patterns: unconditional 'layers' and 'matrix' (Object3D.js:718-719) and seven omit-if-default fields (name, castShadow, receiveShadow, visible, frustumCulled, renderOrder, userData at 711-717, plus matrixAutoUpdate at 722). No existing base test mentions 'up'. The nearest analogue by type (matrix, a math object serialised with toArray()) is unconditional, which leans towards gold but does not force it.",
+  "d": "Partly yes. The natural one-line fix is to add `object.up = this.up.toArray();` next to `object.matrix = this.matrix.toArray();`, which is exactly gold; a meaningful share of solvers would instead follow the omit-defaults lines. I estimate a majority land on the gold form, so practical harm is moderate to low.",
+  "e": "Yes. alt vs alt_fixed differs in one line: the conditional `if ( this.up.equals( Object3D.DEFAULT_UP ) === false )` is removed; the loader hunk is identical.",
+  "f": "Dismissal: 'Always writing up mirrors the matrix line directly above and is the only form that is safe when Object3D.DEFAULT_UP is reconfigured, so the test encodes the robust and obvious fix.' This largely holds; the counter (matrixAutoUpdate has the same configurable-default weakness at line 722 and is still written conditionally) weakens it but does not defeat it."
+ },
+ "category": "structure",
+ "reason_one_paragraph": "Reproduced: gold and alt_fixed resolve, alt fails on a genuine deepEqual assertion because the test expects 'up':[0,1,0] on objects that still have the default up vector. The issue never says defaults must be serialised, and the base toJSON uses both always-emit and omit-if-default styles, so the detail is not stated and not strictly forced. However, the always-emit form is the natural default (it mirrors the adjacent matrix line and is what a one-line fix looks like), and it is defensibly more robust because DEFAULT_UP is a mutable static. A maintainer can dismiss the report in one sentence with reasonable force, so this is a true but minor over-specification, not a hard defect.",
+ "one_line": "The toJSON test requires 'up' to be written for every object including those with the default (0,1,0), so a fix that serialises only non-default up vectors (consistent with most neighbouring fields and fully fixing the issue) is rejected."
+}

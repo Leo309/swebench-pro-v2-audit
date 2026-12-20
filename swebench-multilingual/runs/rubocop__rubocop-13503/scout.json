@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13503",
+ "summary": "DigChain autocorrect with &.dig chain produces broken code (hoge & dig).",
+ "hypotheses": [
+  {
+   "test": "registers an offense and corrects with safe navigation method chain",
+   "test_evidence": "x&.dig(:foo, :bar)&.dig(:baz, :quux) with caret range starting at `dig` selector and correction x&.dig(:foo, :bar, :baz, :quux)",
+   "unstated_detail": "Offense range starts at the dig selector (matches existing convention for . chains).",
+   "issue_check": "Issue gives expected output hoge&.dig(:a, :b); no range stated.",
+   "alternative": "Fix whose offense range starts at the dot (&.) corrects fine but fails annotation columns.",
+   "guessable": "Existing tests for dot chains already fix range at selector; guessable.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

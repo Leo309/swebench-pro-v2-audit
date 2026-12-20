@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-53696",
+ "summary": "foreignIdFor with non-incrementing int-key model produces char instead of bigint.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Generate relationship column with non incremental model",
+   "test_evidence": "'alter table `posts` add `model_using_non_incremented_int_id` bigint unsigned not null'",
+   "unstated_detail": "none; fixture ships with test",
+   "issue_check": "Issue states column should be bigint",
+   "alternative": "none plausible",
+   "guessable": "Natural",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

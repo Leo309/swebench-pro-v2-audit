@@ -1,0 +1,20 @@
+diff --git a/caddyconfig/caddyfile/lexer.go b/caddyconfig/caddyfile/lexer.go
+index bfd6c0f..9b45a8c 100644
+--- a/caddyconfig/caddyfile/lexer.go
++++ b/caddyconfig/caddyfile/lexer.go
+@@ -313,6 +313,15 @@ func (l *lexer) finalizeHeredoc(val []rune, marker string) ([]rune, error) {
+ 	// iterate over each line and strip the whitespace from the front
+ 	var out string
+ 	for lineNum, lineText := range lines[:len(lines)-1] {
++		// blank lines (empty, or containing only whitespace that does not
++		// reach the closing marker's indentation, e.g. because editors or
++		// `caddy fmt` strip trailing whitespace) have nothing to strip,
++		// so keep them as empty lines
++		if !strings.HasPrefix(lineText, paddingToStrip) && strings.TrimSpace(lineText) == "" {
++			out += "\n"
++			continue
++		}
++
+ 		// find an exact match for the padding
+ 		index := strings.Index(lineText, paddingToStrip)
+ 

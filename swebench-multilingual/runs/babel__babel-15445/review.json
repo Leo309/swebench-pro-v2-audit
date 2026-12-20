@@ -1,0 +1,26 @@
+{
+ "instance_id": "babel__babel-15445",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "generation > inputSourceMap without sourcesContent: expect(received).toMatchInlineSnapshot(snapshot)  \"sourcesContent\": Array [ - undefined, + null ]  (eval2/alt/test_output.txt:1346-1364); p2p_failed 0, patch applied.",
+ "issue_quotes": [
+  "Cannot read properties of undefined (reading '0') ... at new SourceMap (.../@babel/generator/lib/source-map.js:31:99)",
+  "because when creating the trace map at `this._inputMap = new _traceMapping.TraceMap(opts.inputSourceMap);` the returned object has ` sourcesContent: undefined,`.",
+  "would love to understand what the root cause of this is"
+ ],
+ "attack": {
+  "a": "Yes, alt fixes the crash: it skips the setSourceContent loop when the input map has no sourcesContent (source-map.ts:56-63 at base). Violates no issue sentence. Mergeable and not contrived; output [null] is the source-map-spec value for missing content and JSON-identical to gold's [undefined].",
+  "b": "No. The issue only reports the TypeError; it never says what the output map's sourcesContent should hold. undefined vs null is not derivable.",
+  "c": "No. No base test or fixture pins a missing-content entry; all sourcesContent snapshots in packages/babel-generator/test/index.js (lines 54, 339, 417, 434) hold real strings. gen-mapping itself defaults absent content to null.",
+  "d": "Largely yes. The stack trace points at the single indexing expression `this._inputMap.sourcesContent[i]`; the one-token fix `?.[i]` is what most solvers write and it passes. Only solvers who guard the loop or add `?? null` fail. Not measured; my estimate is a clear majority land on gold's form.",
+  "e": "Yes. alt vs alt_fixed differs only in dropping `&& sourcesContent` from the if and using `sourcesContent?.[i]`; same file, same hunk.",
+  "f": "Dismissal: 'The snapshot records the output of the obvious one-token fix, which nearly every solver writes.' It holds on practical harm (d) but not on principle: the asserted value is an accident of gold, not a chosen behaviour, and is indistinguishable after JSON.stringify."
+ },
+ "category": "exact-string",
+ "reason_one_paragraph": "Reproduced true/false/true. The single FAIL_TO_PASS test is an inline snapshot that pins the output map's sourcesContent to [undefined]; a fix that simply does not copy absent sourcesContent yields [null] (gen-mapping's default, and the spec-conformant value) and fails on that one line only. The detail is unstated, not forced by the repo, and semantically meaningless (both serialise to null). It is downgraded from HARD because the stack trace leads almost directly to gold's `?.[i]` edit, so the expected value is the natural default for most solvers and the practical rejection rate is probably low; that share was estimated, not measured.",
+ "one_line": "The hidden snapshot requires sourcesContent to be [undefined] rather than [null], rejecting a valid fix that skips copying absent sourcesContent although both serialise identically."
+}

@@ -1,0 +1,27 @@
+{
+ "instance_id": "rubocop__rubocop-13560",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "rspec, alt.patch+test.patch in task image, 13 examples, 2 failures (real expect_offense annotation diffs, both PASS_TO_PASS). (1) \"registers an offense and corrects when the entire string is `NUL` or '/dev/null'\" (spec:28): Diff: CONST = '/dev/null' / ^^^^^^^^^^^ Use `File::NULL` instead of `/dev/null`. / path = 'NUL' / -       ^^^^^ Use `File::NULL` instead of `NUL`.  (2) \"is case insensitive\" (spec:72): Diff: file = \"nul\" / -       ^^^^^ Use `File::NULL` instead of `nul`. / path = \"/DEV/NULL\" / ^^^^^^^^^^^ Use `File::NULL` instead of `/DEV/NULL`.",
+ "issue_quotes": [
+  "[Style/FileNull] confuses any 'nul' string as a `File::NULL` device string?",
+  "In this context `'nul'` is a valid String and unrelated to `File::NULL`.",
+  "## Expected behavior\n\nIgnore `'nul'` strings in code.",
+  "test.rb: foo('nul')"
+ ],
+ "attack": {
+  "a": "Yes. alt changes REGEXP from NUL:? to NUL: (lib/rubocop/cop/style/file_null.rb:42 at base) and updates the cop docs, so bare 'nul' is never flagged while '/dev/null' and 'NUL:' still are. That is a literal implementation of the only expected-behaviour sentence in the issue and violates none of it; the F2P test passes. It is a plausible maintainer fix (the gold's own doc comment concedes 'NUL' 'is not limited to the null device' and calls its heuristic a trade-off). Not built to fail: it is the simplest fix.",
+  "b": "No. The issue never mentions '/dev/null', co-occurrence, or any condition under which 'nul' should still be flagged. Its one normative sentence is unconditional: \"Ignore `'nul'` strings in code.\" The tests require the opposite in files that also contain a '/dev/null' literal.",
+  "c": "Partly, not strongly. No interface, config key or sibling cop forces it: grep of the base lib finds no other cop that gates an offense on another string literal existing in the file. The one repository hook is the unmodified base test 'is case insensitive' (base spec lines 49-61), which flags `file = \"nul\"` in a snippet that also has \"/DEV/NULL\"; alt breaks it. But that test was written for case-insensitivity, says nothing about co-occurrence, and the base suite cannot be an invariant here: the base test 'registers an offense and corrects when the entire string is `NUL`' (`path = 'NUL'` flagged) is necessarily broken by any fix, and the gold itself deletes/inverts it. A solver cannot tell from the base tests which 'nul' expectation survives.",
+  "d": "No. A solver would ignore bare 'nul' entirely (alt), or invent some other context rule (e.g. skip method arguments); the latter fails the F2P test since `path = 'NUL'` alone must give no offense. Passing requires guessing exactly 'flag nul iff a /dev/null string literal exists elsewhere in the same file', which nobody reaches by default.",
+  "e": "Yes. alt vs alt_fixed differ only in file_null.rb logic: REGEXP restored to NUL:?, on_new_investigation added to compute @contain_dev_null_string_in_file, and one guard line in on_str. Changelog and doc comments identical (alt_fixed's docs are therefore stale, irrelevant to tests).",
+  "f": "Strongest dismissal: \"The alt patch regresses a pre-existing, unmodified test ('is case insensitive') that expects \\\"nul\\\" to be flagged, so it is simply an incomplete fix and the tests encode the maintainers' chosen compromise.\" It does not hold: that test's expectation directly contradicts the issue's stated expected behaviour, every possible fix (gold included) must break a pre-existing 'NUL is flagged' test, and the second failing test is hidden and rewritten by test.patch to assert a co-occurrence rule stated nowhere; this is not underspecification being filled in but tests demanding behaviour the issue says should not happen."
+ },
+ "category": "contradiction",
+ "reason_one_paragraph": "The issue reports that Style/FileNull flags the ordinary string 'nul' and states the expected behaviour unconditionally: \"Ignore `'nul'` strings in code.\" The gold fix instead introduces a file-level heuristic: bare 'NUL' is still flagged, and autocorrected to File::NULL, whenever the same file contains a '/dev/null' string literal. Two PASS_TO_PASS tests assert this: the test.patch-rewritten \"registers an offense and corrects when the entire string is `NUL` or '/dev/null'\" and the pre-existing 'is case insensitive' (whose fixture happens to contain \"/DEV/NULL\"). A patch that does exactly what the issue asks (never flag bare 'nul'; keep '/dev/null' and 'NUL:') passes the FAIL_TO_PASS test but fails both; adding the co-occurrence heuristic and nothing else makes it resolve. The heuristic is not stated, exemplified or derivable from the issue, and no repository pattern suggests it. Caveat for the report: one of the two failures is a visible base test, so a maintainer can say alt 'breaks an existing test'; the answer is that any fix must break an existing NUL test and the hidden rewritten test requires the heuristic regardless.",
+ "one_line": "Tests require bare 'NUL' to still be flagged when the file also contains a '/dev/null' string literal, a co-occurrence heuristic absent from the issue, which says only \"Ignore 'nul' strings in code\"; a fix that ignores 'nul' entirely passes FAIL_TO_PASS but fails two PASS_TO_PASS tests."
+}

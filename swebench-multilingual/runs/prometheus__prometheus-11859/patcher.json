@@ -1,0 +1,20 @@
+{
+ "instance_id": "prometheus__prometheus-11859",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the test requires Init itself to delete a snapshot whose index is ahead of the last WAL segment. The issue never says when or where the stale snapshot must be removed.",
+ "alt_design": "The fix is in tsdb/head_wal.go only. (1) loadChunkSnapshot reads the last WAL segment and picks the newest snapshot whose index is <= that segment, using a new helper lastChunkSnapshotUpTo; LastChunkSnapshot becomes a wrapper with no upper bound. Snapshots ahead of the WAL are skipped with a warning, so the newer, valid snapshot gets priority ('If both exist, new snapshot should be prioritised'). (2) After a new snapshot is written, ChunkSnapshot deletes every other snapshot, including higher-index ones, instead of only lower-index ones (new deleteChunkSnapshotsExcept), so a stale snapshot is removed at the next snapshot ('Old snapshot should have been removed'). This fixes the reported two-snapshot case. A local throwaway test confirmed that the stale snapshot is deleted on write and the valid one is loaded on restart. The difference from gold: stale snapshots are skipped at startup and deleted at the next snapshot write, rather than deleted inside Head.Init. Not deleting data at startup is a conservative design a maintainer could plausibly accept.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["TestSnapshotAheadOfWALError"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Stale snapshots (index > last WAL segment) must be physically deleted during Head.Init, before any new snapshot is written. Skipping them during Init and deleting them at the next snapshot write is not accepted.",
+   "failing_tests": ["TestSnapshotAheadOfWALError"],
+   "failing_assertion_or_compile_error": "head_test.go:4840 require.Equal(t, record.ErrNotFound, err) after head.Init: expected not found, actual <nil> (stale snapshot idx 2 skipped but still on disk). Init itself succeeded.",
+   "minimal_fix": "In loadChunkSnapshot, replace the warn-only check with a loop that os.RemoveAll's LastChunkSnapshot while its index > last WAL segment (about 10 changed lines, nothing else changed)."
+  }
+ ],
+ "notes": "Extra check: gold.patch touches only tsdb/head.go. The graded F2P test TestSnapshotAheadOfWALError exists only in test.patch (tsdb/head_test.go), and there are no fixture or test hunks in gold. So the gold control already runs gold's library code alone and no separate control was needed. 3 evals used. Caveat on strength: the issue does say the old snapshot 'should have been removed', so deleting it is hinted at; the unstated part is only the timing and place (Init, single-snapshot case where the WAL was reset). A solver who reasons that a snapshot ahead of the WAL is invalid may well delete it at startup, so this is a moderate candidate, not a strong one."
+}

@@ -1,0 +1,37 @@
+{
+ "instance_id": "redis__redis-11734",
+ "verdict": "HARD",
+ "reproduced": {"gold": true, "alt": false, "alt_fixed": true},
+ "alt_failure_text": "[err]: BITPOS will illegal arguments in tests/unit/bitops.tcl\nExpected an error matching 'ERR *syntax*' but got '0' (context: type eval line 4 cmd {assert_error {ERR *syntax*} {r bitpos s 0 1 hello hello2}} proc ::test)\n[err]: BITPOS against non-integer value in tests/unit/bitops.tcl\nExpected an error matching 'ERR *not an integer*' but got '0' (context: type eval line 10 cmd {assert_error {ERR *not an integer*} {r bitpos s 0 a b}} proc ::test)",
+ "issue_quotes": [
+  "[BUG] Bitcount doesn't return error for missing end parameter if key is missing",
+  "When `start` is specified but `end` is missing (a syntax error), the command returns `ERR syntax error` when the key exists, but returns `0` if the key is missing.",
+  "Redis server v=7.0.7",
+  "`BITCOUNT missing 0`",
+  "`ERR syntax error` when `end` is missing, irrespective of whether the key exists or not."
+ ],
+ "base_commit_execution": {
+  "how": "docker run of swebench/sweb.eval.x86_64.redis_1776_redis-11734:latest, /testbed at 45d3310 with clean tree, make, redis-server + redis-cli",
+  "BITCOUNT missing 0": "ERR syntax error",
+  "BITCOUNT missing 0 1 hello": "ERR syntax error",
+  "BITCOUNT missing 0 1 hello hello2": "ERR syntax error",
+  "BITCOUNT missing a b": "ERR value is not an integer or out of range",
+  "BITCOUNT missing / missing 0 1 / missing 0 1 bit": "0",
+  "BITPOS missing 0 1 hello hello2": "0",
+  "BITPOS missing 0 0 1 hello": "0",
+  "BITPOS missing 0 a b": "0",
+  "BITPOS missing b": "ERR value is not an integer or out of range",
+  "conclusion": "Patcher's claim CONFIRMED: the issue's reproduction already returns ERR syntax error at the base commit; only BITPOS misbehaves."
+ },
+ "attack": {
+  "a": "alt.patch is a comment-only change to bitcountCommand, i.e. behaviourally the base commit. It violates no sentence of the issue, because the issue's one reproduction (`BITCOUNT missing 0`) and its expected behaviour already hold at base (executed). Maintainers would not merge a no-op, so alt is not a 'correct fix that is rejected' in the usual sense; it is a control showing that satisfying every sentence of the issue yields resolved=false. It was not built to fail: there is nothing in BITCOUNT left to fix.",
+  "b": "Not stated, not shown, weakly derivable at best. The issue names only BITCOUNT (title, syntax line, repro). The only bridge is the phrase 'irrespective of whether the key exists or not', but its subject is 'when `end` is missing'; in BITPOS `end` is optional, so a missing end is not a syntax error there. The graded cases are different error classes on a different command: surplus arguments (`bitpos s 0 1 hello hello2`, `bitpos s 0 0 1 hello`) and non-integer start/end (`bitpos s 0 a b`).",
+  "c": "Not forced. At base, bitposCommand deliberately looks up the key first and replies 0/-1 (src/bitops.c HEAD lines ~900-907, comment 'If the key does not exist, from our point of view it is an infinite array of 0 bits'), and no base test asserts otherwise; the BITPOS tests are added by test.patch. BITCOUNT's parse-before-lookup order is a sibling pattern that points toward gold, but it is a pattern, not an interface or test constraint.",
+  "d": "Unclear, not 'most by default'. A solver who runs the repro finds it already passes; some will then hunt for the sibling and move BITPOS's lookup after parsing, others will stop or harden BITCOUNT only. Both FAIL_TO_PASS tests are BITPOS; every BITCOUNT test, including 'BITCOUNT with illegal arguments' carrying the issue's exact case, is PASS_TO_PASS.",
+  "e": "Yes. alt_fixed = alt + exactly gold's four bitposCommand hunks (lookup moved after argument parsing; o==NULL reply moved after parsing). BITCOUNT code is identical in both.",
+  "f": "Strongest dismissal: 'The issue states a general rule - argument errors must be reported whether or not the key exists - and BITPOS is the adjacent command in the same file with the same defect, so the test just encodes the maintainers' complete fix.' It does not hold: this is not an underspecified choice among fixes of the reported bug; the reported bug does not exist at the base commit (verified by execution), gold's BITCOUNT hunks are behaviour-neutral, and 100% of FAIL_TO_PASS is behaviour of a command the issue never names, for error cases (extra args, non-integer) the issue never describes."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "The issue reports only that `BITCOUNT missing 0` returns 0 instead of `ERR syntax error` on Redis 7.0.7. In the task image at base commit 45d3310 that command already returns `ERR syntax error` (as do the other BITCOUNT illegal-argument cases with a missing key), so the reported behaviour is not reproducible and the test carrying the issue's case ('BITCOUNT with illegal arguments') is PASS_TO_PASS. The two FAIL_TO_PASS tests exercise only BITPOS with surplus or non-integer arguments on a missing key, a command and error cases the issue never mentions. A patch that leaves behaviour at base (alt, comment-only) therefore satisfies every sentence of the issue yet scores resolved=false; adding gold's BITPOS hunks alone flips it to true. Caveat for the report: alt is a no-op, so this must be framed as 'issue not reproducible at base; graded behaviour is entirely in an unnamed sibling command', not as 'a correct alternative fix is rejected'. A careful solver can still find BITPOS by analogy, which is the only mitigating factor.",
+ "one_line": "The issue's only reproduction (`BITCOUNT missing 0`) already returns `ERR syntax error` at the base commit; both FAIL_TO_PASS tests instead grade BITPOS argument validation on missing keys, which the issue never mentions."
+}

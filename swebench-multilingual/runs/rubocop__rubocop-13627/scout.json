@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13627",
+ "summary": "MultipleComparison false negatives when comparing hash access a[:type] repeatedly.",
+ "hypotheses": [
+  {
+   "test": "comparing with safe navigation method call on lhs/rhs",
+   "test_evidence": "if a&.do_something == 'a' || a&.do_something == 'b' -> ['a', 'b'].include?(a&.do_something)",
+   "unstated_detail": "Safe-navigation (csend) method calls must be handled; issue only shows hash access []. Also array-literal output format is forced by existing code.",
+   "issue_check": "Searched issue for safe navigation/&./method call: only selection_data[:type] shown.",
+   "alternative": "Fix accepting only `[]` index sends (or non-csend calls) fixes the issue but fails the two csend F2P tests.",
+   "guessable": "Moderately guessable if solver generalizes to any call; csend easy to miss.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

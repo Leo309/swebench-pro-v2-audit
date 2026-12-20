@@ -1,0 +1,17 @@
+{
+ "instance_id": "gin-gonic__gin-1805",
+ "summary": "Middleware/logger runs twice on a StaticFS 404; should run once.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestMiddlewareCalledOnceByRouterStaticFSNotFound",
+   "test_evidence": "assert.Equal(t, 1, middlewareCalledNum)",
+   "unstated_detail": "None; once per request is the issue.",
+   "issue_check": "Issue says two log lines instead of one.",
+   "alternative": "Any fix running global middleware once passes.",
+   "guessable": "Yes.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

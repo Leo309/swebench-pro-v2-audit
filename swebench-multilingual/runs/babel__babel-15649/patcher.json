@@ -1,0 +1,21 @@
+{
+ "instance_id": "babel__babel-15649",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the F2P test requires node.extra.shorthand === false (toStrictEqual with extra: objectContaining({shorthand:false})), but the issue only asks that `shorthand` be set false.",
+ "alt_design": "Adds an ObjectProperty visitor to renameVisitor (same placement/logic as gold: checks shorthand, key name equal to oldName or newName, and that the binding is not shadowed via scope.getBindingIdentifier), with early-return structure and an extra computed/isIdentifier guard, and sets only node.shorthand = false. This follows the issue text literally ('shorthand should be set false') and the repo's own precedent: babel-plugin-transform-shorthand-properties/src/index.ts flips only node.shorthand = false without touching extra. No generator in the repo reads extra.shorthand (the generator uses node.shorthand), so the printed output is correct.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": [".shorthand after renaming `ObjectProperty`"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "node.extra.shorthand (parser-added metadata) must also be set to false; the issue only mentions the `shorthand` property.",
+   "failing_tests": [".shorthand after renaming `ObjectProperty`"],
+   "failing_assertion_or_compile_error": "expect(body[0].declarations[0].id.properties[0]).toStrictEqual(objectContaining({ ..., extra: objectContaining({ shorthand: false }) })) -> received extra: { shorthand: true } (node.shorthand was false)",
+   "minimal_fix": "add one line: `if (node.extra?.shorthand) node.extra.shorthand = false;` after `node.shorthand = false;`"
+  }
+ ],
+ "gold_adds_test_data": false,
+ "notes": "The graded F2P test and all data it needs come from test.patch; gold.patch only changes packages/babel-traverse/src/scope/lib/renamer.ts. The shadowed P2P test passes with alt. Caveat for strength: extra.shorthand is set by the parser (addExtra in expression.ts) so an engineer reading the parser could notice it; it is not hinted at in the issue, and the repo's transform-shorthand-properties precedent ignores it. 3 evals used."
+}

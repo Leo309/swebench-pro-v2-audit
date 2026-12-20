@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13393",
+ "summary": "GuardClause autocorrect must not break code when a local assigned in the condition is used in the branch.",
+ "hypotheses": [
+  {
+   "test": "does not register an offense when using a local variable assigned in a conditional expression in a branch",
+   "test_evidence": "expect_no_offenses( if (foo = bar) / return foo / else / baz / end )",
+   "unstated_detail": "Test demands no offense at all, whereas issue only says autocorrect must not produce broken code.",
+   "issue_check": "Issue says autocorrect should not break; shows offense message suggests the broken guard.",
+   "alternative": "Keep the offense but skip autocorrect (or correct to a valid form) when the assigned lvar is used; fails expect_no_offenses.",
+   "guessable": "Fairly guessable: simplest fix is to skip the cop, and the message itself in the issue is wrong.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "jqlang__jq-2728",
+ "summary": "Honour the NO_COLOR environment variable to disable colored output.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "tests/shtest",
+   "test_evidence": "`NO_COLOR= faketty $JQ -n .` expects color; `NO_COLOR=1 faketty $JQ -Cn .` expects color",
+   "unstated_detail": "Empty NO_COLOR must not disable color; -C must override NO_COLOR",
+   "issue_check": "Issue links no-color.org (non-empty rule) but never mentions empty value or -C precedence.",
+   "alternative": "Treat any set NO_COLOR (even empty) as disabling, or let NO_COLOR override -C: fails.",
+   "guessable": "no-color.org states the non-empty rule and flags overriding is conventional; most solvers follow it.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

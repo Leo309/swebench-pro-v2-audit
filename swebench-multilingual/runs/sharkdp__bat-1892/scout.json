@@ -1,0 +1,17 @@
+{
+ "instance_id": "sharkdp__bat-1892",
+ "summary": "Add --ignored-suffix CLI option to define extra ignored filename suffixes.",
+ "hypotheses": [
+  {
+   "test": "ignored_suffix_arg",
+   "test_evidence": "--ignored-suffix=.suffix test.json.suffix (and without flag it is plain text)",
+   "unstated_detail": "None beyond flag name given",
+   "issue_check": "Issue names --ignored-suffix literally",
+   "alternative": "none",
+   "guessable": "Yes",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

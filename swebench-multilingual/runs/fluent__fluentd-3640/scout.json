@@ -1,0 +1,17 @@
+{
+ "instance_id": "fluent__fluentd-3640",
+ "summary": "Exponential backoff max retry timeout calculation uses exponent -1 for the first step; it should start at c*b^0.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "exponential backoff retries with secondary and max_steps",
+   "test_evidence": "timeout += 1.0 * (2 ** i)  (was 2 ** (i - 1))",
+   "unstated_detail": "Fix must be in calc_max_retry_timeout only (shifting index), leaving actual retry intervals (raw_interval's -1) unchanged.",
+   "issue_check": "Issue blames both calc_interval/raw_interval subtracting 1 and says 'Retries are issued as in documentation'; ambiguous whether actual intervals or the total-timeout calc should change.",
+   "alternative": "Remove the '- 1' in raw_interval so intervals start at c*b^0: total timeout matches this test, but P2P interval tests (existing expectations) would then fail.",
+   "guessable": "Reasonably guessable given the issue pins calc_max_retry_timeout, but a raw_interval fix is plausible.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

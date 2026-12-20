@@ -1,0 +1,24 @@
+diff --git a/packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts b/packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts
+index f3229ac..09fb980 100644
+--- a/packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts
++++ b/packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts
+@@ -64,11 +64,17 @@ export function getActiveVersion(
+   pathname: string,
+ ): GlobalVersion | undefined {
+   const lastVersion = getLatestVersion(data);
++  // A version served at the site root (path '/') matches every pathname,
++  // so it must always be matched last, after all other versions
++  const isRootVersion = (version: GlobalVersion) => version.path === '/';
+   // Last version is a route like /docs/*,
+   // we need to match it last or it would match /docs/version-1.0/* as well
+   const orderedVersionsMetadata = [
+-    ...data.versions.filter((version) => version !== lastVersion),
+-    lastVersion,
++    ...data.versions.filter(
++      (version) => version !== lastVersion && !isRootVersion(version),
++    ),
++    ...(isRootVersion(lastVersion) ? [] : [lastVersion]),
++    ...data.versions.filter(isRootVersion),
+   ];
+   return orderedVersionsMetadata.find(
+     (version) =>

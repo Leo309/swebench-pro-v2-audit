@@ -1,0 +1,26 @@
+diff --git a/binding/form_mapping.go b/binding/form_mapping.go
+index 55435b9..5d7bdef 100644
+--- a/binding/form_mapping.go
++++ b/binding/form_mapping.go
+@@ -7,6 +7,7 @@ package binding
+ import (
+ 	"errors"
+ 	"fmt"
++	"mime/multipart"
+ 	"reflect"
+ 	"strconv"
+ 	"strings"
+@@ -185,6 +186,13 @@ func setByForm(value reflect.Value, field reflect.StructField, form map[string][
+ 		}
+ 		return true, setArray(vs, value, field)
+ 	default:
++		// A multipart.FileHeader can only be filled from an uploaded file, never
++		// from a plain form value (e.g. a file input submitted without a file).
++		// Leave such fields unset so that optional file pointers stay nil.
++		if _, isFile := value.Interface().(multipart.FileHeader); isFile {
++			return true, nil
++		}
++
+ 		var val string
+ 		if !ok {
+ 			val = opt.defaultValue

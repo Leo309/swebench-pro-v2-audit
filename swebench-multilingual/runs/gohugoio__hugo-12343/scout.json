@@ -1,0 +1,17 @@
+{
+ "instance_id": "gohugoio__hugo-12343",
+ "summary": "A '#' in a generated permalink truncates RelPermalink (treated as URL fragment).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestHashSignInPermalink",
+   "test_evidence": "b.AssertFileContentExact(\"public/index.html\", \"/|/s1/p%231/|/s2/p%232/|/tags/test%23tag%23/|\")",
+   "unstated_detail": "Test also covers term pages (tags: test#tag#) and filename-derived paths (content/s2/p#2.md) without permalink config, beyond the issue's :slug permalink case; '%23' encoding.",
+   "issue_check": "Issue says 'if the generated link for a resource contains a #' (general) and shows files on disk with '#'; '%23' is the only correct URL encoding.",
+   "alternative": "Escape '#' only in the permalink expander for :slug; s2/p#2 and tag term links would remain truncated.",
+   "guessable": "Mostly: the truncation is in the shared URL-escape step, so a natural fix is general; narrow fix is possible but unlikely.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

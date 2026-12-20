@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13479",
+ "summary": "LeadingCommentSpace should accept multi-line shebangs at top of file.",
+ "hypotheses": [
+  {
+   "test": "does not register an offense for a multiline shebang starting on the first line",
+   "test_evidence": "#!/usr/bin/env nix-shell / #! nix-shell -i ruby --pure / #! nix-shell -p ruby gh git",
+   "unstated_detail": "Test also pins that a #! block starting after line 1 is still flagged (existing behaviour).",
+   "issue_check": "Issue example is exactly this multi-line shebang; suggests allowing at top of file.",
+   "alternative": "Allow #! anywhere in the leading comment block regardless of line 1; still passes F2P.",
+   "guessable": "Yes, mirrors issue.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

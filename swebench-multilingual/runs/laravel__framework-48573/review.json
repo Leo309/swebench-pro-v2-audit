@@ -1,0 +1,26 @@
+{
+ "instance_id": "laravel__framework-48573",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "Cache Array Store > Cache ttl: Failed asserting that 'world' is null. /testbed/tests/Cache/CacheArrayStoreTest.php:38 (24 tests, 1 failure; real assertion, no timeout/apply error)",
+ "issue_quotes": [
+  "The bottom line is this: the currentTime method works with timestamp (int) and it turns out that the TTL lives less than one second.",
+  "currentTime must return microtime(true) and expiresAt should be in microseconds for array cache;",
+  "Locally I made the changes and the problem went away: -  if ($expiresAt !== 0 && $this->currentTime() >= $expiresAt) {  +  if ($expiresAt !== 0 && $this->currentTime() > $expiresAt) {"
+ ],
+ "attack": {
+  "a": "alt.patch stores a millisecond-precision float expiry and compares with the base's existing `>`; a 1s TTL then lives 1.000s inclusive, never less, so the complaint (TTL shorter than specified) is fixed and no issue sentence is violated; it in fact keeps the `>` the issue's own diff recommends. Plausibly mergeable, not built to fail, though it differs from upstream's final choice by one millisecond at the boundary.",
+  "b": "Not stated. The issue never says whether the key must be gone at exactly TTL; its only code shows `>` (key still alive at the boundary), which is the opposite of what the test asserts at CacheArrayStoreTest.php:38. Caveat: that diff was written for integer timestamps and is already the base state (ArrayStore.php:60 at HEAD has `>`), so it is evidently not the remaining fix.",
+  "c": "Moderately yes. Sibling stores at base expire at exactly TTL: DatabaseStore.php:117 `$this->currentTime() >= $cache->expiration`, FileStore.php:120 and :303 `$this->currentTime() >= $expire`; Redis also expires at exactly TTL. Only counter-example is ArrayStore.php:60 itself (`>`), a stop-gap revert. No base test pins the boundary.",
+  "d": "Mixed. A solver who keeps the base operator and the issue's diff writes `>` and fails; a solver who reads option 1 as 'restore precise semantics as in PR #48497 / other stores' writes `>=`. Neither is a clear default; estimate roughly even split.",
+  "e": "Yes: alt vs alt_fixed differ by a single character on one line (`>` -> `>=` in get()).",
+  "f": "Dismissal: 'With sub-second precision a 1s TTL means the key is gone once 1s has elapsed, exactly as File/Database/Redis stores already behave (`>=`); the issue's `>` was a workaround for integer truncation that the base already contains.' This largely holds; the remaining weakness is only that the issue text prints `>` as the working fix and never states the boundary."
+ },
+ "category": "other",
+ "reason_one_paragraph": "Reproduced: gold passes, alt fails only the F2P test on its final assertion (key must be null at exactly put+1.000s), alt_fixed (one-character `>` -> `>=`) passes. The boundary is not stated in the issue, and the issue's only code sample recommends `>`, which the base commit already has, so the task statement is genuinely confusing. But the expected `>=` matches every sibling cache store at the base commit (DatabaseStore.php:117, FileStore.php:120/303) and Redis semantics, and the issue's `>` was explicitly an integer-timestamp workaround, so a maintainer can dismiss the report in one sentence. True and reproduced, but arguably implied by repository convention: MINOR, not reportable as hard.",
+ "one_line": "The F2P test requires an ArrayStore key to be expired at exactly TTL (>=), while the issue never states the boundary and its only suggested diff uses `>`; a millisecond-precision fix keeping `>` fails."
+}

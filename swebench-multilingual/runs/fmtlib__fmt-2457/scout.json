@@ -1,0 +1,17 @@
+{
+ "instance_id": "fmtlib__fmt-2457",
+ "summary": "fmt::join of a tuple should apply the given format spec to each element.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "ranges_test.join_tuple",
+   "test_evidence": "EXPECT_EQ(fmt::format(\"{:+03}\", fmt::join(t5, \", \")), \"-03, +100, +01\");",
+   "unstated_detail": "Nothing beyond the issue; spec applied per element, including lvalue-ref tuple members.",
+   "issue_check": "Issue says spec should be applied to each element.",
+   "alternative": "None found; any per-element spec application passes.",
+   "guessable": "Yes.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

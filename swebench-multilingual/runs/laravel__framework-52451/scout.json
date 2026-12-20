@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-52451",
+ "summary": "Custom closure rule failures with custom per-rule messages produce a malformed MessageBag.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Custom validation is appended to messages",
+   "test_evidence": "`assertEquals(..., ['foo' => ['foo must be false']])`",
+   "unstated_detail": "none",
+   "issue_check": "Issue states expected attribute => errors[] format.",
+   "alternative": "None realistic.",
+   "guessable": "Natural.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

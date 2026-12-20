@@ -1,0 +1,17 @@
+{
+ "instance_id": "astral-sh__ruff-15543",
+ "summary": "UP028 fix for unparenthesized tuple iterable `for e in x,:` produced a syntax error.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "UP028_1 snapshot test",
+   "test_evidence": "`yield from (1,)` in snapshot",
+   "unstated_detail": "Exact fix output `yield from (1,)`, and that a fix is still offered.",
+   "issue_check": "Issue states only that the fix fails; no expected output.",
+   "alternative": "Skip the fix for unparenthesized tuples (no fix) resolves the crash but fails snapshot.",
+   "guessable": "Parenthesising the tuple is the obvious fix; most solvers land on it.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-7875",
+ "summary": "statement_indentation must not break multiline class constants.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "multiline class property*, readonly property, comma-separated properties data sets",
+   "test_evidence": "'public\\n        $foo;' expected from '  public\\n     $foo;'",
+   "unstated_detail": "Issue only concerns multiline const; tests require the same continuation-indent behaviour for multiline property declarations (public/static/var/readonly), plus array/static::call cases",
+   "issue_check": "Searched issue for property/var/static/readonly: absent; only 'multiline const'",
+   "alternative": "Fix only const (e.g. add T_CONST to block signature tokens); const tests pass, ~10 property F2P tests fail",
+   "guessable": "Some solvers might generalise to properties, but the issue title/body name only const",
+   "confidence": 3
+  }
+ ],
+ "best_confidence": 3
+}

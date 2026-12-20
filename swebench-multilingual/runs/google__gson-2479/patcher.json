@@ -1,0 +1,20 @@
+{
+ "instance_id": "google__gson-2479",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: hidden tests assert the exact exception message \"Cannot override built-in adapter for \" + type, which the issue never specifies (it only says the methods 'should throw an exception').",
+ "alt_design": "Same behavior as gold: registerTypeAdapter throws IllegalArgumentException for Object.class and for JsonElement or any subclass; registerTypeHierarchyAdapter throws IllegalArgumentException for JsonElement or any subclass (Object is still allowed). Javadoc @throws added on both methods mentioning @JsonAdapter as the alternative (as the issue asks), plus a UserGuide note. Differences from gold: a private static helper isJsonElementType, and different but descriptive messages: 'Registering a type adapter for Object or JsonElement is not supported: <type>' and 'Registering a type hierarchy adapter for JsonElement is not supported: <type>'. The issue says nothing about message text, so this is legitimate.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["com.google.gson.GsonBuilderTest#testRegisterTypeAdapterForObjectAndJsonElements", "com.google.gson.GsonBuilderTest#testRegisterTypeHierarchyAdapterJsonElements", "com.google.gson.GsonBuilderTest#testModificationAfterCreate"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Exact exception message text 'Cannot override built-in adapter for ' + type (in both registerTypeAdapter and registerTypeHierarchyAdapter)",
+   "failing_tests": ["com.google.gson.GsonBuilderTest#testRegisterTypeAdapterForObjectAndJsonElements", "com.google.gson.GsonBuilderTest#testRegisterTypeHierarchyAdapterJsonElements"],
+   "failing_assertion_or_compile_error": "GsonBuilderTest.testRegisterTypeAdapterForObjectAndJsonElements:271 value of: throwable.getMessage() expected: Cannot override built-in adapter for class java.lang.Object but was : Registering a type adapter for Object or JsonElement is not supported: class java.lang.Object",
+   "minimal_fix": "Change the two message string literals to \"Cannot override built-in adapter for \" (2 lines changed, nothing else)."
+  }
+ ],
+ "notes": "Image fix: the gold control first failed with a PKIX error (surefire-junit4 3.1.2 downloaded at test time). Tagged the untouched image as swebench/sweb.eval.x86_64.google_1776_gson-2479:orig-backup, imported the certs from /root/.ccr/ca-bundle.crt into the JDK cacerts (aliases ccr-c*), committed under :latest with the original ENTRYPOINT [/usr/local/bin/mvn-entrypoint.sh] and CMD [mvn], and left no temp files (/tmp/hsperfdata_root was already in the original image). After that gold resolved. Harness artifact: the eval script stops at the first failing mvnd invocation, so in the alt run only testRegisterTypeAdapterForObjectAndJsonElements actually ran; the other F2P test and the P2P test testModificationAfterCreate show as failed only because they never ran. The hierarchy test uses the same isEqualTo(ERROR_MESSAGE + type) assertion, so it would fail on the alt message as well. alt_fixed, which changes only the two message strings, passes all 3 tests. The exception class (IllegalArgumentException) is also not stated in the issue, but it is the natural choice (it matches the checkArgument calls next to it) and alt already uses it."
+}

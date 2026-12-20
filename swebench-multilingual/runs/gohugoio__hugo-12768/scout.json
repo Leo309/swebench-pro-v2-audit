@@ -1,0 +1,17 @@
+{
+ "instance_id": "gohugoio__hugo-12768",
+ "summary": "Alert heading type in blockquotes should be matched case-insensitively.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestBlockquoteHook",
+   "test_evidence": "\"Blockquote Alert: |<p>Mixed case alert type.</p>\\n|alert\"",
+   "unstated_detail": "Type output lowercased 'alert' for [!nOtE]",
+   "issue_check": "Issue names the regex and mixed-case [!nOtE]; resolveGitHubAlert already lowercases",
+   "alternative": "none realistic",
+   "guessable": "Forced by existing code",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

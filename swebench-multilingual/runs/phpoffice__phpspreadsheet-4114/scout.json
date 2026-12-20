@@ -1,0 +1,17 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-4114",
+ "summary": "addSheet after removing all sheets leaves active sheet index -1, causing out-of-bounds error.",
+ "hypotheses": [
+  {
+   "test": "Issue4112 data set \"problem case\" and \"positive number\"",
+   "test_evidence": "addSheet($worksheet, 4) on empty spreadsheet; assertSame('addedsheet', getActiveSheet()->getTitle())",
+   "unstated_detail": "Out-of-range positive index (4) must also work and make the sheet active",
+   "issue_check": "Issue only shows index 0",
+   "alternative": "Fix handling only index 0 / only -1 would fail index 4",
+   "guessable": "Likely: a general fix on active index handling covers it",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

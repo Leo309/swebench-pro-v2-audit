@@ -1,0 +1,21 @@
+{
+ "instance_id": "projectlombok__lombok-3594",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the delombok golden file requires the type-use annotation to be preserved in the builder's extends clause (Parent.ParentBuilder<@MyAnnotation String, C, B>); the issue only asks that the annotated child build like the unannotated one and shows ParentBuilder<Double, C, B> as the good output.",
+ "alt_design": "In HandleSuperBuilder.getTypeParamExpressions, unwrap JCAnnotatedType to its underlying type before the existing Ident/FieldAccess/TypeApply dispatch, so the builder's superclass type arguments carry the bare type (ParentBuilder<String, C, B>). This fixes the reported 'wrong number of type arguments' error, compiles, passes the test's test() usage and all P2P tests; it matches the issue's literal expected output shape. Gold instead clones the annotated type, keeping the annotation. Legitimacy caveat: dropping a type-use annotation is lossy (e.g. for nullness checkers), so keeping it is the more natural default; the issue is silent on this.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["javac-SuperBuilderWithAnnotatedTypeParam.java(lombok.transform.TestWithDelombok)"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Type-use annotation on the superclass type argument must be kept in the generated builder's extends clause",
+   "failing_tests": ["javac-SuperBuilderWithAnnotatedTypeParam.java(lombok.transform.TestWithDelombok)"],
+   "failing_assertion_or_compile_error": "Difference in SuperBuilderWithAnnotatedTypeParam.java on line 65 expected:<...arent.ParentBuilder<[@MyAnnotation ]String, C, B> {> but was:<...arent.ParentBuilder<[]String, C, B> {>",
+   "minimal_fix": "Replace the unwrap loop with: if JCAnnotatedTypeReflect.is(typeParam) append cloneType(maker, (JCExpression) typeParam, source) and continue (only change between alt.patch and alt_fixed.patch)"
+  }
+ ],
+ "gold_adds_test_data": false,
+ "notes": "All graded test data (before/, after-delombok/, after-ecj/ SuperBuilderWithAnnotatedTypeParam.java) comes from test.patch; gold.patch only touches HandleSuperBuilder.java. The F2P test is a textual delombok golden-file comparison, so any output-text difference fails it even when the generated code compiles and behaves. Guessability is moderate-to-high: neighbouring branches already use cloneType, which keeps annotations, so a typical engineer would likely preserve it; scout confidence 2 is fair. No image changes were needed (no PKIX issue). 3 evals used."
+}

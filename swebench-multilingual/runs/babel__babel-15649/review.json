@@ -1,0 +1,26 @@
+{
+ "instance_id": "babel__babel-15649",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "scope > rename > .shorthand after renaming `ObjectProperty`: JestAssertionError: expect(received).toStrictEqual(expected) - Expected ObjectContaining {\"extra\": ObjectContaining {\"shorthand\": false}, ...}; Received Node {..., \"extra\": Object {\"shorthand\": true}, ...} (node.shorthand itself was false; only F2P failure, 0 P2P failures)",
+ "issue_quotes": [
+  "`shorthand` not updated, produced AST tree is not valid, `shorthand` should be set `false`, when key and value are different.",
+  "Update `shorthand` when `path.scope.rename()` called.",
+  "console.log('a shortahand =', ast.program.body[0].declarations[0].id.properties[0].shorthand);"
+ ],
+ "attack": {
+  "a": "Yes. alt.patch adds the same ObjectProperty visitor as gold (same key-name and shadowing checks, plus a computed/isIdentifier guard) and sets node.shorthand=false; the issue's repro would print false, the generator prints `a: _a` (generator reads only node.shorthand, packages/babel-generator/src/generators/types.ts:73), and the shadowed test passes. It violates no sentence of the issue and is not contrived; it is what the issue literally asks for.",
+  "b": "No. The issue names only the `shorthand` property and its example reads only `.shorthand`; `extra` is never mentioned and cannot be derived from the text.",
+  "c": "No. At base, extra.shorthand is written once by the parser (packages/babel-parser/src/parser/expression.ts:2066) and read nowhere in packages/ or eslint/. The only sibling that clears shorthand, packages/babel-plugin-transform-shorthand-properties/src/index.ts:39, sets `node.shorthand = false` and leaves extra untouched - a direct counter-example. No existing base test checks extra.shorthand after a transform.",
+  "d": "No. A solver following the issue sets node.shorthand only; noticing parser-only metadata that nothing consumes requires reading babel-parser, which the issue gives no reason to do.",
+  "e": "Yes. alt vs alt_fixed differ by exactly one line: `if (node.extra?.shorthand) node.extra.shorthand = false;`.",
+  "f": "Strongest dismissal: 'the parser records shorthand in extra too, so a complete fix keeps both in sync.' It does not hold well: nothing in the repo reads extra.shorthand, the existing shorthand-properties plugin leaves it stale, and the issue's stated acceptance criterion (shorthand false, valid printed output) is met by alt."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "The F2P test asserts via toStrictEqual that the renamed property has extra.shorthand === false in addition to shorthand === false. The issue asks only that `shorthand` be set false and demonstrates only that field. extra.shorthand is parser-internal metadata with no reader in the repository, and the one existing place that un-shorthands a property (transform-shorthand-properties) does not update it. A patch that implements the same visitor as gold, fixes the issue's repro and produces identical generated code fails solely on this unstated extra field; adding the single extra line makes it pass.",
+ "one_line": "The test requires node.extra.shorthand to be set false, a parser-only metadata field never mentioned in the issue and never read by the repo; a fix that correctly sets node.shorthand=false is rejected."
+}

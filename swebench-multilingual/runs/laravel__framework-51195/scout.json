@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-51195",
+ "summary": "Blade: newline handling for an echo immediately followed by @verbatim should yield one newline.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Blade Verbatim > Newlines are inserted correctly after echo",
+   "test_evidence": "`$expected = \"<?php echo e(1); ?>\\n\\nhello world\\n\";` for `{{ 1 }}@verbatim\\nhello world\\n@endverbatim`",
+   "unstated_detail": "Exact compiled output string; issue does not state desired output explicitly",
+   "issue_check": "Issue gives only current outputs and says one newline cannot be produced.",
+   "alternative": "Any fix yielding one newline needs the same PHP double-newline string; alternative approaches seem unlikely to differ.",
+   "guessable": "Forced by PHP newline eating after ?>.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

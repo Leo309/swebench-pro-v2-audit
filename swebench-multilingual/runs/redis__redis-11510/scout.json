@@ -1,0 +1,17 @@
+{
+ "instance_id": "redis__redis-11510",
+ "summary": "MONITOR should show FCALL (like EVAL) in addition to commands run inside the function.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "MONITOR can log commands issued by functions",
+   "test_evidence": "assert_match {*fcall*test*} [$rd read]; assert_match {*lua*\"set\"*\"foo\"*\"bar\"*} [$rd read]",
+   "unstated_detail": "fcall must be fed to monitor before the inner lua command (order) and for fcall, not only fcall_ro.",
+   "issue_check": "Issue says 'I expected to see the fcall in there' ; order implied by eval sibling code which feeds up front.",
+   "alternative": "Feed monitors after execution of fcall -> order reversed, test fails; unlikely since inner commands would then be first, but possible.",
+   "guessable": "Most solvers copy eval's upfront feed; natural.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,15 @@
+{
+ "task": "phpoffice__phpspreadsheet-3570",
+ "patch": "runs/phpoffice__phpspreadsheet-3570/alt.patch",
+ "seconds": 20.2,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "VLookup > V lookup array with data set \"issue 3561\""
+ ],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 18
+}

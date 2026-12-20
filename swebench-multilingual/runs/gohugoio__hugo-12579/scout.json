@@ -1,0 +1,17 @@
+{
+ "instance_id": "gohugoio__hugo-12579",
+ "summary": "GroupByParam should return nil instead of error when no page has the param.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestGroupByParamCalledWithUnavailableParam / TestGroupedPages",
+   "test_evidence": "if err != nil { t.Errorf(...) }; len(byNonExistentParam) != 0",
+   "unstated_detail": "Empty result must be nil/zero-length with nil error",
+   "issue_check": "Issue says 'return nil instead' explicitly",
+   "alternative": "none; any fix matching the issue passes",
+   "guessable": "Fully stated",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

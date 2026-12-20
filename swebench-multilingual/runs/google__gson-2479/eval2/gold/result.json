@@ -1,0 +1,13 @@
+{
+ "task": "google__gson-2479",
+ "patch": "gold",
+ "seconds": 61.4,
+ "resolved": true,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "f2p_total": 2,
+ "p2p_total": 1
+}

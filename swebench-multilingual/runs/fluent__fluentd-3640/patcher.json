@@ -1,0 +1,22 @@
+{
+ "instance_id": "fluent__fluentd-3640",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H2 (patcher-derived; scout H1 tested too and rejected as illegitimate): the hidden test pins calc_max_retry_timeout to the documented series c*b^0+...+c*b^(max_steps-1) (=31 for c=1,b=2,steps=5), whereas the issue is silent on whether the 'max retry timeout' should equal that documented series or the real elapsed time of the retry schedule the code actually issues.",
+ "alt_design": "Fix only calc_max_retry_timeout (no negative exponent anymore) but compute the actual elapsed time until max_steps: initial wait c (the first retry is at start + @constant_factor) plus calc_interval(n) for steps n=1..max_steps-1, i.e. c + c + 2c + 4c + 8c = 16c. This matches the real schedule pinned by the existing visible tests (next_time = start + c, then c*b^(steps-1) after each step) and mirrors PeriodicRetry, where the max_steps timeout wait*max_steps equals the actual sum of waited intervals (initial + max_steps-1 steps). Gold instead sums calc_interval(1..max_steps) = c*b^0..c*b^4 = 31c, which includes the step-5 interval that is never waited (limit? triggers) and omits the initial c. Caveat: the issue's own suggested formula ('c + c*b^1 + ... + c*b^(k-1)', first term c*b^0) leans toward gold's series, so this alternative is defensible but not the most literal reading of the issue.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["exponential backoff retries with secondary and max_steps"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []},
+  {"name": "alt_h1_scout", "resolved": false, "failed_tests": ["exponential backoff forever without randomization", "exponential backoff retries with secondary", "exponential backoff with max_interval", "exponential backoff with max_steps", "exponential backoff with shorter timeout"]}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Which quantity calc_max_retry_timeout must return: the documented geometric series sum_{i=0}^{max_steps-1} c*b^i (gold, 31c) vs the actual elapsed retry time c + sum_{n=1}^{max_steps-1} calc_interval(n) (alt, 16c).",
+   "failing_tests": ["exponential backoff retries with secondary and max_steps"],
+   "failing_assertion_or_compile_error": "test_retry_state.rb:420 assert_equal (dummy_current_time + timeout * 0.8), s.secondary_transition_at -- expected start+24.8s, got start+12.8s",
+   "minimal_fix": "In calc_max_retry_timeout: 'result = @constant_factor.to_f' -> 'result = 0' and '(1...max_steps)' -> '(1..max_steps)' (comment left unchanged)."
+  }
+ ],
+ "gold_adds_test_or_data": false,
+ "notes": "gold.patch only changes lib/fluent/plugin_helper/retry_state.rb (calc_interval(i) -> calc_interval(i + 1)); the graded FAIL_TO_PASS test and all data it needs come from test.patch / the existing repo, nothing graded is added by gold. Scout H1 (drop the '-1' in calc_interval so actual retry intervals start at c*b^0) passes the F2P test but breaks 5 pre-existing visible P2P tests that pin the current schedule, so it is not a legitimate alternative (solver can see those tests fail). The CANDIDATE is weak-to-moderate: the alt is arguably more faithful to runtime behavior, but the issue text explicitly suggests the series starting at c*b^0 that gold implements. 4 evals used. Work tree in work/fluent__fluentd-3640/src reset to base."
+}

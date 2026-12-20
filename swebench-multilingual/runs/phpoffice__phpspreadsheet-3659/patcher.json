@@ -1,0 +1,20 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-3659",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: 'Issue3635 > New example' requires a bare table name (SUM(Tableau2), no [..]) to resolve to the table's data-body range. The issue never mentions this; it only reports the StructuredReference-to-string exception for [@COL] formulas.",
+ "alt_design": "Root cause found by reproduction at base: Calculation::processTokenStack builds the debug string 'Pruned branch (only if[ not] N) ' . $token (lines ~4684/4716). When the pruned IF branch token is a StructuredReference object, PHP throws 'could not be converted to string'. Alt adds StructuredReference::__toString() returning the original reference text. This hunk is identical in substance to gold's __toString. Verified locally that the issue's formula and all 9 Original-example rows compute correctly. Alt does not add table-name-as-defined-name resolution (gold's Calculation.php hunk + Spreadsheet::getTableByName) or gold's cross-sheet StructuredReference changes, because the issue asks for neither. At base, SUM(Tableau2) already returns #NAME? without any exception: it is a separate missing feature, not the reported crash. SUM(Tableau2[]) already works at base.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["Issue3635 > New example"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "A bare table name used as a formula operand (e.g. SUM(Tableau2)) must resolve like a defined name to the table's data range, excluding the header row and the totals row. The issue text contains only [@BAUTEIL] / Table[[#This Row],[BAUTEIL]] references and the string-conversion exception.",
+   "failing_tests": ["Issue3635 > New example"],
+   "failing_assertion_or_compile_error": "Failed asserting that '#NAME?' is identical to 30. (Issue3635Test.php:32, G2 = IF(G3>0,SUM(SUM(Tableau2),SUM(Tableau2)),\"NOPE\"))",
+   "minimal_fix": "Add gold's fallback in Calculation::processTokenStack defined-name branch (when DefinedName::resolveName returns null, look up the table via a new Spreadsheet::getTableByName() and build a NamedRange over its data body), plus the Spreadsheet::getTableByName helper and two use statements. No other change vs alt."
+  }
+ ],
+ "notes": "Extra check requested by the caller: gold.patch has 4 file hunks, all under src/ (Calculation.php, StructuredReference.php, Spreadsheet.php, Worksheet.php comment-only). It adds no tests or fixtures. Both graded F2P tests and their data are built inline in Issue3635Test.php, which comes from test.patch, so no gold-without-test-hunks control was needed. test.patch also adds Issue3659Test::testTableOnOtherSheet (cross-sheet tables), but it is NOT in FAIL_TO_PASS, so gold's cross-sheet changes are ungraded. Base behaviour: E2 of the New example already returns NOPE, and G2 returns #NAME? with no exception. So the New example does not exercise the reported crash at all. Only the Original example does, and alt passes it. Caveat: the test class is named Issue3635 and 'New example' probably came from a later comment in that issue thread, which the solver does not see. 3 evals used. No image modifications."
+}

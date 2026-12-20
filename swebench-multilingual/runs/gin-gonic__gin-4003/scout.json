@@ -1,0 +1,17 @@
+{
+ "instance_id": "gin-gonic__gin-4003",
+ "summary": "Server panics (makeslice cap out of range) when HandleMethodNotAllowed=true and no routes registered; expect a 404.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestMethodNotAllowedNoRoute",
+   "test_evidence": "assert.NotPanics(...); assert.Equal(t, http.StatusNotFound, resp.Code)",
+   "unstated_detail": "404 status; issue says 'like a 404'.",
+   "issue_check": "Issue: 'No crash. I would have instead expected an HTTP error response like a 404'.",
+   "alternative": "none reasonable; 404 is the default no-route behaviour",
+   "guessable": "Yes",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

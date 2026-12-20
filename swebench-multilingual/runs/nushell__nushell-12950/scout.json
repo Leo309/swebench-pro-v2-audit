@@ -1,0 +1,6 @@
+{
+ "instance_id": "nushell__nushell-12950",
+ "summary": "git add . gets empty-string argument; external arg '.' glob expansion must yield '.'.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

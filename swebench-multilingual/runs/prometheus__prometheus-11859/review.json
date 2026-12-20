@@ -1,0 +1,27 @@
+{
+ "instance_id": "prometheus__prometheus-11859",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "head_test.go:4840 (TestSnapshotAheadOfWALError): Not equal: expected: *errors.fundamental(not found) actual: <nil>(<nil>) -- LastChunkSnapshot still finds the stale snapshot (idx 2) after head.Init; real assertion, patch applied, no timeout.",
+ "issue_quotes": [
+  "Old snapshot should have been removed a long time ago",
+  "New startup should have been loaded instead of old one",
+  "If both exist, new snapshot should be prioritised",
+  "Prometheus loaded the oldest snapshot instead of the newer one (August vs November)"
+ ],
+ "attack": {
+  "a": "Alt fixes the reported two-snapshot case: loadChunkSnapshot skips snapshots with index > last WAL segment and ChunkSnapshot then deletes every other snapshot. It is not contrived, but it leaves the stale snapshot on disk after startup until the next snapshot write, which sits uneasily with 'Old snapshot should have been removed'. Also when the WAL dir has no segments (last == -1) alt keeps maxIndex = MaxInt and would still load a stale snapshot, where gold deletes it (endAt < idx). Plausibly mergeable but weaker than gold.",
+  "b": "Partly stated. Removal of the old snapshot is the first listed expectation ('Old snapshot should have been removed a long time ago'). Only the timing (inside Head.Init, before any new snapshot) is unstated; 'If both exist, new snapshot should be prioritised' shows coexistence was contemplated, which is the only support for alt.",
+  "c": "Not forced by the repo. Base DeleteChunkSnapshots (tsdb/head_wal.go, called from ChunkSnapshot) deletes only at snapshot-write time; no existing code or base test deletes snapshots during Init.",
+  "d": "Mixed-to-yes. A solver who decides a snapshot ahead of the WAL is invalid will usually delete it on detection, given the issue asks for removal; the patcher itself rates this 'moderate, not strong'. Skip-only-at-load is a minority design.",
+  "e": "Yes. alt vs alt_fixed differs only in loadChunkSnapshot: the warn-only check becomes a loop that os.RemoveAll's snapshots ahead of the last WAL segment (~10 lines).",
+  "f": "Dismissal: 'The issue's first expectation is that the old snapshot be removed; the test checks it is gone once the head has started, and alt leaves it on disk.' This holds well enough: the test asserts a stated expectation, with only the timing chosen by maintainers."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "Reproduced exactly (gold true, alt false, alt_fixed true) with a real assertion failure. The test requires that a chunk snapshot whose index is ahead of the last WAL segment be physically deleted by Head.Init; alt only skips it at load and deletes it at the next snapshot write. But the issue explicitly lists 'Old snapshot should have been removed' as expected behaviour, so deletion is stated and only its timing is unstated; deleting an invalid snapshot at the moment it is detected is the natural default, and a maintainer can dismiss the report in one sentence. Alt also has an edge gap (no WAL segments -> stale snapshot still loaded). True but not reportable as a hard defect.",
+ "one_line": "TestSnapshotAheadOfWALError requires a snapshot ahead of the WAL to be deleted during Head.Init; the issue asks for the old snapshot to be removed but does not say it must happen at startup rather than at the next snapshot write."
+}

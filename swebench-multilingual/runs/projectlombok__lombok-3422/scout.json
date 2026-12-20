@@ -1,0 +1,17 @@
+{
+ "instance_id": "projectlombok__lombok-3422",
+ "summary": "@Helper on a local class placed directly in a method body should work.",
+ "hypotheses": [
+  {
+   "test": "javac-HelperInMethod.java",
+   "test_evidence": "before/HelperInMethod.java uses `return helperMethod(10);` expected `$Helpers.helperMethod(10)` with `final Helpers $Helpers = new Helpers();`",
+   "unstated_detail": "Output format identical to existing Helper transform",
+   "issue_check": "Issue gives exact example and says expected to compile",
+   "alternative": "none",
+   "guessable": "Yes, existing handler output reused",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

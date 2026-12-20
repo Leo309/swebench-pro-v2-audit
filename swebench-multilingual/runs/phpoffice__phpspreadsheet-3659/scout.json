@@ -1,0 +1,17 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-3659",
+ "summary": "getCalculatedValue throws 'StructuredReference could not be converted to string' for a [@COL] table formula; should compute value.",
+ "hypotheses": [
+  {
+   "test": "Issue3635 > New example",
+   "test_evidence": "=IF(E3>0,SUM(SUM(Tableau2),SUM(Tableau2)),\"NOPE\") ... assertSame(30, G2)",
+   "unstated_detail": "A bare table name (no [col]) used as a range argument must resolve to the table's data body range (header excluded); gold adds table-name resolution in Calculation defined-name handling.",
+   "issue_check": "Searched issue for bare table-name usage; only [@BAUTEIL] / Table[[#This Row],[X]] appear, and the error is the string conversion.",
+   "alternative": "Add __toString to StructuredReference (fixes the reported exception and the Original example); bare Tableau2 still gives undefined name, so New example fails.",
+   "guessable": "Partly: Excel semantics make it natural, but nothing in the issue points to it; unsure whether bare-name case fails for the same root cause.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

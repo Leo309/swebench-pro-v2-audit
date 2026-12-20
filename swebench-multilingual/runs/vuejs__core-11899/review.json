@@ -1,0 +1,26 @@
+{
+ "instance_id": "vuejs__core-11899",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "AssertionError: expected 'h1 {\\n&[data-v-test] {\\ncolor: red\\n}…' to match 'h1 {\\n&[data-v-test] {\\ncolor: red\\n/…' (compileStyle.spec.ts:63). Diff: received has '}' closing the & block BEFORE '/*background-color: pink;*/'; expected has the comment inside the & block. The @media part matches exactly. 1 failed | 25 passed, no timeout, patch applied.",
+ "issue_quotes": [
+  "You'll notice that the `@media` query doesn't work as it loses out to the original root `background-color` set, because Vue has wrapped it in a nesting `&` selector.",
+  "What is expected? .foo { &[data-v-7ba5bd90] { background-color: red; } @media only screen and (max-width: 800px) { &[data-v-7ba5bd90] { background-color: green; } } }",
+  "The bug happens not only for `@media` tags but also `@container` tags and potentially any other `@` selector?"
+ ],
+ "attack": {
+  "a": "Yes. alt.patch wraps direct declarations of the rule and of each direct child at-rule in '&', which is exactly the issue's expected output; all 25 P2P tests pass and the @media portion of the F2P expectation matches byte for byte. It violates no sentence of the issue. It is structurally the gold patch with the base code's own filter (`node.type === 'decl'`) kept; not contrived. Maintainers would plausibly merge it: output CSS is semantically identical, and it keeps comments in source order.",
+  "b": "No. The word 'comment' does not occur in the issue; no example in the issue (expected, actual, workaround) contains a comment. Where a comment lands relative to the generated '&' wrapper is not derivable from anything stated.",
+  "c": "No. Base pluginScoped.ts (HEAD, rewriteSelector, the `rule.nodes.some(node => node.type === 'rule')` block) filters `node.type === 'decl'` only, so at the base commit comments are NOT moved into the wrapper; the repository pattern points to alt's behaviour, not the test's. The only pre-existing nesting test ('nesting selector', compileStyle.spec.ts:44-48 at base) has no comment. `git grep comment` in packages/compiler-sfc/src/style finds nothing about comment nodes in the scoped plugin.",
+  "d": "No. The default implementation is to reuse the existing decl-only extraction for at-rules; adding `|| node.type === 'comment'` requires guessing an unrelated behaviour change. Most solvers would fail.",
+  "e": "Yes. alt vs alt_fixed differs in one expression: filter `node.type === 'decl'` -> `node.type === 'decl' || node.type === 'comment'`. Nothing else.",
+  "f": "Strongest dismissal: 'the test is the maintainers' chosen fix, which also hoists comments with their declarations.' It does not hold: comment placement has no effect on CSS behaviour, the issue is solely about at-rule declarations, and the pre-fix code itself left comments outside the wrapper, so the test additionally demands a change of existing, unreported behaviour."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "The issue asks that declarations directly inside a nested at-rule (@media, @container) of a scoped nested rule be wrapped in '&[data-v-x]', as is already done for the rule's own declarations. The single FAIL_TO_PASS test bundles that with a second, unmentioned requirement: a CSS comment that is a direct child of the rule must be relocated inside the generated '&' wrapper. At the base commit the plugin moves only 'decl' nodes and leaves comments in place, the issue never mentions comments, and comment position is semantically irrelevant in CSS. A patch that fixes the at-rule bug exactly as the issue's expected output shows, keeping the existing decl-only filter, fails solely on the comment's position; adding `|| node.type === 'comment'` to one filter makes it pass. Reproduced: gold true, alt false, alt_fixed true.",
+ "one_line": "The only FAIL_TO_PASS test also requires CSS comments to be moved inside the generated '&' wrapper rule, a behaviour change the issue never mentions and the base code does not do, so a correct at-rule fix that leaves comments in place is rejected."
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "sharkdp__bat-2835",
+ "summary": "Long file path in header should wrap with the header indent instead of breaking layout.",
+ "hypotheses": [
+  {
+   "test": "header_very_narrow_terminal",
+   "test_evidence": "--terminal-width=10 expected hard-split lines 'File: this' / '-file-path' ...",
+   "unstated_detail": "Exact hard char-split wrapping including the 'File: ' prefix in width, no panel at tiny width",
+   "issue_check": "Issue example shows hard mid-word split with continuation prefix; width details implied",
+   "alternative": "Word-boundary wrapping fails the exact output",
+   "guessable": "Hard split follows issue example; existing layout forces rest",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

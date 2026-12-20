@@ -1,0 +1,17 @@
+{
+ "instance_id": "fastlane__fastlane-21857",
+ "summary": "fastlane crashes with invalid byte sequence in UTF-8 when printing lane context containing non-UTF-8 text.",
+ "hypotheses": [
+  {
+   "test": "doesn't crash when lane_context contains non unicode text",
+   "test_evidence": "Fastlane::Actions.lane_context[LANE_NAME] = \"test\\xAE\"; Fastlane::LaneManagerBase.print_lane_context",
+   "unstated_detail": "Only no-crash; sibling tests pin Terminal::Table.new args",
+   "issue_check": "Issue is a stack trace of the crash; test only requires no exception.",
+   "alternative": "Scrubbing values in print_lane_context/transform_output also passes; only a fix altering Terminal::Table.new arguments would break sibling test.",
+   "guessable": "Any fix passes.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

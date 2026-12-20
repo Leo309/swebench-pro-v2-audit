@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__axum-734",
+ "summary": "HEAD response should carry content-length of the GET body, not 0.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "head_content_length_through_hyper_server",
+   "test_evidence": "assert_eq!(res.headers()[\"content-length\"], \"3\"); ... \"9\" for Json",
+   "unstated_detail": "Also fallback path must set length (second test, not graded F2P); Json length 9 follows from body.",
+   "issue_check": "Issue states expected content-length equals GET length (13 for example).",
+   "alternative": "none credible",
+   "guessable": "Forced.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

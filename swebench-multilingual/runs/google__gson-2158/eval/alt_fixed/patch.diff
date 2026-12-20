@@ -1,0 +1,120 @@
+diff --git a/gson/src/main/java/com/google/gson/Gson.java b/gson/src/main/java/com/google/gson/Gson.java
+index afdfc31..df7c454 100644
+--- a/gson/src/main/java/com/google/gson/Gson.java
++++ b/gson/src/main/java/com/google/gson/Gson.java
+@@ -406,7 +406,7 @@ public final class Gson {
+         }
+         double doubleValue = value.doubleValue();
+         checkValidFloatingPoint(doubleValue);
+-        out.value(value);
++        out.value(doubleValue);
+       }
+     };
+   }
+@@ -430,7 +430,8 @@ public final class Gson {
+         }
+         float floatValue = value.floatValue();
+         checkValidFloatingPoint(floatValue);
+-        out.value(value);
++        // Don't call `JsonWriter.value(float)`; custom JsonWriter subclasses might not override it
++        out.value(value instanceof Float ? value : Float.valueOf(floatValue));
+       }
+     };
+   }
+diff --git a/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java b/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
+index 84723b1..446778d 100644
+--- a/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
++++ b/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
+@@ -172,6 +172,14 @@ public final class TypeAdapters {
+   public static final TypeAdapterFactory BOOLEAN_FACTORY
+       = newFactory(boolean.class, Boolean.class, BOOLEAN);
+ 
++  /**
++   * Converts the number to a {@code float} value for serialization.
++   */
++  private static Number toFloatNumber(Number value) {
++    // Don't call `JsonWriter.value(float)`; custom JsonWriter subclasses might not override it
++    return value instanceof Float ? value : Float.valueOf(value.floatValue());
++  }
++
+   public static final TypeAdapter<Number> BYTE = new TypeAdapter<Number>() {
+     @Override
+     public Number read(JsonReader in) throws IOException {
+@@ -194,7 +202,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++      } else {
++        out.value(value.byteValue());
++      }
+     }
+   };
+ 
+@@ -223,7 +235,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++      } else {
++        out.value(value.shortValue());
++      }
+     }
+   };
+ 
+@@ -245,7 +261,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++      } else {
++        out.value(value.intValue());
++      }
+     }
+   };
+   public static final TypeAdapterFactory INTEGER_FACTORY
+@@ -323,7 +343,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++      } else {
++        out.value(value.longValue());
++      }
+     }
+   };
+ 
+@@ -338,7 +362,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++      } else {
++        out.value(toFloatNumber(value));
++      }
+     }
+   };
+ 
+@@ -353,7 +381,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++      } else {
++        out.value(value.doubleValue());
++      }
+     }
+   };
+ 

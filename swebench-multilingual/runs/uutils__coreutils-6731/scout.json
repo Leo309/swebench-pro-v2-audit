@@ -1,0 +1,17 @@
+{
+ "instance_id": "uutils__coreutils-6731",
+ "summary": "tr should warn on odd number of trailing backslashes.",
+ "hypotheses": [
+  {
+   "test": "test_tr::test_trailing_backslash",
+   "test_evidence": "args -d \\\\\\ ; stderr_is warning",
+   "unstated_detail": "Nothing beyond the issue; warning text already exists.",
+   "issue_check": "Issue states odd/even rule and example.",
+   "alternative": "None reasonable.",
+   "guessable": "Forced by issue and existing message.",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

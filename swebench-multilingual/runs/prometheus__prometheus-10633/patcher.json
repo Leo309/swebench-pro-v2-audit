@@ -1,0 +1,20 @@
+{
+ "instance_id": "prometheus__prometheus-10633",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: graded test TestPuppetDBRefreshWithParameters expects labels (port, pi, buckets, coordinates) whose source data is added to discovery/puppetdb/fixtures/vhosts.json only in gold.patch; test.patch touches only puppetdb_test.go, so a correct code-only fix cannot pass.",
+ "alt_design": "Code change in discovery/puppetdb/resources.go only: add a float64 case (encoding/json decodes every JSON number as float64) for scalar parameters and for elements of []interface{} parameters, formatted with strconv.FormatFloat(v,'g',-1,64). This is behaviourally identical to gold's code for JSON input (gold's extra int64 cases are unreachable via json.Unmarshal into interface{}). It omits only gold's fixture-data edits, which the issue never mentions and which are test data, not the fix.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["TestPuppetDBRefreshWithParameters"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Fixture discovery/puppetdb/fixtures/vhosts.json must contain new parameters port=22, pi=3.141592653589793, buckets=[0,2,5], coordinates=[60.13464726551357,-2.0513768021728893]; these exist only in gold.patch (not test.patch), so the harness's test file expects labels whose input data is absent from the repo.",
+   "failing_tests": ["TestPuppetDBRefreshWithParameters"],
+   "failing_assertion_or_compile_error": "puppetdb_test.go:153 require.Equal(t, tgs, expectedTargets): output LabelSet len=15 vs expected len=19; missing __meta_puppetdb_parameter_buckets=\"0,2,5\", _coordinates=\"60.13464726551357,-2.0513768021728893\", _pi=\"3.141592653589793\", _port=\"22\"",
+   "minimal_fix": "alt_fixed.patch = alt.patch + gold's vhosts.json hunk verbatim (no code change)."
+  }
+ ],
+ "notes": "Scout claim verified by execution. The code in alt is semantically the same as gold's for JSON input; the only difference between alt (fail) and alt_fixed (pass) is the fixture-data hunk. Any fix, however correct, fails unless the solver also invents exactly these fixture keys and values, which appear nowhere in the issue (the issue's example uses port 25). Float formatting ('g',-1) and comma-joined arrays did not need to be guessed differently here; 'f',-1 would give identical strings for these values. 3 evals used, all graded on first run, no infra issues."
+}

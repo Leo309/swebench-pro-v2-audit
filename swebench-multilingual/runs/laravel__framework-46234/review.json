@@ -1,0 +1,26 @@
+{
+ "instance_id": "laravel__framework-46234",
+ "verdict": "DROP",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "tests/Routing/RoutingUrlGeneratorTest.php:745 Failed asserting that two strings are identical. Expected 'http://www.foo.com' Actual 'http://www.foo.com/' (request http://www.foo.com/, referer http://www.foo.com/, previous() with no fallback)",
+ "issue_quotes": [
+  "URL::previous() does not use fallback when the previous url matches the current",
+  "When calling `URL::previous(route('home'))` and the referrer matches the current route I'd expect the fallback to be used.",
+  "expect to see `http://localhost/with-a-fallback` but instead see `http://localhost/previous-test`"
+ ],
+ "attack": {
+  "a": "No. alt compares `$url !== $this->request->fullUrl()` (UrlGenerator.php:161). Request::fullUrl() strips the trailing slash, while a browser Referer for the site root is always 'http://host/'. So on the root page the referrer matches the current URL but alt does not detect it and returns the referrer instead of the fallback/default: the issue's own scenario is unfixed for the root URL. The failing assertion (line 745) is exactly this case. alt is an incomplete fix, not a rejected correct one.",
+  "b": "Derivable: the issue's requirement is 'previous url matches the current' -> fallback; a referer of 'http://www.foo.com/' on a request to 'http://www.foo.com/' matches by any reading. The no-fallback result 'http://www.foo.com' is the pre-existing `$this->to('/')` default, unchanged by any patch.",
+  "c": "Yes: the final `return $this->to('/')` in previous() at base already yields the slashless root, and fullUrl()'s slash-stripping is existing behaviour a correct comparison must account for.",
+  "d": "Mixed: a naive `!== fullUrl()` is a likely first attempt, but it fails because of a real root-URL bug, so solvers who test the root case get it right; harm is not a benchmark defect.",
+  "e": "Yes, the diff is only the added rtrim($url,'/') on the comparison.",
+  "f": "'The alt patch does not detect that referrer http://host/ equals the current URL http://host/, so it does not fix the reported bug on the home page; the test correctly catches that.' This holds."
+ },
+ "category": "other",
+ "reason_one_paragraph": "Reproduced gold=true, alt=false, alt_fixed=true, with a real assertion failure. But the failure is not an over-specified test: alt compares the referrer-derived URL to Request::fullUrl() without normalising the trailing slash, so on the site root (where the Referer header is 'http://host/' and fullUrl() is 'http://host') it fails to recognise that previous equals current and returns the referrer. That is precisely the bug described in the issue, left unfixed for the root URL. The expected value 'http://www.foo.com' is simply the pre-existing to('/') default once equality is detected. A maintainer dismisses this in one sentence, so the finding is dropped.",
+ "one_line": "No defect: the alternative patch misses the trailing-slash root-URL case of the reported bug and the test legitimately rejects it."
+}

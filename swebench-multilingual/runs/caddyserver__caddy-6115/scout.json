@@ -1,0 +1,17 @@
+{
+ "instance_id": "caddyserver__caddy-6115",
+ "summary": "Sticky lb cookie should be Secure and SameSite=None by default.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestCookieHashPolicy (modified P2P) and TestCookieHashPolicyWithSecureRequest",
+   "test_evidence": "if cookieServer1.Secure { t.Error(\"... Secure attribute to false when request is not secure\") }",
+   "unstated_detail": "Secure must be false on plain-HTTP requests and true only when TLS (or trusted X-Forwarded-Proto https); the issue says 'Secure and SameSite=None by default'.",
+   "issue_check": "Issue title literally says default Secure; example shows an https curl; no mention of conditioning on TLS.",
+   "alternative": "Always set Secure=true and SameSite=None (literal reading of the title); fails the plain-HTTP assertion in TestCookieHashPolicy.",
+   "guessable": "Unconditional Secure breaks sticky over plain HTTP so maintainers would not merge it; conditional on req.TLS is the natural fix.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13653",
+ "summary": "Add a config option letting access modifiers precede alias_method in Style/AccessModifierDeclarations.",
+ "hypotheses": [
+  {
+   "test": "accepts when argument to private/protected/public/module_function is an alias_method",
+   "test_evidence": "let(:cop_config) { { 'AllowModifiersOnAliasMethod' => true } }",
+   "unstated_detail": "Exact option key AllowModifiersOnAliasMethod; also applies to module_function",
+   "issue_check": "Issue's YAML names AllowModifiersOnAliasMethod literally; sibling attr option applies to same four modifiers",
+   "alternative": "Different option name would fail, but the issue states the name",
+   "guessable": "Name is given in the issue",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

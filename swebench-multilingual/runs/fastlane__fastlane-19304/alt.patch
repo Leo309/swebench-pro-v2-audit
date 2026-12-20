@@ -1,0 +1,27 @@
+diff --git a/fastlane/lib/fastlane/actions/zip.rb b/fastlane/lib/fastlane/actions/zip.rb
+index 32ba760..a747ff9 100644
+--- a/fastlane/lib/fastlane/actions/zip.rb
++++ b/fastlane/lib/fastlane/actions/zip.rb
+@@ -55,14 +55,18 @@ module Fastlane
+           command << output_path
+           command << basename
+ 
+-          unless include.empty?
++          # include/exclude are optional and may be nil when the action is invoked directly (e.g. `ZipAction.run(...)`)
++          include_paths = Array(include)
++          exclude_paths = Array(exclude)
++
++          unless include_paths.empty?
+             command << "-i"
+-            command += include.map { |path| File.join(basename, path) }
++            command += include_paths.map { |path| File.join(basename, path) }
+           end
+ 
+-          unless exclude.empty?
++          unless exclude_paths.empty?
+             command << "-x"
+-            command += exclude.map { |path| File.join(basename, path) }
++            command += exclude_paths.map { |path| File.join(basename, path) }
+           end
+ 
+           command

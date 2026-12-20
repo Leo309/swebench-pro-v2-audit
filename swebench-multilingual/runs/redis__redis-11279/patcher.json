@@ -1,0 +1,20 @@
+{
+ "instance_id": "redis__redis-11279",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: F2P test 'Validate subset of channels is prefixed with resetchannels flag' requires newly created users to show sanitize-payload in ACL LIST, the opposite direction from the issue's expected output.",
+ "alt_design": "Make reset return to the creation state as the issue literally asks: instead of setting sanitize-payload during 'reset', clear both USER_FLAG_SANITIZE_PAYLOAD and USER_FLAG_SANITIZE_PAYLOAD_SKIP, so a reset user prints exactly like a fresh user ('user example off resetchannels -@all'), as the issue shows. Gold does the reverse: it adds sanitize-payload to every newly created user so both print 'sanitize-payload'. Both make reset == fresh user; the alt matches the issue's shown output and leaves behaviour to the sanitize-dump-payload config for unflagged users (which is the pre-existing behaviour for fresh users). Same doc comment update as gold.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["Validate subset of channels is prefixed with resetchannels flag"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Newly created users must carry the sanitize-payload flag (shown in ACL LIST), rather than reset dropping it. The issue shows fresh users without it and says it 'shouldn't be there' after reset.",
+   "failing_tests": ["Validate subset of channels is prefixed with resetchannels flag"],
+   "failing_assertion_or_compile_error": "Expected 'user hpuser on nopass sanitize-payload resetchannels &foo +@all' to be equal to 'user hpuser on nopass resetchannels &foo +@all'",
+   "minimal_fix": "In ACLCreateUser set u->flags = USER_FLAG_DISABLED | USER_FLAG_SANITIZE_PAYLOAD; and restore reset's ACLSetUser(u,\"sanitize-payload\") instead of clearing both flags (2-line change, otherwise identical to alt)."
+  }
+ ],
+ "notes": "The new F2P test 'ACL SETUSER RESET reverting to default newly created user' passes with the alt; only the modified existing test fails. Caveat for judging: the alt does change semantics slightly for users that were 'skip-sanitize-payload' before reset (they revert to config-governed default, same as a fresh user), which is arguably what 'reset' should mean. The alt_fixed is essentially the gold behaviour, so the detail flipped is the direction of reconciliation, which the issue text points the opposite way."
+}

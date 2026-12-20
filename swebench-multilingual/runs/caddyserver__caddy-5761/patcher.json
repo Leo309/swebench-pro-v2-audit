@@ -1,0 +1,26 @@
+{
+ "instance_id": "caddyserver__caddy-5761",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1",
+ "alt_design": "Same location and same guard against quoted tokens as gold, but a token is treated as a plain (non-heredoc) token only when it is exactly a bare `<<` followed by space/tab. This fixes the issue (`between << >>`), quoted `\"<<\" \">>\"` and escaped `\\<< >>`. Everything else keeps the existing behavior that the repo's own tests asserted: `<<HERE SAME LINE` still errors (the existing test expected exactly that error), and a third `<` still errors immediately. The issue only shows a bare `<<` followed by spaces, so keeping current behavior for the other inputs is a conservative, mergeable choice.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["TestLexer"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "`<<<EOF content` (three `<` followed by a space on the same line) must lex as plain tokens `<<<EOF`, `content` instead of raising the 'too many <' error. The error is now expected only when a newline follows.",
+   "failing_tests": ["TestLexer"],
+   "failing_assertion_or_compile_error": "lexer_test.go:459: too many '<' for heredoc on line #1; only use two, for example <<END (t.Fatalf on unexpected error)",
+   "minimal_fix": "Remove the immediate `if ch == '<'` error and do the 'too many <' check only when the newline arrives (val[2]=='<')."
+  },
+  {
+   "detail": "`<<HERE SAME LINE` must lex as plain tokens `<<HERE`,`SAME`,`LINE`. The old test asserted an error for this input, and the hidden test removes that assertion and flips it. In practice any space after any `<<`-prefixed word ends the token, not only after a bare `<<`.",
+   "failing_tests": ["TestLexer"],
+   "failing_assertion_or_compile_error": "Masked by the t.Fatalf above. A local diagnostic run, with both flipped cases removed from the hidden test, passed with alt, so alt passes every other case (escaped, quoted, `<< >>`, `<EOF`). Alt would return the 'heredoc marker ... got 'HERE SAME LINE'' error for this case.",
+   "minimal_fix": "Drop the `len(val) == 2 &&` condition so a space/tab after any `<<`-prefixed word ends the token."
+  }
+ ],
+ "notes": "TestLexer uses t.Fatalf, so only the first flipped case shows up in the eval log. The local go test diagnostic, with the two flipped cases removed, passed with alt.patch. alt_fixed differs from alt only in those two changes. No image modifications."
+}

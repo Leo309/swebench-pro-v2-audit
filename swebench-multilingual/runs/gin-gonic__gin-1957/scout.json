@@ -1,0 +1,27 @@
+{
+ "instance_id": "gin-gonic__gin-1957",
+ "summary": "Add support for binding HTTP headers into a struct via `header` tags, using c.ShouldBindHeader.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestContextBindHeader",
+   "test_evidence": "assert.NoError(t, c.BindHeader(&testHeader))",
+   "unstated_detail": "A Context.BindHeader method (the aborting Must variant) must exist; the issue only names ShouldBindHeader.",
+   "issue_check": "Searched issue for 'BindHeader': only ShouldBindHeader appears (c.ShouldBindHeader(&h)).",
+   "alternative": "Add only binding.Header and Context.ShouldBindHeader as the issue asks; TestContextBindHeader fails to compile, taking the whole root package test build down.",
+   "guessable": "Fairly: gin has BindJSON/ShouldBindJSON, BindUri/ShouldBindUri pairs for every binder, so many solvers add both. Not everyone does.",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "TestContextBindHeader, TestContextShouldBindHeader",
+   "test_evidence": "Limit  int `header:\"limit\"` with c.Request.Header.Add(\"limit\", \"1000\")",
+   "unstated_detail": "Lowercase tag name must be canonicalized (textproto.CanonicalMIMEHeaderKey) before lookup; issue example uses already-canonical tags Rate/Domain.",
+   "issue_check": "Issue shows only `header:\"Rate\"` and `header:\"Domain\"`; no mention of case handling.",
+   "alternative": "Look up tag value verbatim in req.Header map; works for the issue example but Limit stays 0 here.",
+   "guessable": "Most Go engineers know header keys are canonicalized and would handle it, so likely guessed.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "micropython__micropython-15898",
+ "summary": "Fix leading comma in mpz {:,} formatting when first digit group has 3 digits.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

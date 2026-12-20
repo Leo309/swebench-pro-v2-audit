@@ -1,0 +1,57 @@
+diff --git a/lib/jekyll/readers/data_reader.rb b/lib/jekyll/readers/data_reader.rb
+index 80b57bd..871b1bb 100644
+--- a/lib/jekyll/readers/data_reader.rb
++++ b/lib/jekyll/readers/data_reader.rb
+@@ -47,6 +47,7 @@ module Jekyll
+         else
+           key = sanitize_filename(File.basename(entry, ".*"))
+           data[key] = read_data_file(path)
++          site.regenerator.add_data_file(path)
+         end
+       end
+     end
+diff --git a/lib/jekyll/regenerator.rb b/lib/jekyll/regenerator.rb
+index 88c6a81..571d29a 100644
+--- a/lib/jekyll/regenerator.rb
++++ b/lib/jekyll/regenerator.rb
+@@ -21,6 +21,7 @@ module Jekyll
+     # Returns a boolean.
+     def regenerate?(document)
+       return true if disabled
++      return true if data_modified?
+ 
+       case document
+       when Page
+@@ -47,6 +48,24 @@ module Jekyll
+       cache[path] = true
+     end
+ 
++    # Register a data file read from disk. Data files are available to every
++    # renderable object via `site.data`, so if any of them was added or
++    # modified since the last build, everything is regenerated.
++    #
++    # Returns nothing.
++    def add_data_file(path)
++      return if disabled?
++
++      @data_modified = true if modified?(path)
++    end
++
++    # Checks if a data file was added or modified since the last build
++    #
++    # Returns a boolean.
++    def data_modified?
++      @data_modified == true
++    end
++
+     # Force a path to regenerate
+     #
+     # Returns true.
+@@ -67,6 +86,7 @@ module Jekyll
+     # Returns nothing
+     def clear_cache
+       @cache = {}
++      @data_modified = false
+     end
+ 
+     # Checks if the source has been modified or the

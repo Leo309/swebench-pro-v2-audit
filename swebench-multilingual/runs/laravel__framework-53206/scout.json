@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-53206",
+ "summary": "Js::from(empty collection) returns null instead of [].",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Support Js > Scalars",
+   "test_evidence": "assertSame('[]', (string) Js::from(collect())); assertSame('null', Js::from(null))",
+   "unstated_detail": "none beyond issue",
+   "issue_check": "Issue gives expected '[]' for empty collection",
+   "alternative": "none",
+   "guessable": "Fully stated",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "redis__redis-10764",
+ "summary": "BZMPOP blocks on non-key args (timeout/numkeys/min/max/count); should block only on the real keys.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "BZMPOP should not blocks on non key arguments - #10762",
+   "test_evidence": "$rd1 bzmpop 0 1 myzset min count 10 ... r zadd myzset 1 zset ... assert_equal {myzset {{zset 1}}} [$rd1 read]",
+   "unstated_detail": "Nothing beyond the issue; reply shape is existing BZMPOP behaviour.",
+   "issue_check": "Issue expects client to block only on myzset; any fix limiting blocked keys passes.",
+   "alternative": "none; any correct key-restriction fix passes",
+   "guessable": "Yes, the fix is forced.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

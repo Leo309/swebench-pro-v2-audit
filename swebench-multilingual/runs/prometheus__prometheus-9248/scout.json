@@ -1,0 +1,17 @@
+{
+ "instance_id": "prometheus__prometheus-9248",
+ "summary": "Make atan2 usable as binary operator (issue speaks of scalar-scalar).",
+ "hypotheses": [
+  {
+   "test": "TestEvaluations/testdata/operators.test",
+   "test_evidence": "eval instant at 5m trigy atan2 trigx -> 0.4636476090008061; trigy atan2 trigNaN -> NaN",
+   "unstated_detail": "Test checks vector-vector atan2 with vector matching, not scalars; implicit that atan2 is a binary operator in same precedence as * / % (and ATAN2 token in lexer, ungraded)",
+   "issue_check": "Issue only mentions `1 atan2 2` scalar; says treat like other arithmetic ops",
+   "alternative": "Implement atan2 for scalars only (engine scalarBinop)",
+   "guessable": "Any real implementation of the operator supports vectors; precedence not tested by graded test",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

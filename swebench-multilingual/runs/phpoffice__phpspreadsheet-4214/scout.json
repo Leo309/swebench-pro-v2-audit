@@ -1,0 +1,6 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-4214",
+ "summary": "ROUNDDOWN(249.9975,0) returns 250 instead of 249.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

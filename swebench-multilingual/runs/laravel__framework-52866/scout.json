@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-52866",
+ "summary": "Config attribute with null config value on nullable param throws BindingResolutionException.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Nested attribute on app call",
+   "test_evidence": "$container->call(fn(LocaleObject $o)...) with #[Config('app.locale')] ?string, assertNull",
+   "unstated_detail": "Null must be passed through for nullable param when config is null",
+   "issue_check": "Issue shows exactly this case",
+   "alternative": "Any fix returning null for nullable attribute param passes",
+   "guessable": "Directly the issue scenario",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

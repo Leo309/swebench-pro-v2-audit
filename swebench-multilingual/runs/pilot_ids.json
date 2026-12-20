@@ -1,0 +1,22 @@
+[
+ "apache__lucene-12196",
+ "axios__axios-4738",
+ "briannesbitt__carbon-3005",
+ "caddyserver__caddy-6115",
+ "fastlane__fastlane-19765",
+ "fluent__fluentd-4598",
+ "gin-gonic__gin-2121",
+ "google__gson-1100",
+ "javaparser__javaparser-4561",
+ "jqlang__jq-2839",
+ "micropython__micropython-10095",
+ "php-cs-fixer__php-cs-fixer-7635",
+ "phpoffice__phpspreadsheet-4114",
+ "preactjs__preact-3763",
+ "projectlombok__lombok-3422",
+ "prometheus__prometheus-9248",
+ "rubocop__rubocop-13375",
+ "sharkdp__bat-1892",
+ "tokio-rs__tokio-4384",
+ "valkey-io__valkey-1842"
+]

@@ -1,0 +1,17 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-7635",
+ "summary": "With import_symbols, fixer shortens several same-short-name classes from different namespaces to one name; only the first should be imported, others stay FQ.",
+ "hypotheses": [
+  {
+   "test": "Fully Qualified Strict Types Fixer > Fix with data set \"import short name only once ...\"",
+   "test_evidence": "expected: `use A\\A;` ... `class Foo extends A implements \\B\\A, \\C\\A` with `\\D\\A`..`\\H\\A` kept FQ",
+   "unstated_detail": "Test has no pre-existing use; requires the first-encountered (extends \\A\\A) to win the import and later ones stay FQ, and \\A\\A to be imported at all",
+   "issue_check": "Issue example has an existing `use`, not a newly-added import; no mention of import order or import_symbols",
+   "alternative": "Fix that refuses to import any ambiguous short name (or picks a different winner, e.g. by phpdoc/use order) resolves the visible bug but fails",
+   "guessable": "Mostly yes: first-come-wins in token order is the natural default and matches existing conflict handling",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

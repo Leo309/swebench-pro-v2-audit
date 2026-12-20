@@ -1,0 +1,17 @@
+{
+ "instance_id": "projectlombok__lombok-3602",
+ "summary": "SneakyThrows/PreventNullAnalysis post-compile removal leaves references to lombok.Lombok in the constant pool.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "testPostCompilerSneakyThrows / testPostCompilerPreventNullAnalysis",
+   "test_evidence": "assertFalse(new ClassFileMetaData(transformed).usesMethod(\"lombok/Lombok\",\"sneakyThrow\"))",
+   "unstated_detail": "Nothing beyond constant pool being clean and size smaller",
+   "issue_check": "Issue asks for no references in class file",
+   "alternative": "Any approach that rewrites the pool passes",
+   "guessable": "Forced",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

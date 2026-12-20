@@ -1,0 +1,21 @@
+{
+ "instance_id": "jekyll__jekyll-8047",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the F2P test pins Liquid's right-to-left and/or chaining (a and (b or c)) for a mixed expression; the issue only shows chains of 'or' and never mentions mixing or precedence.",
+ "alt_design": "Supports any number of and/or operators (fixes the issue fully: the 3x 'or' case from the issue works, all P2P pass). Differs from gold only in mixed and/or semantics: 'and' binds tighter than 'or' (conventional boolean precedence), implemented as OR-groups of Liquid-chained AND conditions wrapped in a private OrCondition struct responding to #evaluate. Legitimacy caveat: lib/jekyll/filters.rb says the parsing code is 'adapted from Liquid::If' and docs/_docs/liquid/filters.md calls them 'Liquid binary operators'; Liquid's own docs say and/or are evaluated right to left. So repo convention leans toward gold's semantics; the alt is reasonable but arguably against that convention.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["TestFilters#test_: filters where_exp filter should filter objects across multiple conditions"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Evaluation semantics of mixed and/or: test expects Liquid right-to-left chaining ('fixed and (red or teal)'), not precedence ('(fixed and red) or teal').",
+   "failing_tests": ["TestFilters#test_: filters where_exp filter should filter objects across multiple conditions"],
+   "failing_assertion_or_compile_error": "test/test_filters.rb:1007 expected [red/large/fixed], actual [teal/large/variable, red/large/fixed]",
+   "minimal_fix": "parse_binary_comparison returns parse_and_chain(parser); parse_and_chain loops on `parser.id?(\"and\") || parser.id?(\"or\")` and uses condition.send(binary_operator, child). (See alt_to_fixed.diff; OrCondition left unused.)"
+  }
+ ],
+ "gold_only_test_dependencies": "None. The graded F2P test and its inline sample data are added by test.patch; gold.patch only changes lib/jekyll/filters.rb.",
+ "notes": "Weak candidate: the unstated detail is real (issue silent on mixing), but Jekyll's code/docs frame where_exp operators as Liquid's, whose documented semantics are right-to-left, so a solver following repo convention matches gold. alt.patch has a cosmetic doubled '#' comment line; irrelevant to grading. 3 evals used."
+}

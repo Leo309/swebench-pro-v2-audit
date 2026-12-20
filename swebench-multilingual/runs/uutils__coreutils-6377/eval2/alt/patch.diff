@@ -1,0 +1,102 @@
+diff --git a/src/uu/env/src/env.rs b/src/uu/env/src/env.rs
+index 6fad45e..281b658 100644
+--- a/src/uu/env/src/env.rs
++++ b/src/uu/env/src/env.rs
+@@ -32,6 +32,8 @@ use std::process::{self};
+ use uucore::display::Quotable;
+ use uucore::error::{ExitCode, UError, UResult, USimpleError, UUsageError};
+ use uucore::line_ending::LineEnding;
++#[cfg(unix)]
++use uucore::signals::signal_by_name_or_value;
+ use uucore::{format_usage, help_about, help_section, help_usage, show_warning};
+ 
+ const ABOUT: &str = help_about!("env.md");
+@@ -49,6 +51,8 @@ struct Options<'a> {
+     sets: Vec<(Cow<'a, OsStr>, Cow<'a, OsStr>)>,
+     program: Vec<&'a OsStr>,
+     argv0: Option<&'a OsStr>,
++    #[cfg(unix)]
++    ignore_signals: Vec<Signal>,
+ }
+ 
+ // print name=value env pairs on screen
+@@ -196,6 +200,14 @@ pub fn uu_app() -> Command {
+                 .help("Override the zeroth argument passed to the command being executed. \
+                        Without this option a default value of `command` is used.")
+         )
++        .arg(
++            Arg::new("ignore-signal")
++                .long("ignore-signal")
++                .value_name("SIG")
++                .action(ArgAction::Append)
++                .value_parser(ValueParser::os_string())
++                .help("set handling of SIG signal(s) to do nothing")
++        )
+         .arg(
+             Arg::new("vars")
+                 .action(ArgAction::Append)
+@@ -367,6 +379,9 @@ impl EnvAppData {
+ 
+         apply_specified_env_vars(&opts);
+ 
++        #[cfg(unix)]
++        apply_ignore_signals(&opts)?;
++
+         if opts.program.is_empty() {
+             // no program provided, so just dump all env vars to stdout
+             print_env(opts.line_ending);
+@@ -502,8 +517,17 @@ fn make_options(matches: &clap::ArgMatches) -> UResult<Options<'_>> {
+         sets: vec![],
+         program: vec![],
+         argv0,
++        #[cfg(unix)]
++        ignore_signals: vec![],
+     };
+ 
++    #[cfg(unix)]
++    if let Some(values) = matches.get_many::<OsString>("ignore-signal") {
++        for value in values {
++            parse_ignore_signal_list(&mut opts.ignore_signals, value)?;
++        }
++    }
++
+     let mut begin_prog_opts = false;
+     if let Some(mut iter) = matches.get_many::<OsString>("vars") {
+         // read NAME=VALUE arguments (and up to a single program argument)
+@@ -569,6 +593,36 @@ fn apply_change_directory(opts: &Options<'_>) -> Result<(), Box<dyn UError>> {
+     Ok(())
+ }
+ 
++#[cfg(unix)]
++fn parse_ignore_signal_list(list: &mut Vec<Signal>, value: &OsStr) -> UResult<()> {
++    let invalid = |name: &OsStr| USimpleError::new(125, format!("{}: invalid signal", name.quote()));
++    let Some(value_str) = value.to_str() else {
++        return Err(invalid(value));
++    };
++    for name in value_str.split(',').filter(|n| !n.is_empty()) {
++        let sig = signal_by_name_or_value(&name.to_uppercase())
++            .filter(|&n| n != 0)
++            .and_then(|n| Signal::try_from(n as i32).ok())
++            .ok_or_else(|| invalid(OsStr::new(name)))?;
++        if !list.contains(&sig) {
++            list.push(sig);
++        }
++    }
++    Ok(())
++}
++
++#[cfg(unix)]
++fn apply_ignore_signals(opts: &Options<'_>) -> UResult<()> {
++    let action = SigAction::new(SigHandler::SigIgn, SaFlags::empty(), SigSet::empty());
++    for &sig in &opts.ignore_signals {
++        // SAFETY: installing SIG_IGN does not run any code in signal context.
++        unsafe { sigaction(sig, &action) }.map_err(|err| {
++            USimpleError::new(125, format!("cannot ignore signal {}: {}", sig, err.desc()))
++        })?;
++    }
++    Ok(())
++}
++
+ fn apply_specified_env_vars(opts: &Options<'_>) {
+     // set specified env vars
+     for (name, val) in &opts.sets {

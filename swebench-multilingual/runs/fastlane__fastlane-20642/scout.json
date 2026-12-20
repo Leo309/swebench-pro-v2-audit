@@ -1,0 +1,17 @@
+{
+ "instance_id": "fastlane__fastlane-20642",
+ "summary": "frameit picks the iPhone 13 frame instead of iPhone 13 Pro for an iPhone 13 Pro simulator screenshot.",
+ "hypotheses": [
+  {
+   "test": "should detect iPhone 13 in portrait and landscape based on priority",
+   "test_evidence": "expect_screen_size_from_file(\"screenshot-Portrait{1170x2532}.jpg\", Platform::IOS).to eq(Devices::IPHONE_13_PRO)",
+   "unstated_detail": "For a filename with no device name and a resolution shared by iPhone 13 and 13 Pro, the 13 Pro must win; gold achieves this by iterating constants sorted by name length descending",
+   "issue_check": "Issue only says the 13 Pro screenshot (filename contains 'iPhone 13 Pro') gets the 13 frame; it never says how ties on resolution without a filename hint are resolved.",
+   "alternative": "Fix matching the filename 'iPhone 13 Pro' (or its name/ID) against device names; the issue's case is fixed but the test file name has no device name, so result stays IPHONE_13 and test fails. Also a deliberate priority to non-Pro would be defensible.",
+   "guessable": "Test file name carries no hint, so expected Pro is arbitrary tie-breaking; the old test expected IPHONE_13 for the same input, so the test changed incidental default behaviour.",
+   "confidence": 3,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 3
+}

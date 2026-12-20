@@ -1,0 +1,17 @@
+{
+ "instance_id": "briannesbitt__carbon-3005",
+ "summary": "Serializing a CarbonInterval from diffAsCarbonInterval fails with Closure serialization error; it should round-trip.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Construct > From serialization",
+   "test_evidence": "$this->assertSame(['ja'], array_keys($copy->getLocalTranslator()->getMessages())); ... $this->assertEquals($interval, $copy);",
+   "unstated_detail": "Round-trip must keep the interval's local translator locale with loaded 'ja' messages, and be deeply equal (translator internals) to the original for ja.",
+   "issue_check": "Issue asks only that the interval be serializable and mentions old Carbon 2 data; searched for locale/translator: not mentioned.",
+   "alternative": "Drop the translator from the interval on serialization (or restore it lazily via Translator::get(locale)); the object may differ in translator state or loaded messages from the original, failing the deep assertEquals/getMessages checks.",
+   "guessable": "Most correct fixes would preserve locale (lossy round-trip is a bug), and the gold approach is natural; only deep-equality fragility is a risk.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

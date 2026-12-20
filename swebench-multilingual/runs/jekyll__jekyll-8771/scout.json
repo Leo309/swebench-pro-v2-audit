@@ -1,0 +1,17 @@
+{
+ "instance_id": "jekyll__jekyll-8771",
+ "summary": "Incremental regeneration should pick up changes to data files.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "features/incremental_rebuild.feature:70 Scenario: Rebuild when a data file is changed",
+   "test_evidence": "But I should not see \"Rendering: index.html\" in the build output / And I should not see \"Rendering: _posts/2009-03-27-wargames.markdown\" in the build output",
+   "unstated_detail": "Per-data-file dependency granularity: only documents/layouts/includes that actually use the changed data file may be re-rendered; unaffected pages must not be re-rendered.",
+   "issue_check": "Issue only says incremental build ignores data file changes and the output should update; no mention of which files should or should not re-render.",
+   "alternative": "When a data file's mtime changes, mark the whole site (or all documents) dirty so everything is regenerated; output is correct but index.html and the wargames post are re-rendered, failing the 'should not see Rendering' steps.",
+   "guessable": "Moderately: a solver extending the regenerator would likely track per-file deps, but a coarse regenerate-all fix is also natural and correct per the issue.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,25 @@
+{
+ "instance_id": "uutils__coreutils-6690",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "thread 'test_cp::test_cp_no_file' panicked at tests/by-util/test_cp.rs:5769:10: 'cp: missing file operand\\n' does not contain 'error: the following required arguments were not provided:'",
+ "issue_quotes": [
+  "When I type in `cp file <Tab>`, zsh suggests only the flags, and I have to type the target path without completion.",
+  "This does not seem to be the case with `mv`, and I haven't found it anywhere else either."
+ ],
+ "attack": {
+  "a": "Yes, alt fully fixes the reported issue. Verified independently in the task image: `coreutils completion cp zsh` emits '::paths:_files' at base and '*::paths:_files' with alt.patch (same as gold, since clap_complete's multi-value cardinality takes precedence over required). It violates no sentence of the issue. It is mergeable: it keeps the GNU-identical 'cp: missing file operand' (cp.rs:1166 at base), whereas gold turns that branch into dead code. Not built to fail; it is the strict subset of gold that touches completion.",
+  "b": "Not stated or shown. The issue is only about zsh completion; nothing mentions the error text for `cp` with no operands. Only weakly derivable: the issue names `mv` as the working reference, and mv's arg has both .num_args(1..) and .required(true) (mv.rs:254-255).",
+  "c": "Not forced. No base test pins cp's no-operand message. Sibling pattern is mixed: mv.rs:254-255 and ln.rs:258-259 use required(true)+num_args(1..), but rm.rs:273-276, install.rs:325-327 and touch.rs:275-277 use num_args(1..) without required and keep the manual 'missing file operand' error (asserted in tests/by-util/test_install.rs:1396,1403 and test_touch.rs:769). Only 1 of 13 num_args(1..) sites in src/uu is immediately followed by required(true). Counter-examples exist.",
+  "d": "Moderately yes. The issue itself points at mv; the obvious investigation is to diff cp's PATHS arg against mv's ARG_FILES, and the difference is exactly the two lines gold adds. A solver copying mv's definition lands on gold byte-for-byte. A solver who isolates the completion-relevant line, or who wants to preserve the GNU-compatible message, fails. I estimate a majority, not near-all, hit gold.",
+  "e": "Yes. alt_fixed differs from alt by the single line `.required(true)` and is byte-identical in content to gold.patch.",
+  "f": "Dismissal: 'The issue names mv as the working reference and the maintainers' fix makes cp's positional definition identical to mv's; the test checks the behaviour that follows from that.' It holds partially: it explains why gold is a natural patch, but it does not rebut that the only FAIL_TO_PASS test checks nothing about completion, so a patch adding only required(true) (which leaves completion broken) would pass while a patch that fixes completion fails."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "Reproduced: gold resolved, alt not resolved, alt_fixed resolved; the alt failure is a real assertion on stderr text. The issue is solely about zsh completion for cp's positional paths; the single FAIL_TO_PASS test (test_cp_no_file) instead pins clap's 'required arguments were not provided' message for `cp` with no operands, a side effect of .required(true) that is irrelevant to completion (confirmed: num_args(1..) alone changes the generated zsh spec from '::paths:_files' to '*::paths:_files'). The repo does not force required(true): rm, install and touch use num_args(1..) without it and keep 'missing file operand', which is also GNU cp's message. However the issue explicitly cites mv as the working sibling, and copying mv's two-line arg definition yields gold exactly, so many solvers hit it by default and a maintainer has a plausible one-sentence reply. True and reproduced, but not strong enough to report as hard.",
+ "one_line": "The only FAIL_TO_PASS test checks the clap 'required arguments' error for `cp` with no operands, which the zsh-completion issue never mentions; a patch that fixes completion with .num_args(1..) alone and keeps GNU's 'missing file operand' is rejected."
+}

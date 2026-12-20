@@ -1,0 +1,18 @@
+diff --git a/gson/src/main/java/com/google/gson/GsonBuilder.java b/gson/src/main/java/com/google/gson/GsonBuilder.java
+index bd4b87d..ab89373 100644
+--- a/gson/src/main/java/com/google/gson/GsonBuilder.java
++++ b/gson/src/main/java/com/google/gson/GsonBuilder.java
+@@ -593,8 +593,10 @@ public final class GsonBuilder {
+       return;
+     }
+ 
+-    factories.add(TypeAdapters.newFactory(Date.class, dateTypeAdapter));
+-    factories.add(TypeAdapters.newFactory(Timestamp.class, timestampTypeAdapter));
+-    factories.add(TypeAdapters.newFactory(java.sql.Date.class, javaSqlDateTypeAdapter));
++    // DefaultDateTypeAdapter does not handle nulls itself; wrap it so that null dates
++    // are written and read as JSON null, like Gson's other built-in type adapters.
++    factories.add(TypeAdapters.newFactory(Date.class, dateTypeAdapter.nullSafe()));
++    factories.add(TypeAdapters.newFactory(Timestamp.class, timestampTypeAdapter.nullSafe()));
++    factories.add(TypeAdapters.newFactory(java.sql.Date.class, javaSqlDateTypeAdapter.nullSafe()));
+   }
+ }

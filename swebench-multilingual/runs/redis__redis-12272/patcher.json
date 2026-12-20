@@ -1,0 +1,21 @@
+{
+ "instance_id": "redis__redis-12272",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: tests also require ranges lying entirely before the string start (e.g. getrange -100 -99, -100 -100) to return empty, which the issue (only 'end < start') does not state.",
+ "alt_design": "Convert negative indexes first, then return empty if end < start (checked before clamping), then keep the existing clamping (start<0 -> 0, end<0 -> 0, end>=len -> len-1). Fixes both issue examples (substr test 0 -500 / 1 -500 -> \"\") and removes the old special case. Differs from gold in that a range wholly before the string with start<=end (e.g. -100 -99) is still clamped to [0,0] and returns the first char, which is the unchanged pre-existing behaviour.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["GETRANGE against string value", "GETRANGE against integer-encoded value"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "A range whose converted end is still negative (entirely before the string start) must return empty even when start <= end; the issue only states the end < start case.",
+   "failing_tests": ["GETRANGE against string value", "GETRANGE against integer-encoded value"],
+   "failing_assertion_or_compile_error": "Expected '' to be equal to 'H' (assert_equal \"\" [r getrange mykey -100 -99]); integer-encoded: Expected '' to be equal to '1'",
+   "minimal_fix": "Change the early-return condition from `if (end < start)` to `if (end < start || end < 0)` (one line)."
+  }
+ ],
+ "gold_adds_test_or_data": "No. Both FAIL_TO_PASS tests and all their assertions come from test.patch (tests/unit/type/string.tcl); gold.patch only touches src/t_string.c.",
+ "notes": "Caveat on strength: the alt's remaining behaviour (-100 -99 -> first char) is the same bug class as the issue (a negative end clamped up to 0 yields the first character), so an engineer who diagnoses the root cause rather than the literal 'end < start' sentence would likely fix it too; it is also unchanged from base, not a regression. Treat as a weak candidate (scout confidence 2). GETRANGE fuzzing (P2P) uses only non-negative indexes and passed in all evals. 3 evals used."
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "vuejs__core-11870",
+ "summary": "renderList should not convert items of a shallowReactive array to reactive.",
+ "hypotheses": [
+  {
+   "test": "should render items in a reactive array correctly",
+   "test_evidence": "expect(renderList(shallowReactiveArray, isReactive)).toEqual([false])",
+   "unstated_detail": "Behavioural.",
+   "issue_check": "Issue shows the expected object/object.",
+   "alternative": "None.",
+   "guessable": "Any fix passes.",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

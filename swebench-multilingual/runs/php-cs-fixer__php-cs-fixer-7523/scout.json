@@ -1,0 +1,6 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-7523",
+ "summary": "binary_operator_spaces must not add spaces around by-reference & in arrow function params.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

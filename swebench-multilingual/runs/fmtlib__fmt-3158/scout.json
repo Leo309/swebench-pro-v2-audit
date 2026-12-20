@@ -1,0 +1,17 @@
+{
+ "instance_id": "fmtlib__fmt-3158",
+ "summary": "Ranges of char misprint under C++23 (string_view hijack) and ranges whose elements are string_view-constructible fail to compile/ambiguous.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "ranges_test.format_vector",
+   "test_evidence": "EXPECT_EQ(fmt::format(\"{:n:n:}\", vvc), \"a, b, c, a, b, c\"); also {:n:n} / {:n} on vector<vector<char>>",
+   "unstated_detail": "Nested range-spec forwarding semantics: an explicit empty innermost spec after ':' must disable debug quoting of chars and 'n' must be forwarded to the inner range formatter. The gold patch only changes range_formatter::parse to call underlying_.parse(ctx); it does not touch the C++23 string_view mapping or the ambiguous write issue at all.",
+   "issue_check": "Searched issue for 'n', ':n', nested specs, empty spec: none. Issue only shows '{}' on views::split output and an ambiguous write/ctor error for a custom range type X.",
+   "alternative": "A fix that stops core.h/ranges.h treating char ranges as string_view in C++23 and disambiguates write<Char>, printing ['a','b','c'] for '{}', but leaves nested-spec parsing as is; the {:n:n:} assertion (and likely the other nested-spec lines) would still fail.",
+   "guessable": "No: the exact quoting behaviour for '{:n:n:}' (unquoted when an empty spec follows a colon) is an incidental design choice, not derivable from the issue.",
+   "confidence": 3
+  }
+ ],
+ "best_confidence": 3
+}

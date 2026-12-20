@@ -1,0 +1,17 @@
+{
+ "instance_id": "fluent__fluentd-4655",
+ "summary": "Add add_tag_prefix parameter to in_http prefixing tags.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_add_tag_prefix",
+   "test_evidence": "assert_equal \"test\", d.instance.add_tag_prefix; expects \"test.tag1\"",
+   "unstated_detail": "Param named add_tag_prefix exposed as instance attribute; joined with '.'.",
+   "issue_check": "Issue title names add_tag_prefix and references in_forward's parameter, whose format is prefix.tag.",
+   "alternative": "Different param name or separator.",
+   "guessable": "Highly guessable from title and in_forward convention.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

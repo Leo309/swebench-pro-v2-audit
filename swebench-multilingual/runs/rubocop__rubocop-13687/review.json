@@ -1,0 +1,26 @@
+{
+ "instance_id": "rubocop__rubocop-13687",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "expect_correction (spec/rubocop/cop/lint/safe_navigation_chain_spec.rb:407): expected: \"{ foo: (a&.baz&. - 1) }\\n\" got: \"{ foo: a&.baz&.-(1) }\\n\" (read by running rspec with alt.patch + test.patch in the task image; the harness log only shows '... when inside a hash - failed'; 61 examples, 1 failure)",
+ "issue_quotes": [
+  "For cases like `foo2`, where keyword arguments are specified, parentheses are required.",
+  "a&.bar(baz: (a&.baz&.- 1)) # or `a&.baz&.-(1)`",
+  "In the case of keyword arguments, parentheses cannot be omitted for method calls with arguments."
+ ],
+ "attack": {
+  "a": "Yes. With alt.patch, rubocop -a turns `a&.bar(baz: a&.baz - 1)` into `a&.bar(baz: a&.baz&.-(1))` and `{ foo: a&.baz - 1 }` into `{ foo: a&.baz&.-(1) }`; ruby -c says Syntax OK. It violates no sentence of the issue: this is literally the form after 'or' in the Expected behavior block, and it satisfies 'parentheses cannot be omitted for method calls with arguments'. It reuses the cop's existing explicit-call formatter (the brackets? branch of add_safe_navigation_operator), so it is not contrived. All 60 other examples pass.",
+  "b": "The disputed detail (wrap whole expression vs explicit call with parenthesised argument) is addressed by the issue, and the issue allows both: `(a&.baz&.- 1)) # or `a&.baz&.-(1)``. The test's exact string `(a&.baz&. - 1)` is not even character-identical to the issue's first form (`&.- 1`).",
+  "c": "Not forced. Base spec has both precedents: wrapped operators for comparisons under logical operators (spec lines 254, 265, 298: `do_something && (x&.foo&. >= bar)`) and explicit-call form for brackets (lines 320-342: `x&.foo&.[](bar)`, `x&.foo&.[]=(bar, baz)`). No existing test covers an operator inside a hash pair.",
+  "d": "Moderately. The existing require_parentheses? helper and the issue listing the wrapped form first make wrapping the more likely choice, so probably a majority of solvers pass; but the explicit-call form is offered by the issue and has an in-file formatter ready, so a real minority would pick it. Not strongly yes.",
+  "e": "Yes. alt and alt_fixed share the same operator_inside_hash? helper; the only difference is where it is used: alt adds it to the explicit-call branch in add_safe_navigation_operator, alt_fixed instead adds `return true if operator_inside_hash?(send_node)` to require_parentheses?.",
+  "f": "Dismissal: 'the issue lists the wrapped form first and the cop already wraps via require_parentheses?, so the test just encodes the natural fix'. It does not hold: the issue author explicitly wrote that `a&.baz&.-(1)` is an acceptable expected output, so a solver following the issue to the letter is failed by an exact-string comparison."
+ },
+ "category": "exact-string",
+ "reason_one_paragraph": "The issue's Expected behavior shows two acceptable autocorrections for an operator call used as a keyword-argument/hash value: `(a&.baz&.- 1)` or `a&.baz&.-(1)`. The single FAIL_TO_PASS test compares the corrected source to the exact string `{ foo: (a&.baz&. - 1) }`, so a patch that emits the issue's second form, valid Ruby produced through the cop's existing explicit-call formatter, fails with a plain string mismatch while passing every other example. Reproduced: gold resolved, alt not resolved (1 F2P failure, 0 P2P), alt_fixed resolved, and the two alt patches differ only in which of the two forms is emitted. The repository has precedents for both forms and no prior test for this case. The only weakening factor is that wrapping is the likelier default, so the practical failure rate is a minority of solvers.",
+ "one_line": "The issue says the correction may be `(a&.baz&.- 1)` or `a&.baz&.-(1)`, but the only FAIL_TO_PASS test accepts just the exact string `{ foo: (a&.baz&. - 1) }`, so a fix emitting the issue's second form fails."
+}

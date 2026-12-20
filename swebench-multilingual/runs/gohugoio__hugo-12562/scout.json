@@ -1,0 +1,6 @@
+{
+ "instance_id": "gohugoio__hugo-12562",
+ "summary": "site.GetPage with bare name should find pages created by a content adapter.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

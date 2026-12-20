@@ -1,0 +1,26 @@
+{
+ "instance_id": "babel__babel-16130",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "✕ declaration name conflict helper entrypoint — Error: Expected .../fixtures/misc/declaration-name-conflict-helper-entrypoint/output.js to match transform output. - Expected `function __set(target, property, value, receiver) {...}` / `var s = __set(...)`; + Received `function _set2(target, property, value, receiver) {...}` / `var s = _set2(...)`. Tests: 1 failed, 11 passed (real fixture mismatch, not timeout/apply error).",
+ "issue_quotes": [
+  "Possible solution: `set` helper should be renamed in output to `_set` and `_set` renamed to `_set2`.",
+  "Or just change the name of the `_set` helper to something else e.g. `_setWithStrictModeCheck`, so the clash is not possible.",
+  "the `set` helper is renamed to `_set` but the 2nd helper `_set` is not renamed ... This helper calls itself recursively, resulting in a stack overflow."
+ ],
+ "attack": {
+  "a": "Yes, alt fixes the recursion: output is `_set` (entrypoint) calling `_set2` (inner), exactly the naming the issue's 'Possible solution' proposes; all 11 PASS_TO_PASS pass. It violates no issue sentence. Mergeable in principle, but it adds a second, numeric-suffix naming scheme next to an existing underscore-prefix loop in the same function, which maintainers would likely ask to unify; it was chosen to follow the issue text rather than the local code.",
+  "b": "The expected name `__set` is not stated anywhere in the issue; the only name the issue gives for the second helper is `_set2` (or a fresh name like `_setWithStrictModeCheck`). So the issue, read literally, points away from the tested string.",
+  "c": "Partly forced by the repository: base packages/babel-helpers/src/index.ts:196 (`while (bindings.has(newName)) newName = \"_\" + newName;`) is the existing conflict-resolution rule for helper-internal bindings in the very function being fixed; applying that rule to the conflict with the helper id yields `__set` deterministically. No existing test at base pins it, and elsewhere Babel uses numeric uids (babel-core file.ts:192 generateUidIdentifier), so it is a local convention, not an interface.",
+  "d": "Yes, strongly. The obvious minimal fix (gold is one line: add id.name to `bindings`) or any fix that reuses the existing loop yields `__set` with no naming decision at all; a solver has to write extra code to get `_set2`. Only solvers who implement the issue's suggestion literally, or who rename the inner function in helpers.ts instead, fail.",
+  "e": "Yes. alt vs alt_fixed differ only in the replacement-name computation (numeric suffix `id.name+i` vs `\"_\"+id.name` prefix loop) plus one comment line; same file, same hunk.",
+  "f": "Dismissal: 'The Possible solution section is the reporter's guess, not a spec; the fix reuses the function's existing underscore-prefix rename rule, so `__set` is what the code base already dictates and any minimal fix produces it.' This largely holds: it does not erase the fact that the issue names `_set2` and the fixture rejects it, but it makes the report easy to wave off."
+ },
+ "category": "exact-string",
+ "reason_one_paragraph": "Reproduced: gold and alt_fixed resolve, alt fails only on the snapshot fixture, whose output.js hard-codes the renamed inner helper as `__set`. The issue never mentions `__set`; its 'Possible solution' literally says the second helper should become `_set2`, so a solver who follows the issue text produces behaviourally correct output (no self-recursion) and is rejected on an identifier spelling. That is a true exact-string overfit with a mild contradiction of the issue. However, the fix site already contains the rule `while (bindings.has(newName)) newName = \"_\" + newName`, and the natural one-line fix (register the helper id as a taken binding) yields `__set` without any choice being made, so most solvers hit the expected string by default and a maintainer can dismiss the report by pointing at that line and at the non-normative status of the reporter's suggestion. Hence MINOR, not HARD.",
+ "one_line": "The fixture output.js requires the conflicting inner `set` helper to be renamed exactly `__set`, while the issue's own proposed solution names it `_set2`; a correct fix using the issue's naming fails the snapshot."
+}

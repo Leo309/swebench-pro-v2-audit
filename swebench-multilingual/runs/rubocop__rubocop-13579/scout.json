@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13579",
+ "summary": "LineContinuationSpacing must ignore continuations inside regexp literals.",
+ "hypotheses": [
+  {
+   "test": "continuation inside a %r regexp / regexp / %x xstr / xstr",
+   "test_evidence": "expect_no_offenses( `foo\\ / bar` ) and %x{foo\\ bar}",
+   "unstated_detail": "Issue only discusses Regexp; tests also require xstr (backtick and %x) to be ignored.",
+   "issue_check": "Issue says non-String literals (e.g. Regexp) should be ignored; xstr not named.",
+   "alternative": "Fix ignoring only regexp nodes passes issue but fails the 2 xstr F2P tests.",
+   "guessable": "Issue says 'non-String literals (e.g. Regexp)' which hints at generalizing; many would cover xstr.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

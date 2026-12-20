@@ -1,0 +1,17 @@
+{
+ "instance_id": "vuejs__core-11739",
+ "summary": "SSR hydration mismatch when parent v-bind CSS vars combine with child dynamic style.",
+ "hypotheses": [
+  {
+   "test": "escape css var name",
+   "test_evidence": "container.innerHTML = <div style=\"padding: 4px;--foo\\\\.bar:red;\"></div>; useCssVars 'foo.bar'",
+   "unstated_detail": "Test requires hydration to handle css var names with special chars (escaped key); issue never names escaping.",
+   "issue_check": "Searched issue for escape/dot; only shows props.backgroundColor v-bind.",
+   "alternative": "Un-escape the actual style value before comparison instead of escaping expected key; still passes. Hard to find a failing correct fix.",
+   "guessable": "Root cause discoverable from SSR output; fixes converge.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

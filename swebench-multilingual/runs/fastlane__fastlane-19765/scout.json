@@ -1,0 +1,17 @@
+{
+ "instance_id": "fastlane__fastlane-19765",
+ "summary": "download_dsyms should stop scanning builds once it reaches one older than after_uploaded_date instead of continuing.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "downloads dsyms with more recent uploaded_date",
+   "test_evidence": "expect(build).not_to(receive(:app_version)) for older builds; expect(build3).to receive(:app_version)/:version/:uploaded_date for the build exactly on the date",
+   "unstated_detail": "Boundary build must still have app_version, version and uploaded_date read exactly once before the break, and the iteration must be over all_pages_each with break; mock call-count expectations pin the existing order.",
+   "issue_check": "Issue says stop once first older build is found; says nothing about which attributes are read or in what order.",
+   "alternative": "Move the date check ahead of the app_version/version reads (or read uploaded_date earlier/twice); stops correctly but fails the boundary build's receive expectations.",
+   "guessable": "Minimal next->break change is what nearly all solvers do; reordering is less likely.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "projectlombok__lombok-3594",
+ "summary": "@SuperBuilder fails with 'wrong number of type arguments' when the superclass type argument carries a type-use annotation.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "javac-SuperBuilderWithAnnotatedTypeParam.java",
+   "test_evidence": "expected `extends Parent.ParentBuilder<@MyAnnotation String, C, B>`",
+   "unstated_detail": "Annotation must be preserved in the builder's extends clause",
+   "issue_check": "Issue says expected result like un-annotated Child (`ParentBuilder<Double, C, B>`), says nothing about keeping annotation",
+   "alternative": "Strip the annotation and emit `ParentBuilder<String, C, B>`; compiles and fixes the error but delombok text differs",
+   "guessable": "Cloning the type (as for other kinds) keeps the annotation; likely default, but issue's expected output suggests unannotated",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

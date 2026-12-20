@@ -1,0 +1,17 @@
+{
+ "instance_id": "google__gson-2024",
+ "summary": "Add FieldNamingPolicy UPPER_CASE_WITH_UNDERSCORES.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "FieldNamingTest#testUpperCaseWithUnderscores",
+   "test_evidence": "'U_P_P_E_R__W_O_R_D_S':6,'_LOWER_CAMEL_LEADING_UNDERSCORE':3",
+   "unstated_detail": "Exact conversion of acronyms/leading underscores",
+   "issue_check": "Enum name is in issue title; issue's own snippet (LOWER_CASE_WITH_UNDERSCORES upper-cased) yields the same output",
+   "alternative": "none; the natural implementation gives identical output",
+   "guessable": "Name given; behaviour follows sibling policy",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

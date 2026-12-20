@@ -1,0 +1,17 @@
+{
+ "instance_id": "fmtlib__fmt-3248",
+ "summary": "When '0' and an explicit alignment both appear, the 0 is ignored (padded with spaces).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "format_test.zero_flag_and_align",
+   "test_evidence": "EXPECT_EQ(\" 42  \", fmt::format(\"{0:^05}\", 42));",
+   "unstated_detail": "Centre alignment placement of odd padding (extra space on the right); but existing centre behaviour forces it.",
+   "issue_check": "Issue gives < and > examples and cites the standard rule; ^ follows existing center_align tests.",
+   "alternative": "None realistic.",
+   "guessable": "Yes, forced by existing alignment code.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

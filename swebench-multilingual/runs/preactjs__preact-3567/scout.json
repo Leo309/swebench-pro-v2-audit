@@ -1,0 +1,6 @@
+{
+ "instance_id": "preactjs__preact-3567",
+ "summary": "useEffect cleanup should not fire when a render is discarded by setState-in-render with same value.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

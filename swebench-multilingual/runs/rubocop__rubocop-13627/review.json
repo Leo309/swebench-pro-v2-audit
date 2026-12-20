@@ -1,0 +1,27 @@
+{
+ "instance_id": "rubocop__rubocop-13627",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "eval2/alt/test_output.txt: 'registers an offense and corrects when comparing with safe navigation method call on lhs - failed' and '... on rhs - failed' (rspec JSON is reduced to pass/fail by the harness, so no assertion text; expect_offense finds no offense for `a&.do_something == 'a' || a&.do_something == 'b'`). Patch applied cleanly, both hash-access F2P tests and all P2P pass, no timeout.",
+ "issue_quotes": [
+  "False negatives on the Style/MultipleComparison cop",
+  "selection_data = selection_data.except(:a) if selection_data[:type] == 'X' || selection_data[:type] == 'Y'",
+  "I've expected: ... if %w[X Y].include?(selection_data[:type])",
+  "... if %w[X Y].include?(selection_data['type'])"
+ ],
+ "attack": {
+  "a": "Yes for the issue as written: alt flags and autocorrects both issue examples (x[:k] and x['k'], either side of ==) and passes both hash-access F2P tests. It violates no sentence of the issue. It is a plausible conservative fix (element references only), not built to fail: the cop's own docs say it 'accepts comparisons of multiple method calls to avoid unnecessary method calls by default', so not widening to arbitrary calls is defensible.",
+  "b": "No. The issue contains only `[]` element references; no `&.`, no general method call, no wording like 'method calls'. The only generalisation hint is the title 'False negatives', which names no shape.",
+  "c": "Not forced. Base lib/rubocop/cop/style/multiple_comparison.rb matchers are `(send $lvar :== $_)` / `(send $_ :== $lvar)`, lvar only; no base test covers a non-lvar compared operand. The only csend in the base spec is on the value side ('does not register an offense when using multiple safe navigation method calls', `col == before&.column || ...`), which says nothing about csend as the compared subject. RuboCop does have a general send/csend parity habit (`call` pattern), which is a weak pull, not an interface.",
+  "d": "No. Solvers either mirror the issue (element reference only) or generalise `lvar` to `{lvar send}` since `a[:k]` is a send node; both fail the two csend tests. Only a solver that writes `call` or explicitly adds csend passes.",
+  "e": "Yes. alt vs alt_fixed differ in exactly two pattern lines, adding `csend` to the operand alternatives of the lhs and rhs matchers; nothing else.",
+  "f": "Dismissal: 'Hash access is just a method call, so the fix generalises to simple method calls and RuboCop always treats `&.` like `.`.' It does not hold: the F2P tests never exercise a plain `a.do_something` call, only `a&.do_something`, so even a solver who makes that generalisation with `send` fails, and the issue gives no example or word about safe navigation."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "The issue reports only that `x[:key] == 'X' || x[:key] == 'Y'` (and the string-key form) is not flagged. Two of the four FAIL_TO_PASS tests instead require that a safe-navigation method call (`a&.do_something == 'a' || a&.do_something == 'b'`) be flagged and autocorrected to `['a', 'b'].include?(a&.do_something)`. Nothing in the issue mentions safe navigation or method calls in general, and the base cop documents that it deliberately tolerates repeated method calls. A patch that fixes exactly the reported shapes passes both hash-access tests and every PASS_TO_PASS test but is graded unresolved; adding `csend` to two pattern lines flips it to resolved. Gold, alt and alt_fixed reproduced as true/false/true.",
+ "one_line": "Two of four FAIL_TO_PASS tests require Style/MultipleComparison to flag safe-navigation method calls (`a&.do_something`), a shape the issue never mentions (it only shows `x[:key]` hash access), so a fix covering exactly the reported cases is rejected."
+}

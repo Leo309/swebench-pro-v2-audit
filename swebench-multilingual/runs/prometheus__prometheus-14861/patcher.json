@@ -1,0 +1,22 @@
+{
+ "instance_id": "prometheus__prometheus-14861",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the issue (agent-mode shutdown panics in Engine.Close called from main.go) does not say where the nil guard goes; the hidden test requires (*Engine)(nil).Close() to return nil, i.e. the guard inside promql.Engine.Close.",
+ "alt_design": "Fix at the caller in cmd/prometheus/main.go: add a closeQueryEngine helper that skips Close when queryEngine is nil (no engine is created in agent mode) and use it at all three Close call sites (two early-exit paths plus the termination handler). This mirrors the existing repo convention in the same file (the query_engine reloader is a no-op in agent mode rather than relying on nil-safe Engine methods). It fixes the reported crash completely; go build ./cmd/prometheus succeeds. promql/engine.go is untouched.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["TestEngine_Close", "TestEngine_Close/nil_engine"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Nil-receiver handling must live inside (*promql.Engine).Close (a nil *Engine must return nil from Close), not at the call site in main.go.",
+   "failing_tests": ["TestEngine_Close", "TestEngine_Close/nil_engine"],
+   "failing_assertion_or_compile_error": "panic: runtime error: invalid memory address or nil pointer dereference at promql/engine_test.go:3025 (var ng *promql.Engine; require.NoError(t, ng.Close()))",
+   "minimal_fix": "Add `if ng == nil { return nil }` at the top of (*Engine).Close in promql/engine.go (main.go changes kept unchanged)."
+  }
+ ],
+ "gold_adds_test_or_data": false,
+ "gold_adds_test_or_data_note": "No. TestEngine_Close and both subtests come from test.patch; gold.patch only adds the 4-line nil guard in promql/engine.go. No test data involved.",
+ "notes": "Weak candidate. The panic's top stack frame is Engine.Close, so a guard there is the most obvious fix and many solvers would land on it; the caller-side fix is equally correct for the reported behaviour and matches the agentMode-check convention elsewhere in main.go, but it would not pass the graded tests. The nil-engine panic also aborts the rest of the promql test binary, yet the P2P tests listed had already run and passed. No image modifications were needed."
+}

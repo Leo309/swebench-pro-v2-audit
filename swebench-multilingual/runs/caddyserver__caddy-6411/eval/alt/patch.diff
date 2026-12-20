@@ -1,0 +1,16 @@
+diff --git a/replacer.go b/replacer.go
+index e5d2913..7fd3189 100644
+--- a/replacer.go
++++ b/replacer.go
+@@ -354,7 +354,10 @@ func (f fileReplacementProvider) replace(key string) (any, bool) {
+ 			zap.Error(err))
+ 		return nil, true
+ 	}
+-	return string(body), true
++	// Strip trailing newlines so that files following the Unix
++	// convention of ending with a newline (e.g. secrets) can be used
++	// directly as placeholder values.
++	return strings.TrimRight(string(body), "\r\n"), true
+ }
+ 
+ // globalDefaultReplacementsProvider handles replacements

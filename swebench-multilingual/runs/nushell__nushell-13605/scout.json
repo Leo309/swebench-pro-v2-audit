@@ -1,0 +1,17 @@
+{
+ "instance_id": "nushell__nushell-13605",
+ "summary": "ls -lf should output absolute symlink target.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "commands::ls::list_symlink_with_full_path",
+   "test_evidence": "dirs.test().join(\"test_file.txt\").to_string_lossy()",
+   "unstated_detail": "Absolute target resolved relative to the symlink's parent dir, not canonicalized",
+   "issue_check": "Issue gives /tmp/bug/a for relative link a",
+   "alternative": "Canonicalize the link target; same on Linux unless dir is itself a symlink",
+   "guessable": "Join with parent is the obvious approach",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

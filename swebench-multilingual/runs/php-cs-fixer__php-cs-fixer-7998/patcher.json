@@ -1,0 +1,20 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-7998",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: test also requires native constants used as the TYPE right after `const` (const FALSE FALSE, const NULL|Foo) to be case-fixed; the issue only asks that the constant NAME of a typed class constant not be altered.",
+ "alt_design": "Skip a native-constant token when the next meaningful token is '=' (it is a constant name), via a small isConstantName() helper, and keep T_CONST in the forbidden-neighbour list (pre-existing protection of untyped `const NULL = ...` names). This fixes the reported bug (`const string NULL` keeps its name) and changes nothing else. Gold additionally removes T_CONST from the forbidden list, which newly lowercases a type that directly follows `const`. The issue is silent on type casing; leaving the pre-existing behaviour for that position is a conservative, mergeable minimal fix, though a reviewer could reasonably notice that T_CONST is now redundant and remove it.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["Constant Case Fixer > Fix with data set \"typed constant\""]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Native constants used as a type immediately after `const` (const FALSE FALSE, const TRUE TRUE, const NULL|Foo, const NULL|(Foo&Bar)) must be lowercased.",
+   "failing_tests": ["Constant Case Fixer > Fix with data set \"typed constant\""],
+   "failing_assertion_or_compile_error": "Code build on input code must match expected code: expected `const null|Foo`, `const null|(Foo&Bar)`, `const false FALSE`, `const true TRUE`; actual kept NULL/FALSE/TRUE uppercase in the type position (Foo6, Foo7, Foo9, Foo10). All constant names and values were correct.",
+   "minimal_fix": "Remove T_CONST from the forbidden-neighbour list in isNeighbourAccepted() (single-line deletion; the new '=' check already protects names)."
+  }
+ ],
+ "notes": "Only graded FAIL_TO_PASS test is the 'typed constant' data set; the test method and data come entirely from test.patch. gold.patch touches only src/Fixer/Casing/ConstantCaseFixer.php and adds no test or data the graded test needs. Weakness: the reproducer has a non-native type (string) so the issue never exercises a native constant in type position; whether lowercasing it is 'obviously expected' is judgment — the fixer's purpose (case native constants everywhere except names) makes it somewhat guessable, so this is a moderate, not strong, over-strictness candidate. 3 evals used."
+}

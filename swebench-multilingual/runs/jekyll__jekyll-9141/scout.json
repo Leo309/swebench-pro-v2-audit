@@ -1,0 +1,17 @@
+{
+ "instance_id": "jekyll__jekyll-9141",
+ "summary": "Duplicate conflict warning for the same file listed as relative and absolute path.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestSite static files in a collection should not be revisited in `Site#each_site_file`",
+   "test_evidence": "assert_equal visited_files.count, visited_files.uniq.count",
+   "unstated_detail": "That Site#each_site_file itself must never yield the same object twice; the fix must live there (or upstream in a way that dedups site files).",
+   "issue_check": "Issue mentions only the Conflict warning and the two paths; each_site_file is not mentioned.",
+   "alternative": "Fix the conflict detection (Site#check_for_conflicts / Jekyll::Site#write path comparison) to compare expanded paths, or dedupe in the writer; warning disappears, but each_site_file still yields duplicates and the test fails.",
+   "guessable": "Partly: dedup in each_site_file is the single obvious choke point, but fixes in the conflict check or reader are equally plausible.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

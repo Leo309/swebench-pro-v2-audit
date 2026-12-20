@@ -1,0 +1,17 @@
+{
+ "instance_id": "hashicorp__terraform-34900",
+ "summary": "Set nested block with sensitive attribute causes spurious update plan in 1.8.0-rc1.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestContext2Plan_nestedSensitiveMarks, TestContext2Apply_sensitiveNestedComputedAttributes",
+   "test_evidence": "if ch.Action != plans.NoOp { t.Fatal(\"expected no change in plan\") }",
+   "unstated_detail": "Only that the plan is NoOp; behaviour is the issue's expected 'no change'.",
+   "issue_check": "Issue states expected: No change should be detected.",
+   "alternative": "Any fix making marks comparison normalized yields NoOp and passes.",
+   "guessable": "Behavioural test; mock helper fix is supplied in test.patch.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

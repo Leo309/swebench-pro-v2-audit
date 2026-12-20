@@ -1,0 +1,145 @@
+diff --git a/internal/backend/local/backend_local.go b/internal/backend/local/backend_local.go
+index 7ca85f1..81c2065 100644
+--- a/internal/backend/local/backend_local.go
++++ b/internal/backend/local/backend_local.go
+@@ -131,7 +131,9 @@ func (b *Local) localRun(op *backendrun.Operation) (*backendrun.LocalRun, *confi
+ 		// If validation is enabled, validate
+ 		if b.OpValidation {
+ 			log.Printf("[TRACE] backend/local: running validation operation")
+-			validateDiags := ret.Core.Validate(ret.Config, nil)
++			validateDiags := ret.Core.Validate(ret.Config, &terraform.ValidateOpts{
++				GenerateConfigPath: op.GenerateConfigOut,
++			})
+ 			diags = diags.Append(validateDiags)
+ 		}
+ 	}
+diff --git a/internal/terraform/context_validate.go b/internal/terraform/context_validate.go
+index 025e2ea..3ba4c70 100644
+--- a/internal/terraform/context_validate.go
++++ b/internal/terraform/context_validate.go
+@@ -33,6 +33,13 @@ type ValidateOpts struct {
+ 	// not available to this function. Therefore, it is the responsibility of
+ 	// the caller to ensure that the provider configurations are valid.
+ 	ExternalProviders map[addrs.RootProviderConfig]providers.Interface
++
++	// GenerateConfigPath is the path that configuration for import targets
++	// without existing configuration will be written to, if the operation
++	// being validated is a plan that will generate configuration. When this
++	// is empty, every import block must target a resource that exists in the
++	// configuration.
++	GenerateConfigPath string
+ }
+ 
+ // Validate performs semantic validation of a configuration, and returns
+@@ -103,6 +110,8 @@ func (c *Context) Validate(config *configs.Config, opts *ValidateOpts) tfdiags.D
+ 		RootVariableValues:      varValues,
+ 		Operation:               walkValidate,
+ 		ExternalProviderConfigs: opts.ExternalProviders,
++		ImportTargets:           c.findImportTargets(config),
++		GenerateConfigPath:      opts.GenerateConfigPath,
+ 	}).Build(addrs.RootModuleInstance)
+ 	diags = diags.Append(moreDiags)
+ 	if moreDiags.HasErrors() {
+diff --git a/internal/terraform/node_resource_validate.go b/internal/terraform/node_resource_validate.go
+index 995670f..1bc75a6 100644
+--- a/internal/terraform/node_resource_validate.go
++++ b/internal/terraform/node_resource_validate.go
+@@ -46,6 +46,13 @@ func (n *NodeValidatableResource) Path() addrs.ModuleInstance {
+ 
+ // GraphNodeEvalable
+ func (n *NodeValidatableResource) Execute(ctx EvalContext, op walkOperation) (diags tfdiags.Diagnostics) {
++	// Import blocks are validated first, because a resource targeted only by
++	// import blocks for config generation has no configuration of its own.
++	diags = diags.Append(n.validateImportBlocks(ctx))
++	if diags.HasErrors() {
++		return diags
++	}
++
+ 	if n.Config == nil {
+ 		return diags
+ 	}
+@@ -551,6 +558,84 @@ func (n *NodeValidatableResource) validateCheckRules(ctx EvalContext, config *co
+ 	return diags
+ }
+ 
++// validateImportBlocks checks the expressions of any import blocks targeting
++// this resource, so that invalid references in the id or for_each arguments
++// are reported during validation rather than only during planning.
++func (n *NodeValidatableResource) validateImportBlocks(ctx EvalContext) tfdiags.Diagnostics {
++	var diags tfdiags.Diagnostics
++
++	if len(n.importTargets) == 0 {
++		return diags
++	}
++
++	// Import blocks are only valid within the root module, and must be
++	// evaluated within that context.
++	ctx = evalContextForModuleInstance(ctx, addrs.RootModuleInstance)
++
++	for _, imp := range n.importTargets {
++		if imp.Config == nil {
++			// Legacy imports from the command line have no expressions to check.
++			continue
++		}
++
++		if imp.Config.ForEach == nil {
++			traversal, hds := hcl.AbsTraversalForExpr(imp.Config.To)
++			diags = diags.Append(hds)
++			to, tds := addrs.ParseAbsResourceInstance(traversal)
++			diags = diags.Append(tds)
++			if diags.HasErrors() {
++				return diags
++			}
++
++			_, evalDiags := evaluateImportIdExpression(imp.Config.ID, to, ctx, EvalDataForNoInstanceKey, true)
++			diags = diags.Append(evalDiags)
++			if diags.HasErrors() {
++				return diags
++			}
++			continue
++		}
++
++		forEachData, known, forEachDiags := newForEachEvaluator(imp.Config.ForEach, ctx, true).ImportValues()
++		diags = diags.Append(forEachDiags)
++		if forEachDiags.HasErrors() {
++			return diags
++		}
++
++		if !known {
++			// The for_each value is not known during validation, so check the
++			// id expression with unknown repetition data instead.
++			addr, evalDiags := evalImportUnknownToExpression(imp.Config.To)
++			diags = diags.Append(evalDiags)
++			if diags.HasErrors() {
++				return diags
++			}
++			to := addr.UnknownResourceInstance()
++			_, evalDiags = evaluateImportIdExpression(imp.Config.ID, to, ctx, instances.UnknownForEachRepetitionData(cty.DynamicPseudoType), true)
++			diags = diags.Append(evalDiags)
++			if diags.HasErrors() {
++				return diags
++			}
++			continue
++		}
++
++		for _, keyData := range forEachData {
++			to, evalDiags := evalImportToExpression(imp.Config.To, keyData)
++			diags = diags.Append(evalDiags)
++			if diags.HasErrors() {
++				return diags
++			}
++
++			_, evalDiags = evaluateImportIdExpression(imp.Config.ID, to, ctx, keyData, true)
++			diags = diags.Append(evalDiags)
++			if diags.HasErrors() {
++				return diags
++			}
++		}
++	}
++
++	return diags
++}
++
+ func validateCount(ctx EvalContext, expr hcl.Expression) (diags tfdiags.Diagnostics) {
+ 	val, countDiags := evaluateCountExpressionValue(expr, ctx)
+ 	// If the value isn't known then that's the best we can do for now, but

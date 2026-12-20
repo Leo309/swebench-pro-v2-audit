@@ -1,0 +1,27 @@
+{
+ "instance_id": "google__gson-2479",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "GsonBuilderTest.testRegisterTypeAdapterForObjectAndJsonElements:271 value of: throwable.getMessage()\nexpected: Cannot override built-in adapter for class java.lang.Object\nbut was : Registering a type adapter for Object or JsonElement is not supported: class java.lang.Object",
+ "issue_quotes": [
+  "`GsonBuilder.registerTypeAdapter` should throw an exception when the type is `Object` or `JsonElement` or a subclass of it",
+  "`GsonBuilder.registerTypeHierarchyAdapter` should throw an exception when the type is `JsonElement` or a subclass of it",
+  "`GsonBuilder` does not support overwriting the built-in adapters for `Object` and for `JsonElement` (and subclasses).",
+  "Additionally for both methods the documentation should be extended to specify that overwriting these adapters is not possible (but maybe mention that `@JsonAdapter` can be used instead)."
+ ],
+ "attack": {
+  "a": "Yes. alt.patch throws IllegalArgumentException from registerTypeAdapter for Object.class and for JsonElement and subclasses, and from registerTypeHierarchyAdapter for JsonElement and subclasses while still allowing Object there (same conditions as gold.patch), and adds the Javadoc @throws notes with the @JsonAdapter hint plus a UserGuide sentence, as the issue asks. It violates no sentence of the issue. Its messages ('Registering a type adapter for Object or JsonElement is not supported: <type>') are descriptive and mergeable; nothing in it is built to fail.",
+  "b": "No. The issue says only 'should throw an exception'; it gives no message text, no example output and not even the exception class. Its own wording is 'overwriting the built-in adapters', whereas the test wants 'Cannot override built-in adapter for ' + type, so the string is not derivable even by paraphrase.",
+  "c": "No. The phrases 'Cannot override' / 'built-in adapter for' do not occur in main source at the base commit (git grep at HEAD finds 'built-in adapter' only in unrelated Troubleshooting.md prose). The sibling idiom in the same two methods is $Gson$Preconditions.checkArgument(...), which throws IllegalArgumentException with NO message ($Gson$Preconditions.java:52-56); other messages in the area have unrelated wording (GsonBuilder.java:170 'Invalid version: ', Gson.java:683 'GSON cannot serialize or deserialize '). So the repository offers counter-examples, not a forcing pattern; a solver following the local idiom would produce a null message and also fail.",
+  "d": "No. The exception class IllegalArgumentException is a natural default (and alt uses it), but an exact 36-character free-text prefix cannot be guessed; practically every independent solver will write different wording and fail both FAIL_TO_PASS tests.",
+  "e": "Yes. alt.patch vs alt_fixed.patch differ in exactly two string literals (the two exception messages) plus the resulting index hash line; nothing else changes.",
+  "f": "Strongest dismissal: 'The issue asks for an exception and the test simply pins the message the maintainers chose.' It does not hold: the tests use isEqualTo on the full message rather than checking the exception type or the presence of the type name, so they reject every behaviourally correct fix that does not reproduce an unpublished string; that is a test for one implementation's wording, not for the requested behaviour."
+ },
+ "category": "exact-string",
+ "reason_one_paragraph": "The issue asks only that registerTypeAdapter and registerTypeHierarchyAdapter 'throw an exception' for Object/JsonElement types. Both FAIL_TO_PASS tests assert assertThat(e).hasMessageThat().isEqualTo(\"Cannot override built-in adapter for \" + type). That message appears nowhere in the issue or in the base source, and the neighbouring precondition idiom (checkArgument) throws with no message at all. A patch with identical behaviour, the same exception class and the requested documentation, but a different descriptive message, fails; changing only its two message literals to the gold wording makes it pass. Reproduced: gold resolved, alt failed on a real assertion at GsonBuilderTest.java:271, alt_fixed resolved. Caveat on counts: the eval script chains the three mvnd invocations with &&, so in the alt run only the first test executed; the second F2P test and the PASS_TO_PASS test testModificationAfterCreate are reported failed because they never ran, not because alt breaks them (the second F2P test has the same isEqualTo assertion and would fail for the same reason). Infrastructure: /testbed in the :latest image is byte-identical to :orig-backup (same file-content hash over 1521 entries, same HEAD 4dfae77a, clean git status, same .git hash); the only image change is the proxy CA in the JDK trust store.",
+ "one_line": "google__gson-2479: both FAIL_TO_PASS tests require the exact exception message \"Cannot override built-in adapter for <type>\", but the issue only says the methods 'should throw an exception' and never gives a message, so a fix with the same behaviour and a different message is rejected."
+}

@@ -1,0 +1,27 @@
+{
+ "instance_id": "axios__axios-6539",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "not ok 1 Server-Side Request Forgery (SSRF) should not fetch bad server\n  AxiosError: Protocol-relative URLs are not supported in Node.js: //localhost:4667",
+ "issue_quotes": [
+  "Given protocol-relative URLs are not relevant server-side as there is no protocol to be relative to, the expected result would be an error.",
+  "Expected Output (Prior to axios 1.3.2): ... TypeError [ERR_INVALID_URL]: Invalid URL: //example.org",
+  "Developer might also have expected: ... res.responseUrl: https://userapi.example.com//www.google.com/",
+  "### Expected behavior\nAn error could be raised when attempting to request protocol-relative URLs server-side as unlike in a client-side browser session, there is no established protocol to be relative to."
+ ],
+ "attack": {
+  "a": "Yes. alt rejects in lib/adapters/http.js right after buildFullPath when fullPath starts with '//', using the existing AxiosError.ERR_INVALID_URL code and the adapter's reject pattern; the bad host is never contacted. It violates no sentence of the issue and implements its 'Expected behavior' section literally (and restores the pre-1.3.2 ERR_INVALID_URL outcome the issue calls 'Expected Output'). Plausibly mergeable, not contrived.",
+  "b": "No. The test requires the request to SUCCEED with data 'good' and responseUrl 'http://localhost:4666/localhost:4667' (single slash). The issue states an error as the expected result three times; successful combination appears only as 'Developer might also have expected', and even there with a double slash (base//host), which the test's single-slash URL does not match.",
+  "c": "No; the repository points the other way. At base, lib/helpers/isAbsoluteURL.js:11 documents '//' as absolute and test/specs/helpers/isAbsoluteURL.spec.js:15 asserts 'should return true if URL is protocol-relative'; test.patch itself has to flip that existing test. Nothing at base forces combining.",
+  "d": "Not strongly. Some solvers will find isAbsoluteURL and change the regex, but a solver following the issue's explicit Expected behavior raises an error and fails; the only graded test is this one.",
+  "e": "Yes. alt_fixed = alt + exactly the gold isAbsoluteURL regex/comment change; the adapter rejection is retained (now only reachable without baseURL).",
+  "f": "Dismissal: 'the issue says an error *could* be raised and also lists combination with baseURL as a possible expectation, so the test just encodes the maintainers' pick.' It does not hold well: the error is the outcome under both 'Expected Output' and 'Expected behavior', the combination alternative is shown with a different URL than the test asserts, and the test rejects the issue's primary stated expectation rather than merely picking among unstated options."
+ },
+ "category": "contradiction",
+ "reason_one_paragraph": "The issue's stated expected behavior for a protocol-relative URL on the server is an error (stated in the reproduction text, the 'Expected Output' block and the 'Expected behavior' section). The single FAIL_TO_PASS test instead awaits a successful response, asserting response.data === 'good' and responseUrl 'http://localhost:4666/localhost:4667', i.e. the '//host' URL must be silently treated as a path and joined to baseURL with one slash. A fix that closes the SSRF by rejecting such URLs with AxiosError ERR_INVALID_URL in the Node adapter therefore fails with a real rejection in the test, while adding the gold regex change makes it pass. The base repository documented and tested '//' as absolute, so nothing in the repo forces the combining behaviour, and the issue's only mention of combining shows a double-slash URL that differs from what the test asserts.",
+ "one_line": "The only graded test requires a protocol-relative URL to be silently joined to baseURL and succeed, while the issue's stated expected behavior is that an error is raised; a fix that raises the error fails."
+}
