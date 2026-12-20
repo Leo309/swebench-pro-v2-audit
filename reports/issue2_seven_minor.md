@@ -21,22 +21,22 @@ Fresh container from `ghcr.io/scaleapi/swe-bench_pro-v2:<instance_id>`, patch ap
 <details><summary>Only difference between the failing and the passing alternative</summary>
 
 ```diff
--+			v.SetDefault("storage.oci.authentication.type", string(oci.StaticAuthenticationType))
-++			v.SetDefault("storage.oci.authentication.type", string(oci.AuthenticationTypeStatic))
--+	// StaticAuthenticationType authenticates with a configured username and password.
--+	StaticAuthenticationType AuthenticationType = "static"
--+	// AWSECRAuthenticationType authenticates using credentials from the ambient AWS environment.
--+	AWSECRAuthenticationType AuthenticationType = "aws-ecr"
-++	// AuthenticationTypeStatic authenticates with a configured username and password.
-++	AuthenticationTypeStatic AuthenticationType = "static"
-++	// AuthenticationTypeAWSECR authenticates using credentials from the ambient AWS environment.
-++	AuthenticationTypeAWSECR AuthenticationType = "aws-ecr"
--+	case StaticAuthenticationType, AWSECRAuthenticationType:
-++	case AuthenticationTypeStatic, AuthenticationTypeAWSECR:
--+	case StaticAuthenticationType:
-++	case AuthenticationTypeStatic:
--+	case AWSECRAuthenticationType:
-++	case AuthenticationTypeAWSECR:
+-			v.SetDefault("storage.oci.authentication.type", string(oci.StaticAuthenticationType))
++			v.SetDefault("storage.oci.authentication.type", string(oci.AuthenticationTypeStatic))
+-	// StaticAuthenticationType authenticates with a configured username and password.
+-	StaticAuthenticationType AuthenticationType = "static"
+-	// AWSECRAuthenticationType authenticates using credentials from the ambient AWS environment.
+-	AWSECRAuthenticationType AuthenticationType = "aws-ecr"
++	// AuthenticationTypeStatic authenticates with a configured username and password.
++	AuthenticationTypeStatic AuthenticationType = "static"
++	// AuthenticationTypeAWSECR authenticates using credentials from the ambient AWS environment.
++	AuthenticationTypeAWSECR AuthenticationType = "aws-ecr"
+-	case StaticAuthenticationType, AWSECRAuthenticationType:
++	case AuthenticationTypeStatic, AuthenticationTypeAWSECR:
+-	case StaticAuthenticationType:
++	case AuthenticationTypeStatic:
+-	case AWSECRAuthenticationType:
++	case AuthenticationTypeAWSECR:
 ```
 
 </details>
@@ -54,12 +54,12 @@ Patches and logs: https://github.com/Leo309/swebench-pro-v2-audit/tree/main/runs
 <details><summary>Only difference between the failing and the passing alternative</summary>
 
 ```diff
--+	bundle, err := store.CopyBundle(cmd.Context(), src, dst)
-++	bundle, err := store.Copy(cmd.Context(), src, dst)
--+// CopyBundle copies the bundle identified by the src reference into the dst reference.
-++// Copy copies the bundle identified by the src reference into the dst reference.
--+func (s *Store) CopyBundle(ctx context.Context, src, dst Reference) (Bundle, error) {
-++func (s *Store) Copy(ctx context.Context, src, dst Reference) (Bundle, error) {
+-	bundle, err := store.CopyBundle(cmd.Context(), src, dst)
++	bundle, err := store.Copy(cmd.Context(), src, dst)
+-// CopyBundle copies the bundle identified by the src reference into the dst reference.
++// Copy copies the bundle identified by the src reference into the dst reference.
+-func (s *Store) CopyBundle(ctx context.Context, src, dst Reference) (Bundle, error) {
++func (s *Store) Copy(ctx context.Context, src, dst Reference) (Bundle, error) {
 ```
 
 </details>
@@ -77,14 +77,14 @@ Patches and logs: https://github.com/Leo309/swebench-pro-v2-audit/tree/main/runs
 <details><summary>Only difference between the failing and the passing alternative</summary>
 
 ```diff
--+	packManifestVersion oras.PackManifestVersion
-++	manifestVersion oras.PackManifestVersion
--+		so.packManifestVersion = version
-++		so.manifestVersion = version
--+			packManifestVersion: oras.PackManifestVersion1_1,
-++			manifestVersion: oras.PackManifestVersion1_1,
--+	desc, err := oras.PackManifest(ctx, store, s.opts.packManifestVersion, MediaTypeFliptFeatures, oras.PackManifestOptions{
-++	desc, err := oras.PackManifest(ctx, store, s.opts.manifestVersion, MediaTypeFliptFeatures, oras.PackManifestOptions{
+-	packManifestVersion oras.PackManifestVersion
++	manifestVersion oras.PackManifestVersion
+-		so.packManifestVersion = version
++		so.manifestVersion = version
+-			packManifestVersion: oras.PackManifestVersion1_1,
++			manifestVersion: oras.PackManifestVersion1_1,
+-	desc, err := oras.PackManifest(ctx, store, s.opts.packManifestVersion, MediaTypeFliptFeatures, oras.PackManifestOptions{
++	desc, err := oras.PackManifest(ctx, store, s.opts.manifestVersion, MediaTypeFliptFeatures, oras.PackManifestOptions{
 ```
 
 </details>
@@ -102,8 +102,8 @@ Patches and logs: https://github.com/Leo309/swebench-pro-v2-audit/tree/main/runs
 <details><summary>Only difference between the failing and the passing alternative</summary>
 
 ```diff
--+	var techniques []ScanTechnique
-++	techniques := []ScanTechnique{}
+-	var techniques []ScanTechnique
++	techniques := []ScanTechnique{}
 ```
 
 </details>
@@ -121,12 +121,12 @@ Patches and logs: https://github.com/Leo309/swebench-pro-v2-audit/tree/main/runs
 <details><summary>Only difference between the failing and the passing alternative</summary>
 
 ```diff
--+                    ' AND observation_type=$type AND observation_value=$value'
-++                    ' AND observation_type=$observation_type AND observation_value=$observation_value'
--+                    'type': r['type'],
--+                    'value': r['value'],
-++                    'observation_type': r['type'],
-++                    'observation_value': r['value'],
+-                    ' AND observation_type=$type AND observation_value=$value'
++                    ' AND observation_type=$observation_type AND observation_value=$observation_value'
+-                    'type': r['type'],
+-                    'value': r['value'],
++                    'observation_type': r['type'],
++                    'observation_value': r['value'],
 ```
 
 </details>
@@ -146,9 +146,9 @@ Patches and logs: https://github.com/Leo309/swebench-pro-v2-audit/tree/main/runs
 ```diff
 -@@ -43,8 +43,10 @@ func (api *Router) JukeboxControl(r *http.Request) (*responses.Subsonic, error)
 +@@ -43,8 +43,7 @@ func (api *Router) JukeboxControl(r *http.Request) (*responses.Subsonic, error)
--+	if api.playback == nil {
--+		return nil, newError(responses.ErrorGeneric, "Jukebox is not available")
--+	}
+-	if api.playback == nil {
+-		return nil, newError(responses.ErrorGeneric, "Jukebox is not available")
+-	}
 ```
 
 </details>
@@ -166,10 +166,10 @@ Patches and logs: https://github.com/Leo309/swebench-pro-v2-audit/tree/main/runs
 <details><summary>Only difference between the failing and the passing alternative</summary>
 
 ```diff
--+            functools.partial(self._on_tab_pinned_changed, tab))
-++            functools.partial(self._on_pinned_changed, tab))
--+    def _on_tab_pinned_changed(self, tab, _pinned):
-++    def _on_pinned_changed(self, tab, _pinned):
+-            functools.partial(self._on_tab_pinned_changed, tab))
++            functools.partial(self._on_pinned_changed, tab))
+-    def _on_tab_pinned_changed(self, tab, _pinned):
++    def _on_pinned_changed(self, tab, _pinned):
 ```
 
 </details>
