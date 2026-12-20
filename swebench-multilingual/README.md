@@ -62,7 +62,9 @@ scout, the patcher or the reviewer.
 | dropped by the reviewer or refuted by execution | 10 | 5.8 | 5.5 | 1 |
 | not executed | 240 | 10.6 | 12 | 7 |
 
-29 tasks in the benchmark are resolved by no submission; 15 of them are flagged here.
+All 14 are mini-SWE-agent runs with a single attempt, 13 submitted in February 2026 and one in September 2026, on models released between August 2025 and May 2026 (Claude 4.5 Haiku, Sonnet and Opus, Claude 4.6 Opus, GPT 5 mini, GPT 5.2, GPT 5.2 Codex, Gemini 3 Flash and Pro, Gemini 3.5 Flash, DeepSeek V3.2, GLM 5, Kimi K2.5, MiniMax M2.5). No newer model is on that leaderboard, so "resolved by none" means none of these 14 runs, not that no model can pass. Two submissions cover fewer than 300 tasks (297 and 264); a missing task counts as unresolved, which affects 3 of the 15 zero-resolve tasks for one submission each.
+
+29 tasks in the benchmark are resolved by none of the 14; 15 of them are flagged here.
 This supports the verdicts but does not prove them: the scout picked tasks whose tests look
 demanding, and demanding tests are harder to pass whether or not they are fair.
 
