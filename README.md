@@ -36,7 +36,7 @@ all three runs repeated) of the 8 confirmed tasks nobody had reported before:
 
 The honest headline is therefore small: V2's rewrite removed most over-strict tests, and what is left
 is one clear case plus a handful of naming gaps. This is a lower bound, because only tasks the scout
-flagged were executed. Draft reports for the maintainers are in `reports/`.
+flagged were executed. Both were reported to the maintainers on 2026-12-20: [issue 144](https://github.com/scaleapi/SWE-bench_Pro-os/issues/144) (navidrome-69e0a266) and [issue 145](https://github.com/scaleapi/SWE-bench_Pro-os/issues/145) (the seven minor tasks). The texts are in `reports/`.
 
 Scout precision: of 8 tasks at confidence 3, 4 were confirmed and 1 weak; of 32 at
 confidence 2, 6 were confirmed and 10 weak. Reading alone over-flags by about 4x,
@@ -66,7 +66,7 @@ runs/<task>/scout.json, patcher.json, review.json, alt.patch, alt_fixed.patch, e
 runs/RESULTS_TABLE.md     one line per executed task
 runs/SECOND_REVIEW.md     strict second review of 8 tasks (review2.json, eval2/ per task)
 runs/_batches/            task id lists used for the scout batches
-reports/                  issue drafts for the benchmark maintainers
+reports/                  the two issues as filed
 ```
 
 ## Reproducing one finding
