@@ -1,0 +1,10 @@
+rubocop__rubocop-13653
+rubocop__rubocop-13668
+rubocop__rubocop-13680
+rubocop__rubocop-13687
+rubocop__rubocop-13705
+sharkdp__bat-2201
+sharkdp__bat-2260
+sharkdp__bat-2393
+sharkdp__bat-2650
+sharkdp__bat-2835

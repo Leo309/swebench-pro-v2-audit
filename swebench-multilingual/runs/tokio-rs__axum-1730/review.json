@@ -1,0 +1,26 @@
+{
+ "instance_id": "tokio-rs__axum-1730",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "error[E0277]: the trait bound `method_routing::MethodRouter<&'static str, _>: handler::Handler<_, _, _>` is not satisfied --> axum/src/routing/tests/mod.rs:812:19 `.fallback(get(fallback).fallback(not_found))`; error: could not compile `axum` (lib test) due to 1 previous error. (Only compile error; all 7 F2P fail because the lib test crate does not build. Harness reports patch_successfully_applied=false but run_instance.log shows alt.patch and test patch applied cleanly.)",
+ "issue_quotes": [
+  "Ideally you could just do\n router\n .fallback_service(get(fallback).fallback(not_found))\n .with_state(state);",
+  "Having to call `with_state` both on the fallback and `Router` is a bit inconvenient.",
+  "I think we should explore if we can make something like that work."
+ ],
+ "attack": {
+  "a": "Yes. alt adds Router::fallback_method_router(MethodRouter<S,B>) storing a state-inheriting boxed fallback; I verified in the task image with my own runtime test (GET /nope -> 200 with state 'foo', POST /nope -> 404 via the inner fallback, single with_state call): passed. It violates no sentence of the issue; the issue's literal fallback_service snippet is not made to compile by alt, but neither by gold. Mergeable in style (doc, doctest, changelog), though maintainers chose the neater Handler impl. It was written knowing the hypothesis, but is a design a solver could reach independently.",
+  "b": "No. The issue only ever writes `fallback_service(...)` and says 'something like that'. It never mentions Router::fallback, the Handler trait, or MethodRouter implementing Handler. The test's call `.fallback(get(fallback).fallback(not_found))` appears nowhere in the issue.",
+  "c": "Not forced. Base has no existing test or interface requiring it. Handler impls at base: fn items (axum/src/handler/mod.rs:163,182) and Layered (:258) only - no routing type implements Handler. Counter-precedent for alt's shape: Router::route takes a MethodRouter<S,B> directly (axum/src/routing/mod.rs:125), and the router has a family of dedicated methods (route_service :165, nest_service :216, fallback_service :387).",
+  "d": "Not strongly. Router::fallback is the only existing state-inheriting fallback entry, so a fair share of solvers would make MethodRouter a Handler; but the issue points at fallback_service, and solvers anchored on it would add a new method or a new trait on fallback_service. I estimate roughly half miss. Failure is total (compile error kills all 7 F2P).",
+  "e": "Yes. alt_fixed = alt + gold's non-changelog hunks only (impl Handler<(),S,B> for MethodRouter, InfallibleRouteFuture, re-export). alt's own code unchanged.",
+  "f": "Dismissal: 'The issue asks to explore; the only existing API that inherits router state for a fallback is Router::fallback, so accepting a MethodRouter there is the obvious realisation and the test just exercises it.' Partly persuasive but does not hold: the test compiles a call form absent from the issue, the issue's own snippet (fallback_service) still does not compile under gold, and a new method giving identical behaviour is rejected at compile time."
+ },
+ "category": "structure",
+ "reason_one_paragraph": "The issue is an open design exploration whose only example uses Router::fallback_service and asks for 'something like that'. The added test is a compile-only function calling Router::fallback with a MethodRouter, which requires `impl Handler<(), S, B> for MethodRouter<S, B>` - an API choice never mentioned in the issue. Because it is compile-only inside the lib test crate, any solution exposing the capability through a different entry point (a new Router method, or a changed fallback_service bound) fails to compile and loses all 7 FAIL_TO_PASS tests, none of which test this feature. A functionally verified alternative (single with_state call, state reaches both the GET fallback and the inner not-found fallback) is rejected; adding only the Handler impl flips it to resolved. Weakness of the finding: the Handler impl is an elegant and fairly discoverable choice, so a meaningful fraction of solvers will hit it.",
+ "one_line": "The test only compiles if MethodRouter implements Handler so it can be passed to Router::fallback, but the issue only shows Router::fallback_service and never mentions Router::fallback or Handler; other working designs fail all 7 tests with a compile error."
+}

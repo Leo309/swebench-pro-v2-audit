@@ -1,0 +1,17 @@
+{
+ "instance_id": "fluent__fluentd-3608",
+ "summary": "With retry_max_times 0 output plugin still retries chunks; it should send once and drop without retry.",
+ "hypotheses": [
+  {
+   "test": "Do not retry when retry_max_times is 0",
+   "test_evidence": "assert(@i.log.out.logs.any?{|l| l.include?(\"[error]: failed to flush the buffer, and hit limit for retries. dropping all chunks in the buffer queue.\") && l.include?(\"retry_times=0\") })",
+   "unstated_detail": "Exact error message and dropping all queued chunks on first failure",
+   "issue_check": "Message appears verbatim in the issue log and in existing limit-hit code; expected behaviour stated.",
+   "alternative": "Drop only the failed chunk with a different message; fails the log assertion, but unnatural since existing code path gives that message.",
+   "guessable": "Existing message reused by the natural fix.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

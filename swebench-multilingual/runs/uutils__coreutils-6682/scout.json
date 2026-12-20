@@ -1,0 +1,17 @@
+{
+ "instance_id": "uutils__coreutils-6682",
+ "summary": "mkdir -p on an existing directory should not fail with permission denied.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_mkdir_parent_mode_skip_existing_last_component_chmod",
+   "test_evidence": "assert_eq!(at.metadata(\"a/b\").permissions().mode() as mode_t, 0o40000);",
+   "unstated_detail": "Existing final directory must not be chmod-ed at all (mode stays 0).",
+   "issue_check": "Issue only says mkdir -p /root as non-root errors with 'cannot set permissions' and GNU works.",
+   "alternative": "Still chmod an existing dir but ignore/swallow the permission-denied error; resolves the reported failure but changes the mode to umask-derived value, failing the test.",
+   "guessable": "Yes: skipping chmod for pre-existing directories is the GNU behaviour and the obvious fix for 'cannot set permissions'.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

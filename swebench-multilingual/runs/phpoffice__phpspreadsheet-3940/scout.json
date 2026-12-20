@@ -1,0 +1,6 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-3940",
+ "summary": "removeColumn on rows with null cells shifts the deleted column's value into the next column.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

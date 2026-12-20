@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13396",
+ "summary": "RedundantParentheses must not remove parens around a do...end method chain in a keyword argument.",
+ "hypotheses": [
+  {
+   "test": "does not register an offense for parentheses around a method chain with `do`...`end` block in keyword argument (5 variants)",
+   "test_evidence": "expect_no_offenses( foo bar: (baz do / end.qux) )",
+   "unstated_detail": "Includes safe-navigation and numblock variants and chain of two calls.",
+   "issue_check": "Issue shows render json: (x.map do ... end.to_h.camelize).",
+   "alternative": "A fix limited to the exact shape in the issue would still pass; very narrow fixes (e.g. only plain block, not numblock/csend) could fail.",
+   "guessable": "Natural; any sane fix covers block/numblock/csend.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

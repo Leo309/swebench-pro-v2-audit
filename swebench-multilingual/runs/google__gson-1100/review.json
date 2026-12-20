@@ -1,0 +1,41 @@
+{
+ "instance_id": "google__gson-1100",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true,
+  "extra_write_only_null_check": false
+ },
+ "alt_failure_text": "com.google.gson.JsonParseException: The date should be a string value\n\tat com.google.gson.DefaultDateTypeAdapter.read(DefaultDateTypeAdapter.java:96)\n\t...\n\tat com.google.gson.DefaultDateTypeAdapterTest.testNullValue(DefaultDateTypeAdapterTest.java:166)  [adapter.fromJson(\"null\")]. Real test error, patch applied, no timeout. The two PASS_TO_PASS tests are listed as failed only because eval.sh chains the three mvnd commands with && and they never ran.",
+ "issue_quotes": [
+  "call new GsonBuilder().setDateFormat(\"yyyy-MM-dd\").create().toJson exception.[2.8.1]",
+  "when a pojo object with null-value field and use \"GsonBuilder().setDateFormat(\"yyyy-MM-dd\")\",will throw exception.",
+  "System.out.println(gson.toJson(p));",
+  "at com.google.gson.DefaultDateTypeAdapter.write(DefaultDateTypeAdapter.java:88)"
+ ],
+ "attack": {
+  "a": "alt.patch wraps the three adapters with .nullSafe() where GsonBuilder.addTypeAdaptersForDate registers them (GsonBuilder.java:596-598). DefaultDateTypeAdapter is package-private and constructed only there (GsonBuilder.java:585-591), so every user-reachable path is fixed, for write and read. It violates no sentence of the issue. It is not contrived: TypeAdapter's Javadoc (TypeAdapter.java:76-78) says adapters 'should be prepared to read null ... and write it ... Alternatively, they should use nullSafe() method while registering the type adapter with Gson', and .nullSafe() is used at 8 built-in sites (Gson.java:361,388; TypeAdapters.java:80,129,249,260,291,568). Plausibly mergeable. I did not re-run the issue's POJO scenario myself; the patcher reports doing so.",
+  "b": "Not stated. The issue only concerns gson.toJson through GsonBuilder. It never says the package-private adapter must accept null when called directly, and never mentions reading at all; the failing assertion is on the read side (adapter.fromJson(\"null\")). Only the stack-trace frame DefaultDateTypeAdapter.write:88 points at the class.",
+  "c": "Partly. Not forced by an interface or by a base-commit test: the existing DefaultTypeAdaptersTest.testNullSerializationAndDeserialization (lines 173-185) goes through gson.toJson/fromJson, which alt satisfies. But the three sibling date adapters all null-check inside read and write (internal/bind/DateTypeAdapter.java:55-58 and 78-81, SqlDateTypeAdapter.java:51-54, TimeTypeAdapter.java:51-54). Counter-examples exist (the 8 .nullSafe() sites), so the in-adapter pattern is a strong convention, not a forced one.",
+  "d": "Mostly yes. The stack trace names DefaultDateTypeAdapter.write, so the default move is a null check in that class, and the sibling DateTypeAdapter shows the read-side check right next to it. Caveat, reproduced: a write-only null check (the literal minimal fix for the reported NPE) also fails the same assertion (eval2/write_only, resolved false), so a solver has to add the read-side check that the issue never asks for. Such a patch still leaves deserializing a null date broken, so it is arguably incomplete rather than wrongly rejected.",
+  "e": "Yes. alt_fixed = alt plus two 4-line null guards at the top of DefaultDateTypeAdapter.write and read; the GsonBuilder hunk is byte-identical. Only the read guard is needed to flip the result (the test's toJson(null) half is not reached in alt).",
+  "f": "Dismissal: 'The trace points at DefaultDateTypeAdapter.write, TypeAdapter's contract says an adapter must handle null on read and write, and every sibling date adapter does so in-class; the test checks exactly that contract.' It largely holds. Its weak point is that the same Javadoc sentence offers nullSafe() at registration as the alternative, which is what alt does."
+ },
+ "category": "structure",
+ "reason_one_paragraph": "Reproduced with the official harness: gold resolved, alt unresolved, alt_fixed resolved. The only graded FAIL_TO_PASS test calls the package-private DefaultDateTypeAdapter directly and first asserts adapter.fromJson(\"null\") == null, while the issue reports only an NPE in gson.toJson via GsonBuilder.setDateFormat. A fix at the registration site with TypeAdapter.nullSafe(), which the project's own Javadoc recommends and its built-ins use in 8 places, fixes every user-visible path yet fails. That is a true gap between issue and test. It is not a hard finding: the stack trace names DefaultDateTypeAdapter.write, all three sibling date adapters null-check inside read and write, and TypeAdapter's documented contract covers both directions, so most solvers land on the expected shape and a maintainer can dismiss the report in one sentence. Infrastructure: the :latest image differs from :orig-backup in the JDK trust store and a leftover /tmp/gsonca directory only; /testbed and everything else is byte-identical.",
+ "one_line": "google__gson-1100's only graded test unit-tests the package-private DefaultDateTypeAdapter directly, including reading JSON null, so a fix that makes GsonBuilder register the date adapters with .nullSafe() resolves the reported toJson NPE but is graded as failing.",
+ "image_check": {
+  "method": "docker history plus docker export of both tags, sha256 of every file, sorted diff; docker inspect .Config diff",
+  "layers": "latest = orig-backup's 16 layers + 1 new layer (history shows the keytool import commit and a second no-op commit with command 'true')",
+  "config_identical": true,
+  "files_changed": [
+   "opt/java/openjdk/lib/security/cacerts (167185 -> 301140 bytes)"
+  ],
+  "files_added": [
+   "tmp/gsonca/ and 120 certificate files c-00..c-119 (leftover input of the import)"
+  ],
+  "files_removed": [],
+  "note": "The whole 120-certificate sandbox CA bundle was imported, not a single proxy CA. Nothing under /testbed, Maven, mvnd or ~/.m2 differs. No effect on test semantics."
+ }
+}

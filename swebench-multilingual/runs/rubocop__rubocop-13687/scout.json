@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13687",
+ "summary": "Lint/SafeNavigationChain autocorrect yields a syntax error for an operator call inside a hash value; parentheses needed.",
+ "hypotheses": [
+  {
+   "test": "registers an offense for safe navigation on the left-hand side of a `-` operator when inside a hash",
+   "test_evidence": "expect_correction: { foo: (a&.baz&. - 1) }",
+   "unstated_detail": "Exact corrected form: parenthesised wrapper around `a&.baz&. - 1` (spacing and wrapping)",
+   "issue_check": "Issue offers two valid corrections: `(a&.baz&.- 1)` or `a&.baz&.-(1)`; test accepts only the wrapped-parens variant with `&. - 1`",
+   "alternative": "Correct to `{ foo: a&.baz&.-(1) }`, which the issue explicitly offers; fails the test",
+   "guessable": "Parenthesising is the issue's first suggestion and fits existing output spacing, but the issue's 'or' alternative fails",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "projectlombok__lombok-3371",
+ "summary": "@NonNull on a primitive-array record component written in type-use position (byte @NonNull []) generates no null check in the compact constructor.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "javac-NonNullOnRecordTypeUse.java",
+   "test_evidence": "`record NonNullOnRecordTypeUse(@NonNull int[] a, int @NonNull [] b, int[] @NonNull [] c)` expects checks for a and b only, none for c",
+   "unstated_detail": "Test expects no check for `int[] @NonNull [] c`, and also covers declaration-position @NonNull on arrays",
+   "issue_check": "Issue only shows `byte @NonNull[]`; c case is dictated by Java type-use semantics (annotation on component type)",
+   "alternative": "A fix that treats any type-use @NonNull anywhere in the array type as field nullness would add a check for c and fail",
+   "guessable": "Java semantics forces the answer; correct fix would not null-check c",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-3469",
+ "summary": "getStyle with a CellAddress carrying a worksheet throws Invalid cell coordinate; should return a usable Style.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__tokio-6752",
+ "summary": "DelayQueue must wake the stored waker when the last item is removed.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "graded tests",
+   "test_evidence": "",
+   "unstated_detail": "none found",
+   "issue_check": "Test asserts is_woken after remove and then Ready(None); the issue requires the wake and the empty queue result is existing behaviour.",
+   "alternative": "none",
+   "guessable": "yes",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

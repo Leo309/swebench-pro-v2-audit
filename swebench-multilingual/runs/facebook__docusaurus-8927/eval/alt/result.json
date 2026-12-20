@@ -1,0 +1,16 @@
+{
+ "task": "facebook__docusaurus-8927",
+ "patch": "runs/facebook__docusaurus-8927/alt.patch",
+ "seconds": 19.3,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "does not replace non-Markdown links",
+  "handles stray spaces"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 2,
+ "p2p_total": 12
+}

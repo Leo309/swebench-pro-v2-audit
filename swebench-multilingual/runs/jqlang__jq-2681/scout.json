@@ -1,0 +1,17 @@
+{
+ "instance_id": "jqlang__jq-2681",
+ "summary": "Allow every jq keyword (label, if, then, ...) to be used as a $name variable binding.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "tests/jqtest",
+   "test_evidence": "`123 as $label | $label`, `label $if | ... break $if`, `{ $foreach, $and, $or, a }`",
+   "unstated_detail": "Test also uses `label $if`/`break $if` and object shorthand `{$foreach}` with keywords",
+   "issue_check": "Issue: 'make sure all keywords can be used as `$keyword` bindings'; only `. as $label` is shown.",
+   "alternative": "A parser-level fix only for `as` patterns (not label/break/object shorthand) fails the test.",
+   "guessable": "Lexer-level BINDING token is the natural fix and covers all uses; issue says all keywords.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

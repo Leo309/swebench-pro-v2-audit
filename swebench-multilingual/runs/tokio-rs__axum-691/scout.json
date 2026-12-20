@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__axum-691",
+ "summary": "Nesting a Router at '/' produces '//foo' paths; should yield '/foo'.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "nesting_router_at_root",
+   "test_evidence": "get(\"/\") -> NOT_FOUND; get(\"/foo\") -> OK \"/foo\"; get(\"/foo/bar\") -> NOT_FOUND",
+   "unstated_detail": "Nested router lacking '/' route gives 404 at '/'; follows naturally.",
+   "issue_check": "Issue expects /foo to work when nested at '/'.",
+   "alternative": "none",
+   "guessable": "Forced by sane fix.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,19 @@
+{
+ "instance_id": "rubocop__rubocop-13627",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: two F2P tests require safe-navigation method calls (a&.do_something) to be treated as the compared 'variable'; the issue only shows hash access selection_data[:type] / selection_data['type'].",
+ "alt_design": "Extends Style/MultipleComparison so the compared operand may be a local variable or an element reference `x[key]` (receiver lvar or send), exactly the shape in the issue; autocorrect uses the operand's source for non-lvars. Gold instead accepts any `call` (send or csend, any method). Restricting to element references is a conservative, mergeable choice: the cop's docs and AllowMethodComparison option deliberately avoid treating arbitrary method calls as cheap/repeatable, and the issue never mentions method calls or &.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["registers an offense and corrects when comparing with safe navigation method call on lhs", "registers an offense and corrects when comparing with safe navigation method call on rhs"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "Safe-navigation method calls (`a&.do_something == 'a' || a&.do_something == 'b'`) must be flagged and corrected to `['a', 'b'].include?(a&.do_something)`; issue only covers hash access.",
+   "failing_tests": ["registers an offense and corrects when comparing with safe navigation method call on lhs", "registers an offense and corrects when comparing with safe navigation method call on rhs"],
+   "failing_assertion_or_compile_error": "expect_offense: no offense registered (log parser reports only pass/fail; both hash-access F2P tests pass with alt)",
+   "minimal_fix": "Add `csend` to the operand alternatives in both matchers: `${lvar #element_reference?}` -> `${lvar csend #element_reference?}` (2 lines)."}
+ ],
+ "gold_adds_graded_test_or_data": false,
+ "notes": "All 4 FAIL_TO_PASS tests are added by test.patch; gold.patch adds no test files or fixtures needed by graded tests. gold.patch also touches empty_else.rb, hash_syntax.rb, yoda_condition.rb only to satisfy rubocop's self-lint after the broadened cop (style == :x || style == :y now flagged); these are not graded. Confidence caveat: a solver generalizing to 'any method call' (as gold does, since plain-send hash access is itself a method call) would pass; csend is the easy-to-miss part. Alt also handles hash access via method-call receivers (e.g. params[:type]). 3 evals used."
+}

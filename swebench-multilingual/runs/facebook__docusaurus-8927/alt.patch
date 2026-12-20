@@ -1,0 +1,18 @@
+diff --git a/packages/docusaurus-utils/src/markdownLinks.ts b/packages/docusaurus-utils/src/markdownLinks.ts
+index 1cb3cf5..3fe766e 100644
+--- a/packages/docusaurus-utils/src/markdownLinks.ts
++++ b/packages/docusaurus-utils/src/markdownLinks.ts
+@@ -102,8 +102,12 @@ export function replaceMarkdownLinks<T extends ContentPaths>({
+     // Replace inline-style links or reference-style links e.g:
+     // This is [Document 1](doc1.md)
+     // [doc1]: doc1.md
++    // The .md/.mdx extension must end the link URL (optionally followed by a
++    // query string, a hash or a title), so that paths merely containing
++    // ".md", like ./file.md__assets/image.png, are not treated as Markdown
++    // links.
+     const mdRegex =
+-      /(?:\]\(|\]:\s*)(?!https?:\/\/|@site\/)<?(?<filename>[^'"\]\s>]+(?:\s[^'"\]\s>]+)*\.mdx?)>?/g;
++      /(?:\]\(|\]:\s*)(?!https?:\/\/|@site\/)<?(?<filename>[^'"\]\s>]+(?:\s[^'"\]\s>]+)*\.mdx?)(?=[>)\s?#]|$)>?/g;
+     let mdMatch = mdRegex.exec(modifiedLine);
+     while (mdMatch !== null) {
+       // Replace it to correct html link.

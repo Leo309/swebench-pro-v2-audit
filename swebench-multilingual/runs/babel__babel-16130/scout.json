@@ -1,0 +1,17 @@
+{
+ "instance_id": "babel__babel-16130",
+ "summary": "Helper-internal function named _set collides when helper set is renamed to _set due to a user binding.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "declaration name conflict helper entrypoint",
+   "test_evidence": "output.js: function __set(...) ... function _set(...){ var s = __set(...)",
+   "unstated_detail": "Exact new name '__set' for the inner helper",
+   "issue_check": "Issue 'Possible solution' proposes renaming to _set2 or renaming the helper to another name; '__set' never mentioned",
+   "alternative": "Rename inner to _set2 or rename helper to _setWithStrictModeCheck; output differs from fixture",
+   "guessable": "Partly: existing rename loop prepends '_', so fixing in babel-helpers permuteHelperAST gives '__set', but issue-suggested options fail",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

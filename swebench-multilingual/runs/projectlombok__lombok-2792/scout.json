@@ -1,0 +1,6 @@
+{
+ "instance_id": "projectlombok__lombok-2792",
+ "summary": "val in a lambda body nested in a val initializer fails to resolve type.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

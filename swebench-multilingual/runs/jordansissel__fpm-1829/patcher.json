@@ -1,0 +1,20 @@
+{
+ "instance_id": "jordansissel__fpm-1829",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: tests require full syntactic validation of every Provides value (malformed names, empty parens, missing operator), not just rejecting non-'=' relations as the issue describes.",
+ "alt_design": "In Deb#output, after fix_provides, scan each Provides entry for a parenthesised relation operator and raise FPM::InvalidPackageConfiguration (existing repo exception) if it is anything other than '='. This exactly addresses the issue (dpkg only accepts '=' in Provides; catch '<<' etc. at build time) and cites the same Debian Policy section. It does not add a general syntax validator for Provides strings, which the issue never asks for. Gold instead adds RELATIONSHIP_FIELD_PATTERN and rejects any value not matching name[ (op version)].",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["should reject 'this is not valid'", "should reject 'hello = world'", "should reject 'hello ()'", "should reject 'hello (1234)'"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Provides values that are syntactically malformed (spaces in name, 'name = word' not convertible by fix_provides, empty parentheses, parenthesised version with no operator) must be rejected at output time with InvalidPackageConfiguration. The issue only covers non-'=' relation operators.",
+   "failing_tests": ["should reject 'this is not valid'", "should reject 'hello = world'", "should reject 'hello ()'", "should reject 'hello (1234)'"],
+   "failing_assertion_or_compile_error": "insist { original.output(target) }.raises FPM::InvalidPackageConfiguration -- no exception raised (output succeeds) for these inputs",
+   "minimal_fix": "Add one check before the operator check: raise InvalidPackageConfiguration unless provide =~ /\\A[A-Za-z0-9.+_-]+(?: *\\( *[<>=]+ *[^\\s()]+ *\\))?\\z/ (4 added lines; nothing else changed)"
+  }
+ ],
+ "notes": "Extra check requested: gold.patch modifies only lib/fpm/package/deb.rb; it adds no test files or fixtures, and all graded FAIL_TO_PASS tests plus their inputs come from test.patch (spec/fpm/package/deb_spec.rb). So no gold-without-test-hunks control was needed (gold library code == gold). Alt passes 'hello (>)' and 'foo (<< 1.0.0-54)' (the issue's case) and all 41 PASS_TO_PASS tests. Caveat on strength: some solvers would naturally write a full-syntax regex as gold did (scout confidence 2); the alt is the narrower, issue-literal reading, not contrived. 3 evals used."
+}

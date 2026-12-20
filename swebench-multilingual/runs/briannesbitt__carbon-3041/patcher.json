@@ -1,0 +1,37 @@
+{
+ "instance_id": "briannesbitt__carbon-3041",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the hidden test also requires a plain string timezone ('Australia/Melbourne') as a positional CarbonPeriod::create argument; the issue only shows a CarbonTimeZone object.",
+ "alt_design": "Fixes the reported bug fully for DateTimeZone arguments: the constructor applies any DateTimeZone argument before parsing the other arguments, so date strings are parsed in that timezone (wall clock 00:00 Melbourne), and afterwards it converts date-object bounds to that timezone. Works for both CarbonPeriod and CarbonPeriodImmutable, and for first()/last()/getStartDate()/getEndDate(). It leaves the existing constructor contract alone otherwise: a bare string that is not a date/interval still throws InvalidPeriodParameterException, as at base. Gold also accepts timezone-name strings (new makeTimezone fallback) and adds a timezone parameter to Creator::make; the issue does not ask for either.",
+ "evals": [
+  {
+   "name": "gold",
+   "resolved": true,
+   "failed_tests": []
+  },
+  {
+   "name": "alt",
+   "resolved": false,
+   "failed_tests": [
+    "Create > Create from date strings with timezones"
+   ]
+  },
+  {
+   "name": "alt_fixed",
+   "resolved": true,
+   "failed_tests": []
+  }
+ ],
+ "unstated_details": [
+  {
+   "detail": "A timezone given as a plain string identifier (third positional argument) must be accepted by CarbonPeriod::create, with earlier date strings re-parsed in it",
+   "failing_tests": [
+    "Create > Create from date strings with timezones"
+   ],
+   "failing_assertion_or_compile_error": "Carbon\\Exceptions\\InvalidPeriodParameterException: Invalid constructor parameters. at CreateTest.php:509 ($periodClass::create('2024-01-01','2024-01-05','Australia/Melbourne')); all the earlier assertions in the test, including the CarbonTimeZone-object case from the issue, pass",
+   "minimal_fix": "Added a fallback constructor branch: a string that CarbonTimeZone::create accepts sets the period timezone and re-parses any string start/end given earlier (private static makeTimezone helper plus tracking of the original start/end arguments). Nothing else changed from alt."
+  }
+ ],
+ "gold_only_test_dependencies": "None. The graded FAIL_TO_PASS test and its data come entirely from test.patch (changes to tests/CarbonPeriod/CreateTest.php); gold.patch touches only src/Carbon/CarbonPeriod.php and src/Carbon/Traits/Creator.php.",
+ "notes": "'Create > Start and end fallback' fails for gold, alt and alt_fixed alike: it depends on the current date (expects 2024 but gets 2026) and is not in FAIL_TO_PASS or PASS_TO_PASS, so it does not affect the grade. The wall-clock part of the test (00:00 in Melbourne, not converted from UTC) was not a discriminator: alt parses strings in the given timezone, following the existing makeDateTime/timezoneSetting convention. Weak candidate: accepting string timezones is a natural Carbon-style extension (setTimezone accepts strings), though the issue never mentions it. Scout confidence was 2."
+}

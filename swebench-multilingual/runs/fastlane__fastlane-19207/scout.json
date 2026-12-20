@@ -1,0 +1,17 @@
+{
+ "instance_id": "fastlane__fastlane-19207",
+ "summary": "zip action fails when path contains characters like '(' because shellescape was removed from the command construction.",
+ "hypotheses": [
+  {
+   "test": "archives a directory with shell escaped path",
+   "test_evidence": "expect(Fastlane::Actions).to receive(:sh).with([\"zip\", \"-r\", \"#{File.expand_path(expected_output_path)}.zip\", expected_input_path])",
+   "unstated_detail": "Command stays an array whose output-path and basename elements are individually shellescaped",
+   "issue_check": "Issue names shellescape as the removed call and shows the shell-string failure; escaping is the stated fix.",
+   "alternative": "Escape via Shellwords.join of the whole command or a single command string; would fail the array-with-escaped-elements expectation.",
+   "guessable": "Issue points straight at restoring shellescape on those two elements; existing sibling tests use the array form.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

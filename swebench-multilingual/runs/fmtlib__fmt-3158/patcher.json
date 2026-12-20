@@ -1,0 +1,12 @@
+{
+ "instance_id": "fmtlib__fmt-3158",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: nested-spec semantics ({:n:n:} -> unquoted, forwarding of 'n'/empty spec to the inner range formatter) are unstated, so a fix of the C++23 string_view hijack / ambiguity alone would fail.",
+ "alt_design": "Restructured range_formatter::parse differently from gold: single code path that optionally consumes 'n', then either consumes ':' (custom specs) or sets debug format when no element spec is given, and ALWAYS calls underlying_.parse(ctx) (gold instead adds underlying_.parse calls at two early-return sites). Also tightened core.h arg_mapper std_string_view mapping to check is_convertible<const T&, std_string_view> (the C++23 const-X& construction complaint in the issue). Fixing nested parse is not optional: reproducing the issue's first example at the base commit with g++13 -std=c++20 prints [[a], [b, -, c], ...], contradicting the issue's stated expected [['a'], ['b', '-', 'c'], ...]; the cause is that the outer range formatter never calls the inner formatter's parse on empty specs. The C++23 hijack does not reproduce at this commit (string_view's range ctor is explicit and fmt uses is_convertible); the issue's ambiguous-write error does not reproduce either (a different, const-begin related error appears for the custom X type, also unfixed by gold).",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [],
+ "notes": "The scout's alternative (leave nested parsing untouched) is not a good-faith fix: it would leave the issue's first example printing unquoted chars, against the expected output stated in the issue. Any fix that lets the inner formatter parse the remaining spec gives '{:n:n:}' -> 'a, b, c, a, b, c' automatically, because the pre-existing design already treats an explicit ':' followed by an empty spec as 'custom specs, no debug quoting' (e.g. '{::}' on vector<char> already printed [a, b, c] at base). So that assertion follows from existing repo conventions and is not an arbitrary choice. Checked locally with g++13 -std=c++11/17/20/23: all four nested-spec lines match the test. No alt_fixed needed. 2 evals used."
+}

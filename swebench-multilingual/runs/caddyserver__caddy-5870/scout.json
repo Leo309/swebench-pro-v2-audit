@@ -1,0 +1,6 @@
+{
+ "instance_id": "caddyserver__caddy-5870",
+ "summary": "DELETE of non-existent config path should return 4xx instead of 200.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

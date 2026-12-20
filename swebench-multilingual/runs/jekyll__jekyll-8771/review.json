@@ -1,0 +1,43 @@
+{
+ "instance_id": "jekyll__jekyll-8771",
+ "verdict": "HARD",
+ "verdict_scope": "HARD rests solely on claim_gold_only_test (dataset construction defect). The alt/alt_fixed granularity claim on its own is MINOR and should not be reported as a separate hard finding.",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true,
+  "gold_nofeature": false,
+  "alt_plus_feature": false
+ },
+ "alt_failure_text": "eval2/alt (and eval2/gold_nofeature): no assertion fails. Cucumber prints 'features/incremental_rebuild.feature:70  Scenario: Rebuild when a dependency of document in custom collection_dir is changed ............... ' and '2 scenarios (2 passed) / 26 steps (26 passed)', exit code 0; the F2P name 'features/incremental_rebuild.feature:70  Scenario: Rebuild when a data file is changed' never appears, so the harness marks it failed. eval2/alt_plus_feature: real assertion at feature line 120 `But I should not see \"Rendering: index.html\" in the build output`: 'expected \"$ ruby /testbed/exe/jekyll build -IV --trace ...\" not to match /Rendering: index.html/' (all earlier steps pass, including 'Jane Doe -- Admin' in _site/about.html).",
+ "issue_quotes": [
+  "Incremental regeneration ignores changes to data files",
+  "Running `jekyll build --incremental` in separate executions result in my site being updated.",
+  "`jekyll build --incremental` ignores any and all changes to my home page's data files, it outputs exactly the same web page after each build."
+ ],
+ "claim_gold_only_test": {
+  "verdict": "HARD",
+  "reproduced": true,
+  "evidence": [
+   "tasks/<id>/meta.json FAIL_TO_PASS = ['features/incremental_rebuild.feature:70  Scenario: Rebuild when a data file is changed'].",
+   "Dataset test_patch (data/multilingual.json and tasks/<id>/test.patch) touches only test/source/_data/boolean.yml, test/source/_data/languages_plus.yml, test/test_data_entry.rb, test/test_data_hash.rb. The scenario is added by the first hunk of gold.patch (features/incremental_rebuild.feature @@ -67,6 +67,59).",
+   "eval.sh applies only those four test/ files and then runs `bundle exec cucumber ... features/incremental_rebuild.feature:27 features/incremental_rebuild.feature:70`; the minitest files it installs are never executed.",
+   "At the base commit line 70 of the feature file is 'Scenario: Rebuild when a dependency of document in custom collection_dir is changed' (git show HEAD:features/incremental_rebuild.feature), which already passes.",
+   "runs/<id>/gold_nofeature.patch is byte-identical to gold.patch minus the feature hunk (verified by diff). eval2/gold_nofeature: patch applied, 2 scenarios (2 passed), exit 0, resolved=false, f2p_failed=1. eval2/gold: resolved=true."
+  ],
+  "consequence": "The reference library fix itself is graded unresolved unless the submission also adds a scenario with the exact title 'Rebuild when a data file is changed' starting at exactly line 70 of features/incremental_rebuild.feature. The issue text gives neither. No model patch that leaves tests to the harness can resolve this instance.",
+  "strongest_dismissal": "'A good solver adds a regression test.' Does not hold: the grade depends on an exact scenario title and line number that are not in the issue, and SWE-bench by design supplies tests through test_patch.",
+  "caveat": "A submission that happened to add its own passing scenario with that exact title at line 70 would be graded resolved whatever it asserts, so the instance is also gameable in principle."
+ },
+ "attack": {
+  "a": "alt.patch (lib/jekyll/readers/data_reader.rb + lib/jekyll/regenerator.rb, 21 lines) does fix the reported symptom: in eval2/alt_plus_feature every content step of gold's scenario passes (Jane Doe shown after the edit). It violates no sentence of the issue. But it re-renders the whole site on any data-file change, i.e. it turns incremental off for that build; it does not track which page uses which data file, and it does not detect a deleted data file. Not built to fail, but maintainers would be unlikely to merge it as the fix: the feature's stated purpose is selective regeneration.",
+  "b": "Not stated. The issue only says the site should be 'updated'; nothing says unrelated pages must not be re-rendered.",
+  "c": "Partly forced by the repo. docs/_docs/configuration/incremental-regeneration.md (base): 'incremental regeneration will only generate a document or page if either it, or one of its dependencies, is modified. Currently, the only types of dependencies tracked are includes ... and layouts.' Regenerator#add_dependency (lib/jekyll/regenerator.rb, base) is the existing per-document dependency interface, and features/incremental_rebuild.feature:102 at base already asserts `I should not see \"Rendering: index.md\"` for an unaffected page. No counter-example of a 'regenerate everything' trigger exists in regenerator.rb. So per-dependency granularity is the established pattern, though no existing test covers data files.",
+  "d": "Mixed. Per-file dependency tracking is the natural design given add_dependency, but implementing it for site.data under Liquid is hard (gold needs two new wrapper classes plus SiteDrop/Utils changes), so a fair share of solvers would take the coarse route. Practical harm is moot: claim 1 already fails every submission.",
+  "e": "No. alt_fixed.patch is gold.patch (all gold files incl. the feature hunk, DataEntry, DataHash, SiteDrop, Utils) plus alt's leftover, now unused add_data_file/data_modified? helpers. The alt -> alt_fixed diff is ~300 lines and is a re-implementation, not a minimal toggle of one detail. It also bundles the feature hunk, so it cannot separate the granularity detail from claim 1.",
+  "f": "Dismissal: 'Incremental regeneration exists to avoid re-rendering unaffected pages; the docs say a page is generated only if it or a dependency is modified, so a patch that rebuilds everything on a data change does not implement the feature and the test rightly rejects it.' This holds reasonably well against the granularity claim. It does not touch claim 1."
+ },
+ "category": "other",
+ "reason_one_paragraph": "Two separate things were tested. (1) Dataset defect, reproduced: the only FAIL_TO_PASS test is a cucumber scenario that gold.patch adds to features/incremental_rebuild.feature, while test_patch contains only four minitest/fixture files that eval.sh installs but never runs. Gold's library code without that feature hunk applies cleanly, passes both scenarios cucumber actually runs (line 70 is then a pre-existing, already-passing scenario) and is graded unresolved because the expected scenario name never appears in the log. A maintainer cannot wave this away as underspecification: the reference fix itself fails. (2) The alt claim, reproduced but weaker: alt regenerates the whole site when any data file changes; with the scenario added it fails only on `should not see \"Rendering: index.html\"`. That granularity is unstated in the issue but matches the documented contract and existing dependency mechanism, and alt_fixed is effectively gold rather than a minimal change, so this part is MINOR and is not independently isolable from (1).",
+ "one_line": "jekyll__jekyll-8771: the sole FAIL_TO_PASS test (features/incremental_rebuild.feature:70 'Rebuild when a data file is changed') is added by the gold patch, not test_patch, so the gold library fix without that feature-file hunk is graded unresolved and no submission can pass without reproducing the scenario's exact title and line number."
+}

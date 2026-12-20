@@ -1,0 +1,29 @@
+diff --git a/src/acl.c b/src/acl.c
+index 2f39e1f..a090ddb 100644
+--- a/src/acl.c
++++ b/src/acl.c
+@@ -1168,9 +1168,9 @@ int ACLSetSelector(aclSelector *selector, const char* op, size_t oplen) {
+  *              "nopass" status. After "resetpass" the user has no associated
+  *              passwords and there is no way to authenticate without adding
+  *              some password (or setting it as "nopass" later).
+- * reset        Performs the following actions: resetpass, resetkeys, off,
+- *              -@all. The user returns to the same state it has immediately
+- *              after its creation.
++ * reset        Performs the following actions: resetpass, resetkeys, resetchannels,
++ *              allchannels (if acl-pubsub-default is set), off, clearselectors, -@all.
++ *              The user returns to the same state it has immediately after its creation.
+  * (<options>)  Create a new selector with the options specified within the
+  *              parentheses and attach it to the user. Each option should be
+  *              space separated. The first character must be ( and the last
+@@ -1291,7 +1291,10 @@ int ACLSetUser(user *u, const char *op, ssize_t oplen) {
+         if (server.acl_pubsub_default & SELECTOR_FLAG_ALLCHANNELS)
+             serverAssert(ACLSetUser(u,"allchannels",-1) == C_OK);
+         serverAssert(ACLSetUser(u,"off",-1) == C_OK);
+-        serverAssert(ACLSetUser(u,"sanitize-payload",-1) == C_OK);
++        /* A newly created user has neither sanitize-payload nor
++         * skip-sanitize-payload set (the sanitize-dump-payload config
++         * decides), so clear both to return to the creation state. */
++        u->flags &= ~(USER_FLAG_SANITIZE_PAYLOAD|USER_FLAG_SANITIZE_PAYLOAD_SKIP);
+         serverAssert(ACLSetUser(u,"clearselectors",-1) == C_OK);
+         serverAssert(ACLSetUser(u,"-@all",-1) == C_OK);
+     } else {

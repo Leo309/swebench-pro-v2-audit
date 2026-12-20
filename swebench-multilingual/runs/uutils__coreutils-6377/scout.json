@@ -1,0 +1,17 @@
+{
+ "instance_id": "uutils__coreutils-6377",
+ "summary": "Implement GNU env --ignore-signal[=SIG] option.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_env_arg_ignore_signal_invalid_signals, test_env_arg_ignore_signal_special_signals",
+   "test_evidence": ".stderr_contains(\"env: 'banana': invalid signal\") ; .stderr_contains(format!(\"env: failed to set signal action for signal {}: Invalid argument\", signal_stop as i32)) with code_is(125)",
+   "unstated_detail": "Exact stderr texts and exit code 125, including that SIGSTOP/SIGKILL fail via sigaction error text 'failed to set signal action for signal 19: Invalid argument'.",
+   "issue_check": "Issue contains only the GNU help line for --ignore-signal; no messages, exit codes or error behaviour.",
+   "alternative": "Reject stop/kill up front with 'cannot ignore signal STOP' or use another wording/exit code; or silently ignore SIGKILL/SIGSTOP failures. Correct option, different message, fails test.",
+   "guessable": "Partly: a solver who knows GNU env source may reproduce these messages, and 125 is env's convention; the 'failed to set signal action' text is specific and the ': Invalid argument' suffix is OS-derived.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,11 @@
+{
+ "instance_id": "fluent__fluentd-3641",
+ "outcome": "ENV_BROKEN",
+ "hypothesis_tested": "H1 (not tested: gold control failed)",
+ "alt_design": "not written; procedure stops at failed gold control",
+ "evals": [
+  {"name": "gold", "resolved": false, "failed_tests": ["test_rpc_server[ipv6]"]}
+ ],
+ "unstated_details": [],
+ "notes": "Gold patch applies and all tests pass except test_rpc_server[ipv6], which is OMITTED ('IPv6 is not supported on this environment') because test/helper.rb ipv6_enabled? (TCPServer.open('::1',0)) fails. The sandbox docker host has no IPv6 at all: inside the official image /proc/sys/net/ipv6 and /proc/net/if_inet6 do not exist. The log parser treats the omission as not-passed, so the FAIL_TO_PASS test cannot pass here for any patch. This is an infrastructure limitation, not a task property. On an IPv6-capable host H1 (exact 'Invalid rpc_endpoint: <endpoint>' ConfigError, rejection of '*:port') remains the hypothesis worth testing; with this environment, alt can never be resolved, so a CANDIDATE could not be distinguished from env failure. Only 1 of 6 evals used."
+}

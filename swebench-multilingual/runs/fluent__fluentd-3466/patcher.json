@@ -1,0 +1,20 @@
+{
+ "instance_id": "fluent__fluentd-3466",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: test_should_replace_target_info pins internal @tails hash-key state (old-inode TargetInfo key must be removed on rotation), not observable duplication.",
+ "alt_design": "Root cause of duplicates with follow_inodes: @tails keys (TargetInfo) hash/eql by path only, so `@tails[new_ti] = tw` keeps the old key object with the old inode; refresh_watchers' existence_path then reports the old inode, sees the new inode as 'added' and starts a second watcher on the same file -> duplicate lines. Gold fixes it by deleting the old key before reassigning. Alt instead makes existence_path use the inode the watcher actually follows (tw.ino, building a fresh TargetInfo), and like gold fixes TargetInfo.new(@path, stat) -> stat.ino and marks the rotated watcher unwatched so its pos entry is removed after rotate_wait. This removes the duplicate-watcher path and the extra pos entries described in the issue; @tails keys remain path-keyed with a stale ino field that nothing reads for follow_inodes decisions anymore. Full test/plugin/test_in_tail.rb with alt + test.patch: 123 tests, only failure is test_should_replace_target_info (gold: 0 failures).",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["test_should_replace_target_info"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "After rotation the stale TargetInfo key (old inode) must be physically removed from the private @tails hash, so @tails.keys.map(&:ino) == [new ino]. The issue only reports duplicated records and extra pos-file entries; it says nothing about @tails or key objects.",
+   "failing_tests": ["test_should_replace_target_info"],
+   "failing_assertion_or_compile_error": "test_in_tail.rb:2028 assert_equal([new_target_info.ino], inodes): <[2507650]> expected but was <[2507648]> (events 1 and 2 were both received; only the internal key inode differs)",
+   "minimal_fix": "In update_watcher follow_inodes branch add `@tails.delete(rotated_target_info)` before `@tails[new_target_info] = setup_watcher(...)` (one line)."
+  }
+ ],
+ "notes": "Graded test and all data it needs come from test.patch (new test plus rotate_wait=1s in config); gold.patch only touches lib/fluent/plugin/in_tail.rb - nothing graded is added by gold.patch. The test asserts via instance_variable_get(:@tails), i.e. private state; it does not check for duplicate events. Caveat for reviewers: one could argue leaving a stale ino in the key is untidy, but no code path in alt relies on it. Extra sanity run of the full test_in_tail.rb was done with docker run --rm outside ml_eval (not counted as an eval)."
+}

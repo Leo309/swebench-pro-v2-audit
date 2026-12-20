@@ -1,0 +1,21 @@
+{
+ "instance_id": "rubocop__rubocop-13687",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the test accepts only the parenthesised correction `(a&.baz&. - 1)`; the issue explicitly gives `a&.baz&.-(1)` as an equally valid alternative.",
+ "alt_design": "Same detection as gold (operator call without a dot whose parent is a hash pair, i.e. hash value or keyword argument). Instead of wrapping the whole expression in parentheses, the correction reuses the cop's existing explicit-call formatter (already used for [] / []=) to emit `a&.baz&.-(1)`. This is the second form the issue's expected-behavior block names (`# or a&.baz&.-(1)`). Checked by running autocorrect in the task image: `{ foo: a&.baz&.-(1) }` and `a&.bar(baz: a&.baz&.-(1))`, and `ruby -c` reports Syntax OK.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["registers an offense for safe navigation on the left-hand side of a `-` operator when inside a hash"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Corrected form for an operator inside a hash: the test wants the whole expression in parentheses with the original spacing kept (`(a&.baz&. - 1)`), not an explicit method call with parenthesised arguments (`a&.baz&.-(1)`). The issue offers both.",
+   "failing_tests": ["registers an offense for safe navigation on the left-hand side of a `-` operator when inside a hash"],
+   "failing_assertion_or_compile_error": "expect_correction: expected \"{ foo: (a&.baz&. - 1) }\\n\" got \"{ foo: a&.baz&.-(1) }\\n\"",
+   "minimal_fix": "(1) drop `|| operator_inside_hash?(send_node)` from the explicit-call format branch in add_safe_navigation_operator; (2) add `return true if operator_inside_hash?(send_node)` at the top of require_parentheses? so that corrector.wrap adds the parentheses"
+  }
+ ],
+ "gold_adds_test_data": false,
+ "notes": "gold.patch adds only the changelog entry and the cop change. The FAIL_TO_PASS test and all its data come from test.patch. The harness log is transformed and carries no assertion text, so the assertion was read by running rspec on this spec file in the task image. Scout confidence was 2. The alternative is the issue's own 'or' suggestion, so it is a strong over-strict case. Only 3 evals were used."
+}

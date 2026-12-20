@@ -1,0 +1,17 @@
+{
+ "instance_id": "gin-gonic__gin-2755",
+ "summary": "HandleContext on a CreateTestContext context panics in tree.getValue (slice bounds out of range) when params has zero capacity.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestTreeInvalidParamsType",
+   "test_evidence": "params := make(Params, 0, 0); tree.getValue(\"/test\", &params, false)",
+   "unstated_detail": "The fix must live inside node.getValue (tolerating a zero-cap params slice); the test calls getValue directly with a cap-0 Params.",
+   "issue_check": "Issue only shows engine.HandleContext on a test context; stack trace points at tree.go getValue, but root cause (maxParams=0 at allocateContext in CreateTestContext) allows an engine-level fix.",
+   "alternative": "In Engine.HandleContext/handleHTTPRequest (or CreateTestContext) grow c.params to engine.maxParams; issue repro works, but the direct getValue call with cap-0 params still panics.",
+   "guessable": "Stack trace points at getValue so most would patch there with a cap/len guard; an engine-side fix is less likely but legitimate.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,10 @@
+rubocop__rubocop-13362
+rubocop__rubocop-13393
+rubocop__rubocop-13396
+rubocop__rubocop-13424
+rubocop__rubocop-13431
+rubocop__rubocop-13479
+rubocop__rubocop-13503
+rubocop__rubocop-13560
+rubocop__rubocop-13579
+rubocop__rubocop-13627

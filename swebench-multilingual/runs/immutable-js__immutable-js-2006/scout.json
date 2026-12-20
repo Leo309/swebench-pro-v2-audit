@@ -1,0 +1,17 @@
+{
+ "instance_id": "immutable-js__immutable-js-2006",
+ "summary": "filter().slice(negative) ignores the slice.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "sliced sequence works even on filtered sequence",
+   "test_evidence": "Range(0, 3).filter($ => true).slice(-2).toArray() toEqual [1, 2]",
+   "unstated_detail": "None; result given in issue.",
+   "issue_check": "Issue gives expected [8, 9] for analogous case.",
+   "alternative": "Any correct fix passes.",
+   "guessable": "Fully guessable.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-7998",
+ "summary": "constant_case must not change a typed class constant's name (const string NULL).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "typed constant (PHP 8.3)",
+   "test_evidence": "'class Foo10 { const TRUE           TRUE  = TRUE;  }' -> 'const true           TRUE  = true;'",
+   "unstated_detail": "Constants used as types right after const (e.g. const FALSE FALSE, const NULL|Foo) must be lowercased too, not just the name preserved",
+   "issue_check": "Issue only says name after typed const is altered; nothing on types after const",
+   "alternative": "Skip the identifier followed by '=' while keeping T_CONST forbidden neighbour; names preserved but 'const FALSE FALSE' type remains uppercase",
+   "guessable": "Natural to treat types consistently, but a minimal fix fails",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

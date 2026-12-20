@@ -1,0 +1,17 @@
+{
+ "instance_id": "gohugoio__hugo-12448",
+ "summary": "hugo server: editing the home page then another page does not re-render the other page (stale marking lost).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestRebuildHomeThenPageIssue12436",
+   "test_evidence": "b.EditFileReplaceAll(\"content/p1/index.md\", \"p1-content\", \"p1-content-foo\").Build(); b.AssertFileContent(\"public/p1/index.html\", \"p1-content-foo\")",
+   "unstated_detail": "None: behavioural test mirroring the issue's scenario. The 4->33 render-counter change lives in a benchmark file not executed by the eval (-run ^TestRebuild).",
+   "issue_check": "Issue gives the same scenario and expectation.",
+   "alternative": "none",
+   "guessable": "Behavioural",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

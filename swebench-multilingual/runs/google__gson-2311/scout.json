@@ -1,0 +1,6 @@
+{
+ "instance_id": "google__gson-2311",
+ "summary": "JsonPrimitive.equals must not treat BigIntegers equal by low 64 bits.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

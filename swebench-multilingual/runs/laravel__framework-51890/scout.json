@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-51890",
+ "summary": "Validator message breaks when validation.attributes translation is missing or empty.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Translated attributes can be missing",
+   "test_evidence": "`addLines(['validation.attributes' => []])` expects 'total must be greater than 0.'",
+   "unstated_detail": "none",
+   "issue_check": "Issue shows the bad output and expected message.",
+   "alternative": "None.",
+   "guessable": "Obvious.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

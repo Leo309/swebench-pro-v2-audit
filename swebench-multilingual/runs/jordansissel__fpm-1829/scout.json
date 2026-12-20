@@ -1,0 +1,17 @@
+{
+ "instance_id": "jordansissel__fpm-1829",
+ "summary": "Deb packages should reject Provides entries with non-'=' version relations at build time.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "should reject 'this is not valid' / 'hello = world' / 'hello ()' / 'hello (>)' / 'hello (1234)'",
+   "test_evidence": "insist { original.output(target) }.raises FPM::InvalidPackageConfiguration",
+   "unstated_detail": "Full syntactic validation of every Provides value (name, optional parenthesised '= version'), rejecting malformed strings not related to the version operator; and raising InvalidPackageConfiguration from output.",
+   "issue_check": "Issue only talks about '<<' style inequality relations vs '='; nothing on malformed names, empty parens, missing operator, or exception class.",
+   "alternative": "In output, reject only provides whose relation operator is not '=' (e.g. '<<', '>>', '<=', '>='); 'foo (<< 1.0.0-54)' is rejected but 'this is not valid', 'hello (1234)', 'hello ()' still pass through and the tests fail.",
+   "guessable": "Many solvers would write a regex validator like gold, but a minimal operator check is equally natural; the exception class is an existing repo convention.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

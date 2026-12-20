@@ -1,0 +1,19 @@
+diff --git a/lib/fluent/plugin_helper/retry_state.rb b/lib/fluent/plugin_helper/retry_state.rb
+index 687e805..eba67f1 100644
+--- a/lib/fluent/plugin_helper/retry_state.rb
++++ b/lib/fluent/plugin_helper/retry_state.rb
+@@ -156,9 +156,13 @@ module Fluent
+           current_time + randomize(intr)
+         end
+ 
++        # Total time spent until the retry reaches max_steps.
++        # The first retry is issued after @constant_factor (c * b^0), and the
++        # interval after the n-th retry (n >= 1) is calc_interval(n).
+         def calc_max_retry_timeout(max_steps)
++          return 0 if max_steps <= 0
+           result = 0
+-          max_steps.times { |i|
++          (1..max_steps).each { |i|
+             result += calc_interval(i)
+           }
+           result

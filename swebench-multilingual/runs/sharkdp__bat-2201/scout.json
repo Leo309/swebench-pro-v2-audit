@@ -1,0 +1,17 @@
+{
+ "instance_id": "sharkdp__bat-2201",
+ "summary": "-P / -pp on the CLI should override --paging=always from config.",
+ "hypotheses": [
+  {
+   "test": "disable_pager_if_disable_paging_flag_comes_after_paging",
+   "test_evidence": ".arg(\"--paging=always\").arg(\"-P\") expects no pager output",
+   "unstated_detail": "none",
+   "issue_check": "Issue states -P should disable paging over config --paging=always",
+   "alternative": "none",
+   "guessable": "Behaviour specified by the issue",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

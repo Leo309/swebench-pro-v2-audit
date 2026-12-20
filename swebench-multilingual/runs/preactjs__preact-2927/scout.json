@@ -1,0 +1,17 @@
+{
+ "instance_id": "preactjs__preact-2927",
+ "summary": "Setting contentEditable to undefined/null must not throw.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "see meta FAIL_TO_PASS",
+   "test_evidence": "expect(scratch.firstChild.contentEditable).to.equal('inherit')",
+   "unstated_detail": "expects contentEditable 'inherit' after undefined/null",
+   "issue_check": "Issue does not state resulting value; removing attribute (the natural fix, as React does) yields 'inherit'. Any fix that avoids setting '' lands there.",
+   "alternative": "none realistic",
+   "guessable": "Setting contentEditable='inherit' explicitly also passes; only odd fixes fail.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

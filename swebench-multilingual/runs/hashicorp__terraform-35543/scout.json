@@ -1,0 +1,27 @@
+{
+ "instance_id": "hashicorp__terraform-35543",
+ "summary": "terraform validate should check import blocks (undefined vars/locals/resources).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestContext2Plan_importSelfReference, ...InstanceRef, ...Inst, ...InModule",
+   "test_evidence": "diags := ctx.Validate(m, &ValidateOpts{}); // We're expecting exactly one diag, which is the self-reference error. if len(diags) != 1",
+   "unstated_detail": "Validate must also run the pre-existing self-reference check on import id (and report a cycle for module-output case) with exactly one diagnostic; issue only mentions undefined variables, locals and missing resources.",
+   "issue_check": "Searched issue for self-reference/cycle: absent; it lists undefined local, var, and nonexistent resource.",
+   "alternative": "Validate evaluates import id expressions to catch undefined refs and missing target resources but leaves self-reference detection in plan only; or reports extra diagnostics so len(diags) != 1.",
+   "guessable": "Moving validateImportSelfRef into validate is a plausible but not forced step; a solver doing only what the issue says fails 4 F2P tests.",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "TestContext2Plan_importGenerateNone",
+   "test_evidence": "diags := ctx.Validate(m, &ValidateOpts{}); if !diags.HasErrors() { t.Fatal(\"expected errors, got none\") }",
+   "unstated_detail": "Validate must error for import targeting a resource with no config even when no config generation is requested.",
+   "issue_check": "Issue shows import to not-a-real-resource expected to be caught.",
+   "alternative": "Likely covered by issue's third example.",
+   "guessable": "Mostly stated.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 2
+}

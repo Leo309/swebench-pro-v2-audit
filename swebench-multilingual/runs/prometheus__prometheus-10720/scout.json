@@ -1,0 +1,17 @@
+{
+ "instance_id": "prometheus__prometheus-10720",
+ "summary": "Add PromQL function day_of_year.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestEvaluations/testdata/functions.test",
+   "test_evidence": "eval instant at 0m day_of_year(vector(1136239445)) {} 2",
+   "unstated_detail": "Nothing beyond the name; leap-year 366 is standard YearDay.",
+   "issue_check": "Issue title names day_of_year and says complete date functions family.",
+   "alternative": "none reasonable",
+   "guessable": "Name is given in the title; semantics are natural (1-366).",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

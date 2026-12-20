@@ -1,0 +1,6 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-3903",
+ "summary": "CSV writer hard-codes swapped separators; should honour configured decimal/thousands separators.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

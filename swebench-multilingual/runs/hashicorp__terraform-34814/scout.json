@@ -1,0 +1,17 @@
+{
+ "instance_id": "hashicorp__terraform-34814",
+ "summary": "remote-exec provisioner should close SSH connection after running commands.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestProvisionerTimeout",
+   "test_evidence": "case <-disconnected: / time.After(2 * time.Second): t.Fatal(\"communicator did not disconnect\")",
+   "unstated_detail": "Disconnect must happen within 2s of runScripts returning; any fix disconnecting after commands satisfies it.",
+   "issue_check": "Issue says connections should be closed directly after execution.",
+   "alternative": "Calling comm.Disconnect via defer after scripts run passes.",
+   "guessable": "Fully guessable.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

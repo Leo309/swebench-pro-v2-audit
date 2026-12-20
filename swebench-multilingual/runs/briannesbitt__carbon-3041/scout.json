@@ -1,0 +1,17 @@
+{
+ "instance_id": "briannesbitt__carbon-3041",
+ "summary": "CarbonPeriod created with a timezone argument should keep that timezone on dates.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Create > Create from date strings with timezones",
+   "test_evidence": "$periodClass::create('2024-01-01','2024-01-05','Australia/Melbourne'); ... assertSame('2024-01-01 00:00:00 Australia/Melbourne', $period->first()->format('Y-m-d H:i:s e'))",
+   "unstated_detail": "A plain string timezone as third positional argument must be accepted, and start/end strings must be parsed in that tz (not converted from UTC)",
+   "issue_check": "Issue only shows a CarbonTimeZone object argument and asserts only timezone name; no string-tz form or wall-clock expectation",
+   "alternative": "Fix handling only DateTimeZone arguments and setting tz on returned dates passes the issue example but throws InvalidPeriodParameterException on the string tz case",
+   "guessable": "Partly: string tz is a natural extension and reparse-in-tz is the Carbon convention, but not stated",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "google__gson-2158",
+ "summary": "Primitive type adapters should convert numbers (or throw) when serializing a mismatched Number.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "PrimitiveTest#testByteSerialization etc.",
+   "test_evidence": "assertEquals(\"-128\", gson.toJson(128, Byte.class)); assertEquals(\"1\", gson.toJson(1.5, Byte.class))",
+   "unstated_detail": "Must narrow/widen, not throw",
+   "issue_check": "Issue says 'Either narrowing / widening conversion should be performed or an exception should be thrown'",
+   "alternative": "Throwing an exception on mismatched numbers resolves the issue as literally allowed but fails these assertions",
+   "guessable": "Conversion is the more natural choice and the issue-author's lean, but the issue explicitly allows the alternative",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,15 @@
+{
+ "task": "projectlombok__lombok-3594",
+ "patch": "runs/projectlombok__lombok-3594/alt.patch",
+ "seconds": 46.8,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "javac-SuperBuilderWithAnnotatedTypeParam.java(lombok.transform.TestWithDelombok)"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 2
+}

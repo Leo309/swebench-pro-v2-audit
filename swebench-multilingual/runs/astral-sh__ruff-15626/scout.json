@@ -1,0 +1,17 @@
+{
+ "instance_id": "astral-sh__ruff-15626",
+ "summary": "Mark SIM201/SIM202 fixes unsafe.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "SIM201/SIM202 snapshot tests",
+   "test_evidence": "`\u2139 Unsafe fix` for `not a == b` names",
+   "unstated_detail": "none",
+   "issue_check": "Issue says fixes should be unsafe; fixtures use untyped names.",
+   "alternative": "Type-aware refinement still unsafe for those fixtures.",
+   "guessable": "n/a",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

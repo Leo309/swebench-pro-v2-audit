@@ -1,0 +1,20 @@
+{
+ "instance_id": "rubocop__rubocop-13560",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: tests require an unstated file-level heuristic -- bare 'NUL' is flagged only when the same file also contains a '/dev/null' string literal ('NUL:' always flagged).",
+ "alt_design": "Alt stops flagging the bare string 'NUL' (any case) entirely, keeping '/dev/null' and 'NUL:' detection (REGEXP NUL:? -> NUL:), with docs updated to explain 'NUL' is ambiguous (e.g. ASCII NUL character name). This directly implements the issue's 'Expected behavior: Ignore 'nul' strings in code' and is the simplest maintainer-mergeable fix; the issue never mentions any co-occurrence rule with '/dev/null'. F2P passes.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["is case insensitive", "registers an offense and corrects when the entire string is `NUL` or '/dev/null'"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Bare 'NUL'/'nul' must still be flagged when the file also contains a '/dev/null' string literal (file-level co-occurrence heuristic). Issue only says to ignore 'nul'.",
+   "failing_tests": ["registers an offense and corrects when the entire string is `NUL` or '/dev/null'", "is case insensitive"],
+   "failing_assertion_or_compile_error": "expect_offense annotation diff: missing `^^^^^ Use `File::NULL` instead of `NUL`.` under path = 'NUL' (file has CONST = '/dev/null'), and missing `^^^^^ Use `File::NULL` instead of `nul`.` under file = \"nul\" (file has \"/DEV/NULL\").",
+   "minimal_fix": "Restore REGEXP to NUL:?, add on_new_investigation computing @contain_dev_null_string_in_file (any str node whose content downcased == '/dev/null'), and in on_str `return if value.downcase == 'nul' && !@contain_dev_null_string_in_file`. Doc comments left as in alt."
+  }
+ ],
+ "notes": "Both failing tests are P2P tests (one rewritten by test.patch, 'is case insensitive' unchanged but its fixture happens to include '/DEV/NULL'). The F2P test passes with alt. Failure messages obtained by running rspec on the spec file in the task image with alt.patch+test.patch (harness log lists only pass/fail). 3 evals used."
+}

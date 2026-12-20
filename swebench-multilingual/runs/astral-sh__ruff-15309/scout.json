@@ -1,0 +1,17 @@
+{
+ "instance_id": "astral-sh__ruff-15309",
+ "summary": "F523 fix should drop the .format() call entirely when all arguments are removed.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "F523 snapshot test (F523.py)",
+   "test_evidence": "(''\\n.format(2)) -> ('') in snapshot; \"Hello\".format(\"world\") -> \"Hello\"",
+   "unstated_detail": "Exact fixed text for the multiline parenthesised case (`('')`) and fix-range output.",
+   "issue_check": "Issue only gives the `\"Hello\"` single-line case.",
+   "alternative": "Delete from the `.` through `)` leaving `(''\\n)`, or keep trailing whitespace; still removes the call but mismatches snapshot.",
+   "guessable": "Most solvers replace call with its value expr, giving the same result.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

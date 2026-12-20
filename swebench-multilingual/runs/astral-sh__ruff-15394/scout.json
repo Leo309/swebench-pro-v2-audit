@@ -1,0 +1,17 @@
+{
+ "instance_id": "astral-sh__ruff-15394",
+ "summary": "PIE800 fix on `**({...})` with parenthesised dict produced a syntax error; fix should be valid.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "PIE800 snapshot test (PIE800.py)",
+   "test_evidence": "snapshot lines like `+    ` / `+        ` / `\"count\": (a := 1)  # Comment` for cases with comments, parens and newlines",
+   "unstated_detail": "Exact fixed text for 5 new cases with comments and multi-line parens: leftover whitespace, comment retention, which commas are removed; also that a fix is offered at all.",
+   "issue_check": "Issue shows only the one-line case; expected output not given. No comment cases mentioned.",
+   "alternative": "Fix that strips `**(`+whitespace through `{` in one range, or declines to fix when comments are present, resolves the issue but changes snapshot text or drops the [*] fix.",
+   "guessable": "Issue case would match for most; comment/whitespace-residue cases are only matched by a token-wise deletion like the existing code.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

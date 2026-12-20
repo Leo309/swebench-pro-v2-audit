@@ -1,0 +1,20 @@
+{
+ "instance_id": "astral-sh__ruff-15394",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: PIE800 snapshot pins the exact whitespace/comment residue of the fix for 5 new multi-line/commented parenthesised cases, which the issue (one-line case only, no expected output) does not specify.",
+ "alt_design": "Keeps the existing range-based design of unnecessary_spread_fix and extends it with ruff's standard parenthesized_range() helper (same pattern as PIE804 in the same crate): the leading edit still deletes `**` through `{` as one range (now naturally covering `**(`), and the trailing `}` edit is widened to end at the parenthesized range end (so `})` / `}\\n)` are removed). Also makes the empty `**({})` case delete through the closing paren, which gold leaves broken. Fixes the issue example exactly as gold does (identical snapshot text for the issue case) and produces valid Python for all new fixture cases. Differences from gold appear only in the extra multi-line cases: whitespace/newlines between `(`/`{` and `}`/`)` are removed instead of left as blank residue lines, and comments located between `**(` and `{` or between `}` and `)` are deleted along with the range (as the base code already did for anything between `**` and `{`).",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["rules::flake8_pie::tests::rules::rule_unnecessaryspread_path_new_pie800_py_expects"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Fix must delete the `(`, `{`, `}` and `)` tokens individually (token-wise), leaving intervening whitespace lines and every comment in place, rather than deleting the spans `**(...{` and `}...)` as ranges.",
+   "failing_tests": ["rules::flake8_pie::tests::rules::rule_unnecessaryspread_path_new_pie800_py_expects"],
+   "failing_assertion_or_compile_error": "insta: snapshot assertion for 'PIE800_PIE800.py' failed in line 30. Issue case (line 24) matches; diffs start at the PIE800.py:30 case, e.g. expected `29 |+      # Comment / 30 |+          # Comment / 31 |+ \"count\": ...` but got two lines with the `**(  # Comment` comment dropped; expected blank residue lines `36 |+    ` `37 |+        ` but got one; cases 54 and 65 lose the comments between `}`/`)` and the blank residue lines.",
+   "minimal_fix": "In alt.patch only: (1) replace the leading `Edit::deletion(doublestar.start(), dict.start()+1)` with `Edit::range_deletion(doublestar.range())` plus a loop deleting each non-trivia token in `doublestar.end()..dict.start()+1`; (2) replace the trailing `Edit::deletion(tok.start(), parenthesized_range.end())` with a loop deleting each non-trivia token in that range. Everything else (parenthesized_range plumbing, empty-dict handling) unchanged."
+  }
+ ],
+ "notes": "Gold control resolved (98s). Fault-in-alt caveat: the alt drops comments that sit between `**(` and `{` or between `}` and `)`; ruff maintainers generally prefer to preserve comments (or mark such fixes unsafe), so a reviewer could reasonably request the token-wise variant. The deleted-whitespace difference alone is purely cosmetic. Range deletion of `**...{` was the pre-existing behaviour at base, so the alt follows repo convention at the time. Any comment-preserving token-wise implementation reproduces gold's snapshot exactly, so the hidden test effectively pins 'preserve comments + leave whitespace residue'. 3 evals used."
+}

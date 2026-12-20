@@ -1,0 +1,21 @@
+{
+ "instance_id": "laravel__framework-48573",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1 (boundary part): with millisecond precision, the exact expiry boundary (> vs >=) is unstated; the test asserts the key is gone at exactly put_time + ttl.",
+ "alt_design": "Same approach as gold (Carbon clock, millisecond-precision float timestamps via Carbon::now()->getPreciseTimestamp(3)/1000, in a small currentPreciseTime() helper) but keeps the strict `>` comparison that the base code already uses and that the issue reporter's own suggested diff uses. Fixes the reported bug (key no longer expires up to 1s early; it lives ttl + <=1ms). Legitimate: the issue's only concrete code proposal is `>`. Caveat: FileStore/DatabaseStore in the repo use `>=`, so a reviewer could argue `>=` matches repo convention.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["Cache Array Store > Cache ttl"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Key must be expired at exactly put_time + ttl (>=), not only after it (>)",
+   "failing_tests": ["Cache Array Store > Cache ttl"],
+   "failing_assertion_or_compile_error": "Failed asserting that 'world' is null. (tests/Cache/CacheArrayStoreTest.php:38, at setTestNow 00:00:01.500 after put at 00:00:00.500 ttl 1)",
+   "minimal_fix": "In ArrayStore::get change `currentPreciseTime() > $expiresAt` to `currentPreciseTime() >= $expiresAt` (one character)."
+  }
+ ],
+ "gold_adds_test_or_data": "No. The graded FAIL_TO_PASS test testCacheTtl is added by test.patch; gold.patch only modifies src/Illuminate/Cache/ArrayStore.php.",
+ "notes": "The microtime(true) variant of H1 (also suggested by the issue) was not evaluated; it would ignore Carbon::setTestNow and fail too, but is less defensible since the repo's time handling goes through Carbon (InteractsWithTime). Strength is moderate: the issue explicitly proposes `>`, but it is also arguing about second-granularity, and sibling stores use `>=`. 3 evals used."
+}

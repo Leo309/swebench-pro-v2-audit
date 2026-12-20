@@ -1,0 +1,21 @@
+{
+ "instance_id": "caddyserver__caddy-6051",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: only truly empty lines may skip heredoc whitespace stripping; whitespace-only lines shorter than the closing-marker indentation must still raise 'mismatched leading whitespace'.",
+ "alt_design": "Alt treats a heredoc line as blank (emits \"\\n\") when it is whitespace-only (strings.TrimSpace==\"\") AND does not already carry the closing marker's padding; lines that do carry the padding are stripped as before, so whitespace beyond the padding is preserved (test case 3 '\\t' in an unindented heredoc still passes). This follows the issue's 'skip the whitespace stripping on a blank line' and its motivation (editors / caddy fmt strip trailing whitespace, leaving partially-indented blank lines); it also tolerates CRLF blank lines ('\\r'), which gold's lineText==\"\" does not. The issue never says a whitespace-only line with insufficient indentation must be an error.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["TestLexer"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "A whitespace-only line whose whitespace is shorter than the closing marker's indentation (e.g. one tab when marker has two) must be rejected with 'mismatched leading whitespace ... line #3 [\\t]' rather than accepted as a blank line.",
+   "failing_tests": ["TestLexer"],
+   "failing_assertion_or_compile_error": "lexer_test.go:496: expected error, got actual: [... 'The next line is a blank line with one tab less than the correct indentation\\n\\nThe previous line ...']",
+   "minimal_fix": "Change blank-line condition from `!strings.HasPrefix(lineText, paddingToStrip) && strings.TrimSpace(lineText) == \"\"` to `lineText == \"\"` (one-line change)."
+  }
+ ],
+ "gold_adds_test_data": false,
+ "notes": "Only the 4th new TestLexer case (the expectErr case) fails under alt; the other three new cases pass. TestLexer is a single table test, so one sub-case flips the whole graded F2P. No graded FAIL_TO_PASS test or data it needs is added by gold.patch: gold only touches lexer.go; all test cases come from test.patch. Strength: moderate - gold's literal empty-line check is the most obvious fix, but the issue's rationale (caddy fmt strips whitespace) makes tolerating short whitespace-only lines a reasonable reading. 3 evals used."
+}

@@ -1,0 +1,15 @@
+{
+ "task": "laravel__framework-46234",
+ "patch": "runs/laravel__framework-46234/alt.patch",
+ "seconds": 19.8,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "Routing Url Generator > When previous is equal to current"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 44
+}

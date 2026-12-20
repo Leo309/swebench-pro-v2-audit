@@ -1,0 +1,17 @@
+{
+ "instance_id": "facebook__docusaurus-10130",
+ "summary": "Broken-anchor checker should treat links with and without trailing slash equivalently.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "accepts valid non-strict link with anchor",
+   "test_evidence": "links: /page2#page2anchor and /page1/#page1anchor against routes /page1 (strict:false) and /page2/",
+   "unstated_detail": "Anchor lookup tolerant of trailing slash in both directions",
+   "issue_check": "Issue expects checker to normalize linked page before checking; test checks both directions.",
+   "alternative": "No reasonable fix of the issue fails this.",
+   "guessable": "Directly what the issue asks.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

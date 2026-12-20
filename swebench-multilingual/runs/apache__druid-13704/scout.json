@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__druid-13704",
+ "summary": "Add a `pow` function to the Druid arithmetic post-aggregator.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "ArithmeticPostAggregatorTest#testPow",
+   "test_evidence": "new ArithmeticPostAggregator(null, \"pow\", ..., \"numericFirst\"); assertEquals(1.0, agg.compute(value NaN))",
+   "unstated_detail": "Function name string 'pow' and Math.pow semantics (NaN^0=1)",
+   "issue_check": "Issue names `pow(f1,f2)` and 'equivalent to Math.pow()' (also says 'power' once in examples).",
+   "alternative": "Register the op under 'power' only.",
+   "guessable": "Yes: title and proposal say pow and Math.pow.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

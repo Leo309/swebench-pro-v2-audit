@@ -1,0 +1,17 @@
+{
+ "instance_id": "valkey-io__valkey-928",
+ "summary": "valkey-cli rebalance should not fail with NOREPLICAS when source loses replicas.",
+ "hypotheses": [
+  {
+   "test": "valkey-cli make source node ignores NOREPLICAS error ...",
+   "test_evidence": "exec valkey-cli --cluster rebalance ... --cluster-weight $myid=0 must exit 0",
+   "unstated_detail": "Behavioural only; checks end state roles.",
+   "issue_check": "Issue says command should succeed as in 7.2.6.",
+   "alternative": "None plausible.",
+   "guessable": "Any fix making command succeed passes.",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "preactjs__preact-2757",
+ "summary": "Progress element with value={0} loses its value attribute; should keep value=\"0\".",
+ "hypotheses": [],
+ "best_confidence": 0
+}

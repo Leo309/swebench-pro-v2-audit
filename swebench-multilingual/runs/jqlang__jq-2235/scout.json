@@ -1,0 +1,6 @@
+{
+ "instance_id": "jqlang__jq-2235",
+ "summary": "Add -0 option (NUL output); option already exists in main.c but is not parsed as short option.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

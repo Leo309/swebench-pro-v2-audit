@@ -1,0 +1,15 @@
+{
+ "task": "fmtlib__fmt-3863",
+ "patch": "runs/fmtlib__fmt-3863/alt.patch",
+ "seconds": 24.9,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "ranges_test.format_vector"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 33
+}

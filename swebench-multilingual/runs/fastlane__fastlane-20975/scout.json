@@ -1,0 +1,17 @@
+{
+ "instance_id": "fastlane__fastlane-20975",
+ "summary": "match S3 storage download crashes with 'Is a directory' when the bucket contains folder-like keys.",
+ "hypotheses": [
+  {
+   "test": "downloads only file-like objects and skips folder-like objects",
+   "test_evidence": "invalid_object = instance_double('Aws::S3::Object', key: 'ABCDEFG/certs/development/'); expect(invalid_object).not_to receive(:download_file)",
+   "unstated_detail": "Folder objects are identified by key only (instance_double stubs just :key); other signals such as size would raise",
+   "issue_check": "Issue error path ends with '/' temp dir; says nothing about how to detect folders.",
+   "alternative": "Skip objects with object.size == 0 (or content_length) instead of key ending in '/'; instance_double would raise on unstubbed method.",
+   "guessable": "Key ending in '/' is the standard S3 folder convention; most would use it.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "valkey-io__valkey-790",
+ "summary": "CLUSTER SHARDS returns empty slots when primary fails.",
+ "hypotheses": [
+  {
+   "test": "CLUSTER SHARDS slot response is non-empty when primary node fails",
+   "test_evidence": "assert_equal {0 5461} slots",
+   "unstated_detail": "Behavioural; slot range forced by cluster layout.",
+   "issue_check": "Issue states slots should be returned.",
+   "alternative": "None.",
+   "guessable": "Any fix passes.",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

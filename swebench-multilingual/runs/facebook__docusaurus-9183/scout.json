@@ -1,0 +1,17 @@
+{
+ "instance_id": "facebook__docusaurus-9183",
+ "summary": "Code block language and Prism additionalLanguages should be case-insensitive (PHP vs php).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "accepts valid theme config",
+   "test_evidence": "defaultLanguage: \"javaSCRIPT\", additionalLanguages: [\"koTLin\",\"jaVa\"] -> validated config expects defaultLanguage \"javascript\", additionalLanguages [\"kotlin\",\"java\"]",
+   "unstated_detail": "Lowercasing must happen in ThemeConfig schema validation output",
+   "issue_check": "Issue wants \"PHP\" in additionalLanguages and uppercase fence labels to work; does not say where normalization happens.",
+   "alternative": "Lowercase at use sites only: in prism-include-languages (require prism-${lang.toLowerCase()}) and CodeBlock language; works for users but validated config keeps original case, failing the test.",
+   "guessable": "Config-level normalization is a natural spot but runtime-only fixes are equally common.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

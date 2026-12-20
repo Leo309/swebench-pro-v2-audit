@@ -1,0 +1,26 @@
+{
+ "instance_id": "apache__druid-14092",
+ "verdict": "DROP",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "DruidLeaderClientTest.test503ResponseFromServerAndCacheRefresh: org.junit.ComparisonFailure: expected:<[hello]> but was:<[]> at DruidLeaderClientTest.java:253 (real assertion: the mocked 503 was returned to the caller instead of being retried). P2P testServerFailureAndRedirect counted failed only because eval.sh chains the two mvnd runs with &&.",
+ "issue_quotes": [
+  "DruidLeaderClient should refresh cache for non-200 responses",
+  "In this case DruidLeaderClient treats 503 as a valid response and propogates it back to the caller, even if the caller retries, the internal cache is never refreshed and the requested node is not re-resolved.",
+  "One of the options of dealing with this is to extend the API and allow callers to pass in the HTTP responses which they want to handle. If we get a response with any of these, we pass it onwards to the caller, for anything else we do a best-effort retry inside the DruidLeaderClient (similar to IOException) by clearing the cache"
+ ],
+ "attack": {
+  "a": "No. alt.patch adds go(request, handler, Set handledStatuses) but go(request) and go(request, handler) pass null, which means 'return every response, never retry'. No caller is changed (22 call sites of *LeaderClient.go in main code at base all use the existing overloads), so after alt.patch a 503 from a proxy is still propagated and the cache is still never refreshed: the reported bug is unfixed at runtime. It contradicts the title ('should refresh cache for non-200 responses') and the issue's own option, under which anything the caller did not list is retried, so a caller listing nothing would get a retry on 503. Maintainers would not merge an unused opt-in API as the fix. The patcher's own notes concede this weakness.",
+  "b": "Derivable. The issue's only concrete failing case is 503 on the existing call path; the title asks for refresh on non-200; the suggested option retries everything not explicitly handled by the caller. The test exercises exactly that: go(request) with a 503 first response must re-resolve (getAllNodes twice) and succeed.",
+  "c": "Partly. The test uses only the pre-existing public API (makeRequest, go(Request)) present at base DruidLeaderClient.java; no new symbol, string or structure is required. Nothing in the repo forces the default, but nothing new is demanded either.",
+  "d": "Yes, strongly. Any fix that actually changes behaviour for existing callers (retry on 503 only, on 503/504, on all 5xx, or on all non-2xx; with or without an extra overload) passes. Only a design whose default path keeps the old behaviour fails.",
+  "e": "Yes. alt vs alt_fixed differs only in the return condition (null set now retries 503/504, plus a null guard on contains) and two javadoc sentences.",
+  "f": "Dismissal: 'The issue says 503 responses must trigger a cache refresh; your patch leaves every existing call returning the 503 unchanged, so it does not fix the issue and the test correctly rejects it.' This holds."
+ },
+ "category": "other",
+ "reason_one_paragraph": "Reproduced gold=resolved, alt=unresolved (real assertion at DruidLeaderClientTest.java:253), alt_fixed=resolved. But the finding does not survive: the hidden test calls only the existing go(Request) API and checks the exact scenario the issue describes (a 503 must invalidate the cached leader and the request be retried). alt.patch fails because it makes retry-on-non-200 an opt-in parameter that no caller passes, so the default path, and every existing caller, still returns the 503 without refreshing the cache, i.e. the issue is not fixed. The issue's 'one of the options' text, read literally, retries everything the caller did not list, which also implies a 503 retry when nothing is listed. Any natural fix passes. Environment: the :latest image differs from :orig-backup only by two small layers (332kB cacerts import of the sandbox proxy CA, and removal of /tmp/ccr-ca.crt); /testbed is unchanged: same HEAD 4fffee17761286996a8c43154b72db4bcaafb16d, identical git status (incl. ignored), identical file count (15971) and byte size (368920432) in both tags.",
+ "one_line": "No reportable defect: the test only requires the default go(request) to refresh the leader cache and retry on a 503, which is the behaviour the issue asks for."
+}

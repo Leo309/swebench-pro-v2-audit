@@ -1,0 +1,17 @@
+{
+ "instance_id": "caddyserver__caddy-6288",
+ "summary": "Quoted/heredoc expression matcher shorthand `@name `expr`` fails to parse.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestCaddyfileAdaptToJSON",
+   "test_evidence": "import snippet / abort @g with snippet containing @g `{http.error.status_code} == 404`",
+   "unstated_detail": "Case where the shorthand expression is inside an imported snippet (token import chain must be preserved)",
+   "issue_check": "Issue shows plain Caddyfile examples with no snippet/import; plain case may already work at base.",
+   "alternative": "Fix only plain-file shorthand handling; token inserted without imports chain still breaks in snippet.",
+   "guessable": "Any fix that copies import info passes; reproduction needs discovering the import angle.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

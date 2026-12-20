@@ -1,0 +1,17 @@
+{
+ "instance_id": "faker-ruby__faker-2705",
+ "summary": "Faker::Internet.password with default/mix_case options should include at least one digit.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "test_password",
+   "test_evidence": "assert_match(/\\d/, password)",
+   "unstated_detail": "Default call guarantees a digit",
+   "issue_check": "Issue states digits expected; offers \"extra parameter\" as alternative.",
+   "alternative": "Add opt-in `numbers:` parameter defaulting false: resolves per issue alt but default test fails.",
+   "guessable": "Title says regression (\"doesn't add numbers anymore\"), so default should include digits.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

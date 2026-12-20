@@ -1,0 +1,17 @@
+{
+ "instance_id": "fmtlib__fmt-3729",
+ "summary": "Add 'n' (native) and 'g' (generic) type specifiers to std::filesystem::path formatter.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "std_test.path",
+   "test_evidence": "EXPECT_EQ(fmt::format(\"{:g}\", path(\"/usr/bin\")), \"/usr/bin\");",
+   "unstated_detail": "None; spec letters and semantics are given in the issue. Windows-only asserts not run on Linux.",
+   "issue_check": "Issue names {:n} and {:g} and their outputs.",
+   "alternative": "None.",
+   "guessable": "Yes, stated.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

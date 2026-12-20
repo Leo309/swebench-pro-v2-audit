@@ -1,0 +1,17 @@
+{
+ "instance_id": "micropython__micropython-10095",
+ "summary": "f(**a, **b) with duplicate keys should raise TypeError like CPython.",
+ "hypotheses": [
+  {
+   "test": "basics/fun_calldblstar.py",
+   "test_evidence": "f1(**{'a': 1, 'b': 2}, **{'b': 3, 'c': 4}) except TypeError: print('TypeError')",
+   "unstated_detail": "Nothing beyond TypeError (no message checked)",
+   "issue_check": "Issue shows CPython raising TypeError; test prints only the class name",
+   "alternative": "none: any fix raising TypeError passes",
+   "guessable": "Yes, TypeError is stated in the issue",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

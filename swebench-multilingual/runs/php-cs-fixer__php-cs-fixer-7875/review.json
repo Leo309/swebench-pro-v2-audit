@@ -1,0 +1,26 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-7875",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "9 FAIL_TO_PASS failures, all real PHPUnit assertions ('Code build on input code must match expected code. Failed asserting that two strings are identical.'), e.g. data set \"multiline class property\": expected '    public\\n        $foo;' actual '    public\\n    $foo;'. All 5 'multiline class constant*' tests and all 78 PASS_TO_PASS pass (Tests: 93, Failures: 9). No timeout, apply error or flakiness.",
+ "issue_quotes": [
+  "statement_indentation doesn't like multiline const",
+  "`statement_indentation` erronously \"fixes\" multiline consts.",
+  "protected const\n        FOO = 'Bar',\n        BAR = 'Foo';  ->  -        BAR = 'Foo';\n+    BAR = 'Foo';"
+ ],
+ "attack": {
+  "a": "Yes. Probed in the task image: on the issue's exact snippet base rewrites BAR to 4 spaces; with alt.patch the file is left unchanged (also fixes interface constants, constants with array values and top-level const). It violates no sentence of the issue. It is a narrow but ordinary fix (T_CONST opens an indented block_signature scope up to the terminating ';'), reusing the existing modifier-indent logic; it was not built to fail: it passes every constant test in the hidden test patch (5/5) and all 78 P2P.",
+  "b": "No. The words 'property', 'properties', 'var', 'static', 'readonly' do not occur in the issue; title, description and the only example are about `const`. Nothing in the issue lets a solver derive that `public\\n    $foo;` must become an 8-space continuation.",
+  "c": "No. The base test file tests/Fixer/Whitespace/StatementIndentationFixerTest.php (in the image, before test.patch) has no data set with a modifier/const keyword alone on a line, and grep over src/ and the test dir for such declarations finds none; no interface or sibling pattern forces property handling. In gold, properties need a separate new helper (isPropertyStart) and a separate condition, i.e. it is additional code, not a by-product of the const fix.",
+  "d": "No. A solver fixing what is reported touches T_CONST only. Base behaviour for properties differs from the reported symptom (base flattens every continuation line of a property including the first, whereas for const the first line is kept), so the property case is not even reproduced by the issue's example; 9 of 14 FAIL_TO_PASS tests cover only properties.",
+  "e": "Yes. alt_fixed = alt + `|| $this->isPropertyStart(...)` on the scope-opening condition, the isPropertyStart helper (near-copy of gold's), and ')' as an extra declaration terminator (needed only for promoted constructor properties). Nothing unrelated to property declarations.",
+  "f": "Strongest dismissal: 'Multiline properties are the same class-member indentation bug, so the maintainers fixed the root cause and tests cover it.' It does not hold: the issue never mentions properties, the property behaviour is a different code path needing its own detection logic, and a patch that makes the reported snippet and every constant variant in the test patch pass is still graded unresolved solely on the unmentioned construct."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "The issue reports only that statement_indentation de-indents continuation lines of multiline class constants. The hidden tests add 14 FAIL_TO_PASS cases, of which 9 exercise multiline property declarations (public/protected/private/var/static/readonly, typed, defaults, comma lists, array values, semicolon on next line). A patch that fully fixes the reported const behaviour (verified on the issue's snippet and on all 5 constant tests, with no P2P regressions) is marked unresolved; adding property handling alone flips it to resolved. Properties are not stated, exemplified or derivable from the issue, are not forced by any base test or interface, and require separate logic in the gold patch.",
+ "one_line": "9 of 14 FAIL_TO_PASS tests require new indentation behaviour for multiline class property declarations, which the issue (about multiline `const` only) never mentions; a complete const fix is graded unresolved."
+}

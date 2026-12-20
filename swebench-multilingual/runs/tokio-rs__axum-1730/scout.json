@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__axum-1730",
+ "summary": "Make MethodRouter fallbacks needing State work without calling with_state on the fallback; example uses fallback_service(get(f).fallback(nf)).with_state(state).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "all F2P (whole axum test crate fails to compile without the new test's API)",
+   "test_evidence": "Router::new().fallback(get(fallback).fallback(not_found)).with_state(state);",
+   "unstated_detail": "Test requires MethodRouter<S,B> to implement Handler<(), S, B> so it can be passed to Router::fallback (not fallback_service).",
+   "issue_check": "Issue's every snippet uses fallback_service(...); Handler/fallback(MethodRouter) never mentioned.",
+   "alternative": "Make fallback_service accept MethodRouter<S> (or add a dedicated method) and inherit state; the issue's exact snippet works but the test's .fallback(MethodRouter) does not compile.",
+   "guessable": "Handler impl is a natural route since fallback takes Handler, and 'something like that' is loose, so many solvers may land on it; but the issue's own API is fallback_service.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

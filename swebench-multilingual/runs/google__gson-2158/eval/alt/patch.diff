@@ -1,0 +1,144 @@
+diff --git a/gson/src/main/java/com/google/gson/Gson.java b/gson/src/main/java/com/google/gson/Gson.java
+index afdfc31..df7c454 100644
+--- a/gson/src/main/java/com/google/gson/Gson.java
++++ b/gson/src/main/java/com/google/gson/Gson.java
+@@ -406,7 +406,7 @@ public final class Gson {
+         }
+         double doubleValue = value.doubleValue();
+         checkValidFloatingPoint(doubleValue);
+-        out.value(value);
++        out.value(doubleValue);
+       }
+     };
+   }
+@@ -430,7 +430,8 @@ public final class Gson {
+         }
+         float floatValue = value.floatValue();
+         checkValidFloatingPoint(floatValue);
+-        out.value(value);
++        // Don't call `JsonWriter.value(float)`; custom JsonWriter subclasses might not override it
++        out.value(value instanceof Float ? value : Float.valueOf(floatValue));
+       }
+     };
+   }
+diff --git a/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java b/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
+index 84723b1..4535e9e 100644
+--- a/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
++++ b/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
+@@ -172,6 +172,38 @@ public final class TypeAdapters {
+   public static final TypeAdapterFactory BOOLEAN_FACTORY
+       = newFactory(boolean.class, Boolean.class, BOOLEAN);
+ 
++  /**
++   * Converts the number to an integral value in the range [{@code min}, {@code max}] for
++   * serialization. Throws an exception instead of silently truncating or overflowing if
++   * the value cannot be represented exactly by the target type (consistent with the
++   * "lossy conversion" checks performed during deserialization).
++   */
++  private static long toExactIntegral(Number value, long min, long max, String targetType) {
++    long longValue;
++    if (value instanceof Byte || value instanceof Short || value instanceof Integer
++        || value instanceof Long) {
++      longValue = value.longValue();
++    } else {
++      try {
++        longValue = new BigDecimal(value.toString()).longValueExact();
++      } catch (ArithmeticException | NumberFormatException e) {
++        throw new IllegalArgumentException("Lossy conversion from " + value + " to " + targetType, e);
++      }
++    }
++    if (longValue < min || longValue > max) {
++      throw new IllegalArgumentException("Lossy conversion from " + value + " to " + targetType);
++    }
++    return longValue;
++  }
++
++  /**
++   * Converts the number to a {@code float} value for serialization.
++   */
++  private static Number toFloatNumber(Number value) {
++    // Don't call `JsonWriter.value(float)`; custom JsonWriter subclasses might not override it
++    return value instanceof Float ? value : Float.valueOf(value.floatValue());
++  }
++
+   public static final TypeAdapter<Number> BYTE = new TypeAdapter<Number>() {
+     @Override
+     public Number read(JsonReader in) throws IOException {
+@@ -194,7 +226,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++      } else {
++        out.value(toExactIntegral(value, Byte.MIN_VALUE, Byte.MAX_VALUE, "byte"));
++      }
+     }
+   };
+ 
+@@ -223,7 +259,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++      } else {
++        out.value(toExactIntegral(value, Short.MIN_VALUE, Short.MAX_VALUE, "short"));
++      }
+     }
+   };
+ 
+@@ -245,7 +285,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++      } else {
++        out.value(toExactIntegral(value, Integer.MIN_VALUE, Integer.MAX_VALUE, "int"));
++      }
+     }
+   };
+   public static final TypeAdapterFactory INTEGER_FACTORY
+@@ -323,7 +367,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++      } else {
++        out.value(toExactIntegral(value, Long.MIN_VALUE, Long.MAX_VALUE, "long"));
++      }
+     }
+   };
+ 
+@@ -338,7 +386,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++      } else {
++        out.value(toFloatNumber(value));
++      }
+     }
+   };
+ 
+@@ -353,7 +405,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++      } else {
++        out.value(value.doubleValue());
++      }
+     }
+   };
+ 

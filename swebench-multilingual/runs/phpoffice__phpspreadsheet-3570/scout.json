@@ -1,0 +1,17 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-3570",
+ "summary": "VLOOKUP with an array index_number {12,13,12} yields #VALUE!; issue says only the first value should be taken.",
+ "hypotheses": [
+  {
+   "test": "VLookup > V lookup array with data set \"issue 3561\"",
+   "test_evidence": "'issue 3561' => [[[7, 8, 7]], '6', '{1,2,3,4,5;6,7,8,9,10;11,12,13,14,15}', '{2,3,2}']",
+   "unstated_detail": "Result must be an array [[7,8,7]] (one lookup per index element), i.e. array-argument spill semantics.",
+   "issue_check": "Issue says 'then only the first value in the array should be taken' and expects 'the data in the 12th column'; no array result is mentioned.",
+   "alternative": "In LookupBase index validation take the first element of the index array and return the scalar (7), as the issue literally requests; assertEquals([[7,8,7]],7) fails.",
+   "guessable": "No: the issue explicitly asks for first-value-only, test demands the opposite (array of per-element results).",
+   "confidence": 3,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 3
+}

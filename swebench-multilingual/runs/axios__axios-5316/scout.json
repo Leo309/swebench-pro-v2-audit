@@ -1,0 +1,17 @@
+{
+ "instance_id": "axios__axios-5316",
+ "summary": "Support Node 18 global spec-compliant FormData (and Blob) as request data in the http adapter.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "SpecCompliant FormData should allow passing FormData",
+   "test_evidence": "form posted via native FormData with Blob; expects fields, file1 mimetype image/jpeg, originalFilename 'blob', size",
+   "unstated_detail": "Nothing beyond correct multipart serialization; filename 'blob' comes from native FormData File conversion",
+   "issue_check": "Issue asks for Node FormData support; test checks server-parsed result only, no new API names",
+   "alternative": "Any correct multipart encoder passes",
+   "guessable": "Yes",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

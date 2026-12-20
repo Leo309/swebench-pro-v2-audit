@@ -1,0 +1,17 @@
+{
+ "instance_id": "axios__axios-6539",
+ "summary": "Protocol-relative URLs in a request path combined with baseURL are treated as absolute, enabling SSRF; the issue says an error could be raised.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Server-Side Request Forgery (SSRF) should not fetch bad server",
+   "test_evidence": "assert.strictEqual(response.data,'good'); response.request.res.responseUrl === 'http://localhost:4666/localhost:4667'; config.url stays '//localhost:4667'",
+   "unstated_detail": "Test requires the request to succeed against the base host with the URLs combined with a single slash, not an error",
+   "issue_check": "Issue Expected behavior: 'An error could be raised when attempting to request protocol-relative URLs'; also shows possible expectation of baseURL+'//www.google.com/' (double slash)",
+   "alternative": "Throw an error for protocol-relative url with baseURL (as the issue's expected behavior suggests), or keep double slash; test then fails",
+   "guessable": "Partly: combineURLs behaviour in repo and the issue's second option make combine natural, but the issue's primary expectation is an error",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "fmtlib__fmt-2310",
+ "summary": "Zero-fill flag must not apply to inf/nan; pad with spaces.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "format_test.format_nan / format_infinity",
+   "test_evidence": "EXPECT_EQ(\"+nan  \", fmt::format(\"{:<+06}\", nan)); \" +nan \" for ^",
+   "unstated_detail": "Explicit alignment with 0 flag honored for non-finite; default right.",
+   "issue_check": "Issue says 0 has no effect on inf/nan; alignment variants not shown but follow from 'no effect'.",
+   "alternative": "Force right alignment/space fill for nonfinite ignoring explicit align; fails < and ^ cases.",
+   "guessable": "Natural: 'no effect' implies explicit align is honored.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

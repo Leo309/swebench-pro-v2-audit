@@ -1,0 +1,6 @@
+{
+ "instance_id": "projectlombok__lombok-3042",
+ "summary": "@AllArgsConstructor onConstructor_ with array annotation argument NPEs in javac.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

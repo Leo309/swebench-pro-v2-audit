@@ -1,0 +1,41 @@
+diff --git a/src/Fixer/Casing/ConstantCaseFixer.php b/src/Fixer/Casing/ConstantCaseFixer.php
+index 14501aa..267c5a8 100644
+--- a/src/Fixer/Casing/ConstantCaseFixer.php
++++ b/src/Fixer/Casing/ConstantCaseFixer.php
+@@ -88,9 +88,12 @@ final class ConstantCaseFixer extends AbstractFixer implements ConfigurableFixer
+                 continue;
+             }
+ 
++            $nextIndex = $tokens->getNextMeaningfulToken($index);
++
+             if (
+                 $this->isNeighbourAccepted($tokens, $tokens->getPrevMeaningfulToken($index))
+-                && $this->isNeighbourAccepted($tokens, $tokens->getNextMeaningfulToken($index))
++                && $this->isNeighbourAccepted($tokens, $nextIndex)
++                && !$this->isConstantName($tokens, $nextIndex)
+                 && !$this->isEnumCaseName($tokens, $index)
+             ) {
+                 $tokens[$index] = new Token([$token->getId(), $fixFunction($token->getContent())]);
+@@ -106,7 +109,6 @@ final class ConstantCaseFixer extends AbstractFixer implements ConfigurableFixer
+             $forbiddenTokens = [
+                 T_AS,
+                 T_CLASS,
+-                T_CONST,
+                 T_EXTENDS,
+                 T_IMPLEMENTS,
+                 T_INSTANCEOF,
+@@ -132,6 +134,14 @@ final class ConstantCaseFixer extends AbstractFixer implements ConfigurableFixer
+         return !$token->isGivenKind($forbiddenTokens);
+     }
+ 
++    /**
++     * A native constant directly followed by `=` is the name of a (possibly typed) class constant, e.g. `const string NULL = 'null';`.
++     */
++    private function isConstantName(Tokens $tokens, int $nextIndex): bool
++    {
++        return $tokens[$nextIndex]->equals('=');
++    }
++
+     private function isEnumCaseName(Tokens $tokens, int $index): bool
+     {
+         if (!\defined('T_ENUM') || !$tokens->isTokenKindFound(T_ENUM)) { // @TODO: drop condition when PHP 8.1+ is required

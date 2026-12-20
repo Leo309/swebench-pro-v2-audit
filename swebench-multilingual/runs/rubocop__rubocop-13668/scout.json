@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13668",
+ "summary": "Autocorrect of Style/SoleNestedConditional must keep precedence by parenthesising.",
+ "hypotheses": [
+  {
+   "test": "registers an offense and corrects when using `unless` and `===` ...",
+   "test_evidence": "if result && !(foo === bar)",
+   "unstated_detail": "none beyond issue",
+   "issue_check": "Issue shows expected `!(t === value.public_send(a))`",
+   "alternative": "none; expected output is the one the issue gives",
+   "guessable": "Forced by issue example",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

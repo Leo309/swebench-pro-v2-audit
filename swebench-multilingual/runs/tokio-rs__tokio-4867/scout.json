@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__tokio-4867",
+ "summary": "Resubscribing to a closed broadcast channel should yield Closed, not hang/Empty.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "resubscribe_to_closed_channel",
+   "test_evidence": "assert_closed!(rx_resub.try_recv());",
+   "unstated_detail": "None; issue says try_recv yields Empty instead of Closed.",
+   "issue_check": "Issue states try_recv should be Closed.",
+   "alternative": "none",
+   "guessable": "Stated.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

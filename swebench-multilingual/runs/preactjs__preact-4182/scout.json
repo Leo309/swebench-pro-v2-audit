@@ -1,0 +1,6 @@
+{
+ "instance_id": "preactjs__preact-4182",
+ "summary": "Error-boundary hook in a list item causes duplicated DOM when child throws and parent re-renders with a different type.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

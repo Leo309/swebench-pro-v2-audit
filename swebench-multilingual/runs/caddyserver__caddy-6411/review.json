@@ -1,0 +1,25 @@
+{
+ "instance_id": "caddyserver__caddy-6411",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "replacer_test.go:445: Expected value 'foo\\n' for key 'file.caddytest/integration/testdata/foo_with_multiple_trailing_newlines.txt' got 'foo'",
+ "issue_quotes": [
+  "it will error out if the secret contains a trailing newline, so you will need to remove the trailing newline from the file for it to work, which is against the unix convention.",
+  "Is it reasonable to just always strip newline for file.* replacements?"
+ ],
+ "attack": {
+  "a": "alt.patch (strings.TrimRight(body, \"\\r\\n\") in fileReplacementProvider.replace, replacer.go:357) fully fixes the reported secret-file case, violates no sentence of the issue, and is a plausible mergeable one-liner matching shell $(cat file) semantics; not built to fail.",
+  "b": "Not stated outright and no example of a file with several trailing newlines, but the issue consistently uses the singular ('a trailing newline', 'the trailing newline', 'strip newline'), so strip-exactly-one is arguably the literal reading.",
+  "c": "Not forced by the repository: no existing test at base covers trailing newlines, and grep of the base source finds no sibling secret/file-reading code that trims one newline (or all); replacer.go:357 just returned string(body).",
+  "d": "Mixed. TrimSuffix(\"\\n\") is a common minimal default, but TrimRight(\"\\r\\n\")/TrimSpace are equally common idioms; a sizeable share of solvers would strip all and fail.",
+  "e": "Yes: alt vs alt_fixed differs only in TrimRight(...,\"\\r\\n\") -> TrimSuffix \"\\n\" then TrimSuffix \"\\r\", plus comment wording.",
+  "f": "Dismissal: 'The issue asks to strip the (singular) trailing newline; stripping every trailing newline changes more file content than was asked, and the test pins the minimal behaviour.' This largely holds: the singular wording supports the tested behaviour, even though the multi-newline case is never discussed."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "Reproduced: gold and alt_fixed resolve, alt fails with a real assertion in TestReplacerNew on the multiple-trailing-newlines fixture. The test requires that a file 'foo\\n\\n' yields 'foo\\n', i.e. exactly one trailing newline is removed, an edge case the issue never mentions. A fix that strips all trailing CR/LF solves the reported problem and is reasonable. However the issue's wording is consistently singular ('a trailing newline', 'strip newline'), so a maintainer can dismiss the report in one sentence as the literal, minimal reading, and many solvers would write TrimSuffix by default. True underspecification, but not strong enough to report as a hard defect.",
+ "one_line": "TestReplacerNew requires {file.*} to strip exactly one trailing newline ('foo\\n\\n' -> 'foo\\n'); the issue only says 'strip newline' and never addresses multiple trailing newlines, so a fix that strips all trailing newlines fails."
+}

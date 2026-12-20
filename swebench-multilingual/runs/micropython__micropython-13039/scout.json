@@ -1,0 +1,17 @@
+{
+ "instance_id": "micropython__micropython-13039",
+ "summary": "slice.indices(float) reads float as int; should raise TypeError.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "basics/slice_indices.py",
+   "test_evidence": "print(A()[::].indices(None)) except TypeError",
+   "unstated_detail": "Test uses None, not float",
+   "issue_check": "Issue only shows float and suggests raising TypeError",
+   "alternative": "Add explicit float check raising TypeError; None would still crash",
+   "guessable": "Proper type check (mp_obj_get_int) is the obvious fix",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

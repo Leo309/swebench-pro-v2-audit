@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__lucene-11760",
+ "summary": "IntervalBuilder.NO_INTERVALS iterator should report docID -1 before being positioned.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestIntervalBuilder > testEmptyIntervals",
+   "test_evidence": "assertEquals(-1, it.docID()); it.nextDoc(); assertEquals(NO_MORE_DOCS, it.docID())",
+   "unstated_detail": "NO_MORE_DOCS after nextDoc/advance",
+   "issue_check": "Issue states -1 when unpositioned; standard DISI contract covers the rest.",
+   "alternative": "none",
+   "guessable": "Yes.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

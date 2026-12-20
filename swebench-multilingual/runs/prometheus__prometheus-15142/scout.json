@@ -1,0 +1,17 @@
+{
+ "instance_id": "prometheus__prometheus-15142",
+ "summary": "Data race between headAppender.AppendHistogram and Commit on memSeries.lastHistogramValue.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestHeadAppendHistogramAndCommitConcurrency",
+   "test_evidence": "10000 concurrent appends/commits require.NoError",
+   "unstated_detail": "None; behavioural, uses existing API.",
+   "issue_check": "Issue gives race stacks.",
+   "alternative": "none",
+   "guessable": "Any race fix passes.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

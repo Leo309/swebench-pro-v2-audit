@@ -1,0 +1,17 @@
+{
+ "instance_id": "fluent__fluentd-3466",
+ "summary": "With follow_inodes and read_bytes_limit_per_second, log rotation yields duplicated log lines (two pos entries after rotation).",
+ "hypotheses": [
+  {
+   "test": "test_should_replace_target_info",
+   "test_evidence": "inodes = d.instance.instance_variable_get(:@tails).keys.collect{|key| key.ino}; assert_equal([new_target_info.ino], inodes)",
+   "unstated_detail": "After rotation, the old-inode TargetInfo key must be removed from @tails right when the second event arrives (internal hash state)",
+   "issue_check": "Issue only describes duplicates and pos file with two entries; no mention of @tails, TargetInfo keys or stale entries.",
+   "alternative": "Fix the duplication in the position-file/watcher handling (e.g. unwatch old watcher and clean up via refresh/stop_watchers after rotate_wait) without deleting the old key immediately; events deduplicate but @tails still holds the stale ino key when asserted.",
+   "guessable": "Solver must diagnose root cause themselves; deleting the stale key on rotation is one natural candidate but test pins internal state and timing.",
+   "confidence": 2,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 2
+}

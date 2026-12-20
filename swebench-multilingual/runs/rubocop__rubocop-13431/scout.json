@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13431",
+ "summary": "EmptyLinesAroundMethodBody should flag blank line after multi-line argument list.",
+ "hypotheses": [
+  {
+   "test": "registers an offense for methods with empty lines and arguments spanning multiple lines / empty arguments spanning",
+   "test_evidence": "def some_method(\\n  arg\\n)\\n\\n#{beginning_offense_annotation}",
+   "unstated_detail": "Offense location/correction for the second case with blank line inside args.",
+   "issue_check": "Issue shows exact bad example.",
+   "alternative": "Any fix based on end of argument list passes.",
+   "guessable": "Yes.",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__lucene-13704",
+ "summary": "Fix int overflow in lat predicate so narrow polygons near lat 90 match points on doc values.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestLatLonDocValuesQueries > testNarrowPolygonCloseToNorthPole",
+   "test_evidence": "assertEquals(1, s.count(query))",
+   "unstated_detail": "None; test is the issue's reproducer.",
+   "issue_check": "Issue contains the same test body.",
+   "alternative": "none",
+   "guessable": "n/a",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

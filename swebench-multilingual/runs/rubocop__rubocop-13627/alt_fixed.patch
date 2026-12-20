@@ -1,0 +1,53 @@
+diff --git a/changelog/fix_false_negatives_for_style_multiple_comparison.md b/changelog/fix_false_negatives_for_style_multiple_comparison.md
+new file mode 100644
+index 0000000..8915f85
+--- /dev/null
++++ b/changelog/fix_false_negatives_for_style_multiple_comparison.md
+@@ -0,0 +1 @@
++* [#13623](https://github.com/rubocop/rubocop/issues/13623): Fix false negatives for `Style/MultipleComparison` when comparing hash or array element references. ([@koic][])
+diff --git a/lib/rubocop/cop/style/multiple_comparison.rb b/lib/rubocop/cop/style/multiple_comparison.rb
+index 2387e38..08ad4b3 100644
+--- a/lib/rubocop/cop/style/multiple_comparison.rb
++++ b/lib/rubocop/cop/style/multiple_comparison.rb
+@@ -67,7 +67,7 @@ module RuboCop
+ 
+           add_offense(range) do |corrector|
+             elements = values.map(&:source).join(', ')
+-            prefer_method = "[#{elements}].include?(#{variable_name(variable)})"
++            prefer_method = "[#{elements}].include?(#{variable_source(variable)})"
+ 
+             corrector.replace(range, prefer_method)
+           end
+@@ -78,14 +78,19 @@ module RuboCop
+         # @!method simple_double_comparison?(node)
+         def_node_matcher :simple_double_comparison?, '(send $lvar :== $lvar)'
+ 
++        # @!method element_reference?(node)
++        def_node_matcher :element_reference?, <<~PATTERN
++          (send {lvar send} :[] _)
++        PATTERN
++
+         # @!method simple_comparison_lhs?(node)
+         def_node_matcher :simple_comparison_lhs?, <<~PATTERN
+-          (send $lvar :== $_)
++          (send ${lvar csend #element_reference?} :== $_)
+         PATTERN
+ 
+         # @!method simple_comparison_rhs?(node)
+         def_node_matcher :simple_comparison_rhs?, <<~PATTERN
+-          (send $_ :== $lvar)
++          (send $_ :== ${lvar csend #element_reference?})
+         PATTERN
+ 
+         # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+@@ -112,8 +117,8 @@ module RuboCop
+           values.first.parent.source_range.begin.join(values.last.parent.source_range.end)
+         end
+ 
+-        def variable_name(node)
+-          node.children[0]
++        def variable_source(node)
++          node.lvar_type? ? node.children[0] : node.source
+         end
+ 
+         def nested_comparison?(node)

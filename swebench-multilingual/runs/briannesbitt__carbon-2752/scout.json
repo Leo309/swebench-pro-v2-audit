@@ -1,0 +1,6 @@
+{
+ "instance_id": "briannesbitt__carbon-2752",
+ "summary": "is('January') wrongly true for an October date; should be false.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

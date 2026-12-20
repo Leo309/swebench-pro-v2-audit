@@ -1,0 +1,45 @@
+{
+ "instance_id": "apache__druid-14092",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: hidden test requires the default go(request) to retry with cache invalidation on 503, although the issue only proposes an opt-in API where callers pass the statuses they handle.",
+ "alt_design": "Implements the issue's proposed API literally: new go(request, handler, @Nullable Set<HttpResponseStatus> handledStatuses). 2xx or a listed status is returned; any other status invalidates the cached leader and retries (like IOException); the last response is returned to the caller when retries run out. The existing go(request) and go(request, handler) pass null, which keeps today's behavior of returning every response unchanged (backward compatible, matching the issue's 'extend the API' wording). The IOException cache-refresh code is moved into a helper, withRefreshedLeader. A 2-arg go(Request, Set) convenience overload was left out because it would make SystemSchemaTest's go(eq(req), anyObject()) ambiguous. Weakness: no existing caller opts in, so as shipped the reported 503 bug is not fixed for current callers. A reviewer could reasonably flag that, and the issue title ('should refresh cache for non-200 responses') argues for a default change.",
+ "evals": [
+  {
+   "name": "gold",
+   "resolved": true,
+   "failed_tests": []
+  },
+  {
+   "name": "alt",
+   "resolved": false,
+   "failed_tests": [
+    "org.apache.druid.discovery.DruidLeaderClientTest#test503ResponseFromServerAndCacheRefresh",
+    "org.apache.druid.discovery.DruidLeaderClientTest#testServerFailureAndRedirect (not run: eval.sh chains the F2P and P2P mvnd runs with &&)"
+   ]
+  },
+  {
+   "name": "alt_fixed (first try)",
+   "resolved": false,
+   "failed_tests": [
+    "test503ResponseFromServerAndCacheRefresh: NPE, my own bug (null handledStatuses reached .contains)"
+   ]
+  },
+  {
+   "name": "alt_fixed",
+   "resolved": true,
+   "failed_tests": []
+  }
+ ],
+ "unstated_details": [
+  {
+   "detail": "Default go(request) (no caller-supplied status set) must itself invalidate the leader cache and retry on 503. Gold also does this for 504, and adds no opt-in API at all.",
+   "failing_tests": [
+    "org.apache.druid.discovery.DruidLeaderClientTest#test503ResponseFromServerAndCacheRefresh"
+   ],
+   "failing_assertion_or_compile_error": "DruidLeaderClientTest.java:253 expected:<[hello]> but was:<[]> (the mocked 503 was returned to the caller)",
+   "minimal_fix": "In the 'return response' condition, change `handledStatuses == null` to `(handledStatuses == null && status != 503 && status != 504)`, guard `.contains` with a null check, and update 2 javadoc sentences. No other changes."
+  }
+ ],
+ "gold_adds_test_or_data": false,
+ "notes": "The F2P test and everything it uses (mocks, imports) come from test.patch. gold.patch only changes DruidLeaderClient.java. P2P testServerFailureAndRedirect is reported failed for any patch that fails F2P, because eval.sh runs `mvnd ... F2P && mvnd ... P2P`. That is a harness artifact, not a regression. ENV: the gold control first failed with PKIX errors (Maven fetching deps through the proxy). Fix applied: tagged the untouched image swebench/sweb.eval.x86_64.apache_1776_druid-14092:orig-backup; imported all 121 certs of /root/.ccr/ca-bundle.crt (aliases ccr-proxy-cN) into /opt/java/openjdk/lib/security/cacerts; committed under the original :latest tag with ENTRYPOINT [/usr/local/bin/mvn-entrypoint.sh] and CMD [mvn]; removed the empty /tmp/ccr-ca.crt mountpoint in a second commit. Nothing else changed. Assessment: this is weak evidence of over-strictness. The issue calls the opt-in API only 'one of the options', and its core complaint is that 503 never refreshes the cache. Most solvers would retry on 503 by default, so the test passes for the natural fix. It is over-strict only against a literal, backward-compatible reading of the proposed API."
+}

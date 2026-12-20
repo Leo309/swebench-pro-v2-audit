@@ -1,0 +1,17 @@
+{
+ "instance_id": "gin-gonic__gin-3820",
+ "summary": "Binding a form with an empty/non-uploaded *multipart.FileHeader field errors with 'unexpected end of JSON input'; issue asks it not to error.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestMappingBaseTypes",
+   "test_evidence": "{\"file value\", struct{ F *multipart.FileHeader }{}, \"\", &multipart.FileHeader{}}",
+   "unstated_detail": "After mapping an empty value, the field must be a non-nil pointer to an empty FileHeader (compared with assert.Equal); a nil pointer fails.",
+   "issue_check": "Issue says 'Can we set it a nil pointer by default?' and expects no error for an absent file; nothing says to allocate an empty FileHeader. The issue suggests the opposite of what the test requires.",
+   "alternative": "Skip empty value / leave *multipart.FileHeader nil when no file is uploaded (as the issue suggests), no error; test sees nil vs &FileHeader{} and fails.",
+   "guessable": "No: the issue itself proposes nil, and a nil result is the more sensible semantics; non-nil empty header is an artifact of the gold's pointer allocation.",
+   "confidence": 3
+  }
+ ],
+ "best_confidence": 3
+}

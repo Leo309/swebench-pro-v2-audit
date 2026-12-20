@@ -1,0 +1,17 @@
+{
+ "instance_id": "briannesbitt__carbon-2813",
+ "summary": "Make FactoryImmutable implement Psr\\Clock\\ClockInterface.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Factory > Psr clock",
+   "test_evidence": "assertInstanceOf(ClockInterface::class, $factory); assertInstanceOf(DateTimeImmutable::class, $factory->now())",
+   "unstated_detail": "now() must return DateTimeImmutable and psr/clock must be available",
+   "issue_check": "Issue names the interface and FactoryImmutable; interface forces now(): DateTimeImmutable",
+   "alternative": "none reasonable",
+   "guessable": "Yes, forced by interface",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

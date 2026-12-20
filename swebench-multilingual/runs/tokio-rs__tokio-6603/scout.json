@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__tokio-6603",
+ "summary": "mpsc is_empty must be true after draining at block boundary.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "graded tests",
+   "test_evidence": "",
+   "unstated_detail": "none found",
+   "issue_check": "Test is the issue's reproducer turned into an assert.",
+   "alternative": "none",
+   "guessable": "yes",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-4313",
+ "summary": "ODS reader mistranslates ranges when the sheet name contains a period.",
+ "hypotheses": [
+  {
+   "test": "Formula Translator > Addresses ... (4 F2P)",
+   "test_evidence": "FormulaTranslator::convertToExcelAddressValue(\"'sheet1.bug'.a1:'sheet1.bug'.a5\") === \"'sheet1.bug'!a1:a5\"",
+   "unstated_detail": "Tests call existing public static methods in FormulaTranslator (named in the issue) with expected outputs consistent with the issue example.",
+   "issue_check": "Issue names convertToExcelRange (slightly wrong) in Ods\\FormulaTranslator; methods exist in repo already.",
+   "alternative": "Fix by moving logic elsewhere without keeping these static methods; unlikely.",
+   "guessable": "Yes, existing API forced by repo.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

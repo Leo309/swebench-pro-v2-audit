@@ -1,0 +1,21 @@
+{
+ "instance_id": "babel__babel-15445",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: hidden test's inline snapshot requires output map sourcesContent to be [undefined]; a fix that yields [null] (the source-map-spec value for missing content) fails.",
+ "alt_design": "Instead of gold's `this._inputMap.sourcesContent?.[i]`, alt skips the setSourceContent loop when the input map has no sourcesContent (`if (resolvedSources.length && sourcesContent)`). This fixes the reported TypeError; @jridgewell/gen-mapping then fills missing content with null in addSegment (its own normalization: `content ?? null`), so the output map has sourcesContent [null]. Treating sourcesContent as optional and not copying absent data is a natural, mergeable fix; null is also what JSON source maps use for missing content. The issue only reports the crash and says nothing about output shape.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["inputSourceMap without sourcesContent"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Output map's sourcesContent entry for a source without content must be `undefined` (gold passes undefined through setSourceContent), not `null`.",
+   "failing_tests": ["inputSourceMap without sourcesContent"],
+   "failing_assertion_or_compile_error": "toMatchInlineSnapshot: \"sourcesContent\": Array [ - undefined, + null ]",
+   "minimal_fix": "Drop the `&& sourcesContent` guard (back to `if (resolvedSources.length)`) and pass `sourcesContent?.[i]` to setSourceContent."
+  }
+ ],
+ "gold_adds_test_data": false,
+ "notes": "The single FAIL_TO_PASS test and all its data (inline input map + snapshot) come from test.patch; gold.patch only changes packages/babel-generator/src/source-map.ts. Only difference between alt and gold behaviour is null vs undefined in sourcesContent; after JSON.stringify both serialize as null, so the distinction is invisible to real source-map consumers. Other plausible alternative `sourcesContent?.[i] ?? null` would fail the same way. 3 evals used."
+}

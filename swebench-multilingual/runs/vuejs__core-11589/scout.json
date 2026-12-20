@@ -1,0 +1,17 @@
+{
+ "instance_id": "vuejs__core-11589",
+ "summary": "Sync watchers on the same source should run in definition order.",
+ "hypotheses": [
+  {
+   "test": "should be executed correctly",
+   "test_evidence": "expect(foo).toBe('12')",
+   "unstated_detail": "Behavioural.",
+   "issue_check": "Issue expects FIFO order.",
+   "alternative": "None.",
+   "guessable": "Any fix passes.",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

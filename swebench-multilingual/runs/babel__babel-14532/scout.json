@@ -1,0 +1,17 @@
+{
+ "instance_id": "babel__babel-14532",
+ "summary": "Generator omits parentheses around function expression IIFE used as the object of postfix update (x.y++).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "unary postfix",
+   "test_evidence": "output.js: (function () {...})().x++;",
+   "unstated_detail": "Exact parenthesization placement around the function (not whole expression)",
+   "issue_check": "Issue shows only arrow IIFE ...map++ failing; test input is a function IIFE",
+   "alternative": "Wrap whole member expression; unnatural versus existing convention of parenthesizing the function expression",
+   "guessable": "Yes, matches existing generator convention",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

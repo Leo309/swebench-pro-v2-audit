@@ -1,0 +1,18 @@
+{
+ "task": "uutils__coreutils-6377",
+ "patch": "runs/uutils__coreutils-6377/noop.patch",
+ "seconds": 23.9,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "test_env::test_env_arg_ignore_signal_empty",
+  "test_env::test_env_arg_ignore_signal_special_signals",
+  "test_env::test_env_arg_ignore_signal_invalid_signals",
+  "test_env::test_env_arg_ignore_signal_valid_signals"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 4,
+ "p2p_total": 58
+}

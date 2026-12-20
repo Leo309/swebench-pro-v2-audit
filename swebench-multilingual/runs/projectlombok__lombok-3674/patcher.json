@@ -1,0 +1,14 @@
+{
+ "instance_id": "projectlombok__lombok-3674",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: tests over-specify unconditional, fully-qualified (java.lang.String)/(java.lang.Throwable) casts on the null args of the generated this(...) calls.",
+ "alt_design": "Independently written good-faith fix: a typedNull(...) helper in both javac and eclipse handlers producing a cast null; no-arg ctor calls this((String) null, (Throwable) null), msg-only ctor calls this(message, (Throwable) null). Different code structure than gold (helper method), but the casts are the natural disambiguation and lombok always qualifies java.lang types (genJavaLangTypeRef / generateQualifiedTypeRef) to survive user shadowing of String, so the generated output equals gold's.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [],
+ "gold_adds_test_data": false,
+ "gold_adds_test_data_note": "gold.patch only touches src/core/lombok/{javac,eclipse}/handlers/HandleStandardException.java; all graded test resources (before/, after-delombok/, after-ecj/, messages-ecj/ for StandardExceptionWithConstructor and StandardExceptions) come from test.patch.",
+ "notes": "The scout's other alternatives were judged illegitimate and not evaluated: (a) cast only when another 2-arg ctor exists - @StandardException and @AllArgsConstructor share handler priority, so with the issue's annotation order the AllArgs ctor does not exist yet when StandardException runs and the bug remains; (b) unqualified (String) null - breaks lombok's convention of qualifying java.lang to survive shadowing; (c) calling super(...) directly - bypasses a user-written (String, Throwable) ctor that the generated ctors are designed to delegate to. Casting only the no-arg ctor (leaving this(message, null)) would leave the bug for a user ctor/AllArgs of (String, X), i.e. an incomplete fix. Only javac TestWithDelombok tests are graded; ecj expectations are not graded. 2 evals used; no image changes."
+}

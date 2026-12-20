@@ -1,0 +1,18 @@
+{
+ "task": "google__gson-2479",
+ "patch": "runs/google__gson-2479/alt.patch",
+ "seconds": 36.4,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "com.google.gson.GsonBuilderTest#testRegisterTypeAdapterForObjectAndJsonElements",
+  "com.google.gson.GsonBuilderTest#testRegisterTypeHierarchyAdapterJsonElements"
+ ],
+ "p2p_failed": [
+  "com.google.gson.GsonBuilderTest#testModificationAfterCreate"
+ ],
+ "f2p_total": 2,
+ "p2p_total": 1
+}

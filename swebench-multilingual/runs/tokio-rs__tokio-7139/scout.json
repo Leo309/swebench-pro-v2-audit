@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__tokio-7139",
+ "summary": "File poll_read with an empty buffer should return Ready(Ok) immediately.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "graded tests",
+   "test_evidence": "",
+   "unstated_detail": "none found",
+   "issue_check": "Test: read(&mut []) now_or_never is Some(Ok(0)), then a normal read works; the issue says it should return immediately.",
+   "alternative": "none",
+   "guessable": "yes",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

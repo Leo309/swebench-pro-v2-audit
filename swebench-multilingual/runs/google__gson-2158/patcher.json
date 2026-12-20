@@ -1,0 +1,65 @@
+{
+ "instance_id": "google__gson-2158",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: issue explicitly allows either narrowing/widening conversion OR throwing an exception; tests require silent narrowing (128 -> Byte gives \"-128\", 1.5 -> Long gives \"1\").",
+ "alt_design": "Same structure as gold (null check, convert, call primitive JsonWriter.value overloads; float/double adapters and Gson's strict float/double adapters convert to the target type exactly as gold). Difference: the byte/short/int/long adapters convert exactly when the value is representable (widening, e.g. (byte)1 -> Short works) but throw IllegalArgumentException(\"Lossy conversion from X to <type>\") instead of silently truncating/overflowing. This is the second option the issue names verbatim ('or an exception should be thrown'), mirrors the existing 'Lossy conversion from ... to byte' checks in the same adapters' read() methods, and uses the IllegalArgumentException type Gson already uses for invalid NaN/Infinity serialization.",
+ "evals": [
+  {
+   "name": "gold",
+   "resolved": true,
+   "failed_tests": []
+  },
+  {
+   "name": "alt (attempt 1, own compile error: package-private helper used from Gson.java; fixed and re-run)",
+   "resolved": false,
+   "failed_tests": [
+    "com.google.gson.functional.PrimitiveTest#testByteSerialization",
+    "com.google.gson.functional.PrimitiveTest#testShortSerialization",
+    "com.google.gson.functional.PrimitiveTest#testIntSerialization",
+    "com.google.gson.functional.PrimitiveTest#testLongSerialization",
+    "com.google.gson.functional.PrimitiveTest#testFloatSerialization",
+    "com.google.gson.functional.PrimitiveTest#testDoubleSerialization",
+    "com.google.gson.functional.PrimitiveTest#testPrimitiveIntegerAutoboxedSerialization",
+    "com.google.gson.functional.PrimitiveTest#testPrimitiveIntegerAutoboxedInASingleElementArraySerialization",
+    "com.google.gson.functional.PrimitiveTest#testReallyLongValuesSerialization",
+    "com.google.gson.functional.PrimitiveTest#testPrimitiveLongAutoboxedSerialization"
+   ]
+  },
+  {
+   "name": "alt",
+   "resolved": false,
+   "failed_tests": [
+    "com.google.gson.functional.PrimitiveTest#testByteSerialization",
+    "com.google.gson.functional.PrimitiveTest#testShortSerialization",
+    "com.google.gson.functional.PrimitiveTest#testIntSerialization",
+    "com.google.gson.functional.PrimitiveTest#testLongSerialization",
+    "com.google.gson.functional.PrimitiveTest#testFloatSerialization",
+    "com.google.gson.functional.PrimitiveTest#testDoubleSerialization",
+    "com.google.gson.functional.PrimitiveTest#testPrimitiveIntegerAutoboxedSerialization",
+    "com.google.gson.functional.PrimitiveTest#testPrimitiveIntegerAutoboxedInASingleElementArraySerialization",
+    "com.google.gson.functional.PrimitiveTest#testReallyLongValuesSerialization",
+    "com.google.gson.functional.PrimitiveTest#testPrimitiveLongAutoboxedSerialization"
+   ]
+  },
+  {
+   "name": "alt_fixed",
+   "resolved": true,
+   "failed_tests": []
+  }
+ ],
+ "unstated_details": [
+  {
+   "detail": "Lossy integral narrowing during serialization must silently truncate/overflow (Java primitive narrowing) rather than throw, although the issue explicitly permits throwing.",
+   "failing_tests": [
+    "com.google.gson.functional.PrimitiveTest#testByteSerialization",
+    "com.google.gson.functional.PrimitiveTest#testShortSerialization",
+    "com.google.gson.functional.PrimitiveTest#testIntSerialization",
+    "com.google.gson.functional.PrimitiveTest#testLongSerialization"
+   ],
+   "failing_assertion_or_compile_error": "IllegalArgumentException: Lossy conversion from 128 to byte (PrimitiveTest:70, assertEquals(\"-128\", gson.toJson(128, Byte.class))); from 32768 to short (:115); from 2147483648 to int (:160); from 1.5 to long (:172)",
+   "minimal_fix": "Replace the 4 toExactIntegral(...) calls with value.byteValue()/shortValue()/intValue()/longValue() and delete the now-unused helper; nothing else changed."
+  }
+ ],
+ "gold_adds_graded_test_or_data": false,
+ "notes": "Sandbox fix: gold control first failed with PKIX (surefire-junit4 downloaded at test time). Tagged untouched image as swebench/sweb.eval.x86_64.google_1776_gson-2158:orig-backup, imported the 121 certs of /root/.ccr/ca-bundle.crt into /opt/java/openjdk cacerts (aliases ccr-c1..ccr-c121, certs mounted read-only, nothing left in the image), committed under the original tag with original ENTRYPOINT [/usr/local/bin/mvn-entrypoint.sh] and CMD [mvn]. Harness quirk: eval.sh chains the per-test mvnd runs with &&, so after the first failure every later test (incl. all 6 F2P and 4 P2P) is reported failed. A diagnostic full-class run of PrimitiveTest in the image with alt.patch+test.patch showed only testByte/Short/Int/LongSerialization fail (108 run, 4 errors); Float/Double serialization and all P2P pass with alt. Grading-wise the first failing test alone is enough to flip resolved. gold.patch touches only Gson.java and TypeAdapters.java; all graded F2P tests come from test.patch and need no data or API added by gold (JsonWriter.value(float/double/long) already exist at base). Caveat for judging: the issue author leans towards conversion and the maintainer is the issue author; still, throwing is literally offered as an acceptable expected behavior."
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "caddyserver__caddy-4943",
+ "summary": "Cookie log filter does not redact cookies in request>headers>Cookie.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestCookieFilter",
+   "test_evidence": "out := f.Filter(zapcore.Field{Interface: caddyhttp.LoggableStringArray{...}}); outval := out.Interface.(caddyhttp.LoggableStringArray)",
+   "unstated_detail": "Filter input and output must be Interface of type caddyhttp.LoggableStringArray (old test used in.String)",
+   "issue_check": "Issue only shows Caddyfile and JSON log; no filter internals. Header arrays are LoggableStringArray in existing repo code.",
+   "alternative": "Return a different ArrayMarshaler (e.g. zap.Array wrapper or []string) from Filter; works at runtime but type assertion in test panics.",
+   "guessable": "Reusing LoggableStringArray is the obvious choice given existing header logging code; most solvers would.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

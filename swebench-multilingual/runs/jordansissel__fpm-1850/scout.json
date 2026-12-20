@@ -1,0 +1,6 @@
+{
+ "instance_id": "jordansissel__fpm-1850",
+ "summary": "Empty package type should default architecture to 'all'.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__lucene-12212",
+ "summary": "DrillSidewaysScorer calls baseIterator.nextDoc() on a two-phase iterator, causing double matches() and missed docs.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestDrillSideways > testDrillSidewaysSearchUseCorrectIterator",
+   "test_evidence": "assertEquals(1, result.hits.totalHits.value)",
+   "unstated_detail": "none; behavioural",
+   "issue_check": "Issue proposes the exact fix.",
+   "alternative": "none",
+   "guessable": "Yes.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

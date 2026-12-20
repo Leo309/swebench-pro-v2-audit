@@ -1,0 +1,20 @@
+{
+ "instance_id": "fastlane__fastlane-20642",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: for a filename with no device name and a resolution shared by iPhone 13 and iPhone 13 Pro (equal priority 11), the test requires iPhone 13 Pro to win; the issue only concerns a filename that contains 'iPhone 13 Pro'.",
+ "alt_design": "Root cause of the issue: the filename 'Simulator Screen Shot - iPhone 13 Pro - ...' contains both 'iPhone 13' and 'iPhone 13 Pro'; both devices have priority 11 and the strict '<' comparison keeps the first constant (IPHONE_13). Alt fixes the filename matching: on equal priority, prefer the more specific (longer) formatted name that the filename contains. Verified in the task image: base -> 'Apple iPhone 13' for the issue filename; alt -> 'Apple iPhone 13 Pro' for the issue filename, 'Apple iPhone 13' for a '... iPhone 13 ...' filename. The resolution-only fallback (no name in filename) is left unchanged (IPHONE_13, which the pre-existing test asserted). Gold instead reorders all constant iteration by name length descending, which also changes the resolution-only tie-break to IPHONE_13_PRO; the issue says nothing about that case.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["should detect iPhone 13 in portrait and landscape based on priority - ./frameit/spec/device_spec.rb[1:1:1:2]"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Tie-break among equal-priority devices when the filename carries no device name: test expects iPhone 13 Pro (previously the test expected iPhone 13 for the same input).",
+   "failing_tests": ["should detect iPhone 13 in portrait and landscape based on priority - ./frameit/spec/device_spec.rb[1:1:1:2]"],
+   "failing_assertion_or_compile_error": "expect_screen_size_from_file(\"screenshot-Portrait{1170x2532}.jpg\", Platform::IOS).to eq(Devices::IPHONE_13_PRO) -- alt returns Devices::IPHONE_13 (harness log only shows status 'failed'; return value confirmed by direct run in the image)",
+   "minimal_fix": "Apply the same longer-name tie-break to the found_device (resolution-only) branch: `|| (device.priority == found_device.priority && device.formatted_name_without_apple.length > found_device.formatted_name_without_apple.length)`. One-line change; nothing else differs from alt."
+  }
+ ],
+ "notes": "3 evals used. Harness rspec output is JSON->jq status lines only, so the assertion text is not in test_output.txt; device return values were checked with a throwaway spec in an ephemeral --rm container of the task image (base vs alt). No image modified."
+}

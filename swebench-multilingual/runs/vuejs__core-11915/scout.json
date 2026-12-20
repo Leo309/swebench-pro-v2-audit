@@ -1,0 +1,17 @@
+{
+ "instance_id": "vuejs__core-11915",
+ "summary": "v-pre should ignore {{ inside textarea.",
+ "hypotheses": [
+  {
+   "test": "v-pre with half-open interpolation",
+   "test_evidence": "<div v-pre><textarea>{{ foo </textarea></div> yields TEXT '{{ foo '",
+   "unstated_detail": "Behavioural.",
+   "issue_check": "Issue states expected.",
+   "alternative": "None.",
+   "guessable": "Any fix passes.",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

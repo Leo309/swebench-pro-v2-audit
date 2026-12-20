@@ -1,0 +1,17 @@
+{
+ "instance_id": "fluent__fluentd-3328",
+ "summary": "in_tail crashes at start_watchers when a file vanishes (ENOENT) because stop_watchers is called with a TargetInfo instead of a hash.",
+ "hypotheses": [
+  {
+   "test": "test_ENOENT_error_after_setup_watcher",
+   "test_evidence": "assert($log.out.logs.any?{|log| log.include?(\"stat() for #{path} failed with ENOENT. Drop tail watcher for now.\\n\") })",
+   "unstated_detail": "Existing warn message must be kept",
+   "issue_check": "Message appears verbatim in the issue log and existing code; crash is the issue.",
+   "alternative": "Pass {target_info.path => target_info} to stop_watchers; still logs the same message and passes.",
+   "guessable": "Message pre-exists; any fix passes.",
+   "confidence": 1,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 1
+}

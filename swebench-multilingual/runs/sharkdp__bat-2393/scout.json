@@ -1,0 +1,17 @@
+{
+ "instance_id": "sharkdp__bat-2393",
+ "summary": "bat cache --clear should honour --target.",
+ "hypotheses": [
+  {
+   "test": "cache_clear",
+   "test_evidence": "#[ignore] removed; cache --clear --target tmp",
+   "unstated_detail": "none",
+   "issue_check": "Issue states exactly the behaviour and points to the test",
+   "alternative": "none",
+   "guessable": "Fully specified",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

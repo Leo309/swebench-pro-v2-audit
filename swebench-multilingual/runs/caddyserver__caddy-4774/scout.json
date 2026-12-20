@@ -1,0 +1,17 @@
+{
+ "instance_id": "caddyserver__caddy-4774",
+ "summary": "default_bind global option should accept multiple addresses.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestCaddyfileAdaptToJSON",
+   "test_evidence": "\"tcp4/0.0.0.0:12345\",\n\"tcp6/[::]:12345\" (listen order in expected JSON)",
+   "unstated_detail": "Deterministic (sorted) order of listen addresses",
+   "issue_check": "Issue shows multiple space-separated addrs in default_bind; says nothing on output ordering.",
+   "alternative": "Support multiple values but keep map-iteration order in listenerAddrsForServerBlockKey (existing code builds list from a map), giving flaky order.",
+   "guessable": "Input order tcp4,tcp6 equals sorted order; a solver running the test would notice flakiness and sort. Likely guessed.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

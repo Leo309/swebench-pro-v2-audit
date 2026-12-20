@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__druid-14136",
+ "summary": "A zero-length query interval must match no segments in VersionedIntervalTimeline.lookup.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "VersionedIntervalTimelineTest#testOverlapSecondContainsFirstZeroLengthInterval(2,3)",
+   "test_evidence": "assertValues(Collections.emptyList(), timeline.lookup(Intervals.of(\"2011-01-10/2011-01-10\")))",
+   "unstated_detail": "None beyond empty result for zero-length interval.",
+   "issue_check": "Issue says the query 'should really match nothing' and names lookup.",
+   "alternative": "none that is correct yet fails",
+   "guessable": "Yes; empty list is the only sane result. Graded tests are only the timeline ones.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

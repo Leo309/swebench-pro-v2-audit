@@ -1,0 +1,6 @@
+{
+ "instance_id": "google__gson-1014",
+ "summary": "JsonTreeReader.skipValue on a root object/array must not throw AIOOBE.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,26 @@
+{
+ "instance_id": "astral-sh__ruff-15394",
+ "verdict": "DROP",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "insta: \"snapshot assertion for 'PIE800_PIE800.py' failed in line 30\"; test rules::flake8_pie::tests::rules::rule_unnecessaryspread_path_new_pie800_py_expects FAILED (8 passed; 1 failed). Real snapshot mismatch, not timeout/apply error. The issue's own case (PIE800.py:24) matches; mismatches begin at the multi-line/commented parenthesised cases, where alt deletes the comments between `**(` and `{` / between `}` and `)` and collapses the residue whitespace.",
+ "issue_quotes": [
+  "Fix introduced a syntax error with PIE800",
+  "**({\"count\": 1 if include_count else {}}),",
+  "error: Fix introduced a syntax error. Reverting all changes."
+ ],
+ "attack": {
+  "a": "alt fixes the issue's one-line example identically to gold and yields valid Python, but in the new fixture cases it deletes user comments (`**(  # Comment` / `{  # Comment`, `}  # Comment` / `) # Comment`) while still emitting Fix::safe_edits. docs/linter.md:161-162 at base: 'an unsafe fix could lead to ... the removal of comments ... while safe fixes are intended to preserve runtime behavior and will only remove comments when deleting entire statements or expressions'. Maintainers would not merge a safe fix that drops comments; not built to fail, but genuinely deficient on the tested inputs.",
+  "b": "Exact residue whitespace/comment placement is not stated; the issue shows only the one-line case and no expected output. Comment preservation is not in the issue.",
+  "c": "Partly forced by the repository: the documented fix-safety policy (docs/linter.md:161-162) requires a safe fix to keep comments, and 30 call sites under crates/ruff_linter/src/rules check comment ranges before fixing. Counter-example: base code itself range-deletes `**`..`{` (unnecessary_spread.rs, `Edit::deletion(doublestar.start(), dict.start() + 1)`), which would drop a comment in the rare `**  # c\\n{` form. Blank-line residue (case at PIE800.py:37, no comments) is not forced by anything.",
+  "d": "Mixed. The base loop already deletes closing tokens one by one, so extending it token-wise to `)` is a natural default and reproduces the snapshot; but for the opening side a solver using parenthesized_range plus the existing range deletion (as alt did) is also natural. Not strongly yes.",
+  "e": "Yes: alt vs alt_fixed differs only in replacing the two range deletions with token-wise deletions over the same ranges; plumbing and empty-dict handling unchanged.",
+  "f": "Dismissal: 'The rejected patch silently deletes user comments in a fix marked safe, contrary to Ruff's documented fix-safety policy, so the test is right to reject it.' This holds for the alt as submitted. It would not hold for a comment-preserving patch that merely trimmed whitespace differently (the PIE800.py:37 case pins blank residue lines), but no such patch was demonstrated."
+ },
+ "category": "exact-string",
+ "reason_one_paragraph": "Reproduced gold=true, alt=false, alt_fixed=true with a genuine insta snapshot mismatch. The snapshot does pin exact whitespace residue the issue never specifies, and one comment-free case (PIE800.py:37) differs purely cosmetically. However the alt as written also deletes user comments inside a fix it marks safe, in three of the five failing cases, which contradicts Ruff's documented policy that safe fixes do not remove comments (docs/linter.md:161-162). A maintainer can therefore dismiss this specific report in one sentence, and the natural comment-preserving implementation (token-wise deletion, as the base loop already does for the closing side) reproduces the snapshot exactly. The finding cannot be kept as hard on this alt; a stronger case would need a comment-preserving alt that fails only on whitespace residue, and even that would likely be MINOR.",
+ "one_line": "PIE800 hidden snapshot pins exact whitespace/comment residue for multi-line parenthesised spreads not shown in the issue, but the demonstrated failing patch drops comments in a safe fix, so the rejection is defensible."
+}

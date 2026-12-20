@@ -1,0 +1,17 @@
+{
+ "instance_id": "projectlombok__lombok-3326",
+ "summary": "UtilityClass on a class with a generic method plus overloaded methods and a non-static inner class crashes javac with an NPE.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "javac-UtilityClassGeneric.java",
+   "test_evidence": "after-delombok expects `static class DTO {}` and unchanged methods, no crash",
+   "unstated_detail": "Nothing beyond not crashing and existing UtilityClass output",
+   "issue_check": "Issue itself says making the inner class static is what makes it compile; output format is existing UtilityClass behaviour",
+   "alternative": "Any fix that avoids the NPE (e.g. resetting symbol caches) yields the same delombok text",
+   "guessable": "Fully forced by existing behaviour",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

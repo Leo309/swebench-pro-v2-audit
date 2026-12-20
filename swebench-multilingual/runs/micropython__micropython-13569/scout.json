@@ -1,0 +1,17 @@
+{
+ "instance_id": "micropython__micropython-13569",
+ "summary": "try/finally with return corrupts locals because finally stack use clobbers return value slot.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "basics/try_finally_return.py",
+   "test_evidence": "def f(x): try: return x finally: print(2,3,4,5,6); print(x); print(f(1))",
+   "unstated_detail": "none",
+   "issue_check": "Issue shows wrong local access in finally after return",
+   "alternative": "any correct fix passes",
+   "guessable": "Behavioral test",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

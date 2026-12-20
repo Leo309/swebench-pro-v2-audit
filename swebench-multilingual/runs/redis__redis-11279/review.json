@@ -1,0 +1,23 @@
+{
+ "instance_id": "redis__redis-11279",
+ "verdict": "HARD",
+ "reproduced": {"gold": true, "alt": false, "alt_fixed": true},
+ "alt_failure_text": "[err]: Validate subset of channels is prefixed with resetchannels flag in tests/unit/acl.tcl\nExpected 'user hpuser on nopass sanitize-payload resetchannels &foo +@all' to be equal to 'user hpuser on nopass resetchannels &foo +@all'",
+ "issue_quotes": [
+  "`ACL SETUSER` with the `reset` argument doesn't return to the _exact_ defaults as those of a newly-created user.",
+  "2) \"user example off resetchannels -@all\"   (shown as the newly-created, i.e. default, state)",
+  "2) \"user example off sanitize-payload resetchannels -@all\"   (shown as the buggy state)",
+  "The `sanitize-payload` shouldn't be there - `reset` means reverting to default."
+ ],
+ "attack": {
+  "a": "Yes. alt.patch makes `reset` clear both USER_FLAG_SANITIZE_PAYLOAD and USER_FLAG_SANITIZE_PAYLOAD_SKIP (src/acl.c:1294), so a reset user is bit-identical in flags to a freshly created one (ACLCreateUser sets only USER_FLAG_DISABLED, acl.c:386 at base). The new F2P test 'ACL SETUSER RESET reverting to default newly created user' passes with alt. Runtime behaviour is unchanged: rdb.c:1740 only consults USER_FLAG_SANITIZE_PAYLOAD_SKIP, so 'neither flag' and 'sanitize-payload' sanitize identically. It violates no sentence of the issue; it implements the Expected-behavior sentence literally. A maintainer could merge it (small, commented, also updates the stale doc comment); the only stylistic wart is writing u->flags directly because no ACL op clears both flags. Not built to fail.",
+  "b": "The disputed detail (a new user must list `sanitize-payload`) is not stated or derivable; the issue states the opposite: its example shows a new user as `off resetchannels -@all` and says 'The `sanitize-payload` shouldn't be there'.",
+  "c": "Not forced. The base-commit version of the very same test asserts `user hpuser on nopass resetchannels &foo +@all` (tests/unit/acl.tcl:178 at HEAD) for a freshly created, never-reset user; the test patch rewrites that existing assertion. The only hint towards gold is the doc line 'sanitize-payload ... RESTORE dump-payload is sanitized (default)' (redis.conf:895), which describes behaviour, not ACL LIST output, and is satisfied by alt too.",
+  "d": "No. A solver following the issue removes the flag from `reset`; the expected output requires adding it to every new user (including changing `user default on nopass ~* &* +@all`, which the issue prints as normal). Only a solver who decides to contradict the issue's expected output passes.",
+  "e": "Yes. Both patches share the same comment-only doc hunk; alt changes one line in the `reset` branch, alt_fixed instead changes one line in ACLCreateUser (the gold approach). No other differences.",
+  "f": "Strongest dismissal: 'the issue only asks that reset equal the creation state, redis.conf documents sanitize-payload as the default, and the test encodes the maintainers' choice to make that default explicit.' It does not hold: the issue is not underspecified on this point, it explicitly says the flag should not be there and prints the expected ACL LIST line, and the failing assertion is in a test that never calls `reset` and that passed at the base commit with the string the issue calls correct."
+ },
+ "category": "contradiction",
+ "reason_one_paragraph": "The issue reports that `ACL SETUSER <u> reset` leaves an extra `sanitize-payload` flag compared with a newly created user, and states as expected behaviour that 'the `sanitize-payload` shouldn't be there'. The upstream fix went the other way: it adds the flag to every newly created user, and the test patch edits a pre-existing, reset-unrelated assertion ('Validate subset of channels is prefixed with resetchannels flag') to require `user hpuser on nopass sanitize-payload resetchannels &foo +@all`. A patch that does exactly what the issue asks (reset clears the sanitize flags so reset == fresh user, with no behavioural change since only the skip flag is ever consulted) passes the new reset test and all PASS_TO_PASS tests but fails that edited assertion, with the 'actual' value being precisely the format the issue shows as correct. Reproduced: gold resolved, alt unresolved on that single real assertion, alt_fixed (flag set at creation instead) resolved.",
+ "one_line": "The issue says `sanitize-payload` should not appear after `reset` (new users list no such flag), but a FAIL_TO_PASS test requires every newly created user to list `sanitize-payload` in ACL LIST, so a fix that follows the issue's stated expected output is rejected."
+}

@@ -1,0 +1,26 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-7998",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "Fix with data set \"typed constant\": Failed asserting that two strings are identical. -class Foo6  { const null|Foo       NULL  = null;  } +class Foo6  { const NULL|Foo       NULL  = null;  } (same for Foo7 `NULL|(Foo&Bar)`, Foo9 `const FALSE FALSE`, Foo10 `const TRUE TRUE`). Rows Foo1-Foo5 and Foo8, including every constant NAME, match.",
+ "issue_quotes": [
+  "**constant_case** rule changes case if the constant has a type (eg. string) and is named 'null'",
+  "final public const string NULL = 'null';  -> after cs-fix: final public const string null = 'null';",
+  "constant_case rule alters constant names"
+ ],
+ "attack": {
+  "a": "alt.patch fully fixes the reported bug: a native constant followed by `=` is no longer recased, so every constant name in the test (Foo1-Foo10) is preserved. It violates no sentence of the issue and is a plausible, non-contrived patch; it simply keeps the pre-existing T_CONST guard in isNeighbourAccepted (src/Fixer/Casing/ConstantCaseFixer.php:109).",
+  "b": "Not stated or shown. The issue only talks about constant names being altered; it never says that a null/true/false TYPE written directly after `const` must now be recased (`const NULL|Foo NULL` -> `const null|Foo NULL`).",
+  "c": "Not forced by a test or interface at the base commit, but strongly suggested by existing behaviour. Running the base fixer on `public NULL|Foo $x; const NULL|Foo NULL = NULL; const Foo|NULL B = NULL; function f(NULL|Foo $a): FALSE|Foo {}` gives `public null|Foo $x; const NULL|Foo null = null; const Foo|null B = null; function f(null|Foo $a): false|Foo {}`: every type position is already lowercased, including the non-leading member of a const type union; only the token directly after `const` is skipped, and that guard existed solely to protect untyped constant names. No counter-example of a type position deliberately left alone.",
+  "d": "Mixed. A solver who replaces the T_CONST guard with a name check (as gold does) passes; a solver who adds a narrow name check and leaves the guard fails. Both are natural; I would not claim most solvers hit the expected behaviour, but a substantial share would.",
+  "e": "Yes. alt_fixed differs from alt by exactly one line: removal of `T_CONST,` from $forbiddenTokens.",
+  "f": "Dismissal: 'The fixer already normalises null/true/false in every type position, the T_CONST guard only existed to protect constant names, so once names are detected properly the guard is dead and leaving `const NULL|Foo` next to `const Foo|null` is an inconsistency a complete typed-constant fix should remove.' This holds reasonably well: alt's own output is visibly inconsistent on the test's Foo5 vs Foo6 rows."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "Reproduced: gold passes, alt fails only on the F2P 'typed constant' data set, alt_fixed (alt minus the T_CONST guard) passes. The failing rows are not about the reported bug (constant names are preserved by alt) but about an additional behaviour the issue never mentions: recasing a native-constant type keyword that sits directly after `const`. That is genuinely beyond the issue text. However, the base fixer already lowercases such keywords in property, parameter, return and non-leading const-type positions, so the expected behaviour is a consistency extension rather than an arbitrary choice, and alt leaves `const NULL|Foo` unfixed while fixing `const Foo|NULL`. A maintainer can dismiss the report in one sentence on that ground, so this is a note, not a hard finding.",
+ "one_line": "The F2P test also requires null/true/false used as the leading type of a typed class constant (`const NULL|Foo X`, `const FALSE X`) to be recased, which the issue (only about constant names being altered) does not mention; a fix that only stops renaming constants fails."
+}

@@ -1,0 +1,16 @@
+{
+ "task": "rubocop__rubocop-13627",
+ "patch": "runs/rubocop__rubocop-13627/alt.patch",
+ "seconds": 20.6,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "registers an offense and corrects when comparing with safe navigation method call on lhs",
+  "registers an offense and corrects when comparing with safe navigation method call on rhs"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 4,
+ "p2p_total": 24
+}

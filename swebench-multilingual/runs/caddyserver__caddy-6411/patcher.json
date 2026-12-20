@@ -1,0 +1,21 @@
+{
+ "instance_id": "caddyserver__caddy-6411",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: test requires stripping exactly one trailing newline; a file 'foo\\n\\n' must yield 'foo\\n'. Issue only says 'strip newline'.",
+ "alt_design": "Same location as gold (fileReplacementProvider.replace), but strips all trailing CR/LF with strings.TrimRight(string(body), \"\\r\\n\") instead of trimming a single \"\\n\" then a single \"\\r\". Fixes the issue's secret use case fully, is a one-line idiomatic change, and the issue never says whether one or all trailing newlines should be removed.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["TestReplacerNew"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Only one trailing newline (LF, then optionally CR) is removed; multiple trailing newlines must leave the rest intact.",
+   "failing_tests": ["TestReplacerNew"],
+   "failing_assertion_or_compile_error": "replacer_test.go:445: Expected value 'foo\\n' for key 'file.caddytest/integration/testdata/foo_with_multiple_trailing_newlines.txt' got 'foo'",
+   "minimal_fix": "Replace strings.TrimRight(string(body), \"\\r\\n\") with s := strings.TrimSuffix(string(body), \"\\n\"); return strings.TrimSuffix(s, \"\\r\") (plus comment wording 'a single trailing newline')."
+  }
+ ],
+ "gold_patch_adds_test_data": true,
+ "notes": "The testdata files the F2P test reads (caddytest/integration/testdata/foo_with_trailing_newline.txt and foo_with_multiple_trailing_newlines.txt) are added by gold.patch, not by tasks/.../test.patch. However the official harness eval.sh applies them as part of its test-patch step (log lines 297-305: rm -f then 'Applied patch ...testdata... cleanly'), so a non-gold patch does not need to create them; alt did not add them and only the multi-newline assertion failed. The getEOL() helper in the test expects '\\n' on Linux. Pre-existing gofmt issue in cmd/main_test.go is unrelated. 3 evals used."
+}

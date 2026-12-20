@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__axum-1934",
+ "summary": "Panic when ServeDir/nested-at-/ service is used as router fallback (MatchedPath inserted twice).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "doesnt_panic_if_used_with_nested_router",
+   "test_evidence": "Router::new().fallback_service(routes_static); client.get(\"/foobar\") -> StatusCode::OK",
+   "unstated_detail": "None; uses existing APIs and expects no panic, 200.",
+   "issue_check": "Issue shows same setup and expects working as 0.6.12.",
+   "alternative": "none",
+   "guessable": "Behavior forced by issue.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

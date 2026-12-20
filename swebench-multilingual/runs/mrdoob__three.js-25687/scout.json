@@ -1,0 +1,17 @@
+{
+ "instance_id": "mrdoob__three.js-25687",
+ "summary": "Object3D toJSON/ObjectLoader should round-trip the up vector.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Core > Object3D > toJSON",
+   "test_evidence": "'up': [ 0, 1, 0 ] expected on every child/grandchild object, and 'up': [ 1, 0, 0 ] on root",
+   "unstated_detail": "JSON key 'up' as array always emitted, even for default (0,1,0) up",
+   "issue_check": "Issue only says deserialized up is default instead of (1,0,0); no mention of JSON format or emitting default values",
+   "alternative": "Serialize up only when it differs from default (like matrixAutoUpdate), round-trip works but toJSON deep-equal test fails on child objects",
+   "guessable": "Key 'up' as array is the natural toArray form, and always-emit matches neighbouring 'layers'/'matrix' lines; many would guess it, but conditional emit is plausible",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

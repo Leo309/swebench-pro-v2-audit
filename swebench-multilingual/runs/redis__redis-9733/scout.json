@@ -1,0 +1,17 @@
+{
+ "instance_id": "redis__redis-9733",
+ "summary": "COMMAND GETKEYS EVAL ... 0 should return an empty array instead of error.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "COMMAND GETKEYS EVAL without keys",
+   "test_evidence": "assert_equal {} [r command getkeys eval \"return 1\" 0]",
+   "unstated_detail": "None; behaviour matches issue.",
+   "issue_check": "Issue expects empty array.",
+   "alternative": "none",
+   "guessable": "Forced.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

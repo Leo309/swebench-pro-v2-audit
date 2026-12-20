@@ -1,0 +1,63 @@
+diff --git a/packages/docusaurus-theme-classic/src/index.ts b/packages/docusaurus-theme-classic/src/index.ts
+index 48a8060..0fed053 100644
+--- a/packages/docusaurus-theme-classic/src/index.ts
++++ b/packages/docusaurus-theme-classic/src/index.ts
+@@ -176,7 +176,8 @@ export default function themeClassic(
+ 
+     configureWebpack() {
+       const prismLanguages = additionalLanguages
+-        .map((lang) => `prism-${lang}`)
++        // Prism component files are lowercase: accept "PHP" as well as "php"
++        .map((lang) => `prism-${lang.toLowerCase()}`)
+         .join('|');
+ 
+       return {
+diff --git a/packages/docusaurus-theme-classic/src/options.ts b/packages/docusaurus-theme-classic/src/options.ts
+index f59ca26..8b13e51 100644
+--- a/packages/docusaurus-theme-classic/src/options.ts
++++ b/packages/docusaurus-theme-classic/src/options.ts
+@@ -385,9 +385,9 @@ export const ThemeConfigSchema = Joi.object<ThemeConfig>({
+       plain: Joi.alternatives().try(Joi.array(), Joi.object()).required(),
+       styles: Joi.alternatives().try(Joi.array(), Joi.object()).required(),
+     }),
+-    defaultLanguage: Joi.string(),
++    defaultLanguage: Joi.string().custom((val: string) => val.toLowerCase()),
+     additionalLanguages: Joi.array()
+-      .items(Joi.string())
++      .items(Joi.string().custom((val: string) => val.toLowerCase()))
+       .default(DEFAULT_CONFIG.prism.additionalLanguages),
+     magicComments: Joi.array()
+       .items(
+diff --git a/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx b/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx
+index e1c72d0..2e82f5e 100644
+--- a/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx
++++ b/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx
+@@ -35,8 +35,13 @@ export default function CodeBlockString({
+   const {
+     prism: {defaultLanguage, magicComments},
+   } = useThemeConfig();
+-  const language =
+-    languageProp ?? parseLanguage(blockClassName) ?? defaultLanguage;
++  // Prism language names are lowercase, but code block languages should be
++  // case-insensitive ("PHP" works like "php")
++  const language = (
++    languageProp ??
++    parseLanguage(blockClassName) ??
++    defaultLanguage
++  )?.toLowerCase();
+   const prismTheme = usePrismTheme();
+   const wordWrap = useCodeWordWrap();
+ 
+diff --git a/packages/docusaurus-theme-classic/src/theme/prism-include-languages.ts b/packages/docusaurus-theme-classic/src/theme/prism-include-languages.ts
+index 31dc888..629e113 100644
+--- a/packages/docusaurus-theme-classic/src/theme/prism-include-languages.ts
++++ b/packages/docusaurus-theme-classic/src/theme/prism-include-languages.ts
+@@ -27,7 +27,7 @@ export default function prismIncludeLanguages(
+ 
+   additionalLanguages.forEach((lang) => {
+     // eslint-disable-next-line global-require, import/no-dynamic-require
+-    require(`prismjs/components/prism-${lang}`);
++    require(`prismjs/components/prism-${lang.toLowerCase()}`);
+   });
+ 
+   delete (globalThis as Optional<typeof globalThis, 'Prism'>).Prism;

@@ -1,0 +1,6 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-8367",
+ "summary": "fully_qualified_strict_types with import_symbols should import arrow-function return types.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

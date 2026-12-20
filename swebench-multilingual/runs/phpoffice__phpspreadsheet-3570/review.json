@@ -1,0 +1,27 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-3570",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "✘ V lookup array with data set \"issue 3561\" — 7 does not match expected type \"array\". /testbed/tests/PhpSpreadsheetTests/Calculation/Functions/LookupRef/VLookupTest.php:64 (Tests: 20, Assertions: 20, Failures: 1; expected [[7, 8, 7]])",
+ "issue_quotes": [
+  "The cell's function is set to VLOOKUP(A7,Sheet2!$A$1:$AG$50,{12,13,12},FALSE)",
+  "What is the expected behavior? Return the data in the 12th column matched by Sheet2!$A$1:$AG$50",
+  "The parameter index_number of the function validateIndexLookup failed to be validated",
+  "The current parameter is [12, 13, 12], then only the first value in the array should be taken"
+ ],
+ "attack": {
+  "a": "Yes for the issue as written: alt reduces an array index_number to its first element inside LookupBase::validateIndexLookup (the function the issue names), so VLOOKUP/HLOOKUP no longer return #VALUE! and return the first index's column. It violates no sentence of the issue; it implements the last sentence literally. Not built to fail: 3 lines using the existing Functions::flattenSingleValue helper. The new cell-based test 'V l o o k u p with data set \"issue 3561\"' (expects scalar 7) passes under alt. Caveat: the actual maintainer preferred Excel array semantics, so alt would probably have been reworked in review, but it is a legitimate reading.",
+  "b": "No. The issue states the opposite of what the test requires: 'only the first value in the array should be taken' and 'Return the data in the 12th column'. Nothing in the issue mentions returning one result per index element.",
+  "c": "Not forced. Base VLookup.php:29-31 / HLookup.php:30-32 spill only on an array lookupValue, and ExcelMatch.php:38 likewise; no base code or base test spills on the index argument. Counter-examples for first-value reduction exist in the same directory: Offset.php:46-49, Indirect.php:24,42, Hyperlink.php:25-26 all use Functions::flattenSingleValue on array arguments. The ArrayEnabled spill pattern makes gold natural, but does not compel it.",
+  "d": "No. A solver following the issue text is steered to validateIndexLookup and first-value semantics; only a solver who ignores the reporter's stated expectation in favour of Excel dynamic-array behaviour produces [[7,8,7]]. The single F2P test is exactly the one that distinguishes the two.",
+  "e": "Yes. alt_fixed = alt plus the two one-line gold conditions (`|| is_array($indexNumber)` in VLookup::lookup and HLookup::lookup); the alt flatten remains and becomes a no-op.",
+  "f": "Strongest dismissal: 'Real Excel returns {7,8,7} for an array index and a single cell shows its first element, so the test encodes correct Excel behaviour and the reporter's wording was just loose.' It does not hold as a one-line dismissal: the solver sees only the issue, which explicitly prescribes the scalar first-value behaviour; the test's own cell-level case accepts that behaviour, and the only F2P test rejects it. This is a contradiction with the issue text, not mere underspecification."
+ },
+ "category": "contradiction",
+ "reason_one_paragraph": "The issue reports #VALUE! for VLOOKUP with index {12,13,12}, says the expected result is 'the data in the 12th column', names validateIndexLookup as the culprit and says 'only the first value in the array should be taken'. The sole FAIL_TO_PASS test (testVLookupArray 'issue 3561') instead requires the formula to evaluate to the array [[7,8,7]], one result per index element. A patch that does precisely what the issue asks (take the first index value in validateIndexLookup, using the repo's own flattenSingleValue helper, as sibling functions Offset/Indirect/Hyperlink do) passes every PASS_TO_PASS test and the new cell-level 'issue 3561' case, but fails the F2P test with '7 does not match expected type \"array\"'. Adding gold's two `|| is_array($indexNumber)` conditions makes it pass. Gold is the more Excel-faithful design, but that requirement is not stated in the issue and is contradicted by its final sentence. Reproduced: gold true, alt false, alt_fixed true.",
+ "one_line": "The only FAIL_TO_PASS test requires VLOOKUP with an array index to return an array of results ([[7,8,7]]), while the issue explicitly says only the first value of the index array should be used, so a fix that follows the issue literally is rejected."
+}

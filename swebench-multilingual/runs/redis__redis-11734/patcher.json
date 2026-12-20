@@ -1,0 +1,20 @@
+{
+ "instance_id": "redis__redis-11734",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the F2P tests only check BITPOS argument validation on missing keys. The issue only talks about BITCOUNT.",
+ "alt_design": "Fix BITCOUNT only, as the issue asks: every argument is checked before the key lookup, so a missing key never hides a syntax or not-an-integer error. At the base commit, bitcountCommand already does this. `BITCOUNT missing 0` has argc 3 and goes straight to the syntax-error branch. Start, end and BIT/BYTE are checked before lookupKeyReadOrReply. So the faithful BITCOUNT fix is only a comment change (behaviour is the same as base). Gold's BITCOUNT hunks are also behaviourally neutral refactors. The alt leaves BITPOS alone, because the issue never mentions it.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["BITPOS will illegal arguments", "BITPOS against non-integer value"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "BITPOS must also check all its arguments (start, end, BIT/BYTE) before the key lookup, instead of returning 0/-1 early for a missing key. The issue never mentions BITPOS.",
+   "failing_tests": ["BITPOS will illegal arguments", "BITPOS against non-integer value"],
+   "failing_assertion_or_compile_error": "Expected an error matching 'ERR *syntax*' but got '0' (r bitpos s 0 1 hello hello2 on a deleted key); Expected an error matching 'ERR *not an integer*' but got '0' (r bitpos s 0 a b on a deleted key)",
+   "minimal_fix": "Add gold's 4 bitposCommand hunks only (move lookupKeyRead/checkType after the argument parsing, and reply bit?-1:0 for o==NULL after parsing). The BITCOUNT code is unchanged."
+  }
+ ],
+ "notes": "Weak candidate, for two reasons. (1) The bug as reported cannot be reproduced at the base commit: BITCOUNT already returns ERR syntax error for a missing key. All BITCOUNT tests are P2P and pass with the alt, which behaves the same as base. So any patch that sticks strictly to the issue is effectively a no-op. (2) What flips the grade is a change in scope to a sibling command, not a hidden detail like a name or a message. A thorough engineer who reads 'irrespective of whether the key exists' might well apply the same rule to BITPOS, which sits next to it in the file. So the case shows that the hidden tests grade a sibling command the issue never names, while the issue's own case passes at base. Gold control passed. 3 evals used."
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "projectlombok__lombok-3009",
+ "summary": "Config-default fieldDefaults must not apply to records.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

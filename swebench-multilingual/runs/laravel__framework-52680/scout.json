@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-52680",
+ "summary": "pluck on a chaperone relation crashes because inverse relation is applied to non-model items.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Only hydrates inverse relation on models",
+   "test_evidence": "$relation->exposeApplyInverseRelationToCollection([... 12345, Model::class, true, [], 'foo', ...]); applyInverseRelationToModel times(6)",
+   "unstated_detail": "Fix must live inside applyInverseRelationToCollection (skip non-Model items) and keep that method name/signature",
+   "issue_check": "Issue names applyInverseRelationToCollection as the failing line and says model passed is an int",
+   "alternative": "Skip inverse hydration in the builder callback / pluck path (e.g. only for get()) so pluck works; the unit test calling the collection method directly with ints would then fail",
+   "guessable": "Issue points at that exact method; instanceof Model guard is the obvious fix",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

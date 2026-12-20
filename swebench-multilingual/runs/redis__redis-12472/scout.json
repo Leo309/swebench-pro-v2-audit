@@ -1,0 +1,17 @@
+{
+ "instance_id": "redis__redis-12472",
+ "summary": "ACL rule list keeps stale -config|set after +config is added; should be compressed.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "ACL GETUSER provides correct results",
+   "test_evidence": "assert_equal \"-@all +config\" [dict get [r ACL getuser adv-test] commands]",
+   "unstated_detail": "Exact resulting string, but it is exactly what the issue states as expected.",
+   "issue_check": "Issue expected '-@all +config'.",
+   "alternative": "none",
+   "guessable": "Forced.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

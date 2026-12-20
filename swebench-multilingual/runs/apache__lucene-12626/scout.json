@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__lucene-12626",
+ "summary": "SegmentInfos.replace should also copy userData from other.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestIndexWriter > testGetCommitDataFromOldSnapshot",
+   "test_evidence": "assertEquals(\"value\", getLiveCommitData(writer).get(\"key\"))",
+   "unstated_detail": "none; helper newSnapshotIndexWriterConfig added by test.patch itself",
+   "issue_check": "Issue gives the exact fix.",
+   "alternative": "none",
+   "guessable": "Yes.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

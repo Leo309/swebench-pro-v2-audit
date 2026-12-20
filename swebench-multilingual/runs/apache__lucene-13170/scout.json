@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__lucene-13170",
+ "summary": "OpenNLPSentenceBreakIterator.preceding picks a start index that can be out of bounds.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestOpenNLPSentenceBreakIterator > testPrecedingWithTwoSentences",
+   "test_evidence": "assertEquals(0, bi.preceding(25))",
+   "unstated_detail": "none",
+   "issue_check": "Issue gives the exact fix.",
+   "alternative": "none",
+   "guessable": "Yes.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-53914",
+ "summary": "DB::build connection fails to reconnect with 'not configured' error.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Dynamic connection doesnt fail on reconnect",
+   "test_evidence": "fail only if InvalidArgumentException message 'Database connection [projects] not configured.'",
+   "unstated_detail": "none",
+   "issue_check": "Issue reproduces reconnect()",
+   "alternative": "Any working reconnect passes",
+   "guessable": "Loose test",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

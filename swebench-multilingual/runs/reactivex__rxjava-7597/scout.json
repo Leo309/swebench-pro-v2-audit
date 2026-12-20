@@ -1,0 +1,17 @@
+{
+ "instance_id": "reactivex__rxjava-7597",
+ "summary": "NPE in ObservableSwitchMap inner onNext when inner is disposed before onSubscribe creates queue.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "ObservableSwitchTest > innerOnSubscribeOuterCancelRace",
+   "test_evidence": "to.assertEmpty()",
+   "unstated_detail": "Nothing beyond no NPE.",
+   "issue_check": "Issue diagnoses queue null after dispose.",
+   "alternative": "none",
+   "guessable": "Behavioural.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

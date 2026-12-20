@@ -1,0 +1,17 @@
+{
+ "instance_id": "redis__redis-13338",
+ "summary": "XINFO lag / entries-read wrong when tombstones exist between last-delivered-id and stream end.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Consumer Group Lag with XDELs and tombstone after the last_id of consume group",
+   "test_evidence": "assert_equal [dict get $group entries-read] 3; assert_equal [dict get $group lag] 0 (after reading with a tombstone 2-0 after last_id)",
+   "unstated_detail": "Specific counter semantics: after consuming past a tombstone, entries-read resyncs to entries_added (3). Test scenario (tombstone before first entry) is not in the issue.",
+   "issue_check": "Issue says entries-read should equal entries-added and lag 0 once everything is read; consistent with test.",
+   "alternative": "A fix that only handles the issue's cases but keeps the 'tombstone before first entry' shortcut could fail; but that is a correctness gap, not over-strictness.",
+   "guessable": "Largely forced by documented semantics.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

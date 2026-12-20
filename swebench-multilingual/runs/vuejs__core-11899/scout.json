@@ -1,0 +1,17 @@
+{
+ "instance_id": "vuejs__core-11899",
+ "summary": "Scoped nested CSS: declarations inside @media within a rule need the & nesting wrapper.",
+ "hypotheses": [
+  {
+   "test": "SFC scoped CSS > nesting selector with atrule and comment",
+   "test_evidence": "/*background-color: pink;*/ expected inside the '&[data-v-test]' block with color: red, and exact output string",
+   "unstated_detail": "Test requires comments to be moved with declarations into the & wrapper rule; issue never mentions comments.",
+   "issue_check": "Searched issue for comment; only decls in @media discussed. Expected output shown only for decls.",
+   "alternative": "Wrap decls in both rule and at-rule with & (as issue asks) but leave comments in place; comment would remain outside the & block and toMatch fails.",
+   "guessable": "Most solvers extend the existing decl-only filter; moving comments is unlikely guessed.",
+   "confidence": 3,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 3
+}

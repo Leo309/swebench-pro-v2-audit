@@ -1,0 +1,6 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-4186",
+ "summary": "Drop the _xlfn prefix for SUMIFS when writing XLSX.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

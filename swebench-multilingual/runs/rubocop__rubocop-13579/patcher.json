@@ -1,0 +1,12 @@
+{
+ "instance_id": "rubocop__rubocop-13579",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: tests require xstr (backtick / %x) to be ignored, which the issue (focused on Regexp) does not state.",
+ "alt_design": "Instead of gold's ignored_parent? check on str children (parent type regexp/xstr), alt adds a NON_STRING_LITERALS = %i[regexp xstr dsym] constant, walks those node types directly in ignored_literal_ranges and ignores their whole expression range. Covers the issue's stated scope 'non-String literals (e.g. Regexp)'; xstr is a non-String literal, so covering it is what the issue asks, not a guess. Different helper structure, extra dsym coverage, different changelog wording.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [],
+ "notes": "The scout's alternative (ignore regexp only) was not evaluated because it would fall short of the issue's explicit 'non-String literals (e.g. Regexp)' requirement, so it is not a good-faith complete fix; the xstr tests follow from the issue text. No other scout hypothesis. Gold-vs-test check: all graded FAIL_TO_PASS tests and their data are added by test.patch (spec file); gold.patch adds only lib code and a changelog entry, nothing the tests need. F2P names each appear in both the space and no_space contexts. alt_fixed not needed (alt resolved)."
+}

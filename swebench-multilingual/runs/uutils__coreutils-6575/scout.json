@@ -1,0 +1,17 @@
+{
+ "instance_id": "uutils__coreutils-6575",
+ "summary": "cksum must accept non-UTF-8 filenames and print raw bytes.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "graded tests",
+   "test_evidence": "",
+   "unstated_detail": "none found",
+   "issue_check": "Test expects raw bytes in output, forced by the issue's GNU example and any correct fix.",
+   "alternative": "none",
+   "guessable": "yes",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

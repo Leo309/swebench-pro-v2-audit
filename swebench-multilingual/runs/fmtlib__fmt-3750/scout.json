@@ -1,0 +1,17 @@
+{
+ "instance_id": "fmtlib__fmt-3750",
+ "summary": "Localized ('L') integer formatting ignores hex/bin/oct type; should honour the type.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "format_test.format_locale",
+   "test_evidence": "EXPECT_EQ(\"7,5bc,d15\", fmt::format(loc, \"{:Lx}\", 123456789));",
+   "unstated_detail": "Digit grouping (by the locale's grouping of 3) must also be applied to hex/binary/octal digits, and the alt prefix placed after sign and not grouped.",
+   "issue_check": "Issue only shows default locale and expects '75BCD15'; says nothing about grouping non-decimal digits.",
+   "alternative": "A fix that emits hex/bin/oct correctly under L but applies no grouping to non-decimal digits would fix the issue example yet fail the grouped expectations.",
+   "guessable": "Mostly: L means locale grouping and std::format groups all bases; most solvers would reuse the grouping path.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

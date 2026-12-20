@@ -1,0 +1,17 @@
+{
+ "instance_id": "fluent__fluentd-4030",
+ "summary": "out_forward ack handling raises errors on shutdown due to racy multi-thread closed sockets.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "raises no error when another thread closes a socket",
+   "test_evidence": "assert_false($log.out.logs.any? { |log| log.include?('[error]') })",
+   "unstated_detail": "No '[error]' log when sockets are closed concurrently; two threads call collect_response.",
+   "issue_check": "Issue says 'No error' expected.",
+   "alternative": "A mutex around collect_response or rescue with warn-level logging both pass.",
+   "guessable": "Follows issue.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

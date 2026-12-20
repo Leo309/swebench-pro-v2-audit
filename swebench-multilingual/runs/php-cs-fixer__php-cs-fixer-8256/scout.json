@@ -1,0 +1,17 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-8256",
+ "summary": "blank_line_after_opening_tag should add blank line before a leading docblock.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "file starting with multi-line comment",
+   "test_evidence": "expected '<?php\\n\\n/**\\n * @author yes'",
+   "unstated_detail": "Fix must be in BlankLineAfterOpeningTagFixer itself",
+   "issue_check": "Issue complains @PSR12 does not do it and shows explicit expected output with blank line",
+   "alternative": "Add rule to PSR12 set only",
+   "guessable": "Test matches the issue's expected output",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

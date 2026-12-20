@@ -1,0 +1,17 @@
+{
+ "instance_id": "redis__redis-12272",
+ "summary": "SUBSTR/GETRANGE with start 0 and end < start (negative end past start of string) returns first char instead of empty.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "GETRANGE against string value / integer-encoded value",
+   "test_evidence": "assert_equal \"\" [r getrange mykey -100 -99]; assert_equal \"\" [r getrange mykey -100 -100]; assert_equal \"\" [r getrange mykey -100 -101]",
+   "unstated_detail": "Range entirely before string start (both negative, out of range, start<=end after conversion) must return empty; issue only covers end<start.",
+   "issue_check": "Issue says 'If end < start, SUBSTR should return an empty string'; examples only 'substr test 1 -500' and '0 -500'.",
+   "alternative": "Literal fix: compare converted start/end before clamping (return empty if end<start) - handles 0 -100 but -100 -99 still returns 'H'.",
+   "guessable": "Many solvers would treat any fully-out-of-range negative range as empty; semantics are natural, but a literal reading of issue yields the alternative.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

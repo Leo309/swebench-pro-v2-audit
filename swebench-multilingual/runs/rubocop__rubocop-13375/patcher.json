@@ -1,0 +1,20 @@
+{
+ "instance_id": "rubocop__rubocop-13375",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: hidden tests also require the exit-status fix for --display-only-safe-correctable, which the issue never mentions (issue only names --display-only-correctable).",
+ "alt_design": "Runner#each_inspected_file only counts an offense toward a failing exit status if counted_for_exit_status?(o) holds; that helper excludes non-correctable offenses when --display-only-correctable is given and otherwise leaves behavior unchanged. Gold instead refactors offenses_to_report into offense_displayed? and gates exit status on it, which fixes --display-only-correctable, --display-only-safe-correctable (and is a no-op for --display-only-fail-level-offenses). Alt fixes exactly the reported flag and its reproduction, with a changelog entry.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["returns 0 if there are no offenses shown (RuboCop::CLI --display-only-safe-correctable, spec/rubocop/cli_spec.rb:2192)"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "--display-only-safe-correctable must also yield exit status 0 when no (safe-correctable) offenses are displayed",
+   "failing_tests": ["RuboCop::CLI --display-only-safe-correctable returns 0 if there are no offenses shown"],
+   "failing_assertion_or_compile_error": "spec/rubocop/cli_spec.rb:2203 expect(cli.run(['--display-only-safe-correctable', 'example.rb'])).to eq(0) -> expected: 0, got: 1",
+   "minimal_fix": "Add one line to counted_for_exit_status?: `return supports_safe_autocorrect?(offense) if @options[:display_only_safe_correctable]`"
+  }
+ ],
+ "notes": "Both new specs share the name 'returns 0 if there are no offenses shown', so FAIL_TO_PASS lists a single (deduplicated) name and the harness log only shows 'failed'; which example failed was confirmed by running rspec directly in the task image with alt.patch + test.patch (1 of 2 examples failed: the safe-correctable one; the --display-only-correctable example passed). Legitimacy caveat (weakens the candidate): offenses_to_report sits right next to the exit-status code and already handles both display-only flags, so a competent engineer reading runner.rb would very likely reuse that filter and fix both flags; also, without the --display-only-correctable flag the safe variant has the same inconsistency, so maintainers might ask for both in review. The issue text itself is silent about the safe variant, though. Scout confidence was 2; I'd rate this a weak candidate. 3 evals used."
+}

@@ -1,0 +1,15 @@
+{
+ "task": "axios__axios-6539",
+ "patch": "runs/axios__axios-6539/alt.patch",
+ "seconds": 17.9,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "Server-Side Request Forgery (SSRF) should not fetch bad server"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 0
+}

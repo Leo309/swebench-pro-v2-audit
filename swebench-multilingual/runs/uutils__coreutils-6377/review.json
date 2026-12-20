@@ -1,0 +1,25 @@
+{
+ "instance_id": "uutils__coreutils-6377",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "tests/by-util/test_env.rs:818:10: 'env: cannot ignore signal SIGSTOP: Invalid argument\\n' does not contain 'env: failed to set signal action for signal 19: Invalid argument' (test_env::test_env_arg_ignore_signal_special_signals; the other 3 F2P and all 58 P2P pass)",
+ "issue_quotes": [
+  "`env`: implement `--ignore-signal`",
+  "--ignore-signal[=SIG]\n       set handling of SIG signal(s) to do nothing"
+ ],
+ "attack": {
+  "a": "alt.patch is a complete, reasonable implementation (comma list, case-insensitive names/numbers, EXIT rejected, exit 125, SIG_IGN via sigaction before exec) and violates no sentence of the issue. It was not built to fail in structure, but its SIGSTOP/SIGKILL message is an invented wording while its 'invalid signal' message copies GNU/uu timeout; maintainers of a GNU drop-in would likely ask for the GNU wording in review, so it is not clearly mergeable as-is.",
+  "b": "Not stated or shown: the issue is only a title plus the GNU man-page line. Nothing mentions SIGKILL/SIGSTOP, error text or exit codes. Derivable only indirectly, by treating GNU env as the spec.",
+  "c": "Partly forced by the project rather than by an interface: README.md:44-45 at base says 'uutils aims to be a drop-in replacement for the GNU utils. Differences with GNU are treated as bugs.' The expected string is byte-for-byte GNU env's output, and GNU env 9.1 is installed in the task image: '/usr/bin/env --ignore-signal=stop echo hello' prints 'failed to set signal action for signal 19: Invalid argument', rc 125 (I ran it). No sibling in the repo has this message (git grep for 'failed to set signal' at HEAD finds nothing; kill.rs:179 uses 'unknown signal name', timeout.rs:62 uses '{}: invalid signal'), so repo code alone does not force it.",
+  "d": "Mixed. A solver who compares against the reference GNU binary in the container, or recalls GNU env.c, gets it by default; one who writes from the issue text alone will not guess 'failed to set signal action for signal <number>' and must also think of the KILL/STOP edge case. Only 1 of 4 F2P tests depends on it.",
+  "e": "Yes. alt.patch and alt_fixed.patch differ in one line: format!(\"cannot ignore signal {}: {}\", sig, ..) -> format!(\"failed to set signal action for signal {}: {}\", sig as i32, ..).",
+  "f": "Dismissal: 'uutils is by its own README a drop-in GNU replacement where differences are bugs, the issue quotes the GNU man page, and the tested string is exactly what the GNU env binary shipped in the task image prints, so the test checks GNU compatibility, not an arbitrary maintainer choice.' This holds well enough: the detail is discoverable by running one command in the environment."
+ },
+ "category": "exact-string",
+ "reason_one_paragraph": "Reproduced exactly (gold true, alt false, alt_fixed true) with a real assertion failure and a one-line alt/alt_fixed diff. The issue gives only the GNU help line, and one F2P test requires the exact stderr text 'failed to set signal action for signal <N>: Invalid argument' when SIGSTOP/SIGKILL cannot be ignored. That text is unstated, but it is GNU env's own message, the project declares GNU differences to be bugs (README.md:44-45), and GNU env 9.1 in the task image prints the identical string, so a maintainer can dismiss the report in one sentence. True and reproducible, but the detail is derivable from the reference implementation, so it is a note rather than a hard finding.",
+ "one_line": "One FAIL_TO_PASS test requires the exact GNU error text 'failed to set signal action for signal <N>: Invalid argument' for un-ignorable signals, which the issue (a single man-page line) never states; it is recoverable only by mirroring GNU env's output."
+}

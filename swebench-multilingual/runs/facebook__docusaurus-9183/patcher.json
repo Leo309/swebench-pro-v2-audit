@@ -1,0 +1,20 @@
+{
+ "instance_id": "facebook__docusaurus-9183",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the hidden test requires lowercasing inside ThemeConfig schema validation (validated config output), which the issue does not state; a use-site normalization fixes the user-visible bug but fails the test.",
+ "alt_design": "Lowercase prism language names where they are consumed instead of in the Joi schema: (1) theme/prism-include-languages.ts requires prismjs/components/prism-${lang.toLowerCase()}; (2) index.ts configureWebpack builds the ContextReplacementPlugin regex from lowercased names so the lowercase component files are bundled; (3) CodeBlock/Content/String.tsx lowercases the resolved language (prop / className / defaultLanguage), same as gold. This fully fixes both symptoms in the issue ('PHP' in additionalLanguages, and uppercase fence labels / defaultLanguage) and is a plausible mergeable fix; it just leaves the validated themeConfig values in the user's original case. The issue says nothing about where normalization should happen.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["accepts valid theme config"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Prism defaultLanguage and additionalLanguages must be lowercased by ThemeConfigSchema validation itself (validated config must contain 'javascript', ['kotlin','java'] for input 'javaSCRIPT', ['koTLin','jaVa']).",
+   "failing_tests": ["accepts valid theme config"],
+   "failing_assertion_or_compile_error": "expect(testValidateThemeConfig(userConfig)).toEqual(...): Expected defaultLanguage \"javascript\", additionalLanguages [\"kotlin\",\"java\"]; Received \"javaSCRIPT\", [\"koTLin\",\"jaVa\"]",
+   "minimal_fix": "In options.ts: defaultLanguage: Joi.string().custom((val) => val.toLowerCase()) and additionalLanguages items Joi.string().custom((val) => val.toLowerCase()) (2 lines; use-site changes left in place)."
+  }
+ ],
+ "notes": "All three evals ran cleanly (~20s each), no infra issues, no image changes. Only the F2P test fails for alt; all 35 P2P pass. The alt_fixed diff vs alt is exactly the 2-line schema change in options.ts. Caveat for judging: config-level normalization is a natural spot a solver might choose (scout confidence 2), so this is an unstated-location detail rather than an unguessable one; the use-site fix is functionally complete for end users, including for swizzled prism-include-languages only if the user keeps the toLowerCase (with gold, swizzled copies also benefit since the config itself is normalized)."
+}

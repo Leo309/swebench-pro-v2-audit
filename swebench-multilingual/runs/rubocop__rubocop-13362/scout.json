@@ -1,0 +1,17 @@
+{
+ "instance_id": "rubocop__rubocop-13362",
+ "summary": "RedundantFreeze should treat \"#@a\" style interpolation as interpolated (not immutable).",
+ "hypotheses": [
+  {
+   "test": "allows \"#$a\" with freeze etc.",
+   "test_evidence": "it_behaves_like 'mutable objects', '\"top#@foo\"'",
+   "unstated_detail": "Nothing beyond the issue; tests mirror the issue example.",
+   "issue_check": "Issue shows \"#@qwe/#@rty\".freeze must not offend.",
+   "alternative": "None plausible; any fix treating ivar/cvar/gvar dstr as interpolated passes.",
+   "guessable": "Yes, directly shown.",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

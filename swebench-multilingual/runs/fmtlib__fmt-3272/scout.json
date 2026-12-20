@@ -1,0 +1,6 @@
+{
+ "instance_id": "fmtlib__fmt-3272",
+ "summary": "Padding miscomputed for localized floats with zero integer part (separator count uses wrong digit count).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

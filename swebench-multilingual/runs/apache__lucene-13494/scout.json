@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__lucene-13494",
+ "summary": "Avoid NPE in StringValueFacetCounts when the facet collector matched no docs (denseCounts null).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestStringValueFacetCounts > testEmptyMatchset",
+   "test_evidence": "counts.getAllChildren(\"field\") and assertEquals(0, counts.getSpecificValue(\"field\", \"foo\")); assertEmptyFacetResult checks path.length==0, value==0, childCount==0, labelValues.length==0",
+   "unstated_detail": "Test also exercises getAllChildren and getSpecificValue (returning 0), and a non-null empty FacetResult; issue only shows getTopChildren with childCount 0.",
+   "issue_check": "Issue mentions only getTopChildren and childCount==0; other methods not named.",
+   "alternative": "A fix patching only getTopChildren (e.g. lazily allocating counts in that path) leaves getAllChildren/getSpecificValue NPE or returns null.",
+   "guessable": "Fairly guessable: same null field causes all three NPEs, and a careful solver would fix all.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

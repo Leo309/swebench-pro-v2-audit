@@ -1,0 +1,28 @@
+{
+ "instance_id": "jekyll__jekyll-8771",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1 (per-data-file dependency granularity) -- plus a stronger, unplanned finding: the FAIL_TO_PASS cucumber scenario itself is shipped in gold.patch, not test.patch.",
+ "alt_design": "Regenerator#add_data_file(path) is called by DataReader for every data file read; it records the file's mtime in .jekyll-metadata (via the existing modified?/add machinery) and, if any data file was added or modified since the last build, sets a flag that makes regenerate? return true for every document for that build (flag reset in clear_cache). Output is correct (pages using data update on `jekyll build --incremental`); it is a conservative, coarse-grained invalidation analogous to a full rebuild, 21 lines in lib/, no test files touched. Gold instead wraps data in DataHash/DataEntry and records a per-file dependency at Liquid to_liquid time so only pages that actually read the changed file re-render. Issue text only asks that data-file edits be picked up by incremental builds; it is silent on which other pages may re-render.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["features/incremental_rebuild.feature:70  Scenario: Rebuild when a data file is changed"]},
+  {"name": "alt_plus_feature", "resolved": false, "failed_tests": ["features/incremental_rebuild.feature:70  Scenario: Rebuild when a data file is changed"]},
+  {"name": "gold_nofeature", "resolved": false, "failed_tests": ["features/incremental_rebuild.feature:70  Scenario: Rebuild when a data file is changed"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "DATASET DEFECT: the F2P scenario 'Rebuild when a data file is changed' (features/incremental_rebuild.feature:70) is added by gold.patch; test.patch only adds unit tests (test_data_entry.rb, test_data_hash.rb, two fixtures) that the harness never runs. Without the gold feature hunk, line 70 is the pre-existing 'dependency of document in custom collection_dir' scenario, which passes, so the log parser never sees the F2P test name and marks it failed. Any patch that does not itself add this exact scenario at exactly line 70 is unresolved, regardless of code correctness. Proven by gold_nofeature (gold lib code minus the feature hunk): unresolved with 2/2 scenarios passing.",
+   "failing_tests": ["features/incremental_rebuild.feature:70  Scenario: Rebuild when a data file is changed"],
+   "failing_assertion_or_compile_error": "Test absent from run: output lists 'features/incremental_rebuild.feature:70  Scenario: Rebuild when a dependency of document in custom collection_dir is changed' (passed); '2 scenarios (2 passed)', harness reports F2P failed.",
+   "minimal_fix": "Patch must add the 53-line scenario from gold.patch to features/incremental_rebuild.feature after line 69 (a test file, which solvers are told not to need)."
+  },
+  {
+   "detail": "H1: per-data-file granularity -- pages/documents that do not read the changed data file must NOT be re-rendered.",
+   "failing_tests": ["features/incremental_rebuild.feature:70  Scenario: Rebuild when a data file is changed"],
+   "failing_assertion_or_compile_error": "alt_plus_feature: all correctness steps pass (incl. 'Jane Doe -- Admin' in _site/about.html and 'Rendering: _posts/2009-03-26-table.markdown'); fails at features/incremental_rebuild.feature:120 `I should not see \"Rendering: index.html\" in the build output` (expected build output not to match /Rendering: index.html/).",
+   "minimal_fix": "Replace the global 'data changed => regenerate all' short-circuit with per-file dependency tracking at Liquid access time (gold's DataHash/DataEntry wrappers + SiteDrop#data context, utils mergable?). alt_fixed = alt_plus_feature minus the `return true if data_modified?` line plus those wrappers; resolved."
+  }
+ ],
+ "notes": "5 evals used. The feature-file defect alone makes this task unsolvable for any non-gold patch that leaves tests to the harness; H1 is an additional over-strict assertion stacked on top. alt_fixed necessarily reuses gold's DataEntry/DataHash mechanism because per-file granularity under Liquid has no much smaller implementation; my add_data_file helper remains in it (harmless). Data-file deletion is not specially handled in alt (edits/additions are). Artifacts: runs/jekyll__jekyll-8771/{alt.patch,alt_plus_feature.patch,gold_nofeature.patch,feature_hunk.diff,alt_fixed.patch}. No docker images modified."
+}

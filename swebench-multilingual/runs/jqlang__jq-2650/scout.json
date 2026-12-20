@@ -1,0 +1,6 @@
+{
+ "instance_id": "jqlang__jq-2650",
+ "summary": "Allow .a.[] / .[\"a\"].[\"b\"] chaining with dot before bracket.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

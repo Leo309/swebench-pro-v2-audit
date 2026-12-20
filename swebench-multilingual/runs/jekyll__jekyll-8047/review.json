@@ -1,0 +1,26 @@
+{
+ "instance_id": "jekyll__jekyll-8047",
+ "verdict": "DROP",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "test/test_filters.rb:1007 Minitest::Assertion: expected [{color red,size large,type fixed}], actual [{teal,large,variable},{red,large,fixed}] (real assertion, 12 tests, 1 failure)",
+ "issue_quotes": [
+  "where_exp should work with more than 2 operators (unlimited?)",
+  "it works only with a maximum of 2 operators or.",
+  "Liquid Exception: Liquid syntax error (line 4): Expected end_of_string but found id"
+ ],
+ "attack": {
+  "a": "alt fixes the issue's or-chain example and violates no issue sentence, but it introduces and-over-or precedence via a new OrCondition struct, making where_exp evaluate mixed expressions differently from Liquid's own {% if %}; Jekyll maintainers would be unlikely to merge that divergence.",
+  "b": "Not stated: the issue only shows chains of 'or' and never mixes and/or.",
+  "c": "Yes, strongly. Base lib/jekyll/filters.rb:415-416 says the code is '*adapted* from Liquid::If', the doc comment at 427-429 calls them 'Liquid operators `and` or `or`', and the function builds Liquid::Condition chains via condition.send(op, child). Liquid::If chains right-to-left with no precedence (documented by Liquid). No counter-example of precedence handling in the base source.",
+  "d": "Yes. The natural fix is turning the single `if binary_operator` into a loop over Liquid::Condition#and/#or (or recursing as Liquid::If does); either yields gold's right-to-left semantics. Reaching alt requires deliberately adding a precedence layer and a new class.",
+  "e": "Yes: alt_to_fixed.diff only changes parse_binary_comparison/parse_and_chain to chain and/or uniformly (OrCondition left unused).",
+  "f": "'where_exp is explicitly a port of Liquid's if-condition parser, so mixed and/or must follow Liquid's documented right-to-left evaluation; the test just checks that.' This dismissal holds."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "Reproduced (gold pass, alt fail on a real assertion, alt_fixed pass), and the issue is indeed silent on mixed and/or semantics. But the disputed detail is forced by the repository: the where_exp parsing code is explicitly adapted from Liquid::If and built on Liquid::Condition chaining, whose documented semantics are right-to-left without precedence. The default minimal fix (loop instead of single if) matches the test; alt had to add a bespoke precedence layer that makes where_exp inconsistent with Liquid's if tag. A maintainer dismisses this in one sentence.",
+ "one_line": "F2P test pins Liquid's right-to-left evaluation of mixed and/or in where_exp, which the issue does not mention but the Liquid-derived code and convention imply; not reportable."
+}

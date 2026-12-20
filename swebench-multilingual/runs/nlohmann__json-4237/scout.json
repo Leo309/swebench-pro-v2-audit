@@ -1,0 +1,6 @@
+{
+ "instance_id": "nlohmann__json-4237",
+ "summary": "Serialize enums with unsigned underlying type as number_unsigned.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

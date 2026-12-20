@@ -1,0 +1,37 @@
+{
+ "instance_id": "uutils__coreutils-6690",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1",
+ "alt_design": "Adds only .num_args(1..) to cp's PATHS arg (the one-line change that fixes the zsh completion: clap_complete 4.4 then emits '*::paths:_files' instead of '::paths:_files', verified by running `coreutils completion cp zsh` in the task image before/after). It does not add .required(true), so `cp` with no operands keeps uutils' existing GNU-compatible error 'cp: missing file operand' (exit 1), which is exactly what GNU cp prints. The issue only concerns completion and says nothing about the no-argument error message.",
+ "evals": [
+  {
+   "name": "gold",
+   "resolved": true,
+   "failed_tests": []
+  },
+  {
+   "name": "alt",
+   "resolved": false,
+   "failed_tests": [
+    "test_cp::test_cp_no_file"
+   ]
+  },
+  {
+   "name": "alt_fixed",
+   "resolved": true,
+   "failed_tests": []
+  }
+ ],
+ "unstated_details": [
+  {
+   "detail": "PATHS must also be .required(true), so that zero operands produce clap's 'error: the following required arguments were not provided:' instead of the existing GNU-style 'cp: missing file operand'.",
+   "failing_tests": [
+    "test_cp::test_cp_no_file"
+   ],
+   "failing_assertion_or_compile_error": "tests/by-util/test_cp.rs:5769: 'cp: missing file operand\\n' does not contain 'error: the following required arguments were not provided:'",
+   "minimal_fix": "add one line `.required(true)` after `.num_args(1..)` (resulting patch is byte-identical to gold.patch)"
+  }
+ ],
+ "gold_adds_test_or_data": false,
+ "notes": "The graded FAIL_TO_PASS test test_cp_no_file is added by test.patch, not gold.patch; gold.patch only touches src/uu/cp/src/cp.rs and adds no test data. The F2P test does not test completion at all; it pins the error message for `cp` with no args, which changes only as a side effect of required(true). Arguably the alt is closer to GNU behavior (GNU cp: 'cp: missing file operand'). Sibling mv uses required(true)+num_args(1..), so the gold detail is guessable by analogy but not stated. 3 evals used."
+}

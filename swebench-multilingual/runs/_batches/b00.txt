@@ -1,0 +1,10 @@
+apache__druid-13704
+apache__druid-14092
+apache__druid-14136
+apache__druid-15402
+apache__druid-16875
+apache__lucene-11760
+apache__lucene-12022
+apache__lucene-12212
+apache__lucene-12626
+apache__lucene-13170

@@ -1,0 +1,17 @@
+{
+ "instance_id": "jqlang__jq-2750",
+ "summary": "try/catch must not catch errors raised by code downstream of the try body (try null catch ... | try error catch ...).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "tests/jqtest",
+   "test_evidence": "`.[] |= try tonumber`, `first(.?,.?)`, `any(keys[]|tostring?;true)`",
+   "unstated_detail": "Test bundles many related #1859 cases beyond the issue's single example",
+   "issue_check": "Issue shows one two-try example and says 'possibly related to #1859'.",
+   "alternative": "A narrow patch to the double-try case fails the other bundled cases; a correct try semantics fix passes all.",
+   "guessable": "A proper fix of try semantics covers them; only narrow hacks fail.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

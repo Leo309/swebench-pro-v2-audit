@@ -1,0 +1,28 @@
+{
+ "instance_id": "phpoffice__phpspreadsheet-3659",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "Issue3635 > New example: Failed asserting that '#NAME?' is identical to 30. /testbed/tests/PhpSpreadsheetTests/Worksheet/Table/Issue3635Test.php:32 (real PHPUnit assertion; patch applied; 'Original example' passes; Tests: 2, Assertions: 11, Failures: 1)",
+ "issue_quotes": [
+  "Object of class PhpOffice\\PhpSpreadsheet\\Calculation\\Engine\\Operands\\StructuredReference could not be converted to string when accessing a cell object's getCalculatedValue()",
+  "What is the expected behavior? To get the calculated value from the cell",
+  "=WENN([@BAUTEIL]=\"EK\";\"Entrauchungsklappe\";(WENN([@BAUTEIL]=\"VE\"; ...",
+  "-value: \"=IF(Table_RLT_Schema_MRA05[[#This Row],[BAUTEIL]]=\"EK\",\"Entrauchungsklappe\",(IF(Table_RLT_Schema_MRA05[[#This Row],[BAUTEIL]]=\"VE\", ...",
+  "The \"calculatedValue\" property holds the correct value, but as soon as I'm trying to read that property with getCalculatedValue() the exception is thrown."
+ ],
+ "attack": {
+  "a": "Yes. alt.patch adds StructuredReference::__toString() returning $this->value, the same method gold adds (gold.patch, StructuredReference.php final hunk). It removes the reported exception and the test built from the issue's own formula ('Original example', 9 assertions) passes under alt. It violates no sentence of the issue. It is a strict subset of the merged fix, not a contrived variant; maintainers merged this exact hunk.",
+  "b": "No. The issue contains only row references of the form [@BAUTEIL] / Table[[#This Row],[BAUTEIL]] and the string-conversion exception. A bare table name used as a range operand (SUM(Tableau2)) appears nowhere: zero occurrences of 'Tableau' or of any unbracketed table reference in problem_statement.md. The failing formula does not raise the reported exception at all; it returns #NAME?, a different symptom of a different missing feature.",
+  "c": "No. At the base commit Calculation.php's defined-name branch (git show HEAD: around lines 5170-5181) calls DefinedName::resolveName and raises \"undefined name\" otherwise; there is no table fallback, Spreadsheet::getTableByName does not exist (only Worksheet::getTableByName, Worksheet.php:2360), and no base test under tests/PhpSpreadsheetTests/Worksheet/Table or Calculation/Engine uses a bare table name as an operand. Nothing in the repository forces the behaviour; it is new functionality.",
+  "d": "No. A solver fixing the reported crash traces it to the 'Pruned branch' debug-log string concatenation and adds __toString or a cast. Nothing leads from there to implementing table-name-as-defined-name resolution with header/totals row exclusion. Most solvers would fail 'New example'.",
+  "e": "Yes. diff alt.patch alt_fixed.patch shows pure additions only: gold's Calculation.php hunk (NamedRange import + table fallback in the defined-name branch) and Spreadsheet::getTableByName with its import. The StructuredReference hunk is unchanged. That is exactly the claimed detail and the minimum needed to implement it.",
+  "f": "Strongest dismissal: 'Excel accepts a bare table name as a reference to its data body, so supporting it is simply correct spreadsheet behaviour and the test encodes the maintainers' complete fix for table references.' It does not hold: this is not a choice among ways to fix the reported bug but a second, independent feature (the upstream PR bundled another report; test.patch even adds Issue3659Test for cross-sheet tables, which is not graded). The graded 'New example' never triggers the reported exception, at base it yields #NAME? rather than a crash, and the issue gives a solver no way to know the feature is wanted."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "The issue reports one thing: getCalculatedValue() throws 'StructuredReference could not be converted to string' for an IF formula using [@BAUTEIL] row references. The alt patch adds StructuredReference::__toString(), identical to the corresponding gold hunk, and the FAIL_TO_PASS test derived from the issue's formula ('Original example') passes. The other FAIL_TO_PASS test, 'New example', evaluates =IF(G3>0,SUM(SUM(Tableau2),SUM(Tableau2)),\"NOPE\") and expects 30, which requires a bare table name to resolve as a range over the table's data rows. That capability is absent at the base commit (formula yields #NAME?, no exception), is never mentioned or exemplified in the issue, and is not implied by any existing interface or test. Adding gold's Calculation.php fallback plus Spreadsheet::getTableByName to alt, and nothing else, makes the task resolve. Reproduced: gold true, alt false, alt_fixed true.",
+ "one_line": "FAIL_TO_PASS test 'Issue3635 > New example' requires bare table names (SUM(Tableau2)) to resolve as ranges, a separate feature never mentioned in the issue, so a patch that fully fixes the reported StructuredReference string-conversion exception is rejected."
+}

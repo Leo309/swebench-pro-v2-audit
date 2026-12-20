@@ -1,0 +1,6 @@
+{
+ "instance_id": "caddyserver__caddy-5626",
+ "summary": "Nested imports of snippets inside handle block fail to adapt.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

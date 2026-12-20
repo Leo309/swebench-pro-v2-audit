@@ -1,0 +1,6 @@
+{
+ "instance_id": "apache__lucene-12196",
+ "summary": "MultiFieldQueryParser drops phrase slop when per-field boosts are supplied; slop should be preserved.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

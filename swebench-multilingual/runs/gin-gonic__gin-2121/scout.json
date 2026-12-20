@@ -1,0 +1,6 @@
+{
+ "instance_id": "gin-gonic__gin-2121",
+ "summary": "DataFromReader/Reader.Render panics with nil extra headers; it should work.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

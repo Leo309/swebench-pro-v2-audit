@@ -1,0 +1,17 @@
+{
+ "instance_id": "jekyll__jekyll-8047",
+ "summary": "where_exp fails with more than two binary operators in the expression.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestFilters where_exp filter should filter objects across multiple conditions",
+   "test_evidence": "where_exp(sample, \"item\", \"item.type == 'fixed' and item.color == 'red' or item.color == 'teal'\") == [only red/large/fixed]",
+   "unstated_detail": "Mixed and/or evaluation semantics: the expected result excludes the teal item, i.e. Liquid's right-to-left chaining (a and (b or c)), not conventional precedence ((a and b) or c) which would include teal.",
+   "issue_check": "Issue only shows 'or' chains and says 'unlimited operators'; no mention of precedence or and/or mixing.",
+   "alternative": "Implement standard boolean precedence (and binds tighter than or): returns red-fixed and teal items; fails the test though arguably more correct.",
+   "guessable": "Chaining Liquid conditions like Liquid's own if tag is the natural implementation in Jekyll, so many solvers match; but a precedence-aware solver fails.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

@@ -1,0 +1,15 @@
+{
+ "instance_id": "facebook__docusaurus-10309",
+ "outcome": "REFUTED",
+ "hypothesis_tested": "H1: getActiveVersion must not depend on isLast/getLatestVersion (fixtures omit isLast); alt keeps getLatestVersion ordering and only pushes the '/' version last.",
+ "alt_design": "alt.patch (H1 as written): keep lastVersion-last ordering and additionally move versions with path === '/' to the very end. Failed all 8 getActiveVersion tests + getActiveDocContext with TypeError (lastVersion undefined because fixtures omit isLast), BUT this alt is also functionally wrong against the issue itself: with the default routeBasePath 'docs', a current version configured with path '/' has global path '/docs/' (normalizeUrl(baseUrl, routeBasePath, '/')), so a check for path === '/' does not fix the reported bug; any correct fix needs prefix-aware (specificity) ordering, which makes isLast redundant. Per procedure this is a missed part of the issue, not an unstated detail. alt2.patch (final alt): drop the isLast ordering and sort versions by path with b.path.localeCompare(a.path) (the same route-sorting idiom getActivePlugin uses in this file; stable sort keeps same-path order). Different structure from gold's includes()-based comparator, derived from the issue + repo only.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["getActiveDocContext", "getActiveVersion for regular docs versions", "getActiveVersion is not sensitive to version order", "getActiveVersion is not sensitive to isLast attribute", "getActiveVersion matches first version when same paths", "getActiveVersion without trailing slash", "getActiveVersion with trailing slash", "getActiveVersion - docs only without trailing slash", "getActiveVersion - docs only with trailing slash"]},
+  {"name": "alt2 (first run, invalid: working-tree reset mistake, patch content was not the intended alt2; result overwritten)", "resolved": false, "failed_tests": ["same as alt"]},
+  {"name": "alt2", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [],
+ "gold_patch_supplies_test_deps": false,
+ "notes": "No graded FAIL_TO_PASS test or data depends on gold.patch: gold only edits src/client/docsClientUtils.ts; test.patch's new import @total-typescript/shoehorn is already a devDependency (hoisted) at the base commit (used by other packages' tests). The isLast-free fixtures only punish patches that keep the old isLast-based ordering, and such patches cannot correctly fix the issue anyway (current '/' -> '/docs/' must be ordered after '/docs/vX'). Any reasonable specificity ordering (here localeCompare desc) passes all tests. 4 evals used (one wasted by my own reset error)."
+}

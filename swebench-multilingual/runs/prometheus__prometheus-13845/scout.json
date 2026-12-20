@@ -1,0 +1,17 @@
+{
+ "instance_id": "prometheus__prometheus-13845",
+ "summary": "DropMetricName mutates the Labels slice in place, causing duplicate series in range queries.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestLabels_DropMetricName",
+   "test_evidence": "require.True(t, Equal(original, check)) after check.DropMetricName()",
+   "unstated_detail": "Fix must be inside labels.DropMetricName (not copying in engine).",
+   "issue_check": "Issue states DropMetricName modifies Labels slice in-place; points at the function.",
+   "alternative": "Copy labels in the engine before DropMetricName; TestRangeQuery passes but TestLabels_DropMetricName fails.",
+   "guessable": "Issue directly blames DropMetricName, so fixing there is the obvious choice.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

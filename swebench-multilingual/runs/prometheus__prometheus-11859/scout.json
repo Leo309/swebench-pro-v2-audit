@@ -1,0 +1,17 @@
+{
+ "instance_id": "prometheus__prometheus-11859",
+ "summary": "Prometheus loads an old (higher index) memory snapshot instead of the newer one at startup; old snapshot should be removed / newer prioritised.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestSnapshotAheadOfWALError",
+   "test_evidence": "require.Equal(t, record.ErrNotFound, err) after head.Init: LastChunkSnapshot finds no snapshot when only one snapshot (idx 2) exists with WAL last segment 0",
+   "unstated_detail": "Test requires Init itself to delete a snapshot whose index is ahead of the last WAL segment, in a single-snapshot scenario; issue shows two snapshots and asks to prefer the newer one.",
+   "issue_check": "Issue says 'old snapshot should have been removed' and 'new snapshot should be prioritised'; never mentions WAL index being behind or deleting on Init.",
+   "alternative": "Choose snapshot by modification time / delete higher-index snapshots when a newer snapshot is written, or skip a stale snapshot without deleting it: resolves the issue's two-snapshot case but test still finds the snapshot and fails (or loads it).",
+   "guessable": "Issue loosely hints at removal of old snapshot, so some solvers may delete; but diagnosing the WAL-behind-snapshot root cause is not guessable from the issue.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

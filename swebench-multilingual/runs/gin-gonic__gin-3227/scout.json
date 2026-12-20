@@ -1,0 +1,17 @@
+{
+ "instance_id": "gin-gonic__gin-3227",
+ "summary": "With RedirectTrailingSlash=false and RedirectFixedPath=true, a request to /ping/ must not be redirected to /ping (should 404).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestRedirectTrailingSlash",
+   "test_evidence": "value := node.getValue(\"/hello/abx/\", nil, getSkippedNodes(), false); if value.tsr != true {...}",
+   "unstated_detail": "Test is a pure tree-level check that getValue reports tsr=true for '/hello/abx/' with routes /hello/:name, /hello/:name/123 etc. This is a different bug (tsr detection with param nodes) and unrelated to the RedirectFixedPath config flag; gold does not touch gin.go at all.",
+   "issue_check": "Issue is entirely about engine.RedirectFixedPath vs RedirectTrailingSlash in gin.go (~L421); no mention of tsr, param routes or getValue.",
+   "alternative": "Change gin.go so the trailingSlash argument to findCaseInsensitivePath is engine.RedirectTrailingSlash (what the issue points to): the issue repro returns 404, but the tree getValue tsr test still fails.",
+   "guessable": "No: nothing in the issue points to getValue tsr semantics for param routes; the gold patch does not even fix the issue repro.",
+   "confidence": 3
+  }
+ ],
+ "best_confidence": 3
+}

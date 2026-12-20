@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__lucene-12022",
+ "summary": "Very flat polygons collapsed to a line segment lose the 'outer edge' flag, causing wrong CONTAINS results.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestLatLonShape > testFlatPolygonDoesNotContainIntersectingLine",
+   "test_evidence": "assertEquals(\"Polygon should not contain the line,\", 0, topDocs.scoreDocs.length)",
+   "unstated_detail": "none; behavioural",
+   "issue_check": "Issue describes the cause and the needed flag source precisely.",
+   "alternative": "none",
+   "guessable": "Yes.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

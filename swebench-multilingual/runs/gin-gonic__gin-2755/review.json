@@ -1,0 +1,27 @@
+{
+ "instance_id": "gin-gonic__gin-2755",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "--- FAIL: TestTreeInvalidParamsType (0.00s)\npanic: runtime error: slice bounds out of range [:1] with capacity 0 [recovered]\n  github.com/gin-gonic/gin.(*node).getValue(...) /testbed/tree.go:468\n  github.com/gin-gonic/gin.TestTreeInvalidParamsType(...) /testbed/tree_test.go:730\n(real panic inside the F2P test; patch applied; all 13 P2P pass; not a timeout or flake)",
+ "issue_quotes": [
+  "Using gin.CreateTestContext, and then engine.HandleContext causes panic if params are not filled in",
+  "Panic in tree.go:446 when calling router.HandleContext on a context that does not have params parsed",
+  "ctx.String(http.StatusOK, \"Hello %s\", ctx.Param(\"name\")) ... engine.HandleContext(ctx) ... fmt.Print(\"We should get here\")",
+  "github.com/gin-gonic/gin.(*node).getValue(...) /go/pkg/mod/github.com/gin-gonic/gin@v1.7.1/tree.go:446"
+ ],
+ "attack": {
+  "a": "Yes, alt fully fixes the reported scenario and violates no sentence of the issue. alt (gin.go handleHTTPRequest, +8 lines) reallocates c.params when cap < engine.maxParams, the root cause (CreateTestContext calls allocateContext while maxParams is 0; test_helpers.go, gin.go:202-203). I ran the issue's program as a package test at base+patch: alt gives body \"Hello something\"; gold gives body \"Hello \" (param silently dropped). Not built to fail; a plausible, arguably better, maintainer fix (upstream later replaced the gold guard with capacity growth). Weakness: it leaves the unexported getValue panicking on an undersized slice.",
+  "b": "Not stated as a requirement, but the location is shown: the description and stack trace both name tree.go:446 in (*node).getValue as the panic site. The issue never says getValue must accept a zero-capacity Params when called directly; it describes the panic through HandleContext only.",
+  "c": "Not forced. getValue is unexported; its only non-test callers are gin.go:531 (c.params) and gin.go:559 (nil). After alt, a cap-0 non-nil Params cannot reach getValue through any production path. No base test passes an undersized Params: tree_test.go:43 uses getParams() with preallocated capacity, the others pass nil. The test's own comment calls the input an 'invalid Params type'. The test uses only existing symbols, so no compile-level forcing either.",
+  "d": "Moderately yes. The stack trace points directly at tree.go getValue, so a guard or grow-in-place at that line is the most guessable fix, and any such fix (gold's cap check, or switching to append/grow) passes the test. Only solvers who fix solely at engine/context level (handleHTTPRequest, HandleContext, CreateTestContext) are rejected. Practical harm is limited to that minority.",
+  "e": "Yes. alt_fixed = alt + exactly the one-line gold hunk in tree.go (`if params != nil && cap(*params) > 0 {`); the gin.go hunk is byte-identical.",
+  "f": "Dismissal: 'The issue reports the panic at tree.go:446 inside getValue, and the test simply asserts that getValue no longer panics there on an undersized Params.' This largely holds: the test checks the exact crash site named in the issue, with existing symbols. It does not fully hold on the merits (the tested state is unreachable after alt, and gold leaves ctx.Param(\"name\") empty in the issue's own program), but it is a one-sentence reply a maintainer would consider sufficient."
+ },
+ "category": "structure",
+ "reason_one_paragraph": "Reproduced exactly (gold true, alt false, alt_fixed true) with a genuine panic in the F2P test. The test is a white-box unit test that calls the unexported node.getValue on a hand-built node with make(Params, 0, 0); it therefore only accepts fixes located inside getValue and rejects a root-cause fix at the engine level that makes the issue's program work and actually delivers the path parameter (alt: \"Hello something\"; gold: \"Hello \"). That is a real fix-location over-constraint. However, the issue's description and stack trace explicitly name tree.go:446 in getValue as the panic site, so hardening getValue is the default most solvers will choose and the one-sentence maintainer dismissal is credible. Not HARD under the rubric (d moderately yes, f largely holds); keep as a note, with the side observation that the gold patch silently drops the parameter in the issue's own reproduction.",
+ "one_line": "TestTreeInvalidParamsType calls the unexported node.getValue directly with a zero-capacity Params, so an engine-level fix (ensuring Context.params capacity in handleHTTPRequest) that fully resolves the reported HandleContext panic is rejected; only a guard inside getValue passes."
+}

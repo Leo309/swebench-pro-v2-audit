@@ -1,0 +1,20 @@
+{
+ "instance_id": "gin-gonic__gin-2755",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the hidden test calls node.getValue directly with a cap-0 Params, so only a fix located inside getValue passes; an engine-level fix that resolves the issue's repro fails.",
+ "alt_design": "Instead of guarding inside tree.go getValue, Engine.handleHTTPRequest ensures c.params has capacity >= engine.maxParams (reallocating if not) before calling getValue. This addresses the root cause: contexts allocated before routes were registered (CreateTestContext, or pooled contexts) have too small a preallocated params capacity, which getValue's documented invariant (expand within preallocated capacity) relies on. It is arguably more complete than gold: the issue repro returns 'Hello something' with the param actually filled (verified with a temporary local test, removed), whereas gold's cap>0 guard silently drops the param for a cap-0 slice. 8 added lines in gin.go, no test files touched.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["TestTreeInvalidParamsType"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Fix location: node.getValue itself must tolerate a zero-capacity *Params; the issue only shows a panic via engine.HandleContext and does not require the tree-level internal API to accept cap-0 params.",
+   "failing_tests": ["TestTreeInvalidParamsType"],
+   "failing_assertion_or_compile_error": "panic: runtime error: slice bounds out of range [:1] with capacity 0 (tree.getValue called directly with make(Params, 0, 0))",
+   "minimal_fix": "tree.go param case: `if params != nil {` -> `if params != nil && cap(*params) > 0 {` (one line, same as gold; engine-level fix kept)"
+  }
+ ],
+ "notes": "4 evals used (gold, alt, alt_fixed x2; first alt_fixed accidentally also guarded the catchAll case, re-run with only the gold line, both resolved). Caveat for judging: the stack trace in the issue points at tree.go getValue, so a getValue guard is the most guessable fix; the engine-level fix is legitimate and fixes the reported scenario fully, but a grader might argue internal robustness of getValue is implied. Gold itself is partial (cap 1 with 2 params would still panic)."
+}

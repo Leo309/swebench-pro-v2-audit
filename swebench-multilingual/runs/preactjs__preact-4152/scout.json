@@ -1,0 +1,6 @@
+{
+ "instance_id": "preactjs__preact-4152",
+ "summary": "new String() children/return values should render as text.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

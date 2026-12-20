@@ -1,0 +1,27 @@
+{
+ "instance_id": "fluent__fluentd-3640",
+ "verdict": "DROP",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "test/plugin_helper/test_retry_state.rb:420 assert_equal (dummy_current_time + timeout * 0.8), s.secondary_transition_at -- expected start+24.8s (31*0.8) but was start+12.8s (16*0.8); real assertion failure, 7 tests 1 failure, patch applied cleanly.",
+ "issue_quotes": [
+  "proper left part of equation is probably c + c * b^1 + (...) + c * b^(k-1). Since according to source code I would assume that first retry time is c element itself (c*b^0)",
+  "the first retry is counted for iteration = -1, which results for the first element to be counted as  c * b^(-1) - not as in the equation above",
+  "inside retry_state.rb there is function calc_max_retry_timeout which gets \"i\" iteration variable starting from zero, but inside calc_interval function call is raw_interval function call which substracts 1 from num variable, always resulting that the first exponent is -1.",
+  "Retries are issued as in documentation and the documentation has correct equation."
+ ],
+ "attack": {
+  "a": "alt.patch removes the negative exponent but returns c + sum_{n=1}^{k-1} calc_interval(n) = c+c+cb+...+c*b^(k-2) (16 for c=1,b=2,k=5). That contradicts the issue's own stated series 'c + c * b^1 + (...) + c * b^(k-1)' (31). It is a defensible model of the real elapsed schedule (initial wait c at retry_state.rb:150, then calc_interval(steps)), so not absurd, but it is a deliberate deviation from the formula the issue gives, and it rewrites the loop where a one-token change suffices.",
+  "b": "Yes. The issue writes the expected series explicitly (first term c*b^0, last c*b^(k-1)) and pinpoints the cause: i starts at 0 while calc_interval subtracts 1. Shifting the index by one (gold: calc_interval(i + 1)) is directly derivable and yields exactly the tested 1+2+4+8+16.",
+  "c": "Partly. The pre-existing base test (test_retry_state.rb:415-416) already computes the expectation as a pure k-term geometric series '5.times { |i| timeout += 1.0 * (2 ** (i - 1)) }'; the only wrong part per the issue is the -1 exponent. PeriodicRetry#calc_max_retry_timeout (retry_state.rb:203) is wait*max_steps, a k-term sum with no extra initial term, consistent with either reading; no counter-example forcing alt's shape.",
+  "d": "Yes. The minimal obvious fix, named by the issue, is to make the exponent start at 0 over the same k iterations; nearly every solver would write calc_interval(i + 1) or equivalent and pass.",
+  "e": "Yes. alt vs alt_fixed differs only in 'result = @constant_factor.to_f' -> 'result = 0' and '(1...max_steps)' -> '(1..max_steps)'.",
+  "f": "Dismissal: 'The issue literally states the intended series c + c*b^1 + ... + c*b^(k-1) and the off-by-one in calc_max_retry_timeout; the test checks exactly that series.' It holds."
+ },
+ "category": "other",
+ "reason_one_paragraph": "Reproduced gold=true, alt=false, alt_fixed=true with a genuine assertion failure at test_retry_state.rb:420. However, the disputed quantity is not unstated: the issue gives the expected series (c*b^0 through c*b^(k-1)) and identifies the exact off-by-one (loop index from zero combined with num - 1). The alt deliberately returns a different sum (c counted twice, last term c*b^(k-2)) based on a runtime-schedule argument the issue never makes, and which contradicts the issue's formula. The expected value is what the natural one-token fix produces, so practically all solvers hit it. A maintainer dismisses this in one sentence.",
+ "one_line": "No reportable defect: the test's expected sum c*(b^0+...+b^(k-1)) is the series the issue itself states; the alternative patch computes a different series."
+}

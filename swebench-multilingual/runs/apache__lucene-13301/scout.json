@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__lucene-13301",
+ "summary": "Make XYPoint (and XYRectangle/XYCircle) equals consistent with hashCode for -0.0/0.0.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestXYPoint > testEqualsAndHashCode",
+   "test_evidence": "if (Float.compare(point.getX(), otherPoint.getX()) != 0 || ...) assertNotEquals(point, otherPoint)",
+   "unstated_detail": "Test requires -0.0 != 0.0 under equals (Float.compare semantics).",
+   "issue_check": "Issue literally proposes Float.compare in XYPoint#equals with a diff; stated.",
+   "alternative": "Normalising hashCode so -0.0 equals 0.0 would fail, but the issue itself proposes the compare-based fix.",
+   "guessable": "Yes, issue gives the exact diff.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

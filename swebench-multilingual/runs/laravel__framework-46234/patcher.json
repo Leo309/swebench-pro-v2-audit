@@ -1,0 +1,19 @@
+{
+ "instance_id": "laravel__framework-46234",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: equality check must tolerate the root trailing slash (referer 'http://host/' vs fullUrl() 'http://host').",
+ "alt_design": "previous() returns the fallback when the resolved referrer URL is strictly equal to $this->request->fullUrl() (query string included). Gold does the same but rtrims '/' from the referrer first. Alt fixes the issue's exact repro (/previous-test) and the query-string cases.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["Routing Url Generator > When previous is equal to current"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "Referrer must be rtrim'd of '/' before comparing to fullUrl(), so the root referer 'http://www.foo.com/' matches the current root request",
+   "failing_tests": ["Routing Url Generator > When previous is equal to current"],
+   "failing_assertion_or_compile_error": "RoutingUrlGeneratorTest.php:745 assertSame('http://www.foo.com', $url->previous()) got 'http://www.foo.com/'",
+   "minimal_fix": "$url !== $this->request->fullUrl()  ->  rtrim($url, '/') !== $this->request->fullUrl()"}
+ ],
+ "gold_adds_test_data": false,
+ "notes": "WEAK candidate. The only failing case is the site root: browsers always send 'http://host/' as referer for the root page while Request::fullUrl() strips the trailing slash, so the alt leaves the issue's bug unfixed on the root route in real use. A careful engineer checking fullUrl()'s behaviour would likely normalize; reviewers may call this an alt bug rather than an over-strict test. The issue itself never mentions root or trailing slashes. The graded FAIL_TO_PASS test and all its data come from test.patch; gold.patch only changes UrlGenerator.php. alt_fixed is textually identical to gold's change. 3 evals used."
+}

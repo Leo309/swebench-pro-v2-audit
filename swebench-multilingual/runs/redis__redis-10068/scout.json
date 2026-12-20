@@ -1,0 +1,17 @@
+{
+ "instance_id": "redis__redis-10068",
+ "summary": "XTRIM MINID deletes entries when ms delta exceeds int range.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "XTRIM with MINID option, big delta from master record",
+   "test_evidence": "assert_equal [r XRANGE mystream - +] {{1641544570597-0 ..} {1641544570597-1 ..}}",
+   "unstated_detail": "none",
+   "issue_check": "Issue gives repro and expected behaviour.",
+   "alternative": "none",
+   "guessable": "Behavioural.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

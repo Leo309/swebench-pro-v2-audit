@@ -1,0 +1,27 @@
+{
+ "instance_id": "babel__babel-15649",
+ "summary": "scope.rename should set ObjectProperty shorthand to false when key and value differ after renaming.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": ".shorthand after renaming `ObjectProperty`",
+   "test_evidence": "extra: expect.objectContaining({ shorthand: false }) via toStrictEqual",
+   "unstated_detail": "node.extra.shorthand must also be set false; issue only mentions shorthand",
+   "issue_check": "Searched issue for 'extra': absent; only 'shorthand' stated",
+   "alternative": "Set node.shorthand=false only; generator output is correct but extra.shorthand stays true and test fails",
+   "guessable": "Partly: someone reading the parser may notice extra.shorthand, but the issue does not hint at it",
+   "confidence": 2
+  },
+  {
+   "id": "H2",
+   "test": "(shadowed test, not in F2P list)",
+   "test_evidence": "shorthand must remain true for shadowed bindings",
+   "unstated_detail": "Do not touch shadowed bindings",
+   "issue_check": "Issue silent",
+   "alternative": "Naively unset shorthand on every matching property",
+   "guessable": "Not graded in F2P",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 2
+}

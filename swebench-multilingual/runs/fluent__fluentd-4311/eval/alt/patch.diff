@@ -1,0 +1,14 @@
+diff --git a/lib/fluent/supervisor.rb b/lib/fluent/supervisor.rb
+index 5c1018c..fe3efc5 100644
+--- a/lib/fluent/supervisor.rb
++++ b/lib/fluent/supervisor.rb
+@@ -691,6 +691,9 @@ module Fluent
+       # TODO: we should remove this logic. This merging process should be done
+       # in `build_system_config()`.
+       @log_rotate_age ||= system_config.log.rotate_age
++      # Logger accepts shift_age only as an Integer or a String such as "daily";
++      # a Symbol (:daily) raises ArgumentError in Logger::Period.
++      @log_rotate_age = @log_rotate_age.to_s if @log_rotate_age.is_a?(Symbol)
+       @log_rotate_size ||= system_config.log.rotate_size
+ 
+       rotate = @log_rotate_age || @log_rotate_size

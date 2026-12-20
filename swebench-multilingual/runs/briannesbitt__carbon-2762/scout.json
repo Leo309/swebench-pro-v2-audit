@@ -1,0 +1,17 @@
+{
+ "instance_id": "briannesbitt__carbon-2762",
+ "summary": "Rounding a CarbonInterval with custom cascade factors must keep hours (43h3m6s -> total 43.05 hours).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Rounding > With cascade factors",
+   "test_evidence": "assertSame(43, CarbonInterval::make('43h3m6s')->floorMinutes(6)->totalHours)",
+   "unstated_detail": "Exact int/float return types and values for ceil/floor with precision; invert case -43.05",
+   "issue_check": "Issue gives 43 and 43.05 for roundMinutes; other cases follow arithmetically from rounding semantics",
+   "alternative": "Any fix that rounds via total and rebuilds the interval gives same numbers",
+   "guessable": "Yes, values follow from the semantics",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

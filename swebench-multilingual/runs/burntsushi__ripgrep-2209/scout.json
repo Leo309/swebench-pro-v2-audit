@@ -1,0 +1,6 @@
+{
+ "instance_id": "burntsushi__ripgrep-2209",
+ "summary": "With --replace and --multiline, matched text must not expand beyond the match range.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

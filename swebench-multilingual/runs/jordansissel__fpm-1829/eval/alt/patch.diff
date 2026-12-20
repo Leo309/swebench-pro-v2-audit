@@ -1,0 +1,24 @@
+diff --git a/lib/fpm/package/deb.rb b/lib/fpm/package/deb.rb
+index 93d9e4d..e200fbb 100644
+--- a/lib/fpm/package/deb.rb
++++ b/lib/fpm/package/deb.rb
+@@ -427,6 +427,19 @@ class FPM::Package::Deb < FPM::Package
+ 
+   def output(output_path)
+     self.provides = self.provides.collect { |p| fix_provides(p) }
++
++    # Debian Policy only allows the '=' relation in Provides; dpkg rejects
++    # anything else (<<, <=, >=, >>) at install time, so catch it at build time.
++    # https://www.debian.org/doc/debian-policy/ch-relationships.html#syntax-of-relationship-fields
++    self.provides.each do |provide|
++      m = provide.match(/\(\s*([<>=]+)/)
++      if m && m[1] != "="
++        raise FPM::InvalidPackageConfiguration,
++          "Invalid Provides value #{provide.inspect}: Debian only allows " \
++          "exact version ('=') relations in Provides, but found '#{m[1]}'."
++      end
++    end
++
+     output_check(output_path)
+     # Abort if the target path already exists.
+ 

@@ -1,0 +1,21 @@
+{
+ "instance_id": "mrdoob__three.js-25687",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: test requires 'up' to be emitted for every object, including ones with the default (0,1,0) up vector",
+ "alt_design": "Same loader change as gold (data.up -> object.up.fromArray). In Object3D.toJSON, 'up' is serialized only when it differs from Object3D.DEFAULT_UP, following the neighbouring convention of emitting non-default fields only (castShadow, visible, frustumCulled, renderOrder, matrixAutoUpdate). The loader starts every object from DEFAULT_UP, so the issue's round-trip (camera.up=(1,0,0)) is fixed and JSON for default objects is unchanged.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["Core > Object3D > toJSON"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "toJSON must always emit 'up' (even the default [0,1,0]) on every object",
+   "failing_tests": ["Core > Object3D > toJSON"],
+   "failing_assertion_or_compile_error": "assert.deepEqual 'JSON is as expected': actual has 'up':[1,0,0] on the root only; expected also has 'up':[0,1,0] on child and grandchild",
+   "minimal_fix": "replace `if ( this.up.equals( Object3D.DEFAULT_UP ) === false ) object.up = this.up.toArray();` with `object.up = this.up.toArray();` (one line)"
+  }
+ ],
+ "gold_adds_graded_test_or_data": false,
+ "notes": "The only graded FAIL_TO_PASS test (Core > Object3D > toJSON) and all its expected data come from test.patch; gold.patch touches only src/core/Object3D.js and src/loaders/ObjectLoader.js. Issue text says nothing about JSON format or emitting defaults. Mitigating: always-emit matches the unconditional 'layers'/'matrix' lines right above, so many solvers would guess it. 3 evals used."
+}

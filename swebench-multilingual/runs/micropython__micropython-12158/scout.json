@@ -1,0 +1,17 @@
+{
+ "instance_id": "micropython__micropython-12158",
+ "summary": "Make _thread.start_new_thread return the new thread's ID.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "thread/thread_ident1.py",
+   "test_evidence": "print(\"done\", type(new_tid) == int, new_tid == tid)",
+   "unstated_detail": "Return value must equal _thread.get_ident() seen in the new thread",
+   "issue_check": "Issue says return ID of new thread, like CPython; no mention of matching get_ident",
+   "alternative": "Return an ID (e.g. counter or pthread_t) without changing get_ident which previously returned state pointer; equality fails",
+   "guessable": "Most would unify with get_ident as CPython does; mildly under-specified",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

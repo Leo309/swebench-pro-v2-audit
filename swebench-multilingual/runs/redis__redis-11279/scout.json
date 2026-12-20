@@ -1,0 +1,17 @@
+{
+ "instance_id": "redis__redis-11279",
+ "summary": "ACL SETUSER reset leaves sanitize-payload flag that a newly created user lacks; reset should equal fresh user.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Validate subset of channels is prefixed with resetchannels flag (F2P, modified existing test)",
+   "test_evidence": "assert_equal {user hpuser on nopass sanitize-payload resetchannels &foo +@all} $user",
+   "unstated_detail": "Requires newly created users to now SHOW sanitize-payload in ACL LIST (gold sets USER_FLAG_SANITIZE_PAYLOAD in ACLCreateUser). The issue shows fresh users WITHOUT it and says it 'shouldn't be there' after reset.",
+   "issue_check": "Issue literally shows 'user example off resetchannels -@all' for a new user and expects reset to drop sanitize-payload; nowhere says new users should gain it.",
+   "alternative": "Make reset clear USER_FLAG_SANITIZE_PAYLOAD (or skip adding it), matching the issue's expected output. New-user test passes but the hpuser F2P test fails since sanitize-payload is absent from ACL LIST.",
+   "guessable": "No: the issue's expected direction is the opposite of the gold behaviour; solver following the issue would remove the flag.",
+   "confidence": 3
+  }
+ ],
+ "best_confidence": 3
+}

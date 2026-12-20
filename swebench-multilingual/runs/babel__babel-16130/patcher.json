@@ -1,0 +1,37 @@
+{
+ "instance_id": "babel__babel-16130",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: fixture output.js hard-codes the inner helper's new name '__set'; the issue's own 'Possible solution' proposes '_set2'.",
+ "alt_design": "Same location and approach as gold (babel-helpers permuteHelperAST): after the existing '_'-prefix rename loop, if an internal helper binding would end up equal to the (renamed) helper id, give it a numeric suffix (id.name+2, ...), producing `_set` + `_set2` exactly as the issue's 'Possible solution' requests and matching Babel's generateUid numbering convention. Output is semantically correct (no recursion); only the identifier differs from gold's '__set'.",
+ "evals": [
+  {
+   "name": "gold",
+   "resolved": true,
+   "failed_tests": []
+  },
+  {
+   "name": "alt",
+   "resolved": false,
+   "failed_tests": [
+    "declaration name conflict helper entrypoint"
+   ]
+  },
+  {
+   "name": "alt_fixed",
+   "resolved": true,
+   "failed_tests": []
+  }
+ ],
+ "unstated_details": [
+  {
+   "detail": "Name chosen for the conflicting inner helper binding: fixture expects '__set' (underscore prefix), issue suggests '_set2'.",
+   "failing_tests": [
+    "declaration name conflict helper entrypoint"
+   ],
+   "failing_assertion_or_compile_error": "Expected output.js to match transform output: expected `function __set(...)` / `var s = __set(...)`, received `function _set2(...)` / `var s = _set2(...)`",
+   "minimal_fix": "Replace numeric-suffix loop (`let i=2; while(bindings.has(id.name+i)) i++; newName=id.name+i;`) with `newName = \"_\" + id.name; while (bindings.has(newName)) newName = \"_\" + newName;` (plus comment text)."
+  }
+ ],
+ "gold_adds_test_data": false,
+ "notes": "gold.patch touches only packages/babel-helpers/src/index.ts; the graded FAIL_TO_PASS fixture (input/options/output/plugin.js) and the 9496 fixture move come entirely from test.patch. All 11 PASS_TO_PASS pass with alt. 3 evals used. The issue explicitly proposes `_set2`, so alt follows the issue text rather than an arbitrary choice."
+}

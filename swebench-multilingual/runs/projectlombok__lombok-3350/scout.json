@@ -1,0 +1,17 @@
+{
+ "instance_id": "projectlombok__lombok-3350",
+ "summary": "Support Jakarta @Nonnull/@Nullable: copy them to builder parameters and allow them as a null-annotation flavor.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "javac-NullLibrary3.java",
+   "test_evidence": "before: `//CONF: lombok.addNullAnnotations = jakarta`; expected output has @jakarta.annotation.Nullable on equals/canEqual params and @Nonnull on toString/with",
+   "unstated_detail": "A new built-in config flavor literally named `jakarta` (NullAnnotationLibrary.JAKARTA) is required; the test does not exercise the issue's @Builder/CUSTOM scenario at all",
+   "issue_check": "Searched issue for 'jakarta' flavor: it only uses `CUSTOM:jakarta.annotation.Nonnull:jakarta.annotation.Nullable` and asks for builder param copying; the flavor name `jakarta` is never mentioned",
+   "alternative": "Add jakarta.* to the copyable-annotation lists in HandlerUtil only (fixes the builder @Nullable copy as reported, CUSTOM config keeps working); config value `jakarta` is then unrecognised and the test output lacks the generated annotations",
+   "guessable": "Fairly guessable: mirrors existing `javax` flavor and issue title says 'Support Jakarta'; but not stated and the issue's own repro works with CUSTOM",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

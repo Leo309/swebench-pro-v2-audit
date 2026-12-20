@@ -1,0 +1,17 @@
+{
+ "instance_id": "jqlang__jq-2658",
+ "summary": "--jsonargs with invalid JSON should fail early instead of asserting.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "tests/shtest --jsonargs invalid",
+   "test_evidence": "if [ \"$EC\" -ne 2 ]; then echo \"--jsonargs exited with wrong exit code, expected 2 got $EC\"",
+   "unstated_detail": "Exit code exactly 2.",
+   "issue_check": "Issue says only 'error earlier on invalid JSON'; no exit code given.",
+   "alternative": "Print error and exit(1).",
+   "guessable": "main.c die() and --argjson invalid handling already exit 2, so most solvers would follow that convention.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

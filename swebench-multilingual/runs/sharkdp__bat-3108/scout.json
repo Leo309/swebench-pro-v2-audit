@@ -1,0 +1,17 @@
+{
+ "instance_id": "sharkdp__bat-3108",
+ "summary": "--paging=never combined with --plain must disable the pager (regression).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "simple_plain_does_not_override_paging",
+   "test_evidence": ".arg(\"--paging=always\").arg(\"--plain\") ... .stdout(predicate::eq(\"pager-output\\n\"))",
+   "unstated_detail": "A single --plain after --paging=always must not disable paging; issue only covers never+plain.",
+   "issue_check": "Issue mentions only --paging=never --plain and the -pp workaround; nothing on --paging=always --plain.",
+   "alternative": "Fix that makes --plain after --paging=always still disable the pager while fixing never+plain.",
+   "guessable": "Most fixes remove the clap override so explicit --paging wins; plain disabling an explicit always is odd and 0.23 behavior was explicit-wins.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

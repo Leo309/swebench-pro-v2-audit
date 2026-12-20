@@ -1,0 +1,19 @@
+diff --git a/gin.go b/gin.go
+index fd4fa51..14c0a79 100644
+--- a/gin.go
++++ b/gin.go
+@@ -520,6 +520,14 @@ func (engine *Engine) handleHTTPRequest(c *Context) {
+ 		rPath = cleanPath(rPath)
+ 	}
+ 
++	// Make sure the params slice can hold the params of every registered route.
++	// A context allocated before routes were added (e.g. by CreateTestContext)
++	// has a smaller preallocated capacity than getValue relies on.
++	if c.params == nil || cap(*c.params) < int(engine.maxParams) {
++		v := make(Params, 0, engine.maxParams)
++		c.params = &v
++	}
++
+ 	// Find root of the tree for the given HTTP method
+ 	t := engine.trees
+ 	for i, tl := 0, len(t); i < tl; i++ {

@@ -1,0 +1,27 @@
+{
+ "instance_id": "facebook__docusaurus-8927",
+ "summary": "Markdown link replacement wrongly treats paths like ./file.md__assets/image.png (directory containing .md) as markdown links.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "handles stray spaces",
+   "test_evidence": "[URL]( ./file.md )\\n[ref]:  ./file.md -> snapshot [URL]( /docs/file ) and [ref]:  /docs/file",
+   "unstated_detail": "Links with leading/trailing spaces inside parentheses, and double space after reference colon, must be replaced and spaces preserved",
+   "issue_check": "Issue is solely about directory names containing \".md\" before a slash; searched for space/whitespace: nothing.",
+   "alternative": "Minimal fix requiring the .md/.mdx extension to end the URL (lookahead) so ./file.md_asset/1.png is untouched; resolves issue but leaves stray-space links unreplaced (old regex does not match leading space).",
+   "guessable": "Not guessable; stray-space handling is an unrelated behaviour added by the rewrite.",
+   "confidence": 3
+  },
+  {
+   "id": "H2",
+   "test": "does not replace non-Markdown links / snapshots",
+   "test_evidence": "Snapshot change: removed `[doc a](./doc a.md)` and added `[doc]: <./my docs/doc b.md>`",
+   "unstated_detail": "Unencoded-space links in bare parens no longer supported; angle-bracket ref-style supported",
+   "issue_check": "Issue silent.",
+   "alternative": "Regex tweak keeping bare-space links.",
+   "guessable": "Incidental to rewrite.",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 3
+}

@@ -1,0 +1,18 @@
+{
+ "instance_id": "google__gson-1100",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the hidden test calls DefaultDateTypeAdapter directly (adapter.toJson(null) / adapter.fromJson(\"null\")), so a fix that makes the Gson-level wiring null-safe (wrapping with TypeAdapter.nullSafe() where GsonBuilder registers the adapter) fixes the reported bug but fails the test.",
+ "alt_design": "One-file change in GsonBuilder.addTypeAdaptersForDate: register dateTypeAdapter.nullSafe(), timestampTypeAdapter.nullSafe(), javaSqlDateTypeAdapter.nullSafe() rather than the bare adapters. This is the repo's own convention. Gson's built-in adapters get null-safety through .nullSafe() (TypeAdapters.java at 6 sites, Gson.java at 2, JsonAdapter's nullSafe=true default), and TypeAdapter's Javadoc recommends registering adapters with .nullSafe(). DefaultDateTypeAdapter is package-private and is only ever used through GsonBuilder, so this covers every user-facing path. Checked in the official image with the issue's own scenario: toJson of a POJO with a null Date gives {}; with serializeNulls it gives {\"age\":null,\"ts\":null}; fromJson of null fields gives null; non-null dates still round-trip. Gold instead adds null checks inside DefaultDateTypeAdapter.write/read. The issue says nothing about the adapter class itself having to accept null when called directly.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["com.google.gson.DefaultDateTypeAdapterTest#testNullValue", "com.google.gson.DefaultDateTypeAdapterTest#testDatePattern (not run: the eval script stops after the first failing test command)", "com.google.gson.DefaultDateTypeAdapterTest#testInvalidDatePattern (not run: same reason)"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "DefaultDateTypeAdapter itself, not just the adapter GsonBuilder registers, must write null for a null Date and read JSON null as null.",
+   "failing_tests": ["com.google.gson.DefaultDateTypeAdapterTest#testNullValue"],
+   "failing_assertion_or_compile_error": "com.google.gson.JsonParseException: The date should be a string value at DefaultDateTypeAdapter.read(DefaultDateTypeAdapter.java:96), from adapter.fromJson(\"null\") at DefaultDateTypeAdapterTest.java:166",
+   "minimal_fix": "Add 'if (value == null) { out.nullValue(); return; }' at the top of DefaultDateTypeAdapter.write and 'if (in.peek() == JsonToken.NULL) { in.nextNull(); return null; }' at the top of read. The GsonBuilder .nullSafe() wrapping stays as it is."}
+ ],
+ "notes": "INFRA: as shipped, the official image could not run any Maven test here. surefire-junit4 3.2.5 is downloaded at test time, and the sandbox's TLS-intercepting proxy CA was not trusted by the image's JDK (PKIX error, so the first gold run looked unresolved). Fix: imported /root/.ccr/ca-bundle.crt into the JDK cacerts and re-committed the image under the same tag with the original ENTRYPOINT/CMD. The original is kept as swebench/sweb.eval.x86_64.google_1776_gson-1100:orig-backup. This changes no test semantics. Also: the eval script runs one mvnd command per test and stops after the first failure, so the P2P tests show as failed in alt only because they never ran (they pass in gold and alt_fixed). test.patch also adds testUnexpectedToken (expects IllegalStateException for '{}'), but it is not in FAIL_TO_PASS or PASS_TO_PASS, so it is not graded. Caveat on how likely this is: the stack trace points straight at DefaultDateTypeAdapter.write, so many solvers will patch the adapter itself (scout confidence 1). The .nullSafe() fix is legitimate and idiomatic, but probably the less common choice."
+}

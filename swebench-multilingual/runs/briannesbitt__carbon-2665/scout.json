@@ -1,0 +1,6 @@
+{
+ "instance_id": "briannesbitt__carbon-2665",
+ "summary": "floorYear() on endOfYear date returns next year; should return 2022.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

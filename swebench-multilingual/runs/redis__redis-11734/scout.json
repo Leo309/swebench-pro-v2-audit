@@ -1,0 +1,17 @@
+{
+ "instance_id": "redis__redis-11734",
+ "summary": "BITCOUNT with start but missing end should return syntax error even when key missing.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "BITPOS will illegal arguments; BITPOS against non-integer value (both F2P)",
+   "test_evidence": "assert_error {ERR *syntax*} {r bitpos s 0 1 hello hello2} (key deleted); assert_error {ERR *not an integer*} {r bitpos s b} / {r bitpos s 0 a b} on missing key",
+   "unstated_detail": "The F2P tests are entirely about BITPOS argument validation on non-existing keys; BITPOS gold restructure (lookup after arg parsing) is never requested.",
+   "issue_check": "Searched issue for 'BITPOS': absent; issue only discusses BITCOUNT (BITCOUNT tests are P2P).",
+   "alternative": "Fix only bitcountCommand (move arg validation before missing-key reply) as the issue asks; BITPOS tests still fail because bitpos returns 0/-1 for missing key before parsing.",
+   "guessable": "Unlikely guessed from the issue alone; a thorough solver might notice the sibling BITPOS but no hint is given.",
+   "confidence": 3
+  }
+ ],
+ "best_confidence": 3
+}

@@ -1,0 +1,27 @@
+{
+ "instance_id": "jordansissel__fpm-1829",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "eval2/alt/test_output.txt (rspec output is transformed to one status line per test, no assertion text is emitted): \"should reject 'this is not valid' - failed\", \"should reject 'hello = world' - failed\", \"should reject 'hello ()' - failed\", \"should reject 'hello (1234)' - failed\"; \"should reject 'hello (>)' - passed\", \"should reject 'foo (<< 1.0.0-54)' - passed\"; all 5 'should accept' and all PASS_TO_PASS passed. The failing assertion is `insist { original.output(target) }.raises FPM::InvalidPackageConfiguration` (spec/fpm/package/deb_spec.rb, test.patch) i.e. output() did not raise. Patch applied, 22 s run, no timeout; f2p_failed=4, p2p_failed=0.",
+ "issue_quotes": [
+  "Debian versioned provides allows invalid version strings",
+  "My `<<` inequality is broken: dpkg only allows exact version Provides with `=`. If fpm checked for that, I would have caught the error at build time rather than install time.",
+  "I don't know if policy enforcement like that is considered one of fpm's responsibilities, but heads up if so.",
+  "Ref: https://www.debian.org/doc/debian-policy/ch-relationships.html#id9"
+ ],
+ "attack": {
+  "a": "alt.patch fixes the reported case: `--provides 'foo (<< 1.0.0-54)'` now raises FPM::InvalidPackageConfiguration at build time, the class already used throughout deb.rb (HEAD lib/fpm/package/deb.rb:296,418,609,836,955) and caught by lib/fpm/command.rb:501. It violates no sentence of the body. It is not built to fail: it is the literal reading of 'dpkg only allows exact version Provides with ='. Weakness: it is a blacklist on the operator only, so it still lets through values the title could be read to cover ('hello (1234)', 'hello ()'); a maintainer would probably merge it but could ask for stricter validation.",
+  "b": "Partly. The body states only the operator rule ('only ... with `=`'). The title, however, says fpm 'allows invalid version strings', and the issue links the Debian Policy relationship-field syntax and speaks of 'policy enforcement'. 'hello ()' and 'hello (1234)' are arguably derivable (a parenthesised part that is not '(= version)' is not an exact-version Provides). 'this is not valid' (no version, no parentheses) and 'hello = world' (no parentheses; fix_provides only rewrites 'name = <digit...>') are not stated, exemplified or derivable from the text; they follow only from validating against the linked policy syntax.",
+  "c": "No. At the base commit nothing validates Provides/Depends syntax: fix_provides (HEAD deb.rb:777-797) and fix_dependency only normalise and warn, no existing spec rejects a malformed provides, and there is no sibling validator to copy. The only analogue is python.rb:263 ('Invalid dependency'), unrelated. Not forced by the repository.",
+  "d": "Mixed, leaning yes. A solver given the title, the `=`-only rule and the policy link will often write a whitelist ('value must be name or name (= version)'), which rejects all six inputs by construction, as gold and alt_fixed do. A solver writing the narrower operator check, as alt does, fails 4 of 6 FAIL_TO_PASS. I estimate roughly half of solvers land on each side, so harm is real but not dominant.",
+  "e": "Yes. alt_fixed = alt plus one 4-line whole-string regex check placed before the operator check; same location, same exception class, nothing else changed.",
+  "f": "Dismissal: 'The title says fpm allows invalid version strings in Provides and the issue cites the Debian relationship-field syntax, so validating Provides against that syntax is the requested fix and any whitelist implementation passes.' This holds for 'hello ()' and 'hello (1234)' and is defensible overall; it is weak only for 'this is not valid' and 'hello = world', which are not version-string or relation problems. Because the dismissal is plausible in one sentence, the finding does not clear the HARD bar."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "Reproduced exactly (gold true, alt false with 4 FAIL_TO_PASS failing, alt_fixed true). The issue body asks for one thing: reject non-'=' relations in Debian Provides at build time. The tests additionally require output() to raise for any syntactically malformed Provides value ('this is not valid', 'hello = world', 'hello ()', 'hello (1234)'), which the body never mentions and the repository does not force. However the title ('allows invalid version strings'), the phrase 'policy enforcement' and the linked policy syntax section make whole-value validation a natural reading, and the obvious whitelist implementation of 'only name or name (= version)' passes every test. A maintainer can dismiss the report in one sentence with reasonable force, and many solvers would pass by default, so this is a true but minor over-reach rather than a reportable defect.",
+ "one_line": "FAIL_TO_PASS tests require rejecting arbitrary malformed Debian Provides strings (e.g. 'this is not valid', 'hello = world'), while the issue only asks to reject non-'=' version relations; an operator-only fix fails 4 of 6 tests."
+}

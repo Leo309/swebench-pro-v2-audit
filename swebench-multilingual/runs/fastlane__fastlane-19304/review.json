@@ -1,0 +1,26 @@
+{
+ "instance_id": "fastlane__fastlane-19304",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "eval2/alt/test_output.txt:80 'sets default values for optional include and exclude parameters - ./fastlane/spec/actions_specs/zip_spec.rb[1:1:1:1] - failed' (harness log is transformed rspec JSON with pass/fail only; the assertion is zip_spec.rb `expect(action.include).to eq([])`, which gets nil because alt leaves @include unset-as-nil; patch applied, p2p_failed 0, not a timeout).",
+ "issue_quotes": [
+  "'zip_command': undefined method 'empty?' for nil:NilClass",
+  "When I replacing zip command execution with the following, it works ... include:[], exclude:[]",
+  "So, looks like ZipAction doesn't handle lack of recently added `exclude` `include` parameters. In the documentation those parameters marked as \"optional\""
+ ],
+ "attack": {
+  "a": "Yes, alt fully fixes the reported crash: Array(include)/Array(exclude) in zip_command (zip.rb:58-70) makes ZipAction.run(path:, output_path:) work, all 10 P2P pass, no issue sentence violated. Mergeable in principle and not contrived, though less tidy than defaulting once in the constructor.",
+  "b": "Not stated literally: the issue never says Runner#include/#exclude must return []. But it is suggested: the reporter's workaround is passing include: [] / exclude: [], and the complaint is that the action 'doesn't handle lack of' the params, i.e. missing should behave like [].",
+  "c": "Not strictly forced. Runner already exposes attr_reader :include, :exclude (base zip.rb:5) and the ConfigItems declare default_value: [], so [] is the established default for these readers when called via a lane; the only in-repo direct caller is build_and_upload_to_appetize.rb:18. Sibling pattern exists both ways: upload_symbols_to_sentry.rb:22 `params[:dsym_paths] || []` vs sync_code_signing.rb:50 `Array(params[:app_identifier])` at point of use.",
+  "d": "Yes, strongly. `@include = params[:include] || []` in initialize is the obvious two-line fix (it is the gold patch verbatim) and mirrors the ConfigItem default_value: []; most solvers land on it. A minority guarding at the use site (`Array(...)`, `&.empty?`, `.nil? ||`) would be failed.",
+  "e": "Yes. alt_fixed = alt plus exactly the two `|| []` lines in initialize.",
+  "f": "Dismissal: 'The options are documented with default_value: [] and the reporter's own workaround is include: []; the test simply checks the Runner honours that documented default.' This largely holds; the residual complaint is only that the test asserts reader state rather than the crash behaviour."
+ },
+ "category": "structure",
+ "reason_one_paragraph": "Reproduced gold=true, alt=false, alt_fixed=true. The single F2P test never exercises the crash from the issue; it only asserts Runner#include/#exclude == [] after Runner.new(path:), so a behaviourally correct fix that nil-guards inside zip_command is rejected. That is a real over-strictness (test checks internal state, not behaviour). However the expected detail is the natural default: the options are declared with default_value: [], the issue's workaround passes [] explicitly, the readers already exist at base, and the two-line `|| []` in initialize is what most solvers write. A maintainer can dismiss it in one sentence, so it does not qualify as HARD; note only.",
+ "one_line": "F2P test asserts Runner#include/#exclude return [] instead of testing the reported crash, so a correct fix that nil-guards in zip_command fails; low practical impact since defaulting in initialize is the obvious fix."
+}

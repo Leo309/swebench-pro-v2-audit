@@ -1,0 +1,19 @@
+{
+ "instance_id": "tokio-rs__axum-1730",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the hidden test requires MethodRouter<S,B>: Handler<(), S, B> so it can be passed to Router::fallback; the issue only ever uses fallback_service and never mentions Handler or Router::fallback.",
+ "alt_design": "Adds Router::fallback_method_router(MethodRouter<S, B>), which stores the method router as a state-inheriting boxed fallback (BoxedIntoRoute::from_method_router, reusing MakeErasedHandler with into_route = method_router.with_state(state)). Router::with_state then supplies the state, so `get(fallback).fallback(not_found)` needs no separate with_state call, which is what the issue asks for. The issue's exact snippet (fallback_service accepting a stateful MethodRouter) can't be done without breaking changes: a blanket impl over Service would overlap with MethodRouter<()> under coherence rules. So a dedicated method next to route_service/nest_service/fallback_service is a reasonable, mergeable design. It includes rustdoc with a doctest and a CHANGELOG entry. Gold instead implements Handler<(), S, B> for MethodRouter and adds InfallibleRouteFuture.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["all 7 FAIL_TO_PASS (axum lib test crate fails to compile; harness reports patch_successfully_applied=false although the model and test patches both applied cleanly)"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {"detail": "MethodRouter<S, B> must implement Handler<(), S, B>, so that Router::fallback(get(f).fallback(nf)) compiles. The test uses Router::fallback, not fallback_service or any other method.",
+   "failing_tests": ["routing::method_routing::tests::accessing_state", "routing::method_routing::tests::merge_accessing_state", "routing::method_routing::tests::fallback_accessing_state", "handler::tests::with_layer_that_changes_request_body_and_state", "routing::tests::explicitly_set_state", "routing::tests::extract_state", "routing::tests::fallback::fallback_accessing_state"],
+   "failing_assertion_or_compile_error": "error[E0277]: the trait bound `MethodRouter<&'static str, _>: Handler<_, _, _>` is not satisfied at axum/src/routing/tests/mod.rs:812 `.fallback(get(fallback).fallback(not_found))` (the only compile error)",
+   "minimal_fix": "Add impl<S, B> Handler<(), S, B> for MethodRouter<S, B> (Future = InfallibleRouteFuture wrapping call_with_state), plus the InfallibleRouteFuture type in route.rs and its re-export in future.rs, taken verbatim from gold's non-CHANGELOG hunks. alt's fallback_method_router is kept unchanged."}
+ ],
+ "gold_adds_test_dependency": "No graded test or test data comes from gold.patch. All 7 FAIL_TO_PASS tests already exist at the base commit and fail only because test.patch adds the compile-only fn method_router_fallback_with_state, which breaks compilation of the whole lib test crate. That fn needs the Handler impl API that gold.patch adds. This is an API dependency, not test code or data shipped in gold. The graded F2P tests are unrelated to the feature (generic state tests); they test it only through compilation. The test.patch .stderr updates for axum-macros (which mention `<MethodRouter<S, B> as Handler<(), S, B>>`) also assume the Handler impl, but those trybuild tests are not graded.",
+ "notes": "Checked alt functionally in a throwaway container from the task image (not graded): a scratch test showed fallback_method_router(get(f).fallback(nf)).with_state(\"foo\") serves GET with state and routes POST to the stateful not_found (404), and the new doctest passes. alt's only compile error is the test's use of Router::fallback. Caveat: implementing Handler for MethodRouter is also a fairly natural route (Router::fallback already takes a Handler, and the issue says 'something like that'), so many solvers may land on gold's design. Evals used: 3."
+}

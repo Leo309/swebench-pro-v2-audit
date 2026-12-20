@@ -1,0 +1,17 @@
+{
+ "instance_id": "immutable-js__immutable-js-2005",
+ "summary": "OrderedSet/OrderedMap hashCode differs for equal collections depending on history.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "OrderedSet/OrderedMap hashCode tests",
+   "test_evidence": "expect(set1.hashCode()).toBe(set2.hashCode())",
+   "unstated_detail": "Equal-content collections hash equal; stated in the issue.",
+   "issue_check": "Issue expects same hashCode for same elements.",
+   "alternative": "Any fix making hash depend on logical size passes.",
+   "guessable": "Fully guessable.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

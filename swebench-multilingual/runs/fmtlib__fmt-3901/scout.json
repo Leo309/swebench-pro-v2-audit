@@ -1,0 +1,6 @@
+{
+ "instance_id": "fmtlib__fmt-3901",
+ "summary": "group_digits should format negative integers correctly (-12,345).",
+ "hypotheses": [],
+ "best_confidence": 0
+}

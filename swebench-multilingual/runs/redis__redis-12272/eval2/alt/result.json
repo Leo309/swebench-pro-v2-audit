@@ -1,0 +1,16 @@
+{
+ "task": "redis__redis-12272",
+ "patch": "runs/redis__redis-12272/alt.patch",
+ "seconds": 102.0,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "GETRANGE against string value",
+  "GETRANGE against integer-encoded value"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 2,
+ "p2p_total": 10
+}

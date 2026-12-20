@@ -1,0 +1,14 @@
+diff --git a/src/bitops.c b/src/bitops.c
+index e2384d8..7f27d42 100644
+--- a/src/bitops.c
++++ b/src/bitops.c
+@@ -816,7 +816,8 @@ void bitcountCommand(client *c) {
+                 return;
+             }
+         }
+-	/* Lookup, check for type, and return 0 for non existing keys. */
++        /* Arguments are valid: now lookup, check for type, and return 0
++         * for non existing keys. */
+         if ((o = lookupKeyReadOrReply(c,c->argv[1],shared.czero)) == NULL ||
+             checkType(c,o,OBJ_STRING)) return;
+         p = getObjectReadOnlyString(o,&strlen,llbuf);

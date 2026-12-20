@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__tokio-4898",
+ "summary": "Remove WRITABLE interest from signal driver receiver.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "graded tests",
+   "test_evidence": "",
+   "unstated_detail": "none found",
+   "issue_check": "Test expects io_driver_ready_count 1 (down from 2); the issue says to remove WRITABLE, which forces this.",
+   "alternative": "none",
+   "guessable": "yes",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

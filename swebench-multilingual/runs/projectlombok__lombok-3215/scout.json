@@ -1,0 +1,17 @@
+{
+ "instance_id": "projectlombok__lombok-3215",
+ "summary": "@SuperBuilder generic type var name B clashes with superclass named B.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "javac-SuperBuilderNameClashes.java(TestWithDelombok)",
+   "test_evidence": "class ExtendsClauseCollision extends B implements B2.B4<Object>, B3<Object>; expected type param B4",
+   "unstated_detail": "Test also requires implements clauses and first-token-only qualified names to be reserved",
+   "issue_check": "Issue shows only an extends clause, no interfaces",
+   "alternative": "Fix reserving only the superclass name leaves B2 colliding with interface B2",
+   "guessable": "Fairly natural to handle whole header; sceptic can dismiss",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

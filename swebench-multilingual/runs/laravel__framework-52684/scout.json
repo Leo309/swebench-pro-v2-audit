@@ -1,0 +1,17 @@
+{
+ "instance_id": "laravel__framework-52684",
+ "summary": "Str::trim/ltrim/rtrim no longer strip NUL like native trim.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "Str Trim/Ltrim/Rtrim",
+   "test_evidence": "assertSame(trim(\" {$char} \"), Str::trim(...)) for ' ', \\n,\\r,\\t,\\v,\\0",
+   "unstated_detail": "Also all default trim chars, not only \\0",
+   "issue_check": "Issue shows \\0 and says trim() should match native",
+   "alternative": "Only add \\x00 to the regex; \\v is already covered by \\s",
+   "guessable": "Natural; tests match native trim as issue states",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

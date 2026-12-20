@@ -1,0 +1,23 @@
+diff --git a/packages/babel-helpers/src/index.ts b/packages/babel-helpers/src/index.ts
+index 9a9d2389..fbbbfb82 100644
+--- a/packages/babel-helpers/src/index.ts
++++ b/packages/babel-helpers/src/index.ts
+@@ -195,6 +195,18 @@ function permuteHelperAST(
+     let newName = name;
+     while (bindings.has(newName)) newName = "_" + newName;
+ 
++    // The helper itself may be renamed (e.g. `set` -> `_set` because the
++    // program already has a `set` binding). Make sure that none of the helper's
++    // internal bindings ends up with the same name as the helper, otherwise
++    // they would shadow it (e.g. `_set` -> `_set2`).
++    if (id.type === "Identifier" && name !== exportName) {
++      if (newName === id.name) {
++        let i = 2;
++        while (bindings.has(id.name + i)) i++;
++        newName = id.name + i;
++      }
++    }
++
+     if (newName !== name) toRename[name] = newName;
+   });
+ 

@@ -1,0 +1,17 @@
+{
+ "instance_id": "caddyserver__caddy-5761",
+ "summary": "Allow `<< >>` (space after <<) in Caddyfile without being treated as heredoc.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestLexer",
+   "test_evidence": "not-a-heredoc <<HERE SAME LINE ... expected tokens `<<HERE`,`SAME`,`LINE`; `<<<EOF content` -> tokens `<<<EOF`,`content`; removed case expecting error for 'HERE SAME LINE'",
+   "unstated_detail": "Any space after a `<<`-prefixed word ends a plain token, so previously-erroring inputs (`<<HERE SAME LINE`, `<<<EOF content`) now lex as ordinary tokens",
+   "issue_check": "Issue only shows `<<  >>` (bare << followed by spaces). Nothing on <<MARKER followed by extra words or triple <.",
+   "alternative": "Treat `<<` as literal only when immediately followed by whitespace (len(val)==2), keeping the existing error for `<<HERE SAME LINE`; fixes issue but fails the flipped test cases.",
+   "guessable": "Existing repo test explicitly expects an error for `<<HERE SAME LINE`; most solvers keep it, so they would not guess the flip.",
+   "confidence": 3
+  }
+ ],
+ "best_confidence": 3
+}

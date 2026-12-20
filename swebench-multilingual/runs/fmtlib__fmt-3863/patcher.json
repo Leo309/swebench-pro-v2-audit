@@ -1,0 +1,20 @@
+{
+ "instance_id": "fmtlib__fmt-3863",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1 (with H2 as its nested consequence): the hidden test requires plain {:s} on a char range to emit the string wrapped in double quotes, contradicting the issue table and P2286, which show {:s} of {'H','\\t','l','l','o'} as unquoted 'H<TAB>llo'.",
+ "alt_design": "range_formatter::parse accepts 's' and '?s' (only when T == Char, else 'invalid format specifier'); format() collects the chars into a buffer and writes them via detail::write as a string, with presentation_type::debug for '?s' (quoted+escaped) and no quotes for 's' -- exactly the issue's table and C++23 std::format semantics. Same overall structure as gold (flags in range_formatter, buffer + detail::write, ranges.h includes format.h); only the plain-'s' output differs. Verified locally: {:s}->abc, {:?s}->\"a\\n\\t\", {::s} on vector<vector<char>> -> [abc, abc], {::?s} -> [\"abc\", \"abc\"]; builds under -std=c++11.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["ranges_test.format_vector"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Plain {:s} on a range of chars must wrap the output in double quotes (\"abc\"), while the issue/P2286 say {:s} is unquoted (H<TAB>llo). Nested {::s} inherits the same quotes ([\"abc\", \"abc\"]).",
+   "failing_tests": ["ranges_test.format_vector"],
+   "failing_assertion_or_compile_error": "ranges-test.cc:64 fmt::format(\"{:s}\", vc) Which is \"abc\" vs \"\\\"abc\\\"\"; :66 fmt::format(\"{:s}\", vec) Which is \"a\\n\\t\" vs \"\\\"a\\n\\t\\\"\"; :67 fmt::format(\"{::s}\", vvc) Which is \"[abc, abc]\" vs \"[\\\"abc\\\", \\\"abc\\\"]\". The {:?s} assertion (line 65) passes.",
+   "minimal_fix": "In write_string, emit Char('\"') before and after the string when not in '?s' mode (4 changed lines; nothing else changed)."
+  }
+ ],
+ "notes": "Gold control resolved (28s). alt fails only the three quoted-{:s} assertions; alt_fixed (adds quotes for plain 's') resolves with 0 F2P/0 P2P failures. The test encodes behaviour that directly contradicts the issue's explicit example table, so a solver following the issue precisely cannot pass. 3 evals used."
+}

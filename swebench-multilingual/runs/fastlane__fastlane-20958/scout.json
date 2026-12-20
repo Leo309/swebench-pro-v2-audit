@@ -1,0 +1,17 @@
+{
+ "instance_id": "fastlane__fastlane-20958",
+ "summary": "import_from_git with no cache_path (default) fails to find the Fastfile after a regression.",
+ "hypotheses": [
+  {
+   "test": "works when no cache is provided",
+   "test_evidence": "expect(UI).not_to receive(:message).with(caching_message); import_from_git(url: ..., cache_path: nil); works",
+   "unstated_detail": "Not caching path must run checkout; test also forbids the 'Eligible for caching' message",
+   "issue_check": "Issue shows the missing git checkout for default case; expected fix is to checkout. Message check is already existing behaviour.",
+   "alternative": "Any fix that runs checkout when not cached passes; I found no sane fix that fails.",
+   "guessable": "Behavioural real-git test, any correct fix passes.",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

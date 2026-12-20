@@ -1,0 +1,26 @@
+{
+ "instance_id": "fluent__fluentd-3466",
+ "verdict": "MINOR",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "test/plugin/test_in_tail.rb:2028 assert_equal([new_target_info.ino], inodes): <[6431305]> expected but was <[6431303]> (real assertion; both events were received, only the ino stored in the private @tails key differs)",
+ "issue_quotes": [
+  "I found that logs are duplicated in Elasticsearch.",
+  "Expect Kibana to also receive 1,200,000 logs. However, it receives **1,622,486** entires.",
+  "When the log is rotated, 2 entries added to the pos file."
+ ],
+ "attack": {
+  "a": "Alt makes existence_path use tw.ino (the inode the watcher follows) instead of the stale key ino, marks the rotated watcher unwatched and fixes TargetInfo.new(@path, stat.ino). This removes the duplicate-watcher path in refresh_watchers (in_tail.rb:345-372) and violates no sentence of the issue. But it deliberately leaves the @tails key holding the old inode (TargetInfo hash/eql are path-only, position_file.rb:253-267), i.e. it works around the stale state rather than correcting it; a maintainer would likely ask for the key to be replaced. Not built to fail, but not the natural fix.",
+  "b": "Not stated. The issue speaks only of duplicated records and extra pos-file entries; @tails and its keys are never mentioned.",
+  "c": "Partly. @tails keyed by TargetInfo is an existing private structure and base tests already inspect it via instance_variable_get (test_in_tail.rb:1403-1412, 1914-1920, 1951-1952, 2137-2139), but none asserts the ino field of a key, so the exact detail is not forced.",
+  "d": "Largely yes. The root cause is that Hash#[]= with an eql key keeps the old key object; a solver who finds it will most often delete the old key before reassigning (as gold does), which passes. Only solvers fixing at the reader side (alt) or re-keying @tails would fail.",
+  "e": "Yes: one added line, @tails.delete(rotated_target_info), in the follow_inodes branch of update_watcher.",
+  "f": "Dismissal: 'the alt leaves @tails keyed by a TargetInfo with a stale inode, which is exactly the inconsistent state that caused the bug, and the test checks that this state is corrected.' This largely holds; the test is implementation-coupled, but the state it checks is the bug's root cause in an existing structure."
+ },
+ "category": "structure",
+ "reason_one_paragraph": "Reproduced gold=true, alt=false, alt_fixed=true with a one-line difference. The fail-to-pass test never checks for duplicate events; it reads the private @tails hash and requires the key's ino to be the new inode after rotation. An alternative that stops the duplication by reading the watcher's own inode in existence_path is rejected. However the checked state is the direct root cause of the bug in an existing structure that base tests already inspect, the natural fix (delete the stale key) passes, and the alt leaves stale internal state a maintainer could fairly object to. True but dismissible, so a note rather than a reportable defect.",
+ "one_line": "test_should_replace_target_info asserts on the inode stored in keys of the private @tails hash rather than on duplicate events, so a fix that prevents duplication without replacing the stale key is rejected."
+}

@@ -1,0 +1,6 @@
+{
+ "instance_id": "php-cs-fixer__php-cs-fixer-8064",
+ "summary": "simple_to_complex_string_variable should convert ${name[0]} / ${name['key']} to {$name[0]}.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,22 @@
+{
+ "instance_id": "projectlombok__lombok-3350",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: the graded test needs a new built-in addNullAnnotations flavor literally named `jakarta`, which the issue never mentions (the issue uses CUSTOM:jakarta.annotation.Nonnull:jakarta.annotation.Nullable and asks only for builder @Nullable copying).",
+ "alt_design": "Adds jakarta.annotation.Nonnull to NONNULL_ANNOTATIONS and jakarta.annotation.Nonnull/Nullable to COPY_TO_SETTER/BASE_COPYABLE annotations in HandlerUtil -- identical to gold's HandlerUtil change. This fixes exactly what the issue reports (builder param copy, plus null-checks for @jakarta Nonnull) and the user's CUSTOM config keeps working. It does not add a NullAnnotationLibrary.JAKARTA flavor, which the issue never requests.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["javac-NullLibrary3.java(lombok.transform.TestWithDelombok)"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "A built-in flavor value `jakarta` for lombok.addNullAnnotations (NullAnnotationLibrary.JAKARTA)",
+   "failing_tests": ["javac-NullLibrary3.java(lombok.transform.TestWithDelombok)"],
+   "failing_assertion_or_compile_error": "Problem on directive line: Error while parsing the value for 'lombok.addNullAnnotations' value 'jakarta' (should be none | javax | eclipse | ... | CUSTOM:...) at conf line #1",
+   "minimal_fix": "One line in NullAnnotationLibrary.java: public static final NullAnnotationLibrary JAKARTA = new NullAnnotationLibrary(\"jakarta\", \"jakarta.annotation.Nonnull\", \"jakarta.annotation.Nullable\", false);"
+  }
+ ],
+ "gold_adds_test_data": false,
+ "gold_adds_test_data_notes": "No. All graded F2P inputs (before/after-delombok/after-ecj NullLibrary3.java and the jakarta.annotation stubs) come from test.patch. gold.patch only touches src/ and website/.",
+ "notes": "The test never exercises the issue's @Builder/CUSTOM scenario; it only checks the `jakarta` flavor via //CONF. Caveat on strength: the flavor is fairly guessable (the title says 'Support Jakarta ...' and it mirrors the existing `javax` flavor), so a solver could plausibly add it. Still, the issue's own repro is fully fixed without it. No image changes needed (no PKIX problem). Used 3 evals."
+}

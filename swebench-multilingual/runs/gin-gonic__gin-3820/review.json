@@ -1,0 +1,27 @@
+{
+ "instance_id": "gin-gonic__gin-3820",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "form_mapping_test.go:61 (TestMappingBaseTypes, 'file value:*multipart.FileHeader') Not equal: expected: &multipart.FileHeader{Filename:\"\", Header:textproto.MIMEHeader(nil), Size:0, ...} actual: (*multipart.FileHeader)(nil). Real testify assertion; patch applied, no timeout, all 16 PASS_TO_PASS pass.",
+ "issue_quotes": [
+  "Binding a non mandatory file parameter will directly result in an error message",
+  "// will report an error when file is not uploaded.\n// Can we set it a nil pointer by default ?",
+  "File  *multipart.FileHeader `form:\"file\" `",
+  "## Actual result\n\nerr: unexpected end of JSON input"
+ ],
+ "attack": {
+  "a": "Yes. Reviewer ran the issue's own multipart body (file part with filename=\"\") through FormMultipart.Bind in the task image: base -> err 'unexpected end of JSON input'; gold -> err nil, File = non-nil empty &multipart.FileHeader{}; alt -> err nil, File = nil. Alt violates no sentence of the issue and delivers exactly what the reporter asks ('Can we set it a nil pointer by default ?'). It is a plausible mergeable shape (guard in setByForm, binding/form_mapping.go default branch). One wart: because the field reports not-set, mapping() falls through to the FileHeader's exported subfields, so a form key literally named Filename/Size could populate it; that is pre-existing gin behaviour for any nested struct and irrelevant to the failing assertion.",
+  "b": "Not stated, not in an example, not derivable. The only sentence in the issue about the resulting value asks for nil, the opposite of what the test asserts (&multipart.FileHeader{}). The 'Expectations' section contains only a curl command, no output.",
+  "c": "Weakly. No interface or base-commit test forces it: no test at base maps an empty value into any pointer field (form_mapping_test.go has only {F *int}, \"9\"), and binding/multipart_form_mapping_test.go only covers uploaded files. The generic Ptr path in mapping() (form_mapping.go ~L88-103) allocates the pointer whenever the inner set reports isSet, so e.g. *int with \"\" would become a pointer to 0; that is a convention for scalars parsed from text, but a FileHeader is never parsed from a text value, so the analogy does not force a non-nil dummy header. Not a strong yes.",
+  "d": "Split, not a clear default. The cheapest fix at the error site (skip json.Unmarshal for multipart.FileHeader in setWithProperType) happens to produce gold's non-nil empty header and passes. But a solver who follows the issue's explicit request for nil, or who fixes it in the natural multipart-specific place (multipartRequest.TrySet in multipart_form_mapping.go), fails: the test calls mapping() with a plain formSource, bypassing the multipart setter, and asserts non-nil. So careful readers of the issue are the ones penalised.",
+  "e": "Yes. alt vs alt_fixed differ in one token: 'return false, nil' -> 'return true, nil' in the new FileHeader guard.",
+  "f": "Dismissal: 'The bug is the error; the nil remark is a question inside a code comment, and the test just encodes the fix the maintainers chose.' It does not hold well: the test does not check the absence of the error only, it pins the resulting value to a non-nil empty FileHeader, which is the opposite of the only outcome the reporter mentions and is the worse outcome for users (an `if f.File != nil` check now sees a phantom upload). A maintainer cannot claim the detail was implied when the issue text points the other way."
+ },
+ "category": "contradiction",
+ "reason_one_paragraph": "The issue reports that binding an optional *multipart.FileHeader field fails with 'unexpected end of JSON input' when no file is uploaded, and its only statement about the desired value is 'Can we set it a nil pointer by default ?'. The single FAIL_TO_PASS test adds a TestMappingBaseTypes row that maps an empty form value into struct{ F *multipart.FileHeader } and asserts the field equals &multipart.FileHeader{} (non-nil, empty). A patch that removes the error and leaves the pointer nil, as the reporter asked, fails solely on that nil-vs-empty-struct comparison; flipping one token so the field counts as 'set' makes it pass. Verified end to end on the issue's own request: gold yields a non-nil empty header, alt yields nil, both without error. Nothing at the base commit forces the non-nil result; the scalar-pointer convention is only a weak analogy. The caveat is that the most local fix happens to match gold, so not every solver is affected.",
+ "one_line": "The hidden test requires an un-uploaded optional file field to bind to a non-nil empty &multipart.FileHeader{}, while the issue's only stated wish is for it to be a nil pointer; a fix that removes the error and leaves the pointer nil is rejected."
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "hashicorp__terraform-35611",
+ "summary": "removed block with provisioner for a resource inside a module is not executed.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "TestContext2Apply_provisionerDestroyRemoved",
+   "test_evidence": "from = module.foo.aws_instance.foo (fixture) with state in module.foo",
+   "unstated_detail": "None beyond issue; behaviour test.",
+   "issue_check": "Issue's repro uses removed from = module.null.null_resource.main.",
+   "alternative": "Any fix attaching removed config to module resources passes.",
+   "guessable": "Forced by issue.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

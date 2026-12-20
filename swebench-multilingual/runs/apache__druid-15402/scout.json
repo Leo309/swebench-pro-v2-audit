@@ -1,0 +1,17 @@
+{
+ "instance_id": "apache__druid-15402",
+ "summary": "Result-level cache for groupBy drops/misaligns values when there are multiple post-aggregators.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "GroupByQueryQueryToolChestTest#testCacheStrategy",
+   "test_evidence": "ResultRow.of(123L, dimValue, 1, dimValue, 10, 20) round trip with two ConstantPostAggregators",
+   "unstated_detail": "none; round trip of all post-aggs",
+   "issue_check": "Issue shows a3 NULL and a2 wrong from cache; any correct fix restores all.",
+   "alternative": "none",
+   "guessable": "Yes.",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

@@ -1,0 +1,17 @@
+{
+ "instance_id": "fluent__fluentd-4311",
+ "summary": "rotate_age daily/weekly/monthly raises ArgumentError because config converts the value to a symbol.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "strings for rotate_age[daily|weekly|monthly]",
+   "test_evidence": "assert_equal(age, sc.log.rotate_age)  (was age.to_sym)",
+   "unstated_detail": "SystemConfig#log.rotate_age must return the string, not a symbol.",
+   "issue_check": "Issue only shows the logger error 'invalid :shift_age :daily, should be daily...'; never says the config value type.",
+   "alternative": "Keep rotate_age as a symbol in SystemConfig and convert to string where Logger is constructed; error disappears but test (and old test asserted symbols) disagree.",
+   "guessable": "The error message strongly hints to drop to_sym; most solvers would do that.",
+   "confidence": 2
+  }
+ ],
+ "best_confidence": 2
+}

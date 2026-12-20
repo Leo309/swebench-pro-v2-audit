@@ -1,0 +1,6 @@
+{
+ "instance_id": "fluent__fluentd-4598",
+ "summary": "http_server helper mutates the path string (<<), raising FrozenError on frozen paths.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

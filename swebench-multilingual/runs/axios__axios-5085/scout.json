@@ -1,0 +1,17 @@
+{
+ "instance_id": "axios__axios-5085",
+ "summary": "AxiosHeaders get/headers['set-cookie'] should return an array of cookies rather than a joined string.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "issues 5028 should handle set-cookie headers as an array",
+   "test_evidence": "assert.deepStrictEqual(res.headers['set-cookie'], [cookie1, cookie2])",
+   "unstated_detail": "Only the response header property must be an array (the AxiosHeaders toJSON test is not graded)",
+   "issue_check": "Issue says get('set-cookie') should return array; test checks property access, which any fix preserving arrays satisfies",
+   "alternative": "Fix preserving array in set path without touching toJSON passes",
+   "guessable": "Yes",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

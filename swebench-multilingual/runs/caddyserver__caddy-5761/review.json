@@ -1,0 +1,26 @@
+{
+ "instance_id": "caddyserver__caddy-5761",
+ "verdict": "HARD",
+ "reproduced": {
+  "gold": true,
+  "alt": false,
+  "alt_fixed": true
+ },
+ "alt_failure_text": "=== RUN   TestLexer\n    lexer_test.go:459: too many '<' for heredoc on line #1; only use two, for example <<END\n--- FAIL: TestLexer (0.00s)",
+ "issue_quotes": [
+  "caddy template cannot use << >>?",
+  "between <<  >>",
+  "Error: adapting config using caddyfile: heredoc marker on line #3 must contain only alpha-numeric characters, dashes and underscores; got '  >>'"
+ ],
+ "attack": {
+  "a": "Yes. alt.patch makes a bare `<<` followed by space/tab a plain token and skips heredoc detection inside quotes, so `between << >>`, `\"<<\" \">>\"` and `\\<< >>` all lex as the hidden test expects. It violates no sentence of the issue (the issue is three lines and one example). It is conservative, not contrived: it keeps the two error behaviours the base test file asserts. Maintainers could plausibly merge it, though they chose a broader rule.",
+  "b": "No. The issue only shows `<<` followed by spaces and `>>`. Nothing mentions `<<<`, or a marker followed by more words on the same line.",
+  "c": "No, the repository points the other way. Base lexer_test.go:369-375 asserts that `heredoc <<HERE SAME LINE` is an error (\"heredoc marker on line #1 must contain only alpha-numeric characters, dashes and underscores; got 'HERE SAME LINE'\"); test.patch deletes that case and requires tokens `<<HERE`,`SAME`,`LINE`. Base lexer.go:141-143 raises 'too many <' as soon as a third `<` is read; test.patch adds `not-a-heredoc <<<EOF content` expecting tokens `<<<EOF`,`content`. No doc or other test at base describes either as a plain token.",
+  "d": "No. A solver who generalises to 'a space after any <<-word ends the token' fixes the second case but then breaks the existing base test at lexer_test.go:369-375, which a careful solver would treat as a regression and narrow. And even that general fix still fails `<<<EOF content`, because the third `<` errors before the space is read; passing needs the 'too many <' check moved to the newline branch, which nothing prompts.",
+  "e": "Yes. alt_fixed differs from alt in two things only: the `len(val) == 2 &&` condition is dropped, and the `<<<` error moves from the immediate `ch == '<'` check to the newline branch. Both are exactly the claimed details.",
+  "f": "Strongest dismissal: 'The fix defines a heredoc as <<MARKER followed by a newline, so anything with a space on the line is an ordinary token, and the test encodes that rule.' It does not hold well: the rule is one of several that fix the issue, the issue gives no hint of it, and it reverses a behaviour that the repository's own test asserted at the base commit, so a solver respecting existing tests is steered away from it."
+ },
+ "category": "unrelated-behaviour",
+ "reason_one_paragraph": "The issue reports only that `between << >>` fails to parse. The hidden TestLexer also requires two behaviour changes the issue never mentions: `<<<EOF content` on one line must lex as plain tokens instead of raising the existing 'too many <' error, and `<<HERE SAME LINE` must lex as plain tokens although the base commit's own test (lexer_test.go:369-375) asserts it is an error. A fix that makes the reported input, the quoted form and the escaped form work, while keeping those two existing errors, fails with a real t.Fatalf at lexer_test.go:459. Reproduced: gold resolved, alt not resolved, alt_fixed resolved. Only the first flipped case is visible in the log because t.Fatalf stops the test; the second is per the patcher's local run and the code path, not separately re-run by me.",
+ "one_line": "TestLexer requires `<<<EOF content` and `<<HERE SAME LINE` to lex as plain tokens, which the issue never mentions and which reverses an error the base commit's own test asserted, so a fix limited to the reported `<< >>` case fails."
+}

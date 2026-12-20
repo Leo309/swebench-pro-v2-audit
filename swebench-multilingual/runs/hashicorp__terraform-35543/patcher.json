@@ -1,0 +1,26 @@
+{
+ "instance_id": "hashicorp__terraform-35543",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "Scout H1 (self-reference/cycle detection only in plan) was tested first and REFUTED: reusing the existing evaluateImportIdExpression in validate (the natural choice) already includes validateImportSelfRef, and passing ImportTargets to the validate graph produces the module-output cycle; all 6 FAIL_TO_PASS tests pass with the alt. The CANDIDATE is a different unstated detail found in execution: hidden P2P tests require ctx.Validate(m, &ValidateOpts{}) to SUCCEED for import blocks whose target resource has no configuration (config-generation candidates), whereas the issue explicitly expects validate to catch `import { to = null_resource.not-a-real-resource }`.",
+ "alt_design": "Validate passes c.findImportTargets(config) into the validate PlanGraphBuilder (as plan does) and NodeValidatableResource.Execute evaluates every import block's id (and for_each, known or unknown) via the existing evaluateImportIdExpression/forEachEvaluator with allowUnknown=true, so undefined vars/locals and self-references are reported. Missing target resources are reported by the existing ConfigTransformer.validateImportTargets check, exactly as the issue's third example asks. To keep `terraform plan -generate-config-out` working (the CLI runs Validate before plan in backend/local/backend_local.go), ValidateOpts gains GenerateConfigPath (mirroring PlanOpts.GenerateConfigPath) and the local backend passes op.GenerateConfigOut. So plain `terraform validate` reports import targets without config (as the issue requests), while plan with -generate-config-out still accepts them. Gold instead lets validate always accept root-module single-instance import targets without config and only errors at plan time (so gold's validate does NOT catch the issue's third example).",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["TestContext2Plan_importIntoModuleWithGeneratedConfig", "TestContext2Plan_importResourceConfigGen", "TestContext2Plan_importResourceConfigGen/test_object.a", "TestContext2Plan_importResourceConfigGenWithAlias", "TestContext2Plan_importResourceConfigGenWithAlias/test_object.a", "TestContext2Plan_importWithSensitives"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Validate with default ValidateOpts{} (no knowledge of -generate-config-out) must not error on root-module, single-instance import targets that have no resource configuration; the missing-config error is deferred to plan. This contradicts the issue's expected behavior for `import { to = null_resource.not-a-real-resource }`.",
+   "failing_tests": ["TestContext2Plan_importIntoModuleWithGeneratedConfig", "TestContext2Plan_importResourceConfigGen", "TestContext2Plan_importResourceConfigGenWithAlias", "TestContext2Plan_importWithSensitives"],
+   "failing_assertion_or_compile_error": "context_plan_import_test.go: diags := ctx.Validate(m, &ValidateOpts{}); if diags.HasErrors() { t.Fatalf(\"unexpected errors...\") } -> 'Configuration for import target does not exist: The configuration for the given import target test_object.a does not exist. If you wish to automatically generate config for this resource, use the -generate-config-out option within terraform plan...'",
+   "minimal_fix": "context_validate.go: when opts.GenerateConfigPath is empty, still build the validate graph as if config generation were possible (generateConfigPath defaults to a placeholder), so config-less generatable targets are accepted."
+  },
+  {
+   "detail": "Consequence of the above: once validate accepts config-less targets, an import block using for_each must be treated as not eligible for config generation (TestContext2Plan_importGenerateNone expects Validate to error). Needed only in alt_fixed; the alt passed this F2P test because it rejected all config-less targets.",
+   "failing_tests": ["TestContext2Plan_importGenerateNone (only after fix 1; verified locally)"],
+   "failing_assertion_or_compile_error": "if !diags.HasErrors() { t.Fatal(\"expected errors, got none\") }",
+   "minimal_fix": "transform_config.go validateImportTargets: canGenerate additionally requires i.Config.ForEach == nil."
+  }
+ ],
+ "notes": "3 evals used. H1 refuted (self-ref and cycle checks come for free when reusing existing helpers). Strength of candidate: the failing tests demand behavior opposite to the issue's explicit third example; a solver who reads the issue literally and also preserves the CLI's plan -generate-config-out flow (via a ValidateOpts option) fails 4 P2P tests (6 incl. subtests). Counterpoint: a maintainer-minded solver might notice that validate cannot know about config generation and choose to defer, as gold did; gold's validate does not catch the issue's third example at all. TestContextApply_deferredActions and TestContext2Plan_generateConfigWithNestedId (not graded) fail on alt for the same reason. The alt_fixed placeholder generate path is a deliberately minimal causal control, not a proposed design. No image changes."
+}

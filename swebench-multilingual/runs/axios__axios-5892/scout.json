@@ -1,0 +1,17 @@
+{
+ "instance_id": "axios__axios-5892",
+ "summary": "Treat content-encoding header value case-insensitively so GZIP responses are decompressed.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "GZIP decompression should support decompression",
+   "test_evidence": "adds GZIP: gzip(responseBody) case to existing decompression tests",
+   "unstated_detail": "none",
+   "issue_check": "Issue states case-insensitivity expected",
+   "alternative": "Any lowercase normalization passes",
+   "guessable": "Yes",
+   "confidence": 0
+  }
+ ],
+ "best_confidence": 0
+}

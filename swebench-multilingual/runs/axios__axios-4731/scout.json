@@ -1,0 +1,17 @@
+{
+ "instance_id": "axios__axios-4731",
+ "summary": "Make default maxBodyLength consistent/documented regardless of maxRedirects (unlimited -1 default).",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "should properly support default max body length (follow-redirects as well)",
+   "test_evidence": "axios.post(url,{data}) with ~20MB body must succeed with default config",
+   "unstated_detail": "Default must be unlimited",
+   "issue_check": "Issue shows maxBodyLength:-1 and maxRedirects:0 succeed/fail inconsistently; axios default -1 is in existing defaults",
+   "alternative": "Any fix making -1 unlimited passes; a fix imposing a documented 10MB cap would fail, but that contradicts axios default -1",
+   "guessable": "Yes; existing default and issue examples force unlimited",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

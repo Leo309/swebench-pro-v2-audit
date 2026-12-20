@@ -1,0 +1,17 @@
+{
+ "instance_id": "tokio-rs__axum-2096",
+ "summary": "Regression: nested router's fallback lost after merge().",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "issue_2072 and merge variants",
+   "test_evidence": "assert_eq!(res.text().await, \"inner\"); ... \"outer\"",
+   "unstated_detail": "Outer fallback preserved when merging a router with fallback into one with nested fallback; plausible semantics.",
+   "issue_check": "Issue expects nested fallback to work after merge and outer fallback to apply elsewhere.",
+   "alternative": "none credible; tests use existing API.",
+   "guessable": "Yes, natural semantics (merge symmetric).",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}

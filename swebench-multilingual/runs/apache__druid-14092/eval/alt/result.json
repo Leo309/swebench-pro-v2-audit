@@ -1,0 +1,17 @@
+{
+ "task": "apache__druid-14092",
+ "patch": "runs/apache__druid-14092/alt.patch",
+ "seconds": 63.0,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "org.apache.druid.discovery.DruidLeaderClientTest#test503ResponseFromServerAndCacheRefresh"
+ ],
+ "p2p_failed": [
+  "org.apache.druid.discovery.DruidLeaderClientTest#testServerFailureAndRedirect"
+ ],
+ "f2p_total": 1,
+ "p2p_total": 1
+}

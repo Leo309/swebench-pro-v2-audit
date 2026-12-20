@@ -1,0 +1,17 @@
+{
+ "instance_id": "preactjs__preact-3763",
+ "summary": "setState callbacks are not run when setState is called multiple times in componentDidMount/subscriptions.",
+ "hypotheses": [
+  {
+   "test": "Lifecycle methods > #componentDidMount > supports multiple setState callbacks",
+   "test_evidence": "this.setState({count:1}, spy); this.setState({count:2}, spy); rerender(); expect(spy).to.have.been.calledTwice",
+   "unstated_detail": "Both callbacks must fire after a single rerender; nothing about ordering required for the graded test",
+   "issue_check": "Issue says callback never executed; expected callbacks run",
+   "alternative": "none plausible",
+   "guessable": "Yes",
+   "confidence": 0,
+   "id": "H1"
+  }
+ ],
+ "best_confidence": 0
+}

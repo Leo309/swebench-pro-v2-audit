@@ -1,0 +1,6 @@
+{
+ "instance_id": "google__gson-2061",
+ "summary": "JsonReader/JsonTreeReader hasNext() must return false at END_DOCUMENT.",
+ "hypotheses": [],
+ "best_confidence": 0
+}

@@ -1,0 +1,20 @@
+{
+ "instance_id": "gin-gonic__gin-3820",
+ "outcome": "CANDIDATE",
+ "hypothesis_tested": "H1: TestMappingBaseTypes requires an empty value mapped into *multipart.FileHeader to yield a non-nil &multipart.FileHeader{}; leaving the pointer nil (as the issue itself suggests: 'Can we set it a nil pointer by default?') fails.",
+ "alt_design": "In setByForm (binding/form_mapping.go), before the scalar path, if the target value is a multipart.FileHeader the function returns (false, nil): a FileHeader can only be filled from an uploaded file, never from a text form value (Go's multipart parser turns a file input submitted with filename=\"\" into a plain value). Because the field is reported as not set, mapping() does not allocate the pointer, so an optional *multipart.FileHeader stays nil. No error is returned, which fixes the reported 'unexpected end of JSON input'. Gold instead returns nil from setWithProperType, so setByForm reports the field as set and mapping() allocates an empty FileHeader. Both fix the issue; alt follows the issue's explicit request for nil. Checked locally: the issue's multipart repro (empty file part) binds with no error and File == nil.",
+ "evals": [
+  {"name": "gold", "resolved": true, "failed_tests": []},
+  {"name": "alt", "resolved": false, "failed_tests": ["TestMappingBaseTypes"]},
+  {"name": "alt_fixed", "resolved": true, "failed_tests": []}
+ ],
+ "unstated_details": [
+  {
+   "detail": "Empty form value mapped into a *multipart.FileHeader field must leave a non-nil pointer to an empty FileHeader instead of nil.",
+   "failing_tests": ["TestMappingBaseTypes"],
+   "failing_assertion_or_compile_error": "form_mapping_test.go:61 assert.Equal: expected &multipart.FileHeader{Filename:\"\", ...}, actual (*multipart.FileHeader)(nil), message 'file value:*multipart.FileHeader'",
+   "minimal_fix": "One token in the new FileHeader branch of setByForm: 'return false, nil' -> 'return true, nil' (field counted as set, so mapping() allocates the pointer)."
+  }
+ ],
+ "notes": "The issue's only stated expectation is 'no error'; its one hint about the resulting value ('Can we set it a nil pointer by default?') is the opposite of what the hidden test asserts. Alt passes all P2P tests and only fails on the nil-vs-empty-struct comparison. 3 evals used; no image changes."
+}

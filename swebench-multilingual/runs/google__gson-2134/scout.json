@@ -1,0 +1,17 @@
+{
+ "instance_id": "google__gson-2134",
+ "summary": "ISO8601Utils.parse must reject non-existent dates such as 2022-14-30.",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "test": "ISO8601UtilsTest#testDateParseInvalidDay/Month",
+   "test_evidence": "catch (ParseException expected) after fail(...)",
+   "unstated_detail": "Failure must surface as ParseException",
+   "issue_check": "Issue says 'likely IllegalArgumentException' and its own test catches Exception",
+   "alternative": "A fix throwing IllegalArgumentException directly (outside the method's try/catch) fails the test",
+   "guessable": "parse() declares throws ParseException and wraps other IAEs, so most solvers get this; but issue text points the other way",
+   "confidence": 1
+  }
+ ],
+ "best_confidence": 1
+}
