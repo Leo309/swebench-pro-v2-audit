@@ -23,6 +23,27 @@ Source: the 14 submissions under `evaluation/multilingual` in SWE-bench/experime
 
 Change in score: min +3.9, max +6.3, mean +5.3 points; spread between models 2.4. Pairs of models whose order flips: 0 of 91. Models whose rank changes: Kimi K2.5, GPT 5.2 Codex.
 
+## Removing 23 confirmed by a second model (23 tasks, 277 left)
+
+| model | tasks submitted | score on 300 | rank | resolved in removed set | score after | change | rank after |
+|---|---|---|---|---|---|---|---|
+| Gemini 3 Flash | 300 | 72.7 | 1 | 3/23 | 77.6 | +5.0 | 1 |
+| Claude 4.6 Opus | 300 | 72.0 | 2 | 5/23 | 76.2 | +4.2 | 2 |
+| Claude 4.5 Opus | 300 | 70.7 | 3 | 5/23 | 74.7 | +4.1 | 3 |
+| GLM 5 | 300 | 69.7 | 4 | 3/23 | 74.4 | +4.7 | 4 |
+| Gemini 3 Pro | 300 | 68.7 | 5 | 3/23 | 73.3 | +4.6 | 5 |
+| MiniMax M2.5 | 297 | 67.7 | 6 | 2/23 | 72.6 | +4.9 | 6 |
+| Kimi K2.5 | 300 | 67.3 | 7 | 1/23 | 72.6 | +5.2 | 6 |
+| Claude 4.5 Sonnet | 300 | 67.0 | 8 | 3/23 | 71.5 | +4.5 | 8 |
+| Gemini 3.5 Flash | 264 | 67.0 | 8 | 3/23 | 71.5 | +4.5 | 8 |
+| GPT 5.2 (high) | 300 | 66.7 | 10 | 2/23 | 71.5 | +4.8 | 8 |
+| GPT 5.2 Codex | 300 | 66.3 | 11 | 2/23 | 71.1 | +4.8 | 11 |
+| Claude 4.5 Haiku | 300 | 64.7 | 12 | 3/23 | 69.0 | +4.3 | 12 |
+| DeepSeek V3.2 | 300 | 59.0 | 13 | 5/23 | 62.1 | +3.1 | 13 |
+| GPT 5 mini | 300 | 39.7 | 14 | 0/23 | 43.0 | +3.3 | 14 |
+
+Change in score: min +3.1, max +5.2, mean +4.4 points; spread between models 2.1. Pairs of models whose order flips: 0 of 91. Models whose rank changes: GPT 5.2 (high), Kimi K2.5.
+
 ## Removing 12 firm (12 tasks, 288 left)
 
 | model | tasks submitted | score on 300 | rank | resolved in removed set | score after | change | rank after |

@@ -9,7 +9,8 @@ F27 = ['prometheus__prometheus-10633','jekyll__jekyll-8771','jekyll__jekyll-8761
 F12 = F27[:12]
 F9 = [t for t in F12 if t not in ('gin-gonic__gin-3820','rubocop__rubocop-13560','phpoffice__phpspreadsheet-3570')]
 A3 = F27[:3]
-SETS = [('all 27 flagged', F27), ('12 firm', F12), ('9 agreed by a second model', F9), ('3 of kind A only', A3)]
+F23 = [t for t in F27 if t not in ('phpoffice__phpspreadsheet-3570','gin-gonic__gin-3820','rubocop__rubocop-13560','tokio-rs__axum-1730')]
+SETS = [('all 27 flagged', F27), ('23 confirmed by a second model', F23), ('12 firm', F12), ('9 agreed by a second model', F9), ('3 of kind A only', A3)]
 subs = {}
 for d in sorted(glob.glob(exp + '/*/')):
     det = json.load(open(d + 'per_instance_details.json'))
