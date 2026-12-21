@@ -34,7 +34,7 @@ and the reviewer keeps it.
 | reviewer MINOR (true, but the detail is what the repository's conventions point to) | 22 |
 | reviewer DROP (the failing alternative did not really fix the issue) | 5 |
 
-So 27 of 300 tasks (9%) are flagged. Per-task lines are in `runs/RESULTS_TABLE.md`, evidence in `runs/<task>/`.
+So this pipeline flagged 27 of 300 tasks. Per-task lines are in `runs/RESULTS_TABLE.md`, evidence in `runs/<task>/`.
 
 The 27 fall into four kinds, from least to most dependent on judgment:
 
@@ -99,7 +99,8 @@ runs/_batches/, pilot_ids.json, batch3_ids.json   task id lists used along the w
 
 ## Limits
 
-- Lower bound: 240 of the 242 tasks the scout scored 0 or 1 were not executed.
+- Coverage: 240 of the 242 tasks the scout scored 0 or 1 were not executed, so the count says what this pipeline flagged, not how many tasks are defective.
+- A second model (GPT Astra 6.3, read-only review) agreed the defect is real for 23 of the 27; it disagreed on `phpoffice__phpspreadsheet-3570` and would not report `gin-gonic__gin-3820`, `rubocop__rubocop-13560` or `tokio-rs__axum-1730` as worded.
 - HARD / MINOR / DROP is a judgment by one reviewer model per task; the execution facts are
   not. About a dozen HARD entries were also checked by hand against the raw issue text.
 - The alternative patches were written by a model that had seen the gold patch, so they show
@@ -117,9 +118,17 @@ runs/_batches/, pilot_ids.json, batch3_ids.json   task id lists used along the w
   entry; Cucumber scenarios are identified by line number; a failed build is reported as
   `patch_applied: false`.
 - One run per patch, no repeat for flakiness beyond the reviewer's re-run of each triple.
-- Prior work: a search of the SWE-bench and SWE-bench/experiments issue trackers and the web
-  on 2026-12-20 found no audit of Multilingual for over-strict tests (X and
-  Chinese-language sources were not searched).
+- Prior work: Auto Benchmark Audit (Wang et al., arXiv 2605.26079; per-task page at
+  https://autobenchaudit.com/benchmark/swe_bench_multilingual) audited this benchmark before
+  this work and flags 42 of the 300 tasks. 22 of the 27 tasks flagged here are on that list
+  (`runs/aba_2605.26079_flagged.json`, read from the page on 2026-12-21); the five that are
+  not are `babel__babel-15649`, `fastlane__fastlane-20642`, `gin-gonic__gin-3820`,
+  `hashicorp__terraform-35543` and `rubocop__rubocop-13687`. What this repository adds is
+  the graded executions (gold, alternative, alternative with one detail changed) and the
+  closed-book solve check. An earlier version of this page said no such audit had been
+  found; that was wrong. No report of these tasks was found in the SWE-bench or
+  SWE-bench/experiments issue trackers on 2026-12-20 (X and Chinese-language sources were
+  not searched).
 
 ## License and use of AI
 

@@ -21,13 +21,17 @@ A strict reviewer then re-runs the three evaluations and tries to refute the fin
 | [SWE-bench Multilingual](swebench-multilingual/README.md) | 300 | 60 | 54 | 27 (12 firm, 15 where the test grades behaviour the issue never mentions) | not yet |
 
 The two benchmarks come out very differently. Pro V2 rewrote its task descriptions, and
-almost nothing is left. In Multilingual, 9% of tasks are flagged, including 3 where the
+almost nothing is left. In Multilingual, the pipeline flagged 27 of 300 tasks, including 3 where the
 graded test or its data ships inside the gold patch, and 15 of the 27 flagged tasks are
 resolved by none of the 14 public leaderboard runs (mini-SWE-agent, single attempt, models
 released August 2025 to May 2026; newer models are not on that leaderboard).
 
-Both numbers are lower bounds: only tasks a first-pass reader flagged were executed. The
-per-benchmark pages give the funnel, the limits and how to reproduce one finding.
+These counts are what this pipeline flagged, not a measured defect rate: only tasks a
+first-pass reader flagged were executed, and "flagged" rests on a model reviewer's judgment
+for most entries. For Multilingual, an earlier automated audit (Auto Benchmark Audit,
+arXiv 2605.26079) had already flagged 42 tasks, 22 of which are among the 27 here; this
+repository adds graded executions for them. The per-benchmark pages give the funnel, the
+limits and how to reproduce one finding.
 
 ## Layout
 
