@@ -1,0 +1,5 @@
+- GsonBuilder.registerTypeAdapter now throws IllegalArgumentException for Object.class and for JsonElement or any subclass; registerTypeHierarchyAdapter throws for JsonElement or any subclass (Object stays allowed there, as the issue specifies). Message: "Cannot override built-in adapter for <type>".
+- Javadoc of both methods documents the restriction, the @throws, and points to @JsonAdapter on a field as the alternative.
+- Tests: added two cases to GsonBuilderTest; GsonTest's cloned-factory test registered an adapter for Object.class, so it now uses int.class.
+- Ambiguity: exception type is not named in the issue (chose IllegalArgumentException, matching the existing argument checks); the check applies to every adapter kind, including InstanceCreator. Troubleshooting guide not touched.
+- Maven surefire is not available offline, so the two test classes were run directly with JUnitCore (25 tests pass); gson/target existed before and is gitignored.

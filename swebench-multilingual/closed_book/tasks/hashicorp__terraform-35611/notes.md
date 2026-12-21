@@ -1,0 +1,4 @@
+- AttachResourceConfigTransformer only looked for `removed` blocks in the resource's own module, compared only the resource part of `from`, and gave up when that module no longer existed in config; so a root-level `removed { from = module.x.res.name }` was never attached and its destroy provisioners never ran.
+- Now the transformer searches the resource's module and every ancestor module, matching the block's `from` (module path + resource) relative to the module declaring it; the nearest block wins.
+- Added TestContext2Apply_provisionerDestroyRemovedFromModule (fails before, passes after); internal/terraform, configs, refactoring suites pass.
+- Ambiguity: the issue doesn't say what to do if several ancestors declare a matching block; I chose the one closest to the resource.

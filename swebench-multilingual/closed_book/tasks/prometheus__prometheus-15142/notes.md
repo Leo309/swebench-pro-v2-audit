@@ -1,0 +1,4 @@
+- tsdb/head_append.go: in AppendHistogram and AppendHistogramCTZeroSample, take the series lock when initialising lastHistogramValue/lastFloatHistogramValue on a newly created series; the series is already published in the head, so another appender's Commit can write those fields concurrently (the reported race).
+- Append: the stale-NaN check now reads those two fields under the series lock (same fields, same race, read side).
+- AppendHistogram (integer histogram branch): fixed `if err != nil { s.pendingCommit = true }` to `err == nil`, matching the float-histogram branch; not in the issue text but an evident typo on the adjacent lines.
+- Ambiguity: the issue gives only a race trace with vendored line numbers; I took the unlocked write after getOrCreate as the reported site. No new test added (race is timing dependent); existing tsdb tests pass with -race.

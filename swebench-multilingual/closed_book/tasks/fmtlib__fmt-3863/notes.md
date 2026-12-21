@@ -1,0 +1,5 @@
+- include/fmt/ranges.h: range_formatter::parse now accepts the C++23 range-type specs `s` and `?s` for ranges whose element type is the character type; other element types still get "invalid format specifier".
+- `s` writes the characters with no brackets/separator/quoting; `?s` collects them and writes a quoted, escaped string via detail::write_escaped_string.
+- ranges.h now includes format.h instead of base.h, since escaping and basic_memory_buffer live there.
+- Ambiguity: the issue only shows `s`/`?s`; I did not add `m`, and (as in the standard) `s`/`?s` cannot be combined with `n` or an underlying `:spec`. Width/fill for ranges was not supported before and is not added.
+- Added cases to test/ranges-test.cc (format_vector); full ctest passes.

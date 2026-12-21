@@ -1,0 +1,80 @@
+diff --git a/src/PhpSpreadsheet/Calculation/Calculation.php b/src/PhpSpreadsheet/Calculation/Calculation.php
+index c88656b..59dd668 100644
+--- a/src/PhpSpreadsheet/Calculation/Calculation.php
++++ b/src/PhpSpreadsheet/Calculation/Calculation.php
+@@ -4663,6 +4663,8 @@ class Calculation
+         //    Loop through each token in turn
+         foreach ($tokens as $tokenData) {
+             $token = $tokenData['value'];
++            // Operands (e.g. Structured References) are objects, so we need their string value for any pruning messages
++            $tokenText = ($token instanceof Operands\Operand) ? $token->value() : $token;
+             // Branch pruning: skip useless resolutions
+             $storeKey = $tokenData['storeKey'] ?? null;
+             if ($this->branchPruningEnabled && isset($tokenData['onlyIf'])) {
+@@ -4681,7 +4683,7 @@ class Calculation
+                 ) {
+                     // If branching value is not true, we don't need to compute
+                     if (!isset($fakedForBranchPruning['onlyIf-' . $onlyIfStoreKey])) {
+-                        $stack->push('Value', 'Pruned branch (only if ' . $onlyIfStoreKey . ') ' . $token);
++                        $stack->push('Value', 'Pruned branch (only if ' . $onlyIfStoreKey . ') ' . $tokenText);
+                         $fakedForBranchPruning['onlyIf-' . $onlyIfStoreKey] = true;
+                     }
+ 
+@@ -4713,7 +4715,7 @@ class Calculation
+                 ) {
+                     // If branching value is true, we don't need to compute
+                     if (!isset($fakedForBranchPruning['onlyIfNot-' . $onlyIfNotStoreKey])) {
+-                        $stack->push('Value', 'Pruned branch (only if not ' . $onlyIfNotStoreKey . ') ' . $token);
++                        $stack->push('Value', 'Pruned branch (only if not ' . $onlyIfNotStoreKey . ') ' . $tokenText);
+                         $fakedForBranchPruning['onlyIfNot-' . $onlyIfNotStoreKey] = true;
+                     }
+ 
+diff --git a/tests/PhpSpreadsheetTests/Calculation/Engine/StructuredReferenceBranchPruningTest.php b/tests/PhpSpreadsheetTests/Calculation/Engine/StructuredReferenceBranchPruningTest.php
+new file mode 100644
+index 0000000..9967fdc
+--- /dev/null
++++ b/tests/PhpSpreadsheetTests/Calculation/Engine/StructuredReferenceBranchPruningTest.php
+@@ -0,0 +1,43 @@
++<?php
++
++namespace PhpOffice\PhpSpreadsheetTests\Calculation\Engine;
++
++use PhpOffice\PhpSpreadsheet\Spreadsheet;
++use PhpOffice\PhpSpreadsheet\Worksheet\Table;
++use PHPUnit\Framework\TestCase;
++
++class StructuredReferenceBranchPruningTest extends TestCase
++{
++    private const FORMULA = '=IF(Components[[#This Row],[Part]]="EK","Smoke Damper",'
++        . '(IF(Components[[#This Row],[Part]]="VE","Smoke Fan",'
++        . '(IF([@Part]="JK","Louvre Damper","ok")))))';
++
++    /**
++     * Structured References in a pruned branch of a nested IF used to throw
++     * "Object of class StructuredReference could not be converted to string".
++     */
++    public function testStructuredReferenceInPrunedBranch(): void
++    {
++        $spreadsheet = new Spreadsheet();
++        $workSheet = $spreadsheet->getActiveSheet();
++        $workSheet->fromArray(
++            [
++                ['Part', 'Description'],
++                ['EK', self::FORMULA],
++                ['VE', self::FORMULA],
++                ['JK', self::FORMULA],
++                ['XX', self::FORMULA],
++            ],
++            null,
++            'A1'
++        );
++        $workSheet->addTable(new Table('A1:B5', 'Components'));
++
++        self::assertSame('Smoke Damper', $workSheet->getCell('B2')->getCalculatedValue());
++        self::assertSame('Smoke Fan', $workSheet->getCell('B3')->getCalculatedValue());
++        self::assertSame('Louvre Damper', $workSheet->getCell('B4')->getCalculatedValue());
++        self::assertSame('ok', $workSheet->getCell('B5')->getCalculatedValue());
++
++        $spreadsheet->disconnectWorksheets();
++    }
++}

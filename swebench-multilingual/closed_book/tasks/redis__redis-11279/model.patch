@@ -1,0 +1,46 @@
+diff --git a/src/acl.c b/src/acl.c
+index 2f39e1f..5b92da1 100644
+--- a/src/acl.c
++++ b/src/acl.c
+@@ -384,6 +384,9 @@ user *ACLCreateUser(const char *name, size_t namelen) {
+     user *u = zmalloc(sizeof(*u));
+     u->name = sdsnewlen(name,namelen);
+     u->flags = USER_FLAG_DISABLED;
++    /* Deep payload sanitization is the default, the same state that
++     * "reset" brings the user back to. */
++    u->flags |= USER_FLAG_SANITIZE_PAYLOAD;
+     u->passwords = listCreate();
+     listSetMatchMethod(u->passwords,ACLListMatchSds);
+     listSetFreeMethod(u->passwords,ACLListFreeSds);
+diff --git a/tests/unit/acl.tcl b/tests/unit/acl.tcl
+index 3a1dcbf..fc43058 100644
+--- a/tests/unit/acl.tcl
++++ b/tests/unit/acl.tcl
+@@ -175,7 +175,7 @@ start_server {tags {"acl external:skip"}} {
+         set curruser "hpuser"
+         foreach user [lshuffle $users] {
+             if {[string first $curruser $user] != -1} {
+-                assert_equal {user hpuser on nopass resetchannels &foo +@all} $user
++                assert_equal {user hpuser on nopass sanitize-payload resetchannels &foo +@all} $user
+             }
+         }
+ 
+@@ -747,6 +747,18 @@ start_server [list overrides [list "dir" $server_path "acl-pubsub-default" "allc
+         r PUBLISH hello world
+     }
+ 
++    test {ACL SETUSER RESET reverting to default newly created user} {
++        r ACL DELUSER example
++        r ACL SETUSER example
++        set fresh [r ACL GETUSER example]
++        assert_match {*sanitize-payload*} [dict get $fresh flags]
++
++        r ACL SETUSER example on nopass skip-sanitize-payload ~* &* +@all
++        r ACL SETUSER example reset
++        assert_equal $fresh [r ACL GETUSER example]
++        r ACL DELUSER example
++    }
++
+     test {default: with config acl-pubsub-default allchannels after reset, can access any channels} {
+         r ACL setuser default reset on nopass ~* +@all
+         r SUBSCRIBE foo

@@ -1,0 +1,4 @@
+- Cause: `replaceMarkdownLinks` (packages/docusaurus-utils/src/markdownLinks.ts) regex matched any link prefix ending in `.md`/`.mdx`, so `./file.md__static_image_assets__/image.png` had its `./file.md` prefix rewritten to the doc permalink, turning the image path into a non-relative one.
+- Fix: added a lookahead so the `.mdx?` extension must end the link target (end of line, `#`, `?`, `)`, `>`, whitespace, or a title quote).
+- Added two tests: asset paths containing `.md`/`.mdx` are left untouched (and not reported broken); links with hash/query/title/angle brackets/reference style are still replaced.
+- Ambiguity: issue alternates between `__static_image_assets`/`__static_image__assets` directory spellings; irrelevant since the fix is generic for any path continuing after `.md`.

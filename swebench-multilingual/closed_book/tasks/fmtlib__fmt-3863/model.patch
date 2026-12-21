@@ -1,0 +1,90 @@
+diff --git a/include/fmt/ranges.h b/include/fmt/ranges.h
+index 03eb518..2abcf11 100644
+--- a/include/fmt/ranges.h
++++ b/include/fmt/ranges.h
+@@ -13,7 +13,7 @@
+ #include <tuple>
+ #include <type_traits>
+ 
+-#include "base.h"
++#include "format.h"
+ 
+ FMT_BEGIN_NAMESPACE
+ 
+@@ -388,6 +388,22 @@ struct range_formatter<
+       detail::string_literal<Char, '['>{};
+   basic_string_view<Char> closing_bracket_ =
+       detail::string_literal<Char, ']'>{};
++  bool is_debug_ = false;
++
++  template <typename Output, typename It, typename Sentinel, typename U = T,
++            FMT_ENABLE_IF(std::is_same<U, Char>::value)>
++  auto write_debug_string(Output& out, It it, Sentinel end) const -> Output {
++    auto buf = basic_memory_buffer<Char>();
++    for (; it != end; ++it) buf.push_back(*it);
++    return detail::write_escaped_string(
++        out, basic_string_view<Char>(buf.data(), buf.size()));
++  }
++
++  template <typename Output, typename It, typename Sentinel, typename U = T,
++            FMT_ENABLE_IF(!std::is_same<U, Char>::value)>
++  auto write_debug_string(Output& out, It, Sentinel) const -> Output {
++    return out;
++  }
+ 
+  public:
+   FMT_CONSTEXPR range_formatter() {}
+@@ -414,6 +430,19 @@ struct range_formatter<
+     if (it != end && *it == 'n') {
+       set_brackets({}, {});
+       ++it;
++    } else if (it != end && (*it == 's' || *it == '?')) {
++      // Format a range of characters as a (debug) string: "s" or "?s".
++      if (*it == '?') {
++        is_debug_ = true;
++        ++it;
++      }
++      if (it == end || *it != 's' || !std::is_same<T, Char>::value)
++        report_error("invalid format specifier");
++      ++it;
++      if (it != end && *it != '}') report_error("invalid format specifier");
++      set_brackets({}, {});
++      set_separator({});
++      return it;
+     }
+ 
+     if (it != end && *it != '}') {
+@@ -431,10 +460,12 @@ struct range_formatter<
+   auto format(R&& range, FormatContext& ctx) const -> decltype(ctx.out()) {
+     detail::range_mapper<buffered_context<Char>> mapper;
+     auto out = ctx.out();
+-    out = detail::copy<Char>(opening_bracket_, out);
+-    int i = 0;
+     auto it = detail::range_begin(range);
+     auto end = detail::range_end(range);
++    if (is_debug_) return write_debug_string(out, it, end);
++
++    out = detail::copy<Char>(opening_bracket_, out);
++    int i = 0;
+     for (; it != end; ++it) {
+       if (i > 0) out = detail::copy<Char>(separator_, out);
+       ctx.advance_to(out);
+diff --git a/test/ranges-test.cc b/test/ranges-test.cc
+index 74cbc61..b77fca8 100644
+--- a/test/ranges-test.cc
++++ b/test/ranges-test.cc
+@@ -60,6 +60,14 @@ TEST(ranges_test, format_vector) {
+   auto vc = std::vector<char>{'a', 'b', 'c'};
+   auto vvc = std::vector<std::vector<char>>{vc, vc};
+   EXPECT_EQ(fmt::format("{}", vc), "['a', 'b', 'c']");
++  EXPECT_EQ(fmt::format("{:s}", vc), "abc");
++  EXPECT_EQ(fmt::format("{:?s}", vc), "\"abc\"");
++  auto hello = std::vector<char>{'H', '\t', 'l', 'l', 'o'};
++  EXPECT_EQ(fmt::format("{:s}", hello), "H\tllo");
++  EXPECT_EQ(fmt::format("{:?s}", hello), "\"H\\tllo\"");
++  EXPECT_THROW((void)fmt::format(fmt::runtime("{:s}"), v), fmt::format_error);
++  EXPECT_THROW((void)fmt::format(fmt::runtime("{:?s}"), v), fmt::format_error);
++  EXPECT_THROW((void)fmt::format(fmt::runtime("{:?}"), vc), fmt::format_error);
+   EXPECT_EQ(fmt::format("{}", vvc), "[['a', 'b', 'c'], ['a', 'b', 'c']]");
+   EXPECT_EQ(fmt::format("{:n}", vvc), "['a', 'b', 'c'], ['a', 'b', 'c']");
+   EXPECT_EQ(fmt::format("{:n:n}", vvc), "'a', 'b', 'c', 'a', 'b', 'c'");

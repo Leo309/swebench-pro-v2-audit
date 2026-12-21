@@ -1,0 +1,48 @@
+diff --git a/discovery/puppetdb/fixtures/vhosts.json b/discovery/puppetdb/fixtures/vhosts.json
+index 5ea7b05..0e2f2cd 100644
+--- a/discovery/puppetdb/fixtures/vhosts.json
++++ b/discovery/puppetdb/fixtures/vhosts.json
+@@ -12,6 +12,8 @@
+          "directoryindex": "",
+          "docroot": "/var/www/html",
+          "ensure": "absent",
++         "port": 12345678,
++         "timeout": 1.5,
+          "options": [
+             "Indexes",
+             "FollowSymLinks",
+diff --git a/discovery/puppetdb/puppetdb_test.go b/discovery/puppetdb/puppetdb_test.go
+index 25340be..9c1a49d 100644
+--- a/discovery/puppetdb/puppetdb_test.go
++++ b/discovery/puppetdb/puppetdb_test.go
+@@ -141,6 +141,8 @@ func TestPuppetDBRefreshWithParameters(t *testing.T) {
+ 					model.LabelName("__meta_puppetdb_parameter_ensure"):          model.LabelValue("absent"),
+ 					model.LabelName("__meta_puppetdb_parameter_labels_alias"):    model.LabelValue("edinburgh"),
+ 					model.LabelName("__meta_puppetdb_parameter_options"):         model.LabelValue("Indexes,FollowSymLinks,MultiViews"),
++					model.LabelName("__meta_puppetdb_parameter_port"):            model.LabelValue("12345678"),
++					model.LabelName("__meta_puppetdb_parameter_timeout"):         model.LabelValue("1.5"),
+ 					model.LabelName("__meta_puppetdb_resource"):                  model.LabelValue("49af83866dc5a1518968b68e58a25319107afe11"),
+ 					model.LabelName("__meta_puppetdb_tags"):                      model.LabelValue(",roles::hypervisor,apache,apache::vhost,class,default-ssl,profile_hypervisor,vhost,profile_apache,hypervisor,__node_regexp__edinburgh,roles,node,"),
+ 					model.LabelName("__meta_puppetdb_title"):                     model.LabelValue("default-ssl"),
+diff --git a/discovery/puppetdb/resources.go b/discovery/puppetdb/resources.go
+index 27792b6..33d5eea 100644
+--- a/discovery/puppetdb/resources.go
++++ b/discovery/puppetdb/resources.go
+@@ -46,6 +46,8 @@ func (p *Parameters) toLabels() model.LabelSet {
+ 			labelValue = value
+ 		case bool:
+ 			labelValue = strconv.FormatBool(value)
++		case float64:
++			labelValue = strconv.FormatFloat(value, 'f', -1, 64)
+ 		case []string:
+ 			labelValue = separator + strings.Join(value, separator) + separator
+ 		case []interface{}:
+@@ -59,6 +61,8 @@ func (p *Parameters) toLabels() model.LabelSet {
+ 					values[i] = value
+ 				case bool:
+ 					values[i] = strconv.FormatBool(value)
++				case float64:
++					values[i] = strconv.FormatFloat(value, 'f', -1, 64)
+ 				case []string:
+ 					values[i] = separator + strings.Join(value, separator) + separator
+ 				}

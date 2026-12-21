@@ -1,0 +1,156 @@
+diff --git a/gson/src/main/java/com/google/gson/Gson.java b/gson/src/main/java/com/google/gson/Gson.java
+index afdfc31..380fa7b 100644
+--- a/gson/src/main/java/com/google/gson/Gson.java
++++ b/gson/src/main/java/com/google/gson/Gson.java
+@@ -406,7 +406,7 @@ public final class Gson {
+         }
+         double doubleValue = value.doubleValue();
+         checkValidFloatingPoint(doubleValue);
+-        out.value(value);
++        out.value(doubleValue);
+       }
+     };
+   }
+@@ -430,7 +430,10 @@ public final class Gson {
+         }
+         float floatValue = value.floatValue();
+         checkValidFloatingPoint(floatValue);
+-        out.value(value);
++        // For backward compatibility don't call `JsonWriter.value(float)` because that method has
++        // been newly added and not all custom JsonWriter implementations might override it yet
++        Number floatNumber = value instanceof Float ? value : floatValue;
++        out.value(floatNumber);
+       }
+     };
+   }
+@@ -460,7 +463,7 @@ public final class Gson {
+           out.nullValue();
+           return;
+         }
+-        out.value(value.toString());
++        out.value(Long.toString(value.longValue()));
+       }
+     };
+   }
+diff --git a/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java b/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
+index 84723b1..881c753 100644
+--- a/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
++++ b/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
+@@ -194,7 +194,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++        return;
++      }
++      out.value(value.byteValue());
+     }
+   };
+ 
+@@ -223,7 +227,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++        return;
++      }
++      out.value(value.shortValue());
+     }
+   };
+ 
+@@ -245,7 +253,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++        return;
++      }
++      out.value(value.intValue());
+     }
+   };
+   public static final TypeAdapterFactory INTEGER_FACTORY
+@@ -323,7 +335,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++        return;
++      }
++      out.value(value.longValue());
+     }
+   };
+ 
+@@ -338,7 +354,14 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++        return;
++      }
++      // For backward compatibility don't call `JsonWriter.value(float)` because that method has
++      // been newly added and not all custom JsonWriter implementations might override it yet
++      Number floatNumber = value instanceof Float ? value : value.floatValue();
++      out.value(floatNumber);
+     }
+   };
+ 
+@@ -353,7 +376,11 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) {
++        out.nullValue();
++        return;
++      }
++      out.value(value.doubleValue());
+     }
+   };
+ 
+diff --git a/gson/src/test/java/com/google/gson/functional/PrimitiveTest.java b/gson/src/test/java/com/google/gson/functional/PrimitiveTest.java
+index 6d74cc2..33c8e52 100644
+--- a/gson/src/test/java/com/google/gson/functional/PrimitiveTest.java
++++ b/gson/src/test/java/com/google/gson/functional/PrimitiveTest.java
+@@ -61,6 +61,32 @@ public class PrimitiveTest extends TestCase {
+     assertEquals(expected, actual);
+   }
+ 
++  /**
++   * The adapters for primitive types should convert the provided {@code Number}
++   * to the type they are responsible for, instead of writing it as is.
++   */
++  public void testNumericConversionOnSerialization() {
++    assertEquals("1", gson.toJson(1.5, byte.class));
++    assertEquals("1", gson.toJson(1.5, Byte.class));
++    assertEquals("-1", gson.toJson(65535, short.class));
++    assertEquals("1", gson.toJson(1.5, int.class));
++    assertEquals("1", gson.toJson(new BigDecimal("1.5"), Integer.class));
++    assertEquals("1", gson.toJson(1.5, long.class));
++    assertEquals("1.0", gson.toJson(1, float.class));
++    assertEquals("1.5", gson.toJson(1.5f, float.class));
++    assertEquals("1.0", gson.toJson(1, double.class));
++    assertEquals("1.5", gson.toJson(1.5f, Double.class));
++    assertEquals("null", gson.toJson(null, byte.class));
++
++    Gson customGson = new GsonBuilder()
++        .setLongSerializationPolicy(LongSerializationPolicy.STRING)
++        .serializeSpecialFloatingPointValues()
++        .create();
++    assertEquals("\"1\"", customGson.toJson(1.5, long.class));
++    assertEquals("1.0", customGson.toJson(1, float.class));
++    assertEquals("1.0", customGson.toJson(1, double.class));
++  }
++
+   public void testByteSerialization() {
+     assertEquals("1", gson.toJson(1, byte.class));
+     assertEquals("1", gson.toJson(1, Byte.class));

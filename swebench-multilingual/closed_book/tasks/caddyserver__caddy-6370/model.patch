@@ -1,0 +1,129 @@
+diff --git a/cmd/main.go b/cmd/main.go
+index 6d164d1..58ac93b 100644
+--- a/cmd/main.go
++++ b/cmd/main.go
+@@ -116,33 +116,29 @@ func isCaddyfile(configFile, adapterName string) (bool, error) {
+ 	// has a ".caddyfile" extension, and no adapter is specified, and
+ 	// no adapter module name matches the extension, assume
+ 	// caddyfile adapter for convenience
++	if adapterName != "" {
++		return false, nil
++	}
++
+ 	baseConfig := strings.ToLower(filepath.Base(configFile))
+ 	baseConfigExt := filepath.Ext(baseConfig)
+ 	startsOrEndsInCaddyfile := strings.HasPrefix(baseConfig, "caddyfile") || strings.HasSuffix(baseConfig, ".caddyfile")
+-	extNotCaddyfileOrJSON := (baseConfigExt != "" && baseConfigExt != ".caddyfile" && baseConfigExt != ".json")
+ 
+-	if baseConfigExt == ".json" {
++	if !startsOrEndsInCaddyfile || baseConfigExt == ".json" {
+ 		return false, nil
+ 	}
+ 
+-	// If the adapter is not specified,
+-	// the config file starts with "caddyfile",
+-	// the config file has an extension,
+-	// and isn't a JSON file (e.g. Caddyfile.yaml),
+-	// then we don't know what the config format is.
+-	if adapterName == "" && startsOrEndsInCaddyfile && extNotCaddyfileOrJSON {
++	// If the extension is the name of another registered config
++	// adapter (e.g. Caddyfile.yaml with a "yaml" adapter plugged
++	// in), then we can't know which format the config is in. Any
++	// other extension (e.g. Caddyfile.dev, Caddyfile.preview) is
++	// just part of the file name, so the config is a Caddyfile.
++	if baseConfigExt != "" && baseConfigExt != ".caddyfile" &&
++		caddyconfig.GetAdapter(baseConfigExt[1:]) != nil {
+ 		return false, fmt.Errorf("ambiguous config file format; please specify adapter (use --adapter)")
+ 	}
+ 
+-	// If the config file starts or ends with "caddyfile",
+-	// the extension of the config file is not ".json", AND
+-	// the user did not specify an adapter, then we assume it's Caddyfile.
+-	if startsOrEndsInCaddyfile &&
+-		baseConfigExt != ".json" &&
+-		adapterName == "" {
+-		return true, nil
+-	}
+-	return false, nil
++	return true, nil
+ }
+ 
+ func loadConfigWithLogger(logger *zap.Logger, configFile, adapterName string) ([]byte, string, error) {
+diff --git a/cmd/main_test.go b/cmd/main_test.go
+index 9816b61..674b56b 100644
+--- a/cmd/main_test.go
++++ b/cmd/main_test.go
+@@ -4,6 +4,8 @@ import (
+ 	"reflect"
+ 	"strings"
+ 	"testing"
++
++	"github.com/caddyserver/caddy/v2/caddyconfig"
+ )
+ 
+ func TestParseEnvFile(t *testing.T) {
+@@ -170,6 +172,9 @@ here"
+ }
+ 
+ func Test_isCaddyfile(t *testing.T) {
++	// a config adapter whose name matches the extension makes the format ambiguous
++	caddyconfig.RegisterAdapter("yaml", fakeAdapter{})
++
+ 	type args struct {
+ 		configFile  string
+ 		adapterName string
+@@ -226,7 +231,7 @@ func Test_isCaddyfile(t *testing.T) {
+ 			wantErr: false,
+ 		},
+ 		{
+-			name: "config is Caddyfile.yaml without adapter",
++			name: "config is Caddyfile.yaml without adapter, yaml adapter plugged in",
+ 			args: args{
+ 				configFile:  "./Caddyfile.yaml",
+ 				adapterName: "",
+@@ -234,6 +239,33 @@ func Test_isCaddyfile(t *testing.T) {
+ 			want:    false,
+ 			wantErr: true,
+ 		},
++		{
++			name: "config is Caddyfile.dev without adapter",
++			args: args{
++				configFile:  "./Caddyfile.dev",
++				adapterName: "",
++			},
++			want:    true,
++			wantErr: false,
++		},
++		{
++			name: "config is Caddyfile.preview in hidden folder without adapter",
++			args: args{
++				configFile:  ".serve/Caddyfile.preview",
++				adapterName: "",
++			},
++			want:    true,
++			wantErr: false,
++		},
++		{
++			name: "config is Caddyfile.toml without adapter, no such adapter plugged in",
++			args: args{
++				configFile:  "./Caddyfile.toml",
++				adapterName: "",
++			},
++			want:    true,
++			wantErr: false,
++		},
+ 		{
+ 			name: "json is not caddyfile but not error",
+ 			args: args{
+@@ -257,3 +289,11 @@ func Test_isCaddyfile(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// fakeAdapter is a no-op config adapter used to test
++// config file names that match an adapter name.
++type fakeAdapter struct{}
++
++func (fakeAdapter) Adapt(body []byte, _ map[string]any) ([]byte, []caddyconfig.Warning, error) {
++	return body, nil, nil
++}

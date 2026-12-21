@@ -1,0 +1,4 @@
+- routergroup.go: on a missing static file the StaticFS handler now falls back to `engine.noRoute` instead of `engine.allNoRoute`.
+- Why: `allNoRoute` = global middleware + NoRoute handlers; resetting the chain to it re-ran Logger/Recovery, which had already run for the matched static route, giving two log lines per 404.
+- Added a regression test in routes_test.go (middleware and NoRoute handler each run exactly once); it fails without the fix.
+- Ambiguity: the issue only shows the duplicate log; I kept user NoRoute handlers running (existing behaviour/tests) and only removed the second middleware pass. Group-level middleware is unaffected.

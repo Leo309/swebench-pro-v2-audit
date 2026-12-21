@@ -1,0 +1,5 @@
+- Style/MultipleComparison only treated local variables as the compared subject; it now also accepts a method call (e.g. `hash[:key]`, `obj.type`) compared with `==` on either side, and autocorrects using the call's source.
+- A local variable on either side still takes precedence as the subject, so all previous behaviour (incl. AllowMethodComparison) is unchanged; call-vs-call comparisons stay allowed by default.
+- Added specs, a cop doc example and a changelog entry; autocorrected the 5 new offenses the cop then reports in RuboCop's own lib (`style == :a || style == :b`).
+- Ambiguity: issue expects `%w[X Y]`, but the cop emits `['X', 'Y']` (Style/WordArray handles `%w` afterwards); I kept the cop's existing output format.
+- Changelog PR number/author (#13627, @koic) are guesses since there is no network; repeated calls are collapsed into one call, assumed side-effect free.

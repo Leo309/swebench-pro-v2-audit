@@ -1,0 +1,116 @@
+diff --git a/src/PhpSpreadsheet/Calculation/MathTrig/Round.php b/src/PhpSpreadsheet/Calculation/MathTrig/Round.php
+index d2aa1c0..e341fe1 100644
+--- a/src/PhpSpreadsheet/Calculation/MathTrig/Round.php
++++ b/src/PhpSpreadsheet/Calculation/MathTrig/Round.php
+@@ -67,22 +67,7 @@ class Round
+             return 0.0;
+         }
+ 
+-        $digitsPlus1 = $digits + 1;
+-        if ($number < 0.0) {
+-            if ($digitsPlus1 < 0) {
+-                return round($number - 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_DOWN);
+-            }
+-            $result = sprintf("%.{$digitsPlus1}F", $number - 0.5 * 0.1 ** $digits);
+-
+-            return round((float) $result, $digits, PHP_ROUND_HALF_DOWN);
+-        }
+-
+-        if ($digitsPlus1 < 0) {
+-            return round($number + 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_DOWN);
+-        }
+-        $result = sprintf("%.{$digitsPlus1}F", $number + 0.5 * 0.1 ** $digits);
+-
+-        return round((float) $result, $digits, PHP_ROUND_HALF_DOWN);
++        return self::roundDirected($number, $digits, true);
+     }
+ 
+     /**
+@@ -114,23 +99,49 @@ class Round
+             return 0.0;
+         }
+ 
+-        $digitsPlus1 = $digits + 1;
+-        if ($number < 0.0) {
+-            if ($digitsPlus1 < 0) {
+-                return round($number + 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_UP);
+-            }
+-            $result = sprintf("%.{$digitsPlus1}F", $number + 0.5 * 0.1 ** $digits);
++        return self::roundDirected($number, $digits, false);
++    }
+ 
+-            return round((float) $result, $digits, PHP_ROUND_HALF_UP);
+-        }
++    /**
++     * Excel works with 15 significant digits, so floating point noise
++     * beyond that (e.g. 4.35 * 100 = 434.99999999999994) must not
++     * influence the direction of rounding.
++     */
++    private const SIGNIFICANT_DIGITS = 15;
+ 
+-        if ($digitsPlus1 < 0) {
+-            return round($number - 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_UP);
++    /**
++     * Round away from zero (ROUNDUP) or towards zero (ROUNDDOWN).
++     */
++    private static function roundDirected(float $number, int $digits, bool $awayFromZero): float|string
++    {
++        // Shift the rounding position to the decimal point.
++        $power = 10.0 ** abs($digits);
++        if ($digits < 0) {
++            if (is_infinite($power)) {
++                // Rounding position is far beyond the range of float.
++                return $awayFromZero ? ExcelError::NAN() : 0.0;
++            }
++            $scaled = abs($number) / $power;
++        } else {
++            $scaled = abs($number) * $power;
++        }
++        if ($scaled >= 10.0 ** self::SIGNIFICANT_DIGITS) {
++            // No digits to the right of the rounding position are significant.
++            return $number;
++        }
++        $scaled = self::toSignificantDigits($scaled);
++        $scaled = $awayFromZero ? ceil($scaled) : floor($scaled);
++        $result = ($digits < 0) ? ($scaled * $power) : ($scaled / $power);
++        if (is_infinite($result)) {
++            return ExcelError::NAN();
+         }
+ 
+-        $result = sprintf("%.{$digitsPlus1}F", $number - 0.5 * 0.1 ** $digits);
++        return ($number < 0.0) ? -$result : $result;
++    }
+ 
+-        return round((float) $result, $digits, PHP_ROUND_HALF_UP);
++    private static function toSignificantDigits(float $number): float
++    {
++        return (float) sprintf('%.' . (self::SIGNIFICANT_DIGITS - 1) . 'E', $number);
+     }
+ 
+     /**
+diff --git a/tests/data/Calculation/MathTrig/ROUNDDOWN.php b/tests/data/Calculation/MathTrig/ROUNDDOWN.php
+index fed45cd..76c5383 100644
+--- a/tests/data/Calculation/MathTrig/ROUNDDOWN.php
++++ b/tests/data/Calculation/MathTrig/ROUNDDOWN.php
+@@ -34,4 +34,8 @@ return [
+     ['exception', ''],
+     ['exception', '35.51'],
+     'negative number and precision' => [-31400, '-31415.92654, -2'],
++    'fraction close to next integer' => [249, '249.9975, 0'],
++    'fraction close to next integer, negative' => [-249, '-249.9975, 0'],
++    'fraction close to next integer, with precision' => [249.99, '249.9975, 2'],
++    'floating point noise' => [4.35, '4.35, 2'],
+ ];
+diff --git a/tests/data/Calculation/MathTrig/ROUNDUP.php b/tests/data/Calculation/MathTrig/ROUNDUP.php
+index 9683d54..aa5c667 100644
+--- a/tests/data/Calculation/MathTrig/ROUNDUP.php
++++ b/tests/data/Calculation/MathTrig/ROUNDUP.php
+@@ -34,4 +34,8 @@ return [
+     ['exception', ''],
+     ['exception', '35.51'],
+     'negative number and precision' => [-31500, '-31415.92654, -2'],
++    'small fraction' => [250, '249.0025, 0'],
++    'small fraction negative' => [-250, '-249.0025, 0'],
++    'small fraction with precision' => [249.01, '249.0025, 2'],
++    'floating point noise' => [4.35, '4.35, 2'],
+ ];

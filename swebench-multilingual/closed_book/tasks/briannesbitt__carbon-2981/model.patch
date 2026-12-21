@@ -1,0 +1,105 @@
+diff --git a/src/Carbon/CarbonInterval.php b/src/Carbon/CarbonInterval.php
+index bbff99f..cef2be1 100644
+--- a/src/Carbon/CarbonInterval.php
++++ b/src/Carbon/CarbonInterval.php
+@@ -1324,6 +1324,9 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+     {
+         $properties = \is_array($name) ? $name : [$name => $value];
+ 
++        // Any change of a unit makes the dates the interval was created from obsolete
++        $this->clearStartAndEnd();
++
+         foreach ($properties as $key => $value) {
+             switch (Carbon::singularUnit($key instanceof Unit ? $key->value : rtrim((string) $key, 'z'))) {
+                 case 'year':
+@@ -2129,7 +2132,12 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+      */
+     public function invert($inverted = null): static
+     {
+-        $this->invert = (\func_num_args() === 0 ? !$this->invert : $inverted) ? 1 : 0;
++        $invert = (\func_num_args() === 0 ? !$this->invert : $inverted) ? 1 : 0;
++
++        if ($invert !== $this->invert) {
++            $this->clearStartAndEnd();
++            $this->invert = $invert;
++        }
+ 
+         return $this;
+     }
+@@ -2493,7 +2501,17 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+      */
+     public function cascade(): static
+     {
+-        return $this->doCascade(false);
++        // Cascading only moves values across units, the interval still
++        // represents the same duration between the same dates.
++        $startDate = $this->startDate;
++        $endDate = $this->endDate;
++
++        $this->doCascade(false);
++
++        $this->startDate = $startDate;
++        $this->endDate = $endDate;
++
++        return $this;
+     }
+ 
+     public function hasNegativeValues(): bool
+@@ -3082,6 +3100,16 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+         }
+     }
+ 
++    /**
++     * Forget the dates the interval has been calculated from (if any), so results such as
++     * total() rely on the current values of the units rather than on the initial difference.
++     */
++    private function clearStartAndEnd(): void
++    {
++        $this->startDate = null;
++        $this->endDate = null;
++    }
++
+     private function invertCascade(array $values): static
+     {
+         return $this->set(array_map(function ($value) {
+diff --git a/tests/CarbonInterval/TotalTest.php b/tests/CarbonInterval/TotalTest.php
+index 77e760b..78e54ab 100644
+--- a/tests/CarbonInterval/TotalTest.php
++++ b/tests/CarbonInterval/TotalTest.php
+@@ -280,4 +280,36 @@ class TotalTest extends AbstractTestCase
+     {
+         $this->assertSame(51.0, Carbon::parse('2020-08-10')->diff('2020-09-30')->totalDays);
+     }
++
++    public function testAlterationAfterDiff()
++    {
++        $t1 = Carbon::now();
++        $t2 = $t1->copy()->addMinutes(2);
++
++        $p = $t1->diffAsCarbonInterval($t2);
++        $p->addSeconds(10);
++
++        $this->assertSame(130.0, $p->totalSeconds);
++
++        $p = $t1->diffAsCarbonInterval($t2);
++        $p->subSeconds(10);
++
++        $this->assertSame(110.0, $p->totalSeconds);
++
++        $p = $t1->diffAsCarbonInterval($t2);
++        $p->minutes = 5;
++
++        $this->assertSame(300.0, $p->totalSeconds);
++        $this->assertNull($p->start());
++        $this->assertNull($p->end());
++
++        $this->assertSame(240.0, $t1->diffAsCarbonInterval($t2)->times(2)->totalSeconds);
++        $this->assertSame(-120.0, $t1->diffAsCarbonInterval($t2)->invert()->totalSeconds);
++
++        $p = $t1->diffAsCarbonInterval($t2)->cascade();
++
++        $this->assertSame(120.0, $p->totalSeconds);
++        $this->assertEquals($t1, $p->start());
++        $this->assertEquals($t2, $p->end());
++    }
+ }

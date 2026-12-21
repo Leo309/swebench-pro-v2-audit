@@ -1,0 +1,15 @@
+{
+ "task": "facebook__docusaurus-9183",
+ "patch": "tasks/facebook__docusaurus-9183/model.patch",
+ "seconds": 18.8,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "accepts valid theme config"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 35
+}

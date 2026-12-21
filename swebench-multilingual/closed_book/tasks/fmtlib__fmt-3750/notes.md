@@ -1,0 +1,5 @@
+- include/fmt/format.h: the digit-grouping `write_int` overload (used for `L`) always formatted decimal; it now switches on `specs.type` (dec/hex/bin/oct/chr, error otherwise), honours `#` prefixes, and applies locale grouping to the digits.
+- `prefix_append` moved above that overload so it can be reused; multi-char prefixes (sign + 0x) are now written and counted in the padded size.
+- test/format-test.cc: added cases for `{:LX}` in the default locale and for x/X/b/B/o/c, `#` and width with a grouping facet.
+- Ambiguity: the issue does not say whether separators apply to non-decimal bases; I apply the locale's grouping to all bases (matches std::format, where `L` is base-independent).
+- Built out of tree; format-test and xchar-test pass.

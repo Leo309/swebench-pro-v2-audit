@@ -1,0 +1,5 @@
+- binding/form_mapping.go: setByForm now skips fields of type multipart.FileHeader (value, pointer, slice/array of either) instead of JSON-decoding a plain form value into them.
+- Cause: an empty file input is sent as a part with filename="", which Go puts in MultipartForm.Value as "", and gin then ran json.Unmarshal("") -> "unexpected end of JSON input".
+- Result: the field is left untouched (nil pointer / zero struct / empty slice), for both FormMultipart and Form bindings; `binding:"required"` still fails on it as expected.
+- Added TestFormMultipartBindingEmptyFile (fails without the fix). Only ./binding tests could be run; the root package's deps are not in the offline module cache.
+- Ambiguity: issue only asks "can we set it a nil pointer by default?"; I chose nil/untouched rather than a non-nil empty FileHeader.

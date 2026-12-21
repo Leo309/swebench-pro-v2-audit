@@ -1,0 +1,15 @@
+{
+ "task": "gin-gonic__gin-3227",
+ "patch": "tasks/gin-gonic__gin-3227/model.patch",
+ "seconds": 19.1,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "TestRedirectTrailingSlash"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 0
+}

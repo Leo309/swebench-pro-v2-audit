@@ -1,0 +1,5 @@
+- Cause: intervals built by `diff()` keep `startDate`/`endDate`, and `total()` used those dates even after the units were modified, so `addSeconds(10)` was ignored.
+- Fix (src/Carbon/CarbonInterval.php): `set()` (reached by every magic unit write, hence add/sub/times/multiply/rounding) and an effective `invert()` now forget the start/end dates, so `total()` falls back to the unit values.
+- `cascade()` keeps the dates: it only moves values across units, and keeping them preserves the existing precise totals (e.g. real month lengths).
+- Ambiguity: the issue only shows `addSeconds`; I applied the same rule to every mutation, and left `originalInput` untouched. After a change `start()`/`end()` return null.
+- Added `TotalTest::testAlterationAfterDiff`. Full suite: only the 9 `Tests\PHPStan\MacroTest` failures remain, identical with and without the patch.

@@ -1,0 +1,3 @@
+- lib/adapters/http.js: the decompression switch now compares the response `content-encoding` value lowercased, so `GZIP`, `Gzip`, `BR` etc. are decompressed like their lowercase forms.
+- test/unit/adapters/http.js: added a per-algorithm test sending the encoding name in upper case.
+- Ambiguity: the issue title says the header should be "converted to lower case"; I only made the comparison case-insensitive. The header is still deleted after decompression as before, and left untouched (original casing) for unsupported encodings.

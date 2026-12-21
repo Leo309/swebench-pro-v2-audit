@@ -1,0 +1,67 @@
+diff --git a/lib/faker/default/internet.rb b/lib/faker/default/internet.rb
+index 275a107..f540585 100644
+--- a/lib/faker/default/internet.rb
++++ b/lib/faker/default/internet.rb
+@@ -125,7 +125,9 @@ module Faker
+       end
+ 
+       ##
+-      # Produces a randomized string of characters suitable for passwords
++      # Produces a randomized string of characters suitable for passwords.
++      # It contains lowercase letters and digits, with at least one of each
++      # (the digit is only left out when there is no room for it within max_length).
+       #
+       # @param min_length [Integer] The minimum length of the password
+       # @param max_length [Integer] The maximum length of the password
+@@ -171,22 +173,27 @@ module Faker
+ 
+         # use lower_chars by default and add upper_chars if mix_case
+         lower_chars = ('a'..'z').to_a
+-        password << lower_chars[rand(lower_chars.count - 1)]
++        password << sample(lower_chars)
+         character_bag += lower_chars
+ 
+         if character_types.include?(:mix_case)
+           upper_chars = ('A'..'Z').to_a
+-          password << upper_chars[rand(upper_chars.count - 1)]
++          password << sample(upper_chars)
+           character_bag += upper_chars
+         end
+ 
+         if character_types.include?(:special_characters)
+           special_chars = %w[! @ # $ % ^ & *]
+-          password << special_chars[rand(special_chars.count - 1)]
++          password << sample(special_chars)
+           character_bag += special_chars
+         end
+ 
+-        password << character_bag[rand(character_bag.count - 1)] while password.length < target_length
++        # digits are always allowed, and one is guaranteed as long as it fits in max_length
++        digits = ('0'..'9').to_a
++        password << sample(digits) if password.length < max_length
++        character_bag += digits
++
++        password << sample(character_bag) while password.length < target_length
+ 
+         shuffle(password).join
+       end
+diff --git a/test/faker/default/test_faker_internet.rb b/test/faker/default/test_faker_internet.rb
+index 87509d0..5d4a8a1 100644
+--- a/test/faker/default/test_faker_internet.rb
++++ b/test/faker/default/test_faker_internet.rb
+@@ -159,6 +159,15 @@ class TestFakerInternet < Test::Unit::TestCase
+     assert downcase_count >= 1
+   end
+ 
++  def test_password_includes_a_digit
++    64.times do
++      assert_match(/[0-9]/, @tester.password)
++      assert_match(/[0-9]/, @tester.password(min_length: 8, mix_case: true))
++      assert_match(/[0-9]/, @tester.password(min_length: 8, mix_case: false))
++      assert_match(/[0-9]/, @tester.password(min_length: 4, max_length: 4, mix_case: true, special_characters: true))
++    end
++  end
++
+   def test_password_with_min_length_eq_1_without_mix_case
+     password = @tester.password(min_length: 1, mix_case: false)
+ 

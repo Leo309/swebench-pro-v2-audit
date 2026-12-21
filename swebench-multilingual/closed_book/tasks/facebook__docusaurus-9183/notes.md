@@ -1,0 +1,5 @@
+- CodeBlock/Content/String.tsx: lowercase the resolved code block language (prop, `language-xxx` class, or defaultLanguage) so ```JS / ```PHP get highlighted like ```js / ```php.
+- prism-include-languages.ts and index.ts (webpack ContextReplacementPlugin regex): lowercase `additionalLanguages` entries so `['PHP']` loads `prism-php`.
+- Docs: noted in the code-blocks guide that language names are case-insensitive.
+- Ambiguity: issue asks "bug or doc?"; the title asks for case-insensitivity, so I implemented it in both places (config and code fences) rather than only documenting.
+- Normalized at the consumers rather than in Joi validation, since theme config validation runs with convert disabled (Joi `.lowercase()` would reject instead of converting).

@@ -1,0 +1,13 @@
+{
+ "task": "vuejs__core-11870",
+ "patch": "tasks/vuejs__core-11870/model.patch",
+ "seconds": 20.1,
+ "resolved": true,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 7
+}

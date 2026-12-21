@@ -1,0 +1,247 @@
+diff --git a/docs/_docs/configuration/incremental-regeneration.md b/docs/_docs/configuration/incremental-regeneration.md
+index b538c37..d95e5b8 100644
+--- a/docs/_docs/configuration/incremental-regeneration.md
++++ b/docs/_docs/configuration/incremental-regeneration.md
+@@ -22,7 +22,9 @@ track of both file modification times and inter-document dependencies in the
+ Under the current implementation, incremental regeneration will only generate a
+ document or page if either it, or one of its dependencies, is modified. Currently,
+ the only types of dependencies tracked are includes (using the
+-{% raw %}`{% include %}`{% endraw %} tag) and layouts. This means that plain
++{% raw %}`{% include %}`{% endraw %} tag), layouts and data files (a document or
++page that reads `site.data` is regenerated once any data file is added, changed
++or removed). This means that plain
+ references to other documents (for example, the common case of iterating over
+ `site.posts` in a post listings page) will not be detected as a dependency.
+ 
+diff --git a/features/incremental_rebuild.feature b/features/incremental_rebuild.feature
+index 2d22d2e..6fcea82 100644
+--- a/features/incremental_rebuild.feature
++++ b/features/incremental_rebuild.feature
+@@ -52,6 +52,36 @@ Feature: Incremental rebuild
+     And the _site directory should exist
+     And I should see "Page Layout Changed: Basic Site with Layout" in "_site/index.html"
+ 
++  Scenario: Rebuild when a data file is changed
++    Given I have a _data directory
++    And I have a "_data/colors.yml" file that contains "favorite: red"
++    And I have an "index.html" page that contains "Color: {{ site.data.colors.favorite }}"
++    And I have an "about.html" page that contains "No data here"
++    When I run jekyll build -I
++    Then I should get a zero exit status
++    And the _site directory should exist
++    And I should see "Color: red" in "_site/index.html"
++    When I wait 1 second
++    Then I have a "_data/colors.yml" file that contains "favorite: blue"
++    When I run jekyll build -I
++    Then I should get a zero exit status
++    And the _site directory should exist
++    And I should see "Color: blue" in "_site/index.html"
++    And I should see "No data here" in "_site/about.html"
++
++  Scenario: Rebuild when a data file is added
++    Given I have a _data directory
++    And I have a "_data/colors.yml" file that contains "favorite: red"
++    And I have an "index.html" page that contains "Color: {{ site.data.colors.favorite }} Shape: {{ site.data.shapes.favorite }}"
++    When I run jekyll build -I
++    Then I should get a zero exit status
++    And I should see "Color: red Shape: " in "_site/index.html"
++    When I wait 1 second
++    Then I have a "_data/shapes.yml" file that contains "favorite: square"
++    When I run jekyll build -I
++    Then I should get a zero exit status
++    And I should see "Color: red Shape: square" in "_site/index.html"
++
+   Scenario: Rebuild when an include is changed
+     Given I have a _includes directory
+     And I have an "index.html" page that contains "Basic Site with include tag: {% include about.textile %}"
+diff --git a/lib/jekyll/drops/site_drop.rb b/lib/jekyll/drops/site_drop.rb
+index cc3c60f..77fbd74 100644
+--- a/lib/jekyll/drops/site_drop.rb
++++ b/lib/jekyll/drops/site_drop.rb
+@@ -7,7 +7,6 @@ module Jekyll
+ 
+       mutable false
+ 
+-      delegate_method_as :site_data, :data
+       delegate_methods :time, :pages, :static_files, :tags, :categories
+ 
+       private delegate_method_as :config, :fallback_data
+@@ -24,6 +23,16 @@ module Jekyll
+         (key != "posts" && @obj.collections.key?(key)) || super
+       end
+ 
++      # Data files are not rendered on their own, so register them as dependencies
++      # of the document that is currently being rendered. That way the document
++      # is regenerated in an incremental build once the data has changed.
++      def data
++        if @current_document.respond_to?(:path)
++          @obj.regenerator.add_data_dependencies(@obj.in_source_dir(@current_document.path))
++        end
++        @obj.site_data
++      end
++
+       def posts
+         @site_posts ||= @obj.posts.docs.sort { |a, b| b <=> a }
+       end
+diff --git a/lib/jekyll/reader.rb b/lib/jekyll/reader.rb
+index 5d15177..61b5c42 100644
+--- a/lib/jekyll/reader.rb
++++ b/lib/jekyll/reader.rb
+@@ -28,14 +28,12 @@ module Jekyll
+     #
+     # Returns nothing.
+     def read_data
+-      @site.data = DataReader.new(site).read(site.config["data_dir"])
+-      return unless site.theme&.data_path
++      data_reader = DataReader.new(site)
++      @site.data = data_reader.read(site.config["data_dir"])
+ 
+-      theme_data = DataReader.new(
+-        site,
+-        :in_source_dir => site.method(:in_theme_dir)
+-      ).read(site.theme.data_path)
+-      @site.data = Jekyll::Utils.deep_merge_hashes(theme_data, @site.data)
++      # Let the regenerator know which files the data has been read from.
++      site.regenerator.data_sources = data_reader.sources
++      read_theme_data if site.theme&.data_path
+     end
+ 
+     # Sorts posts, pages, and static files.
+@@ -158,6 +156,17 @@ module Jekyll
+ 
+     private
+ 
++    # Read the data files of the theme and merge them into the site data, which
++    # takes precedence.
++    #
++    # Returns nothing.
++    def read_theme_data
++      data_reader = DataReader.new(site, :in_source_dir => site.method(:in_theme_dir))
++      theme_data = data_reader.read(site.theme.data_path)
++      @site.data = Jekyll::Utils.deep_merge_hashes(theme_data, @site.data)
++      site.regenerator.data_sources += data_reader.sources
++    end
++
+     # Internal
+     #
+     # Determine if the directory is supposed to contain posts and drafts.
+diff --git a/lib/jekyll/readers/data_reader.rb b/lib/jekyll/readers/data_reader.rb
+index 80b57bd..90cb854 100644
+--- a/lib/jekyll/readers/data_reader.rb
++++ b/lib/jekyll/readers/data_reader.rb
+@@ -2,11 +2,12 @@
+ 
+ module Jekyll
+   class DataReader
+-    attr_reader :site, :content
++    attr_reader :site, :content, :sources
+ 
+     def initialize(site, in_source_dir: nil)
+       @site = site
+       @content = {}
++      @sources = []
+       @entry_filter = EntryFilter.new(site)
+       @in_source_dir = in_source_dir || @site.method(:in_source_dir)
+       @source_dir = @in_source_dir.call("/")
+@@ -16,6 +17,9 @@ module Jekyll
+     #
+     # dir - The String relative path of the directory to read.
+     #
++    # The paths of the directories and files that have been read are collected
++    # in @sources.
++    #
+     # Returns @content, a Hash of the .yaml, .yml,
+     # .json, and .csv files in the base directory
+     def read(dir)
+@@ -34,11 +38,7 @@ module Jekyll
+     def read_data_to(dir, data)
+       return unless File.directory?(dir) && !@entry_filter.symlink?(dir)
+ 
+-      entries = Dir.chdir(dir) do
+-        Dir["*.{yaml,yml,json,csv,tsv}"] + Dir["*"].select { |fn| File.directory?(fn) }
+-      end
+-
+-      entries.each do |entry|
++      data_entries(dir).each do |entry|
+         path = @in_source_dir.call(dir, entry)
+         next if @entry_filter.symlink?(path)
+ 
+@@ -56,6 +56,7 @@ module Jekyll
+     # Returns the contents of the data file.
+     def read_data_file(path)
+       Jekyll.logger.debug "Reading:", path.sub(@source_dir, "")
++      @sources << path
+ 
+       case File.extname(path).downcase
+       when ".csv"
+@@ -74,6 +75,20 @@ module Jekyll
+ 
+     private
+ 
++    # List the data files and subdirectories of the given directory, which gets
++    # recorded as a source of the data.
++    #
++    # dir - The string absolute path of the directory to list.
++    #
++    # Returns an Array of entry names.
++    def data_entries(dir)
++      @sources << dir
++
++      Dir.chdir(dir) do
++        Dir["*.{yaml,yml,json,csv,tsv}"] + Dir["*"].select { |fn| File.directory?(fn) }
++      end
++    end
++
+     # @return [Hash]
+     def csv_config
+       @csv_config ||= read_config("csv_reader")
+diff --git a/lib/jekyll/regenerator.rb b/lib/jekyll/regenerator.rb
+index 88c6a81..f7af02e 100644
+--- a/lib/jekyll/regenerator.rb
++++ b/lib/jekyll/regenerator.rb
+@@ -2,7 +2,7 @@
+ 
+ module Jekyll
+   class Regenerator
+-    attr_reader :site, :metadata, :cache
++    attr_reader :site, :metadata, :cache, :data_sources
+     attr_accessor :disabled
+     private :disabled, :disabled=
+ 
+@@ -14,6 +14,9 @@ module Jekyll
+ 
+       # Initialize cache to an empty hash
+       clear_cache
++
++      # No data files have been read yet
++      self.data_sources = []
+     end
+ 
+     # Checks if a renderable object needs to be regenerated
+@@ -113,6 +116,26 @@ module Jekyll
+       regenerate? dependency
+     end
+ 
++    # Set the paths of the data files (and the directories containing them) that
++    # were read into `site.data` for the current build.
++    #
++    # Returns nothing.
++    def data_sources=(paths)
++      @data_sources = paths
++      @data_dependents = {}
++    end
++
++    # Make a path depend on every data source of the site, so that it is
++    # regenerated once a data file is added, changed or removed.
++    #
++    # Returns nothing.
++    def add_data_dependencies(path)
++      return if disabled? || metadata[path].nil? || @data_dependents.key?(path)
++
++      @data_dependents[path] = true
++      data_sources.each { |source| add_dependency(path, source) }
++    end
++
+     # Write the metadata to disk
+     #
+     # Returns nothing.

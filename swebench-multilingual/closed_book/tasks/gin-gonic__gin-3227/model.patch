@@ -1,0 +1,62 @@
+diff --git a/gin.go b/gin.go
+index a2e2e67..9a96028 100644
+--- a/gin.go
++++ b/gin.go
+@@ -95,7 +95,9 @@ type Engine struct {
+ 	// to the corrected path with status code 301 for GET requests and 307 for
+ 	// all other request methods.
+ 	// For example /FOO and /..//Foo could be redirected to /foo.
+-	// RedirectTrailingSlash is independent of this option.
++	// RedirectTrailingSlash is independent of this option: a trailing slash is
++	// only added or removed while fixing the path if RedirectTrailingSlash is
++	// enabled as well.
+ 	RedirectFixedPath bool
+ 
+ 	// HandleMethodNotAllowed if enabled, the router checks if another method is allowed for the
+@@ -622,7 +624,7 @@ func (engine *Engine) handleHTTPRequest(c *Context) {
+ 				redirectTrailingSlash(c)
+ 				return
+ 			}
+-			if engine.RedirectFixedPath && redirectFixedPath(c, root, engine.RedirectFixedPath) {
++			if engine.RedirectFixedPath && redirectFixedPath(c, root, engine.RedirectTrailingSlash) {
+ 				return
+ 			}
+ 		}
+diff --git a/routes_test.go b/routes_test.go
+index d7034b2..392700e 100644
+--- a/routes_test.go
++++ b/routes_test.go
+@@ -220,9 +220,33 @@ func TestRouteRedirectFixedPath(t *testing.T) {
+ 	assert.Equal(t, "/PATH3", w.Header().Get("Location"))
+ 	assert.Equal(t, http.StatusTemporaryRedirect, w.Code)
+ 
++	// RedirectTrailingSlash is disabled, so trailing slashes must not be fixed.
++	w = PerformRequest(router, http.MethodPost, "/path4")
++	assert.Empty(t, w.Header().Get("Location"))
++	assert.Equal(t, http.StatusNotFound, w.Code)
++
++	w = PerformRequest(router, http.MethodGet, "/path/")
++	assert.Empty(t, w.Header().Get("Location"))
++	assert.Equal(t, http.StatusNotFound, w.Code)
++
++	w = PerformRequest(router, http.MethodGet, "/PATH/")
++	assert.Empty(t, w.Header().Get("Location"))
++	assert.Equal(t, http.StatusNotFound, w.Code)
++
++	w = PerformRequest(router, http.MethodPost, "/path4/")
++	assert.Equal(t, "/Path4/", w.Header().Get("Location"))
++	assert.Equal(t, http.StatusTemporaryRedirect, w.Code)
++
++	// With both options enabled the trailing slash is fixed as well.
++	router.RedirectTrailingSlash = true
++
+ 	w = PerformRequest(router, http.MethodPost, "/path4")
+ 	assert.Equal(t, "/Path4/", w.Header().Get("Location"))
+ 	assert.Equal(t, http.StatusTemporaryRedirect, w.Code)
++
++	w = PerformRequest(router, http.MethodGet, "/PATH/")
++	assert.Equal(t, "/path", w.Header().Get("Location"))
++	assert.Equal(t, http.StatusMovedPermanently, w.Code)
+ }
+ 
+ // TestContextParamsGet tests that a parameter can be parsed from the URL.

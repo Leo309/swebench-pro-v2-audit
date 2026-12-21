@@ -1,0 +1,4 @@
+- discovery/puppetdb/resources.go: numeric parameters (decoded by encoding/json as float64) are now turned into labels, both at top level and as array elements.
+- Formatting uses strconv.FormatFloat(v, 'f', -1, 64) so integers render as "25" (never exponent form like 1.2345678e+07) and floats as "1.5".
+- Extended fixtures/vhosts.json and TestPuppetDBRefreshWithParameters with an integer and a float parameter.
+- Ambiguity: the issue mentions `int`/`float` but only shows an integer; I handled all JSON numbers, and did not add int cases since json.Unmarshal into interface{} never produces them.

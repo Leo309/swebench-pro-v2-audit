@@ -1,0 +1,4 @@
+- Implemented `Handler<(), S, B>` for `MethodRouter<S, B>` (new public `routing::future::InfallibleRouteFuture`), so `Router::fallback(get(h).fallback(not_found))` takes its state from the outer `Router::with_state`.
+- Added a regression test (routing/tests/fallback.rs), a docs section in docs/routing/fallback.md, and a changelog entry.
+- Ambiguity: the issue's ideal snippet uses `fallback_service`, which requires a `Service` and so cannot accept a stateful `MethodRouter` without a breaking signature change; I made `Router::fallback` accept it instead (`fallback_service` is unchanged).
+- rustfmt is not installed in the container; formatting was done by hand. `cargo test -p axum --lib` and the fallback doctests pass.

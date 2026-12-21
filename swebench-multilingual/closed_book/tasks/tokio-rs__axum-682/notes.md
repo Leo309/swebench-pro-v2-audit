@@ -1,0 +1,3 @@
+- axum/src/routing/mod.rs: trailing-slash redirect (with or without slash) now answers 308 Permanent Redirect instead of 301, so POST etc. keep their method and body.
+- Updated the existing routing test assertion and added an Unreleased CHANGELOG entry.
+- Ambiguity: the changelog link uses #682 (the issue number) since the PR number is unknown. Redirect helpers (Redirect::found etc.) were left untouched; the issue only asks about the router's trailing-slash redirect.

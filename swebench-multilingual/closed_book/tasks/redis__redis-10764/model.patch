@@ -1,0 +1,53 @@
+diff --git a/src/t_zset.c b/src/t_zset.c
+index 2efa739..442e70a 100644
+--- a/src/t_zset.c
++++ b/src/t_zset.c
+@@ -4041,7 +4041,7 @@ void blockingGenericZpopCommand(client *c, robj **keys, int numkeys, int where,
+ 
+     /* If the keys do not exist we must block */
+     struct blockPos pos = {where};
+-    blockForKeys(c,BLOCKED_ZSET,c->argv+1,c->argc-2,count,timeout,NULL,&pos,NULL);
++    blockForKeys(c,BLOCKED_ZSET,keys,numkeys,count,timeout,NULL,&pos,NULL);
+ }
+ 
+ // BZPOPMIN key [key ...] timeout
+diff --git a/tests/unit/type/zset.tcl b/tests/unit/type/zset.tcl
+index 6df856e..fdfa308 100644
+--- a/tests/unit/type/zset.tcl
++++ b/tests/unit/type/zset.tcl
+@@ -2019,6 +2019,35 @@ start_server {tags {"zset"}} {
+         $rd4 close
+     }
+ 
++    test "BZMPOP should not block on non key arguments - #10762" {
++        set rd1 [redis_deferring_client]
++        set rd2 [redis_deferring_client]
++        r del myzset myzset2 myzset3
++
++        $rd1 bzmpop 0 1 myzset min count 10
++        wait_for_blocked_clients_count 1
++        $rd2 bzmpop 0 2 myzset2 myzset3 max count 10
++        wait_for_blocked_clients_count 2
++
++        # These non-key keys will not unblock the clients.
++        r zadd 0 100 timeout_value 200 timeout_value2
++        r zadd 1 100 numkeys_value 200 numkeys_value2
++        r zadd min 100 min_token 200 min_token2
++        r zadd max 100 max_token 200 max_token2
++        r zadd count 100 count_token 200 count_token2
++        r zadd 10 100 count_value 200 count_value2
++        assert_equal 2 [s blocked_clients]
++
++        r zadd myzset 1 zset
++        r zadd myzset3 1 zset3
++        assert_equal {myzset {{zset 1}}} [$rd1 read]
++        assert_equal {myzset3 {{zset3 1}}} [$rd2 read]
++
++        r del 0 1 min max count 10
++        $rd1 close
++        $rd2 close
++    } {0} {cluster:skip}
++
+     test "BZMPOP propagate as pop with count command to replica" {
+         set rd [redis_deferring_client]
+         set repl [attach_to_replication_stream]

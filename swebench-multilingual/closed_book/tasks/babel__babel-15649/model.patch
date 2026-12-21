@@ -1,0 +1,77 @@
+diff --git a/packages/babel-traverse/src/scope/lib/renamer.ts b/packages/babel-traverse/src/scope/lib/renamer.ts
+index 67663c67..0d7c91b8 100644
+--- a/packages/babel-traverse/src/scope/lib/renamer.ts
++++ b/packages/babel-traverse/src/scope/lib/renamer.ts
+@@ -27,6 +27,26 @@ const renameVisitor: Visitor<Renamer> = {
+     }
+   },
+ 
++  ObjectProperty({ node }, state) {
++    // `{ a }` (or `{ a = 1 }` in patterns) is not a shorthand anymore once
++    // its value is renamed: the key must keep the old name.
++    if (!node.shorthand) return;
++
++    const { key } = node;
++    const value = t.isAssignmentPattern(node.value)
++      ? node.value.left
++      : node.value;
++    if (
++      t.isIdentifier(key, { name: state.oldName }) &&
++      t.isIdentifier(value) &&
++      // The value might have already been renamed by the visitor below.
++      (value.name === state.oldName || value.name === state.newName)
++    ) {
++      node.shorthand = false;
++      if (node.extra?.shorthand) node.extra.shorthand = false;
++    }
++  },
++
+   "AssignmentExpression|Declaration|VariableDeclarator"(
+     path: NodePath<t.AssignmentPattern | t.Declaration | t.VariableDeclarator>,
+     state,
+diff --git a/packages/babel-traverse/test/scope.js b/packages/babel-traverse/test/scope.js
+index 5a15dfae..0b7c5220 100644
+--- a/packages/babel-traverse/test/scope.js
++++ b/packages/babel-traverse/test/scope.js
+@@ -1038,5 +1038,41 @@ describe("scope", () => {
+         },
+       });
+     });
++
++    it("unsets shorthand of renamed object properties", () => {
++      const program = getPath(`
++        const { a, b = 1, c: d } = x;
++        ({ a, b });
++        ({ a, b = 2 } = y);
++        (({ e }) => ({ e }));
++        function f(a) { ({ a }); }
++      `);
++      program.scope.rename("a", "zzz");
++      program.scope.rename("b", "yyy");
++      program.get("body.3.expression").scope.rename("e", "xxx");
++
++      const props = program.node.body[0].declarations[0].id.properties;
++      expect(props.map(p => p.shorthand)).toEqual([false, false, false]);
++      expect(props.map(p => p.key.name)).toEqual(["a", "b", "c"]);
++      expect(props[0].value.name).toBe("zzz");
++      expect(props[1].value.left.name).toBe("yyy");
++
++      for (const prop of [
++        ...program.node.body[1].expression.properties,
++        ...program.node.body[2].expression.left.properties,
++      ]) {
++        expect(prop.shorthand).toBe(false);
++      }
++
++      const arrow = program.node.body[3].expression;
++      expect(arrow.params[0].properties[0].shorthand).toBe(false);
++      expect(arrow.params[0].properties[0].value.name).toBe("xxx");
++      expect(arrow.body.properties[0].shorthand).toBe(false);
++
++      // Shadowed binding: untouched
++      const inner = program.node.body[4].body.body[0].expression.properties[0];
++      expect(inner.shorthand).toBe(true);
++      expect(inner.value.name).toBe("a");
++    });
+   });
+ });

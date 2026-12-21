@@ -1,0 +1,5 @@
+- cmd/main.go isCaddyfile: a file named Caddyfile.<ext> (e.g. .serve/Caddyfile.preview, Caddyfile.dev) is now treated as a Caddyfile instead of failing with "ambiguous config file format".
+- The ambiguity error is kept only when <ext> is the name of a registered config adapter (e.g. Caddyfile.yaml with a yaml adapter plugged in); .json stays "not a Caddyfile, no error".
+- The hidden folder in the issue is a red herring (filepath.Base is fine); the cause was the ".preview" extension.
+- Ambiguity: whether Caddyfile.yaml with no yaml adapter installed should still error. I chose no (it is assumed Caddyfile, as in 2.7), matching the existing code comment "no adapter module name matches the extension".
+- cmd/main_test.go: added cases; the yaml-error case now registers a fake "yaml" adapter.

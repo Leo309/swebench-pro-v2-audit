@@ -1,0 +1,4 @@
+- src/acl.c ACLSelectorRemoveCommandRule: after removing a rule (memmove), scanning resumed past the rule shifted into its place, so of two adjacent subcommand rules (e.g. "+config|get -config|set") only the first was dropped when "+config" was applied. Now scanning continues from the removal position.
+- Only the ACL LIST / GETUSER string was wrong; the permission bits were already correct, so no behaviour change beyond the displayed rules.
+- tests/unit/acl.tcl: added regression assertions for multiple adjacent subcommand rules being compacted.
+- No ambiguity: the issue's expected output ("-@all +config") is what is now produced; unit/acl passes.

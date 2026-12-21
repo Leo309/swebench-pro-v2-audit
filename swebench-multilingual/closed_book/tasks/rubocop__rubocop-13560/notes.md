@@ -1,0 +1,4 @@
+- Style/FileNull: a bare `'NUL'`/`'nul'` string is now flagged only when the same file also contains a `'/dev/null'` string (checked once in `on_new_investigation`); `'/dev/null'` and `'NUL:'` are always flagged as before.
+- Why: `'nul'` alone is an ordinary word (issue: `parse_char_or_int('nul')`), so it is only treated as the null device when the file shows null-device context. Trade-off: false negatives for lone `'NUL'`, documented in the cop docs.
+- Ambiguity: the issue says "ignore 'nul' strings" without saying whether detection should be dropped entirely; I kept it conditionally rather than removing Windows support. `'NUL:'` (device syntax) is still always flagged.
+- Specs updated/added; changelog entry added (issue number unknown offline, so it references #13560, and the author handle `@koic` is a guess to be corrected).

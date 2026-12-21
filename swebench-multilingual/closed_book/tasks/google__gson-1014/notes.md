@@ -1,0 +1,4 @@
+- JsonTreeReader.skipValue(): guarded the pathNames/pathIndices updates with `stackSize > 0`, so skipping a top-level value (stack empty after popStack) no longer throws ArrayIndexOutOfBoundsException; this matches the guard the next*() methods already use.
+- Added JsonTreeReaderTest (empty object, filled object, top-level primitive) asserting END_DOCUMENT after skipValue().
+- Tests run via JUnitCore directly (20 OK) because the surefire provider is not available offline in the container.
+- No ambiguity of note; behaviour of skipValue() on END_* tokens / NAME was left unchanged as out of scope.

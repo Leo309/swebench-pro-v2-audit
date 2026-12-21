@@ -1,0 +1,233 @@
+diff --git a/internal/terraform/context_validate.go b/internal/terraform/context_validate.go
+index 025e2ea..2dba1cf 100644
+--- a/internal/terraform/context_validate.go
++++ b/internal/terraform/context_validate.go
+@@ -103,6 +103,7 @@ func (c *Context) Validate(config *configs.Config, opts *ValidateOpts) tfdiags.D
+ 		RootVariableValues:      varValues,
+ 		Operation:               walkValidate,
+ 		ExternalProviderConfigs: opts.ExternalProviders,
++		ImportTargets:           c.findImportTargets(config),
+ 	}).Build(addrs.RootModuleInstance)
+ 	diags = diags.Append(moreDiags)
+ 	if moreDiags.HasErrors() {
+diff --git a/internal/terraform/context_validate_test.go b/internal/terraform/context_validate_test.go
+index 26c3f7d..bedfeaf 100644
+--- a/internal/terraform/context_validate_test.go
++++ b/internal/terraform/context_validate_test.go
+@@ -3032,3 +3032,141 @@ output "foo" {
+ 		}
+ 	}
+ }
++
++func TestContext2Validate_importBlocks(t *testing.T) {
++	tests := map[string]struct {
++		config  string
++		wantErr string
++	}{
++		"valid": {
++			config: `
++variable "id" {
++  type = string
++}
++
++locals {
++  ids = toset(["a", "b"])
++}
++
++resource "test_instance" "a" {
++}
++
++resource "test_instance" "b" {
++  for_each = local.ids
++}
++
++import {
++  to = test_instance.a
++  id = var.id
++}
++
++import {
++  for_each = local.ids
++  to       = test_instance.b[each.key]
++  id       = each.value
++}
++`,
++		},
++		"undeclared local in id": {
++			config: `
++resource "test_instance" "a" {
++}
++
++import {
++  to = test_instance.a
++  id = local.undefined
++}
++`,
++			wantErr: "Reference to undeclared local value",
++		},
++		"undeclared variable in id": {
++			config: `
++resource "test_instance" "a" {
++}
++
++import {
++  to = test_instance.a
++  id = var.undefined
++}
++`,
++			wantErr: "Reference to undeclared input variable",
++		},
++		"undeclared variable in for_each": {
++			config: `
++resource "test_instance" "a" {
++  count = 2
++}
++
++import {
++  for_each = var.undefined
++  to       = test_instance.a[each.key]
++  id       = each.value
++}
++`,
++			wantErr: "Reference to undeclared input variable",
++		},
++		"self reference in id": {
++			config: `
++resource "test_instance" "a" {
++}
++
++import {
++  to = test_instance.a
++  id = test_instance.a.id
++}
++`,
++			wantErr: "Invalid import id argument",
++		},
++		"missing target resource": {
++			config: `
++import {
++  to = test_instance.a
++  id = "foo"
++}
++`,
++			wantErr: "Configuration for import target does not exist",
++		},
++	}
++
++	for name, test := range tests {
++		t.Run(name, func(t *testing.T) {
++			m := testModuleInline(t, map[string]string{
++				"main.tf": test.config,
++			})
++
++			p := testProvider("test")
++			p.GetProviderSchemaResponse = &providers.GetProviderSchemaResponse{
++				ResourceTypes: map[string]providers.Schema{
++					"test_instance": {
++						Block: &configschema.Block{
++							Attributes: map[string]*configschema.Attribute{
++								"id": {Type: cty.String, Computed: true},
++							},
++						},
++					},
++				},
++			}
++
++			ctx := testContext2(t, &ContextOpts{
++				Providers: map[addrs.Provider]providers.Factory{
++					addrs.NewDefaultProvider("test"): testProviderFuncFixed(p),
++				},
++			})
++
++			diags := ctx.Validate(m, nil)
++			if test.wantErr == "" {
++				if diags.HasErrors() {
++					t.Fatalf("unexpected error: %s", diags.Err())
++				}
++				return
++			}
++
++			if !diags.HasErrors() {
++				t.Fatal("succeeded; want error")
++			}
++			if got := diags.Err().Error(); !strings.Contains(got, test.wantErr) {
++				t.Fatalf("wrong error\ngot:  %s\nwant: message containing %q", got, test.wantErr)
++			}
++		})
++	}
++}
+diff --git a/internal/terraform/node_resource_validate.go b/internal/terraform/node_resource_validate.go
+index 995670f..49d0cb6 100644
+--- a/internal/terraform/node_resource_validate.go
++++ b/internal/terraform/node_resource_validate.go
+@@ -52,6 +52,8 @@ func (n *NodeValidatableResource) Execute(ctx EvalContext, op walkOperation) (di
+ 
+ 	diags = diags.Append(n.validateResource(ctx))
+ 
++	diags = diags.Append(n.validateImportTargets(ctx))
++
+ 	diags = diags.Append(n.validateCheckRules(ctx, n.Config))
+ 
+ 	if managed := n.Config.Managed; managed != nil {
+@@ -66,6 +68,61 @@ func (n *NodeValidatableResource) Execute(ctx EvalContext, op walkOperation) (di
+ 	return diags
+ }
+ 
++// validateImportTargets validates the expressions within any import blocks
++// targeting this resource. No instances are expanded during validation, so
++// the expressions are only evaluated to catch invalid references and type
++// errors, using unknown values for each.key and each.value.
++func (n *NodeValidatableResource) validateImportTargets(ctx EvalContext) tfdiags.Diagnostics {
++	var diags tfdiags.Diagnostics
++
++	if len(n.importTargets) == 0 {
++		return diags
++	}
++
++	// Import blocks are only valid within the root module, and must be
++	// evaluated within that context
++	ctx = evalContextForModuleInstance(ctx, addrs.RootModuleInstance)
++
++	for _, imp := range n.importTargets {
++		if imp.Config == nil {
++			// Imports from the command line have no expressions to validate.
++			continue
++		}
++
++		// The target address is only used here to detect self-references in
++		// the id, which are compared against the static resource address.
++		to := imp.Config.ToResource.Resource.Absolute(addrs.RootModuleInstance).Instance(addrs.NoKey)
++
++		if imp.Config.ForEach == nil {
++			traversal, hds := hcl.AbsTraversalForExpr(imp.Config.To)
++			diags = diags.Append(hds)
++			_, tds := addrs.ParseAbsResourceInstance(traversal)
++			diags = diags.Append(tds)
++			if hds.HasErrors() || tds.HasErrors() {
++				continue
++			}
++
++			_, evalDiags := evaluateImportIdExpression(imp.Config.ID, to, ctx, EvalDataForNoInstanceKey, true)
++			diags = diags.Append(evalDiags)
++			continue
++		}
++
++		// The for_each value may be unknown during validation, so we only
++		// evaluate it to check that the expression itself is valid.
++		_, forEachDiags := newForEachEvaluator(imp.Config.ForEach, ctx, true).Value()
++		diags = diags.Append(forEachDiags)
++
++		_, toDiags := evalImportUnknownToExpression(imp.Config.To)
++		diags = diags.Append(toDiags)
++
++		keyData := instances.UnknownForEachRepetitionData(cty.DynamicPseudoType)
++		_, evalDiags := evaluateImportIdExpression(imp.Config.ID, to, ctx, keyData, true)
++		diags = diags.Append(evalDiags)
++	}
++
++	return diags
++}
++
+ // validateProvisioner validates the configuration of a provisioner belonging to
+ // a resource. The provisioner config is expected to contain the merged
+ // connection configurations.

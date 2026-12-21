@@ -1,0 +1,154 @@
+diff --git a/gson/src/main/java/com/google/gson/GsonBuilder.java b/gson/src/main/java/com/google/gson/GsonBuilder.java
+index 68eb7d7..dd52687 100644
+--- a/gson/src/main/java/com/google/gson/GsonBuilder.java
++++ b/gson/src/main/java/com/google/gson/GsonBuilder.java
+@@ -660,10 +660,17 @@ public final class GsonBuilder {
+    * {@code null} without calling the deserializer. If it is desired to handle {@code null} values,
+    * a {@link TypeAdapter} should be used instead.
+    *
++   * <p>The built-in adapters for {@code Object} and for {@link JsonElement} (and its subclasses)
++   * cannot be overwritten with this method; trying to register an adapter for one of these types
++   * throws an exception. The {@link com.google.gson.annotations.JsonAdapter @JsonAdapter}
++   * annotation can be used on a field of such a type instead.
++   *
+    * @param type the type definition for the type adapter being registered
+    * @param typeAdapter This object must implement at least one of the {@link TypeAdapter},
+    * {@link InstanceCreator}, {@link JsonSerializer}, and a {@link JsonDeserializer} interfaces.
+    * @return a reference to this {@code GsonBuilder} object to fulfill the "Builder" pattern
++   * @throws IllegalArgumentException if the type adapter being registered is for {@code Object}
++   *     class or {@link JsonElement} or any of its subclasses
+    */
+   @CanIgnoreReturnValue
+   public GsonBuilder registerTypeAdapter(Type type, Object typeAdapter) {
+@@ -672,6 +679,11 @@ public final class GsonBuilder {
+         || typeAdapter instanceof JsonDeserializer<?>
+         || typeAdapter instanceof InstanceCreator<?>
+         || typeAdapter instanceof TypeAdapter<?>);
++
++    if (isTypeObjectOrJsonElement(type)) {
++      throw new IllegalArgumentException("Cannot override built-in adapter for " + type);
++    }
++
+     if (typeAdapter instanceof InstanceCreator<?>) {
+       instanceCreators.put(type, (InstanceCreator<?>) typeAdapter);
+     }
+@@ -687,6 +699,14 @@ public final class GsonBuilder {
+     return this;
+   }
+ 
++  private static boolean isTypeObjectOrJsonElement(Type type) {
++    return type == Object.class || isJsonElementType(type);
++  }
++
++  private static boolean isJsonElementType(Type type) {
++    return type instanceof Class && JsonElement.class.isAssignableFrom((Class<?>) type);
++  }
++
+   /**
+    * Register a factory for type adapters. Registering a factory is useful when the type
+    * adapter needs to be configured based on the type of the field being processed. Gson
+@@ -713,11 +733,19 @@ public final class GsonBuilder {
+    * type hierarchy, it is overridden. If a type adapter is registered for a specific type in
+    * the type hierarchy, it will be invoked instead of the one registered for the type hierarchy.
+    *
++   * <p>The built-in adapter for {@link JsonElement} (and its subclasses) cannot be overwritten
++   * with this method; trying to register an adapter for {@code JsonElement} or one of its
++   * subclasses throws an exception. The
++   * {@link com.google.gson.annotations.JsonAdapter @JsonAdapter} annotation can be used on a
++   * field of such a type instead.
++   *
+    * @param baseType the class definition for the type adapter being registered for the base class
+    *        or interface
+    * @param typeAdapter This object must implement at least one of {@link TypeAdapter},
+    *        {@link JsonSerializer} or {@link JsonDeserializer} interfaces.
+    * @return a reference to this {@code GsonBuilder} object to fulfill the "Builder" pattern
++   * @throws IllegalArgumentException if the type adapter being registered is for {@link
++   *     JsonElement} or any of its subclasses
+    * @since 1.7
+    */
+   @CanIgnoreReturnValue
+@@ -726,6 +754,11 @@ public final class GsonBuilder {
+     $Gson$Preconditions.checkArgument(typeAdapter instanceof JsonSerializer<?>
+         || typeAdapter instanceof JsonDeserializer<?>
+         || typeAdapter instanceof TypeAdapter<?>);
++
++    if (isJsonElementType(baseType)) {
++      throw new IllegalArgumentException("Cannot override built-in adapter for " + baseType);
++    }
++
+     if (typeAdapter instanceof JsonDeserializer || typeAdapter instanceof JsonSerializer) {
+       hierarchyFactories.add(TreeTypeAdapter.newTypeHierarchyFactory(baseType, typeAdapter));
+     }
+diff --git a/gson/src/test/java/com/google/gson/GsonBuilderTest.java b/gson/src/test/java/com/google/gson/GsonBuilderTest.java
+index 0dfa92b..d20be26 100644
+--- a/gson/src/test/java/com/google/gson/GsonBuilderTest.java
++++ b/gson/src/test/java/com/google/gson/GsonBuilderTest.java
+@@ -17,6 +17,7 @@
+ package com.google.gson;
+ 
+ import static com.google.common.truth.Truth.assertThat;
++import static org.junit.Assert.assertThrows;
+ import static org.junit.Assert.fail;
+ 
+ import com.google.gson.stream.JsonReader;
+@@ -254,4 +255,34 @@ public class GsonBuilderTest {
+     assertThat(gson.newJsonReader(new StringReader("{}")).getStrictness()).isEqualTo(STRICTNESS);
+     assertThat(gson.newJsonWriter(new StringWriter()).getStrictness()).isEqualTo(STRICTNESS);
+   }
++
++  @Test
++  public void testRegisterTypeAdapterForObjectAndJsonElements() {
++    final String errorMessage = "Cannot override built-in adapter for ";
++    Type[] types = {
++      Object.class, JsonElement.class, JsonArray.class,
++    };
++    GsonBuilder gsonBuilder = new GsonBuilder();
++    for (Type type : types) {
++      IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
++          () -> gsonBuilder.registerTypeAdapter(type, NULL_TYPE_ADAPTER));
++      assertThat(e).hasMessageThat().isEqualTo(errorMessage + type);
++    }
++  }
++
++  @Test
++  public void testRegisterTypeHierarchyAdapterJsonElements() {
++    final String errorMessage = "Cannot override built-in adapter for ";
++    Class<?>[] types = {
++      JsonElement.class, JsonArray.class,
++    };
++    GsonBuilder gsonBuilder = new GsonBuilder();
++    for (Class<?> type : types) {
++      IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
++          () -> gsonBuilder.registerTypeHierarchyAdapter(type, NULL_TYPE_ADAPTER));
++      assertThat(e).hasMessageThat().isEqualTo(errorMessage + type);
++    }
++    // But registering type hierarchy adapter for Object should be allowed
++    gsonBuilder.registerTypeHierarchyAdapter(Object.class, NULL_TYPE_ADAPTER);
++  }
+ }
+diff --git a/gson/src/test/java/com/google/gson/GsonTest.java b/gson/src/test/java/com/google/gson/GsonTest.java
+index 47c3836..1e2921c 100644
+--- a/gson/src/test/java/com/google/gson/GsonTest.java
++++ b/gson/src/test/java/com/google/gson/GsonTest.java
+@@ -93,17 +93,17 @@ public final class GsonTest {
+         Collections.<ReflectionAccessFilter>emptyList());
+ 
+     Gson clone = original.newBuilder()
+-        .registerTypeAdapter(Object.class, new TestTypeAdapter())
++        .registerTypeAdapter(int.class, new TestTypeAdapter())
+         .create();
+ 
+     assertThat(clone.factories).hasSize(original.factories.size() + 1);
+   }
+ 
+-  private static final class TestTypeAdapter extends TypeAdapter<Object> {
+-    @Override public void write(JsonWriter out, Object value) {
++  private static final class TestTypeAdapter extends TypeAdapter<Integer> {
++    @Override public void write(JsonWriter out, Integer value) {
+       // Test stub.
+     }
+-    @Override public Object read(JsonReader in) { return null; }
++    @Override public Integer read(JsonReader in) { return null; }
+   }
+ 
+   @Test

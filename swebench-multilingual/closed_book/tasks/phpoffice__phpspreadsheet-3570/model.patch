@@ -1,0 +1,60 @@
+diff --git a/src/PhpSpreadsheet/Calculation/LookupRef/HLookup.php b/src/PhpSpreadsheet/Calculation/LookupRef/HLookup.php
+index e2d27bd..bc425f8 100644
+--- a/src/PhpSpreadsheet/Calculation/LookupRef/HLookup.php
++++ b/src/PhpSpreadsheet/Calculation/LookupRef/HLookup.php
+@@ -27,7 +27,7 @@ class HLookup extends LookupBase
+      */
+     public static function lookup($lookupValue, $lookupArray, $indexNumber, $notExactMatch = true)
+     {
+-        if (is_array($lookupValue)) {
++        if (is_array($lookupValue) || is_array($indexNumber)) {
+             return self::evaluateArrayArgumentsIgnore([self::class, __FUNCTION__], 1, $lookupValue, $lookupArray, $indexNumber, $notExactMatch);
+         }
+ 
+diff --git a/src/PhpSpreadsheet/Calculation/LookupRef/VLookup.php b/src/PhpSpreadsheet/Calculation/LookupRef/VLookup.php
+index edeb1aa..badd105 100644
+--- a/src/PhpSpreadsheet/Calculation/LookupRef/VLookup.php
++++ b/src/PhpSpreadsheet/Calculation/LookupRef/VLookup.php
+@@ -26,7 +26,7 @@ class VLookup extends LookupBase
+      */
+     public static function lookup($lookupValue, $lookupArray, $indexNumber, $notExactMatch = true)
+     {
+-        if (is_array($lookupValue)) {
++        if (is_array($lookupValue) || is_array($indexNumber)) {
+             return self::evaluateArrayArgumentsIgnore([self::class, __FUNCTION__], 1, $lookupValue, $lookupArray, $indexNumber, $notExactMatch);
+         }
+ 
+diff --git a/tests/PhpSpreadsheetTests/Calculation/Functions/LookupRef/HLookupTest.php b/tests/PhpSpreadsheetTests/Calculation/Functions/LookupRef/HLookupTest.php
+index 1668524..b6a1f16 100644
+--- a/tests/PhpSpreadsheetTests/Calculation/Functions/LookupRef/HLookupTest.php
++++ b/tests/PhpSpreadsheetTests/Calculation/Functions/LookupRef/HLookupTest.php
+@@ -121,6 +121,12 @@ class HLookupTest extends TestCase
+     public static function providerHLookupArray(): array
+     {
+         return [
++            'array supplied as index' => [
++                [[5], [4], [5]],
++                '"Axles"',
++                '{"Axles", "Bearings", "Bolts"; 4, 4, 9; 5, 7, 10; 6, 8, 11}',
++                '{3; 2; 3}',
++            ],
+             'row vector #1' => [
+                 [[4, 9]],
+                 '{"Axles", "Bolts"}',
+diff --git a/tests/PhpSpreadsheetTests/Calculation/Functions/LookupRef/VLookupTest.php b/tests/PhpSpreadsheetTests/Calculation/Functions/LookupRef/VLookupTest.php
+index f571d30..45b5e1a 100644
+--- a/tests/PhpSpreadsheetTests/Calculation/Functions/LookupRef/VLookupTest.php
++++ b/tests/PhpSpreadsheetTests/Calculation/Functions/LookupRef/VLookupTest.php
+@@ -67,6 +67,12 @@ class VLookupTest extends TestCase
+                 '{"Red", 4.14; "Orange", 4.19; "Yellow", 5.17; "Green", 5.77; "Blue", 6.39}',
+                 '2',
+             ],
++            'array supplied as index' => [
++                [[6.39, 'Blue', 6.39]],
++                '"Blue"',
++                '{"Red", 4.14; "Orange", 4.19; "Yellow", 5.17; "Green", 5.77; "Blue", 6.39}',
++                '{2, 1, 2}',
++            ],
+         ];
+     }
+ }

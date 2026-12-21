@@ -1,0 +1,177 @@
+diff --git a/src/Fixer/Whitespace/StatementIndentationFixer.php b/src/Fixer/Whitespace/StatementIndentationFixer.php
+index 783ec50..56c63d2 100644
+--- a/src/Fixer/Whitespace/StatementIndentationFixer.php
++++ b/src/Fixer/Whitespace/StatementIndentationFixer.php
+@@ -193,6 +193,7 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+          *     end_index_inclusive: bool,
+          *     initial_indent: string,
+          *     is_indented_block: bool,
++         *     is_comma_separated?: bool,
+          * }> $scopes
+          */
+         $scopes = [
+@@ -219,7 +220,7 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+                 $scopes[] = [
+                     'type' => 'block',
+                     'skip' => false,
+-                    'end_index' => $this->findStatementEndIndex($tokens, $index, \count($tokens) - 1),
++                    'end_index' => $this->findStatementEndIndex($tokens, $index, \count($tokens) - 1, false),
+                     'end_index_inclusive' => true,
+                     'initial_indent' => $this->getLineIndentationWithBracesCompatibility($tokens, $index, $lastIndent),
+                     'is_indented_block' => true,
+@@ -281,6 +282,7 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+                     'end_index_inclusive' => $endIndexInclusive,
+                     'initial_indent' => $initialIndent,
+                     'is_indented_block' => true,
++                    'is_comma_separated' => $this->isCommaSeparatedBlock($tokens, $index),
+                 ];
+                 ++$currentScope;
+ 
+@@ -555,7 +557,12 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+             }
+ 
+             if ('statement' !== $scopes[$currentScope]['type'] && 'block_signature' !== $scopes[$currentScope]['type']) {
+-                $endIndex = $this->findStatementEndIndex($tokens, $index, $scopes[$currentScope]['end_index']);
++                $endIndex = $this->findStatementEndIndex(
++                    $tokens,
++                    $index,
++                    $scopes[$currentScope]['end_index'],
++                    $scopes[$currentScope]['is_comma_separated'] ?? false
++                );
+ 
+                 if ($endIndex === $index) {
+                     continue;
+@@ -573,10 +580,48 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+         }
+     }
+ 
+-    private function findStatementEndIndex(Tokens $tokens, int $index, int $parentScopeEndIndex): int
++    /**
++     * Returns whether the block starting at given index contains items
++     * separated by commas (e.g. arguments, `match` arms), as opposed to
++     * a block of statements, in which a comma is part of the statement
++     * (e.g. `const FOO = 1, BAR = 2;`).
++     */
++    private function isCommaSeparatedBlock(Tokens $tokens, int $index): bool
++    {
++        $token = $tokens[$index];
++
++        if ($token->equals(':')) {
++            // alternative syntax or `case` block
++            return false;
++        }
++
++        if (!$token->equals('{')) {
++            return true;
++        }
++
++        $prevIndex = $tokens->getPrevMeaningfulToken($index);
++        if (null === $prevIndex || !$tokens[$prevIndex]->equals(')')) {
++            return false;
++        }
++
++        $prevIndex = $tokens->getPrevMeaningfulToken(
++            $tokens->findBlockStart(Tokens::BLOCK_TYPE_PARENTHESIS_BRACE, $prevIndex)
++        );
++
++        return \defined('T_MATCH') // @TODO: drop condition when PHP 8.0+ is required
++            && null !== $prevIndex
++            && $tokens[$prevIndex]->isGivenKind(T_MATCH);
++    }
++
++    private function findStatementEndIndex(Tokens $tokens, int $index, int $parentScopeEndIndex, bool $commaEndsStatement): int
+     {
+         $endIndex = null;
+ 
++        $statementEndTokens = [';', '}', [T_CLOSE_TAG]];
++        if ($commaEndsStatement) {
++            $statementEndTokens[] = ',';
++        }
++
+         $ifLevel = 0;
+         $doWhileLevel = 0;
+         for ($searchEndIndex = $index; $searchEndIndex <= $parentScopeEndIndex; ++$searchEndIndex) {
+@@ -610,7 +655,7 @@ private function findStatementEndIndex(Tokens $tokens, int $index, int $parentSc
+                 $searchEndToken = $tokens[$searchEndIndex];
+             }
+ 
+-            if (!$searchEndToken->equalsAny([';', ',', '}', [T_CLOSE_TAG]])) {
++            if (!$searchEndToken->equalsAny($statementEndTokens)) {
+                 continue;
+             }
+ 
+diff --git a/tests/Fixer/Whitespace/StatementIndentationFixerTest.php b/tests/Fixer/Whitespace/StatementIndentationFixerTest.php
+index b9ccb5d..4cf4229 100644
+--- a/tests/Fixer/Whitespace/StatementIndentationFixerTest.php
++++ b/tests/Fixer/Whitespace/StatementIndentationFixerTest.php
+@@ -1167,6 +1167,70 @@ public function foo() {
+      echo 5;',
+         ];
+ 
++        yield 'multiline class constant' => [
++            '<?php
++class Foo
++{
++    protected const
++        FOO = "Bar",
++        BAR = "Foo";
++
++    const A = 1,
++        B = 2;
++}',
++            '<?php
++class Foo
++{
++  protected const
++      FOO = "Bar",
++      BAR = "Foo";
++
++      const A = 1,
++          B = 2;
++}',
++        ];
++
++        yield 'multiline statements with commas' => [
++            '<?php
++const FOO = 1,
++    BAR = 2;
++
++class Foo
++{
++    public $a = 1,
++        $b = 2;
++
++    public function bar()
++    {
++        static $c = 1,
++            $d = 2;
++        global $e,
++            $f;
++        echo 1,
++            2;
++    }
++}',
++            '<?php
++const FOO = 1,
++    BAR = 2;
++
++class Foo
++{
++        public $a = 1,
++            $b = 2;
++
++    public function bar()
++    {
++            static $c = 1,
++                $d = 2;
++       global $e,
++           $f;
++        echo 1,
++            2;
++    }
++}',
++        ];
++
+         yield 'mixex if-else with and without braces' => [
+             '<?php
+ if (true)

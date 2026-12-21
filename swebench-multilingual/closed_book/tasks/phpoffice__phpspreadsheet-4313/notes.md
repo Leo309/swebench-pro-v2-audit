@@ -1,0 +1,4 @@
+Fix: Reader/Ods/FormulaTranslator now hides dots inside single-quoted sheet names (placeholder U+FFFE) before running the existing address/formula regexes, and restores them afterwards; `'test.bug'.A1:'test.bug'.A2` now yields `'test.bug'!A1:A2`.
+Applied the same masking to convertToExcelFormulaValue, since cell formulas and defined names referencing a dotted sheet name hit the same regexes (the issue only reports the auto-filter path).
+Added tests/PhpSpreadsheetTests/Reader/Ods/FormulaTranslatorTest.php (unit tests on the translator; no binary .ods fixture, the issue's sample file was not available) and a CHANGELOG line without an issue number, which the issue text does not give.
+Not changed: pre-existing oddity that a sheet-less range `.A1:.C9` translates to `A1:!C9`; unrelated to the issue.

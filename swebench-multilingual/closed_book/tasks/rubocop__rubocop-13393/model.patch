@@ -1,0 +1,80 @@
+diff --git a/lib/rubocop/cop/style/guard_clause.rb b/lib/rubocop/cop/style/guard_clause.rb
+index 85e1d82..700b475 100644
+--- a/lib/rubocop/cop/style/guard_clause.rb
++++ b/lib/rubocop/cop/style/guard_clause.rb
+@@ -149,13 +149,19 @@ module RuboCop
+             return
+           end
+ 
+-          guard = nil if and_or_guard_clause?(guard_clause)
+-
+-          register_offense(node, guard_clause_source(guard_clause), kw, guard)
++          check_guard_clause(node, guard_clause, kw, guard)
+         end
+ 
+         private
+ 
++        def check_guard_clause(node, guard_clause, conditional_keyword, guard)
++          return if assigned_lvar_used_in_guard_clause?(node.condition, guard_clause)
++
++          guard = nil if and_or_guard_clause?(guard_clause)
++
++          register_offense(node, guard_clause_source(guard_clause), conditional_keyword, guard)
++        end
++
+         def check_ending_body(body)
+           return if body.nil?
+ 
+@@ -267,6 +273,17 @@ module RuboCop
+           parent.and_type? || parent.or_type?
+         end
+ 
++        # A local variable assigned in the condition is not yet defined when it is
++        # referenced before the condition, as it would be in a modifier form.
++        def assigned_lvar_used_in_guard_clause?(condition, guard_clause)
++          assigned_lvars = condition.each_node(:lvasgn).map(&:name)
++          return false if assigned_lvars.empty?
++
++          guard_clause = guard_clause.parent if and_or_guard_clause?(guard_clause)
++
++          guard_clause.each_node(:lvar).any? { |lvar| assigned_lvars.include?(lvar.name) }
++        end
++
+         def too_long_for_single_line?(node, example)
+           max = max_line_length
+           max && node.source_range.column + example.length > max
+diff --git a/spec/rubocop/cop/style/guard_clause_spec.rb b/spec/rubocop/cop/style/guard_clause_spec.rb
+index 3017ad6..92d0144 100644
+--- a/spec/rubocop/cop/style/guard_clause_spec.rb
++++ b/spec/rubocop/cop/style/guard_clause_spec.rb
+@@ -371,6 +371,30 @@ RSpec.describe RuboCop::Cop::Style::GuardClause, :config do
+     RUBY
+   end
+ 
++  it 'does not register an offense when using a local variable assigned in the condition in the guard clause of `if` branch' do
++    expect_no_offenses(<<~RUBY)
++      def func
++        if (foo = bar).positive?
++          return foo
++        else
++          baz
++        end
++      end
++    RUBY
++  end
++
++  it 'does not register an offense when using a local variable assigned in the condition in the guard clause of `else` branch' do
++    expect_no_offenses(<<~RUBY)
++      def func
++        if (foo = bar)
++          baz
++        else
++          raise foo.inspect
++        end
++      end
++    RUBY
++  end
++
+   it 'does not register an offense when assigning the result of a guard condition with `else`' do
+     expect_no_offenses(<<~RUBY)
+       def func

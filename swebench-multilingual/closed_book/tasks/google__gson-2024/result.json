@@ -1,0 +1,13 @@
+{
+ "task": "google__gson-2024",
+ "patch": "tasks/google__gson-2024/model.patch",
+ "seconds": 30.1,
+ "resolved": true,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [],
+ "p2p_failed": [],
+ "f2p_total": 3,
+ "p2p_total": 0
+}

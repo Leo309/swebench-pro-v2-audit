@@ -1,0 +1,4 @@
+- Faker::Internet.password now always puts digits in the character pool and guarantees at least one digit (lib/faker/default/internet.rb); added a test.
+- Replaced `list[rand(list.count - 1)]` with `sample(list)`: the old form could never pick the last element (z, Z, *).
+- Ambiguity: "guaranteed for all permutations" vs. tiny lengths. I kept the existing min_length validation/messages unchanged, so the mandatory digit is skipped only when it would push the password past max_length (e.g. max_length 1-2).
+- No new parameter added; digits are simply always included, matching the docs/examples.

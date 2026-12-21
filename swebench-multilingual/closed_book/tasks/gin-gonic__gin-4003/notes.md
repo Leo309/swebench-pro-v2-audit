@@ -1,0 +1,4 @@
+- gin.go handleHTTPRequest: the 405 branch did make([]string, 0, len(t)-1), which is a negative capacity (panic) when no routes are registered; guarded the branch with len(t) > 0.
+- With no method trees nothing can be "allowed", so the request falls through to the normal 404 path, as the issue expects.
+- Added TestRouteNotAllowedEnabledNoRoutes in routes_test.go (HandleMethodNotAllowed=true, no handlers -> 404, no panic).
+- No ambiguity: issue asked for an HTTP error like 404 instead of a crash.

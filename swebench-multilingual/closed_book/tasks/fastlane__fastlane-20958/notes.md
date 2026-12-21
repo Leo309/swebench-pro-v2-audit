@@ -1,0 +1,4 @@
+- fastlane/lib/fastlane/fast_file.rb: in import_from_git, the non-cached path clones with --no-checkout but only ran `git checkout` when a version was given, so with no cache_path and no version nothing was checked out and the Fastfile was missing. Now it always checks out when not caching; the cached path keeps the "skip if already on the tag" shortcut.
+- Added two specs (no cache without version / with version) to fastlane/spec/actions_specs/import_from_git_spec.rb; the first fails without the fix.
+- Ambiguity: none significant; I kept the existing cached-clone behaviour untouched rather than restructuring it.
+- rubocop could not be run in the container (missing racc gem); full spec file passes (14 examples).

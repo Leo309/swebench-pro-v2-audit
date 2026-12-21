@@ -1,0 +1,4 @@
+- packages/compiler-sfc/src/style/pluginScoped.ts: when a scoped rule contains nested rules, its own declarations are moved into a `&` rule that receives the scope id; declarations sitting directly inside nested at-rules (@media, @container, @supports, recursively) were left bare and lost on specificity. They are now wrapped in `& {}` too, so they get `&[data-v-xxx]`.
+- Refactored the wrapping into a small helper (extractAndWrapNodes) reused for the rule and its at-rules; :deep rules are untouched as before.
+- Added a test in compileStyle.spec.ts covering @media with declarations plus a nested rule and a comment.
+- Ambiguity: issue says "potentially any other @ selector" - I applied it to every nested at-rule that has a body, not a fixed list. Rules with at-rules but no nested rules are unchanged (already correct per the issue).

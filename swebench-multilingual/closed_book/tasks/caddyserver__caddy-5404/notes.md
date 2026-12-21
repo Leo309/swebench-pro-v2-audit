@@ -1,0 +1,4 @@
+- finalizeHeredoc (caddyconfig/caddyfile/lexer.go) took byte offsets from strings.LastIndex/len(marker) and used them to slice the []rune value; with multi-byte or invalid UTF-8 content the offsets exceed the rune count and panic ("slice bounds out of range [4:2]").
+- Fix: convert the value to a string once and do all slicing on that string, so offsets are consistently bytes.
+- Added two lexer test cases: heredoc with multi-byte text, and the fuzz-style input with an invalid byte ("<<a\n\xff\na").
+- Ambiguity: the reproducer files were not available, so the crashing input was reconstructed from the stack trace (3 runes, 1-char marker); behaviour for other odd heredocs (e.g. marker with no preceding newline) was left unchanged.
