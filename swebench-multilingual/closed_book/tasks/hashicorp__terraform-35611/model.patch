@@ -1,0 +1,154 @@
+diff --git a/internal/terraform/context_apply_test.go b/internal/terraform/context_apply_test.go
+index a8b2cc1..72a4285 100644
+--- a/internal/terraform/context_apply_test.go
++++ b/internal/terraform/context_apply_test.go
+@@ -4959,6 +4959,69 @@ func TestContext2Apply_provisionerDestroyRemoved(t *testing.T) {
+ 	}
+ }
+ 
++// A "removed" block declared in an ancestor of the module that contained the
++// resource must still have its provisioners run, even when that module is no
++// longer present in the configuration.
++func TestContext2Apply_provisionerDestroyRemovedFromModule(t *testing.T) {
++	m := testModuleInline(t, map[string]string{
++		"main.tf": `
++removed {
++  from = module.child.aws_instance.foo
++
++  provisioner "shell" {
++    when    = "destroy"
++    command = "destroy ${self.foo}"
++  }
++}
++`,
++	})
++	p := testProvider("aws")
++	pr := testProvisioner()
++	p.PlanResourceChangeFn = testDiffFn
++	pr.ProvisionResourceFn = func(req provisioners.ProvisionResourceRequest) (resp provisioners.ProvisionResourceResponse) {
++		val := req.Config.GetAttr("command").AsString()
++		if val != "destroy bar" {
++			t.Fatalf("wrong value for command: %q", val)
++		}
++
++		return
++	}
++
++	state := states.NewState()
++	child := state.EnsureModule(addrs.RootModuleInstance.Child("child", addrs.NoKey))
++	child.SetResourceInstanceCurrent(
++		mustResourceInstanceAddr(`aws_instance.foo`).Resource,
++		&states.ResourceInstanceObjectSrc{
++			Status:    states.ObjectReady,
++			AttrsJSON: []byte(`{"id":"bar","foo":"bar"}`),
++		},
++		mustProviderConfig(`provider["registry.terraform.io/hashicorp/aws"]`),
++	)
++
++	ctx := testContext2(t, &ContextOpts{
++		Providers: map[addrs.Provider]providers.Factory{
++			addrs.NewDefaultProvider("aws"): testProviderFuncFixed(p),
++		},
++		Provisioners: map[string]provisioners.Factory{
++			"shell": testProvisionerFuncFixed(pr),
++		},
++	})
++
++	plan, diags := ctx.Plan(m, state, SimplePlanOpts(plans.NormalMode, testInputValuesUnset(m.Module.Variables)))
++	assertNoErrors(t, diags)
++
++	state, diags = ctx.Apply(plan, m, nil)
++	if diags.HasErrors() {
++		t.Fatalf("diags: %s", diags.Err())
++	}
++
++	checkStateString(t, state, `<no state>`)
++
++	if !pr.ProvisionResourceCalled {
++		t.Fatalf("provisioner not invoked")
++	}
++}
++
+ // Verify that on destroy provisioner failure, nothing happens to the instance
+ func TestContext2Apply_provisionerDestroyFail(t *testing.T) {
+ 	m := testModule(t, "apply-provisioner-destroy")
+diff --git a/internal/terraform/transform_attach_config_resource.go b/internal/terraform/transform_attach_config_resource.go
+index fd0fb5e..1cae32c 100644
+--- a/internal/terraform/transform_attach_config_resource.go
++++ b/internal/terraform/transform_attach_config_resource.go
+@@ -51,10 +51,7 @@ func (t *AttachResourceConfigTransformer) Transform(g *Graph) error {
+ 
+ 		if config == nil {
+ 			log.Printf("[TRACE] AttachResourceConfigTransformer: %q (%T) has no configuration available", dag.VertexName(v), v)
+-			continue
+-		}
+-
+-		if r := config.Module.ResourceByAddr(addr.Resource); r != nil {
++		} else if r := config.Module.ResourceByAddr(addr.Resource); r != nil {
+ 			log.Printf("[TRACE] AttachResourceConfigTransformer: attaching to %q (%T) config from %#v", dag.VertexName(v), v, r.DeclRange)
+ 			arn.AttachResourceConfig(r, nil)
+ 			if gnapmc, ok := v.(GraphNodeAttachProviderMetaConfigs); ok {
+@@ -67,25 +64,53 @@ func (t *AttachResourceConfigTransformer) Transform(g *Graph) error {
+ 			}
+ 		}
+ 
++		// A "removed" block can be declared either in the module the resource
++		// belonged to or in any of that module's ancestors, with a "from"
++		// address relative to the module containing the block. The module the
++		// resource belonged to might itself no longer be in the configuration,
++		// so we search for a matching block regardless of whether we found
++		// that module above.
++		if r := t.removedConfig(addr); r != nil {
++			log.Printf("[TRACE] AttachResourceConfigTransformer: attaching to %q (%T) removed block from %#v", dag.VertexName(v), v, r.DeclRange)
++
++			// Validation ensures that there can't be both a resource/data block
++			// and a removed block referring to the same configuration, so
++			// we can assume that this isn't clobbering a non-removed resource
++			// configuration we already attached above.
++			arn.AttachResourceConfig(nil, r)
++		}
++	}
++
++	return nil
++}
++
++// removedConfig returns the "removed" block targeting the given resource, or
++// nil if there is no such block.
++//
++// The module containing the resource is searched first, followed by each of
++// its ancestors in turn, so the block declared closest to the resource wins.
++func (t *AttachResourceConfigTransformer) removedConfig(addr addrs.ConfigResource) *configs.Removed {
++	for i := len(addr.Module); i >= 0; i-- {
++		config := t.Config.Descendent(addr.Module[:i])
++		if config == nil {
++			continue
++		}
++
++		// The module path a matching block must use, relative to the module
++		// where the block is declared.
++		relModule := addr.Module[i:]
++
+ 		for _, r := range config.Module.Removed {
+ 			crAddr, ok := r.From.RelSubject.(addrs.ConfigResource)
+ 			if !ok {
+ 				// Not for a resource at all, so can't possibly match
+ 				continue
+ 			}
+-			rAddr := crAddr.Resource
+-			if rAddr != addr.Resource {
++			if crAddr.Resource != addr.Resource || !crAddr.Module.Equal(relModule) {
+ 				// Not the same resource
+ 				continue
+ 			}
+-
+-			log.Printf("[TRACE] AttachResourceConfigTransformer: attaching to %q (%T) removed block from %#v", dag.VertexName(v), v, r.DeclRange)
+-
+-			// Validation ensures that there can't be both a resource/data block
+-			// and a removed block referring to the same configuration, so
+-			// we can assume that this isn't clobbering a non-removed resource
+-			// configuration we already attached above.
+-			arn.AttachResourceConfig(nil, r)
++			return r
+ 		}
+ 	}
+ 

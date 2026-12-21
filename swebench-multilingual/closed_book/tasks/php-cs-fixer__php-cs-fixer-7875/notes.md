@@ -1,0 +1,5 @@
+- `StatementIndentationFixer::findStatementEndIndex()` treated every `,` as a statement end, so the continuation lines of `const A = 1,\n B = 2;` were re-indented as new statements at block level.
+- Now a comma ends a statement only inside blocks whose items are comma-separated (parentheses, attributes, destructuring, group imports, trait `use`, `match` bodies); in statement blocks (class/function bodies, top level, `case`/alternative-syntax, brace-less bodies) it does not.
+- This also fixes the same bug for multiline property lists, `static`, `global`, `echo` and top-level `const`; tests added for those and the issue's case.
+- Ambiguity: the issue only names class constants; I fixed the shared root cause rather than special-casing `T_CONST`.
+- Left alone: a modifier alone on its line (`public\n    $a, ...`) still has the following line moved to member level; that is separate pre-existing behaviour.

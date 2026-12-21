@@ -1,0 +1,4 @@
+- frameit/lib/frameit/device.rb: in Device.detect_device, when several devices with the same resolution match the filename with equal priority, the one with the longest matching name/id now wins (new Device#filename_match_length), so "iPhone 13 Pro" is no longer shadowed by "iPhone 13" (also fixes 12 vs 12 Pro).
+- Priority still takes precedence over match length, so legacy-device config flags (use_legacy_iphonex etc.) and existing behaviour are unchanged.
+- Added a spec in frameit/spec/device_spec.rb; device_spec passes (14 examples). Rubocop could not be run in the container.
+- Ambiguity: issue doesn't say how to disambiguate; I chose "most specific filename match on priority tie" rather than changing device priorities.

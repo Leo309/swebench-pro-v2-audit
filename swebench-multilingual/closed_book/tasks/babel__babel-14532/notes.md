@@ -1,0 +1,4 @@
+- Root cause: @babel/generator's isFirstInContext (packages/babel-generator/src/node/parentheses.ts) did not walk up through postfix UpdateExpression, so `(function(){})().map++;` was printed without parens at statement start.
+- Fix: treat a postfix UpdateExpression parent as a "leftmost child" link; function/class/object expressions (statement start, arrow body, export default) now keep their parentheses.
+- Added cases to the generator fixture parentheses/update-expression (function, class, object, call chain, arrow body; prefix `++` stays unparenthesized).
+- Ambiguity: issue only shows the arrow-IIFE case via preset-env; fixed generally in the generator rather than in the arrow transform.

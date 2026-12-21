@@ -1,0 +1,5 @@
+- Style/GuardClause (lib/rubocop/cop/style/guard_clause.rb) no longer registers an offense when the guard clause it would hoist in front of the condition (`return a if (a = b).positive?`) reads a local variable assigned in that condition; in modifier form the variable is not yet defined there, so the "corrected" code raised NameError.
+- Applies to guard clauses in both the `if` and the `else` branch (including `foo || raise(...)` forms); added two specs. Guard clause spec file passes (83 examples), rubocop clean on both files.
+- Ambiguity: the issue only says autocorrect must not break code. I chose to drop the offense entirely rather than keep the offense without autocorrect, since the suggested guard clause in the message is itself not valid code.
+- Offenses where the assigned variable is only used in the other (non-hoisted) branch are unchanged.
+- No changelog entry added: the issue number and contributor handle are not known from the issue text.

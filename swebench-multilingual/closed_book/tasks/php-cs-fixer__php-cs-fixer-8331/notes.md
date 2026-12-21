@@ -1,0 +1,4 @@
+- NullableTypeDeclarationFixer::normalizeNullableType called ensureWhitespaceAtIndex(start-1, 1, ' ') whenever the token before the type was not '(' -- which overwrote existing whitespace (including a newline + indent) with a single space.
+- Now whitespace is only inserted when the preceding token is neither whitespace nor '('; existing whitespace before the type is left untouched, so multi-line parameter lists keep their line breaks.
+- Added a 'multiline parameters' case to both data providers (question_mark and union syntax); both fail without the fix and pass with it.
+- Ambiguity: the old code also collapsed multiple spaces before a type to one; I treated that as an unintended side effect (not this fixer's job) and no existing test relied on it.

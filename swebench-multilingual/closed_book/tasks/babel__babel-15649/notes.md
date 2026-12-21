@@ -1,0 +1,4 @@
+- packages/babel-traverse/src/scope/lib/renamer.ts: added an `ObjectProperty` handler to the rename visitor that sets `shorthand = false` (and `extra.shorthand`, if set) when a shorthand property's value (or the `left` of its default-value AssignmentPattern) is the identifier being renamed; the key keeps the old name.
+- Covers both ObjectPattern (declarations, assignment targets, params) and ObjectExpression (`({a})` references), since both become invalid AST; the issue only mentions ObjectPattern.
+- Shadowed bindings in nested scopes are untouched (existing Scope skip logic).
+- Added a test in packages/babel-traverse/test/scope.js; traverse suite plus block-scoping/destructuring/commonjs suites pass after rebuild.

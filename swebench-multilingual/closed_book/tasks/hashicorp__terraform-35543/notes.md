@@ -1,0 +1,5 @@
+- Context.Validate now passes the config's import blocks (findImportTargets) to the validate graph builder, so ConfigTransformer checks that each import target resource exists and attaches the imports to their resource nodes.
+- NodeValidatableResource gained validateImportTargets: evaluates each import's `to`, `id` and `for_each` in the root module scope (unknown each.key/each.value, unknowns allowed), which reports undeclared locals/variables, self-references and type errors.
+- Added TestContext2Validate_importBlocks (valid, undeclared local/var in id, undeclared var in for_each, self reference, missing target).
+- Ambiguity: an import whose target has no resource block is valid for `plan -generate-config-out`, but the issue explicitly expects validate to catch it; followed the issue, so validate reports the same "Configuration for import target does not exist" error as a plain plan.
+- internal/command tests could not be built offline (missing module downloads); internal/terraform passes.

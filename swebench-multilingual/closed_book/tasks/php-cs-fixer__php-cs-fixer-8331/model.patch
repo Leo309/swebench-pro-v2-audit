@@ -1,0 +1,77 @@
+diff --git a/src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php b/src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php
+index fd10372..e85a183 100644
+--- a/src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php
++++ b/src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php
+@@ -274,8 +274,10 @@ private function normalizeNullableType(Tokens $tokens, TypeAnalysis $typeAnalysi
+             $this->createTypeDeclarationTokens($normalizedType, $isQuestionMarkSyntax)
+         );
+ 
+-        if (!$tokens[$typeAnalysis->getStartIndex() - 1]->equals('(')) {
+-            $tokens->ensureWhitespaceAtIndex($typeAnalysis->getStartIndex() - 1, 1, ' ');
++        $prevStartIndex = $typeAnalysis->getStartIndex() - 1;
++
++        if (!$tokens[$prevStartIndex]->isWhitespace() && !$tokens[$prevStartIndex]->equals('(')) {
++            $tokens->ensureWhitespaceAtIndex($prevStartIndex, 1, ' ');
+         }
+     }
+ 
+diff --git a/tests/Fixer/LanguageConstruct/NullableTypeDeclarationFixerTest.php b/tests/Fixer/LanguageConstruct/NullableTypeDeclarationFixerTest.php
+index 2395036..b859961 100644
+--- a/tests/Fixer/LanguageConstruct/NullableTypeDeclarationFixerTest.php
++++ b/tests/Fixer/LanguageConstruct/NullableTypeDeclarationFixerTest.php
+@@ -69,6 +69,27 @@ public function bar(null|array $config = null): null|static {}
+ ',
+         ];
+ 
++        yield 'multiline parameters' => [
++            '<?php
++class Foo
++{
++    public function bar(
++        ?string $baz,
++        ?array $config = null
++    ): void {}
++}
++',
++            '<?php
++class Foo
++{
++    public function bar(
++        null|string $baz,
++        array|null $config = null
++    ): void {}
++}
++',
++        ];
++
+         yield 'multiple parameters' => [
+             "<?php\nfunction baz(?Foo \$foo, int|string \$value, ?array \$config = null): ?int {}\n",
+             "<?php\nfunction baz(null|Foo \$foo, int|string \$value, null|array \$config = null): int|null {}\n",
+@@ -146,6 +167,27 @@ public function bar(?array $config = null): ?static {}
+ ',
+         ];
+ 
++        yield 'multiline parameters' => [
++            '<?php
++class Foo
++{
++    public function bar(
++        null|string $baz,
++        null|array $config = null
++    ): void {}
++}
++',
++            '<?php
++class Foo
++{
++    public function bar(
++        ?string $baz,
++        ?array $config = null
++    ): void {}
++}
++',
++        ];
++
+         yield 'multiple parameters' => [
+             "<?php\nfunction baz(null|Foo \$foo, int|string \$value, null|array \$config = null): null|int {}\n",
+             "<?php\nfunction baz(?Foo \$foo, int|string \$value, ?array \$config = null): ?int {}\n",

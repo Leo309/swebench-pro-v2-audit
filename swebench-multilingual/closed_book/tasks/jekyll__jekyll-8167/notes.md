@@ -1,0 +1,5 @@
+- lib/jekyll/utils.rb: SLUGIFY_DEFAULT_REGEXP and SLUGIFY_PRETTY_REGEXP now use Unicode categories `\p{M}\p{L}\p{Nd}` instead of `[:alnum:]`, so combining marks (e.g. Tamil virama U+0BCD) are no longer replaced with hyphens.
+- test/test_utils.rb: added a test with the issue's Tamil title for default and pretty modes.
+- Ambiguity: the issue only names the "pretty" regex; I applied the same change to the default mode since it has the same bug. ascii/latin modes untouched.
+- Side effect: non-letter Alphabetic characters outside L/M/Nd (e.g. letter-numbers like Roman numeral signs) are now hyphenated; accepted as per the issue's suggested regex.
+- Pre-existing unrelated failures: Internet.connected? (no network) and two jsonify tests in test_filters.rb.

@@ -1,0 +1,90 @@
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 7c982fa..4e7fd40 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -128,6 +128,40 @@ const isHttpAdapterSupported = typeof process !== 'undefined' && utils.kindOf(pr
+ 
+ // temporary hotfix
+ 
++// Base used to resolve relative request URLs, since there is no document origin on the server side
++const RELATIVE_URL_BASE = 'http://localhost';
++
++/**
++ * Parses the request URL, resolving relative paths against a fallback base.
++ * Protocol-relative URLs (e.g. `//example.com/path`) are rejected: unlike in a browser there is
++ * no protocol to be relative to, and resolving them against the fallback base would silently
++ * send the request to an arbitrary host (SSRF, CVE-2024-39338).
++ *
++ * @param {string} fullPath The request URL, already combined with the baseURL
++ * @param {Object} config The request config
++ *
++ * @returns {URL}
++ */
++function parseURL(fullPath, config) {
++  const parsed = new URL(fullPath, RELATIVE_URL_BASE);
++
++  if (parsed.origin !== RELATIVE_URL_BASE) {
++    try {
++      // the URL is absolute if it can be parsed without a base
++      new URL(fullPath);
++    } catch (err) {
++      // a relative reference can only change the origin if it carries its own authority
++      throw new AxiosError(
++        'Invalid URL: protocol-relative URLs are not supported by the http adapter',
++        AxiosError.ERR_INVALID_URL,
++        config
++      );
++    }
++  }
++
++  return parsed;
++}
++
+ const wrapAsync = (asyncExecutor) => {
+   return new Promise((resolve, reject) => {
+     let onDone;
+@@ -229,7 +263,7 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+ 
+     // Parse url
+     const fullPath = buildFullPath(config.baseURL, config.url);
+-    const parsed = new URL(fullPath, 'http://localhost');
++    const parsed = parseURL(fullPath, config);
+     const protocol = parsed.protocol || supportedProtocols[0];
+ 
+     if (protocol === 'data:') {
+diff --git a/test/unit/adapters/http.js b/test/unit/adapters/http.js
+index d5f70ff..2e66c16 100644
+--- a/test/unit/adapters/http.js
++++ b/test/unit/adapters/http.js
+@@ -217,6 +217,31 @@ describe('supports http with nodejs', function () {
+     });
+   });
+ 
++  it('should reject protocol-relative URLs instead of requesting another host (CVE-2024-39338)', async () => {
++    let requested = false;
++
++    server = await startHTTPServer((req, res) => {
++      requested = true;
++      res.end();
++    });
++
++    const instance = axios.create({baseURL: 'http://example.invalid'});
++
++    const assertInvalidURL = (promise) => assert.rejects(promise, (err) => {
++      assert.strictEqual(err.code, AxiosError.ERR_INVALID_URL);
++      return true;
++    });
++
++    await assertInvalidURL(instance.get('//localhost:4444/'));
++
++    // the URL parser treats backslashes as slashes for http(s) URLs
++    for (const url of ['//localhost:4444/', '/\\localhost:4444/', '\\\\localhost:4444/']) {
++      await assertInvalidURL(axios.get(url));
++    }
++
++    assert.strictEqual(requested, false);
++  });
++
+   it('should respect the timeout property', function (done) {
+ 
+     server = http.createServer(function (req, res) {

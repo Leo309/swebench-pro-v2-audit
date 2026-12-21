@@ -1,0 +1,5 @@
+- lib/adapters/http.js: URL parsing moved to parseURL(); a non-absolute URL that resolves to an origin other than the fallback base (`//host`, `/\host`, `\\host`) is rejected with AxiosError ERR_INVALID_URL instead of being requested over http.
+- Why: since 1.3.2 `new URL(fullPath, 'http://localhost')` turned protocol-relative URLs into requests to an arbitrary host (SSRF, CVE-2024-39338); server-side there is no protocol to be relative to.
+- Ambiguity: the issue offers "raise an error" or "combine with baseURL". I chose the error (its stated expected behaviour), in the node adapter only; isAbsoluteURL/buildFullPath are shared with browsers, where protocol-relative URLs are legitimate, so they are unchanged.
+- Relative paths without baseURL still resolve against http://localhost (the #5458 behaviour is kept). Added a unit test in test/unit/adapters/http.js.
+- Two http adapter tests (HTTPS protocol, DNS should handle errors) fail with and without the patch because the container has no network.

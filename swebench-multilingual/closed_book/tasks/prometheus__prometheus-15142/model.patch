@@ -1,0 +1,65 @@
+diff --git a/tsdb/head_append.go b/tsdb/head_append.go
+index b385758..6889057 100644
+--- a/tsdb/head_append.go
++++ b/tsdb/head_append.go
+@@ -346,10 +346,15 @@ func (a *headAppender) Append(ref storage.SeriesRef, lset labels.Labels, t int64
+ 	}
+ 
+ 	if value.IsStaleNaN(v) {
++		// Read the last histogram values under the series lock, as a concurrent
++		// commit from another appender may be updating them.
++		s.Lock()
++		isHistogram, isFloatHistogram := s.lastHistogramValue != nil, s.lastFloatHistogramValue != nil
++		s.Unlock()
+ 		switch {
+-		case s.lastHistogramValue != nil:
++		case isHistogram:
+ 			return a.AppendHistogram(ref, lset, t, &histogram.Histogram{Sum: v}, nil)
+-		case s.lastFloatHistogramValue != nil:
++		case isFloatHistogram:
+ 			return a.AppendHistogram(ref, lset, t, nil, &histogram.FloatHistogram{Sum: v})
+ 		}
+ 	}
+@@ -671,12 +676,16 @@ func (a *headAppender) AppendHistogram(ref storage.SeriesRef, lset labels.Labels
+ 			return 0, err
+ 		}
+ 		if created {
++			// The series is already visible to other goroutines through the head,
++			// so it must be locked while it is modified.
++			s.Lock()
+ 			switch {
+ 			case h != nil:
+ 				s.lastHistogramValue = &histogram.Histogram{}
+ 			case fh != nil:
+ 				s.lastFloatHistogramValue = &histogram.FloatHistogram{}
+ 			}
++			s.Unlock()
+ 			a.series = append(a.series, record.RefSeries{
+ 				Ref:    s.ref,
+ 				Labels: lset,
+@@ -690,7 +699,7 @@ func (a *headAppender) AppendHistogram(ref storage.SeriesRef, lset labels.Labels
+ 		// TODO(codesome): If we definitely know at this point that the sample is ooo, then optimise
+ 		// to skip that sample from the WAL and write only in the WBL.
+ 		_, delta, err := s.appendableHistogram(t, h, a.headMaxt, a.minValidTime, a.oooTimeWindow, a.head.opts.EnableOOONativeHistograms.Load())
+-		if err != nil {
++		if err == nil {
+ 			s.pendingCommit = true
+ 		}
+ 		s.Unlock()
+@@ -782,12 +791,16 @@ func (a *headAppender) AppendHistogramCTZeroSample(ref storage.SeriesRef, lset l
+ 			return 0, err
+ 		}
+ 		if created {
++			// The series is already visible to other goroutines through the head,
++			// so it must be locked while it is modified.
++			s.Lock()
+ 			switch {
+ 			case h != nil:
+ 				s.lastHistogramValue = &histogram.Histogram{}
+ 			case fh != nil:
+ 				s.lastFloatHistogramValue = &histogram.FloatHistogram{}
+ 			}
++			s.Unlock()
+ 			a.series = append(a.series, record.RefSeries{
+ 				Ref:    s.ref,
+ 				Labels: lset,

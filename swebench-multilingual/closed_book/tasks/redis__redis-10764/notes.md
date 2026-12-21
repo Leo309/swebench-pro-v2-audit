@@ -1,0 +1,3 @@
+- src/t_zset.c: blockingGenericZpopCommand now calls blockForKeys with the `keys`/`numkeys` it was given instead of `c->argv+1, c->argc-2`, so BZMPOP no longer blocks on timeout/numkeys/MIN|MAX/COUNT arguments (BZPOPMIN/MAX pass the same range as before, so they are unchanged).
+- tests/unit/type/zset.tcl: added a regression test (fails without the fix, passes with it); tagged cluster:skip because it writes untagged keys named after the arguments.
+- Ambiguity: the issue suggests using getKeysFromCommandWithSpecs in the blocking infrastructure; I took the minimal fix since the caller already passes the exact key range.

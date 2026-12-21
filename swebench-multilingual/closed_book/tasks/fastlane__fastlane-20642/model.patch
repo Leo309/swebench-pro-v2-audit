@@ -1,0 +1,55 @@
+diff --git a/frameit/lib/frameit/device.rb b/frameit/lib/frameit/device.rb
+index 4005050..bb18bcf 100644
+--- a/frameit/lib/frameit/device.rb
++++ b/frameit/lib/frameit/device.rb
+@@ -43,6 +43,11 @@ module Frameit
+       formatted_name.gsub("Apple", "").strip.to_s
+     end
+ 
++    # Length of the longest device identifier (formatted name without "Apple" or id) contained in the given filename, 0 if there is none
++    def filename_match_length(filename)
++      [formatted_name_without_apple, id].select { |name| filename.include?(name) }.map(&:length).max || 0
++    end
++
+     def self.detect_device(path, platform)
+       size = FastImage.size(path)
+ 
+@@ -50,12 +55,18 @@ module Frameit
+ 
+       found_device = nil
+       filename_device = nil
++      filename_match_length = 0
+       filename = Pathname.new(path).basename.to_s
+       Devices.constants.each do |c|
+         device = Devices.const_get(c)
+         next unless device.resolutions.include?(size)
+         # assign to filename_device if the filename contains the formatted name / id and its priority is higher than the current filename_device
+-        filename_device = device if (filename.include?(device.formatted_name_without_apple) || filename.include?(device.id)) && (filename_device.nil? || filename_device.priority < device.priority)
++        # if the priorities are equal, the device with the longer (= more specific) match wins, so that e.g. "iPhone 13 Pro" is preferred over "iPhone 13"
++        match_length = device.filename_match_length(filename)
++        if match_length > 0 && (filename_device.nil? || filename_device.priority < device.priority || (filename_device.priority == device.priority && filename_match_length < match_length))
++          filename_device = device
++          filename_match_length = match_length
++        end
+         next unless device.is_chosen_platform?(platform) && (found_device.nil? || device.priority > found_device.priority)
+         found_device = device
+       end
+diff --git a/frameit/spec/device_spec.rb b/frameit/spec/device_spec.rb
+index eaf0557..f4a99a0 100644
+--- a/frameit/spec/device_spec.rb
++++ b/frameit/spec/device_spec.rb
+@@ -38,6 +38,14 @@ describe Frameit::Device do
+         expect_screen_size_from_file("screenshot-Landscape{2532x1170}.jpg", Platform::IOS).to eq(Devices::IPHONE_13)
+       end
+ 
++      it "should detect iPhone 13 Pro instead of iPhone 13 because of the file name containing the more specific device name" do
++        expect_screen_size_from_file("Simulator Screen Shot - iPhone 13 Pro - Portrait{1170x2532}.png", Platform::IOS).to eq(Devices::IPHONE_13_PRO)
++        expect_screen_size_from_file("Simulator Screen Shot - iPhone 13 Pro - Landscape{2532x1170}.png", Platform::IOS).to eq(Devices::IPHONE_13_PRO)
++        expect_screen_size_from_file("Simulator Screen Shot - iPhone 13 - Portrait{1170x2532}.png", Platform::IOS).to eq(Devices::IPHONE_13)
++        expect_screen_size_from_file("iphone-13-pro-Portrait{1170x2532}.png", Platform::IOS).to eq(Devices::IPHONE_13_PRO)
++        expect_screen_size_from_file("Simulator Screen Shot - iPhone 12 Pro - Portrait{1170x2532}.png", Platform::IOS).to eq(Devices::IPHONE_12_PRO)
++      end
++
+       it "should detect iPhone X instead of iPhone XS because of the file name containing device name" do
+         expect_screen_size_from_file("Apple iPhone X-Portrait{1125x2436}.jpg", Platform::IOS).to eq(Devices::IPHONE_X)
+         expect_screen_size_from_file("Apple iPhone X-Landscape{2436x1125}.jpg", Platform::IOS).to eq(Devices::IPHONE_X)

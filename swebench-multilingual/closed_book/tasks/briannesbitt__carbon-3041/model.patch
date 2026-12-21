@@ -1,0 +1,61 @@
+diff --git a/src/Carbon/CarbonPeriod.php b/src/Carbon/CarbonPeriod.php
+index 9863b9a..11681fa 100644
+--- a/src/Carbon/CarbonPeriod.php
++++ b/src/Carbon/CarbonPeriod.php
+@@ -633,12 +633,14 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
+         }
+ 
+         $optionsSet = false;
++        $timezone = null;
+         $sortedArguments = [];
+ 
+         foreach ($arguments as $argument) {
+             $parsedDate = null;
+ 
+             if ($argument instanceof DateTimeZone) {
++                $timezone = $argument;
+                 $this->setTimezone($argument);
+             } elseif (!isset($sortedArguments['interval']) &&
+                 (
+@@ -687,6 +689,12 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
+ 
+         $this->setFromAssociativeArray($sortedArguments);
+ 
++        if ($timezone !== null) {
++            // Start/end dates are only assigned above, so the timezone has
++            // to be applied (again) once they are set.
++            $this->setTimezone($timezone);
++        }
++
+         if ($this->startDate === null) {
+             $dateClass = $this->dateClass;
+             $this->setStartDate($dateClass::now());
+diff --git a/tests/CarbonPeriod/CreateTest.php b/tests/CarbonPeriod/CreateTest.php
+index c71c94a..7c88048 100644
+--- a/tests/CarbonPeriod/CreateTest.php
++++ b/tests/CarbonPeriod/CreateTest.php
+@@ -490,6 +490,24 @@ class CreateTest extends AbstractTestCase
+         $this->assertSame($end, $period->getEndDate()->format('Y-m-d H:i:s e'));
+     }
+ 
++    public function testCreateWithTimezoneAfterDates()
++    {
++        $periodClass = static::$periodClass;
++        $period = $periodClass::create(
++            '2024-01-01',
++            '2024-01-05',
++            new \DateTimeZone('Australia/Melbourne'),
++        );
++
++        $this->assertSame('Australia/Melbourne', $period->first()->timezone->getName());
++        $this->assertSame('Australia/Melbourne', $period->getStartDate()->timezone->getName());
++        $this->assertSame('Australia/Melbourne', $period->getEndDate()->timezone->getName());
++
++        foreach ($period as $date) {
++            $this->assertSame('Australia/Melbourne', $date->timezone->getName());
++        }
++    }
++
+     public function testCreateWithIntervalInFromStringFormat()
+     {
+         $periodClass = static::$periodClass;

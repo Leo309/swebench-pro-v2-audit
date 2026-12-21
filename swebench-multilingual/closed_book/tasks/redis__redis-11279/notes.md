@@ -1,0 +1,4 @@
+- src/acl.c: ACLCreateUser now sets USER_FLAG_SANITIZE_PAYLOAD, so a newly created user and a user after `ACL SETUSER ... reset` are in the identical state.
+- Why: `reset` is documented (and implemented) as restoring sanitize-payload, which is also the effective behaviour when neither flag is set; only creation was missing the flag.
+- Ambiguity: the issue says "sanitize-payload shouldn't be there" after reset. I resolved the mismatch the other way (new users show sanitize-payload) because that is the documented default and the safer one; no behaviour changes, only ACL LIST / GETUSER output for new users.
+- tests/unit/acl.tcl: updated one exact ACL LIST expectation and added a test that reset equals a freshly created user. unit/acl, unit/acl-v2, dump/corrupt-dump/aof suites pass.

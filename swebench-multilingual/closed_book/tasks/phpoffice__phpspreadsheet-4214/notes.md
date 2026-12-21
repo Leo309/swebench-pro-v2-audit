@@ -1,0 +1,5 @@
+- Replaced the ROUNDDOWN/ROUNDUP logic in `MathTrig/Round.php` with a shared `roundDirected()` helper: scale to the rounding position, normalise to 15 significant digits (Excel's precision), then floor/ceil the magnitude and scale back.
+- Cause: the old code added/subtracted half a unit and pre-rounded via `sprintf` to digits+1 places, so 249.9975 - 0.5 = 249.4975 became "249.5" and rounded up to 250.
+- ROUNDUP had the mirror-image bug (ROUNDUP(249.0025,0) gave 249); the issue only names ROUNDDOWN, but I fixed both since they share the flaw.
+- Extreme digit counts: no float overflow/NaN; ROUNDDOWN returns 0 and ROUNDUP returns #NUM! when the rounding position exceeds float range (my choice, not specified in the issue).
+- Added data-provider cases to tests/data/Calculation/MathTrig/ROUNDDOWN.php and ROUNDUP.php; Calculation test suite passes.

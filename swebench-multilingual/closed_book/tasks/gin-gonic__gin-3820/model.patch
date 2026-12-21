@@ -1,0 +1,86 @@
+diff --git a/binding/form_mapping.go b/binding/form_mapping.go
+index 55435b9..da220f4 100644
+--- a/binding/form_mapping.go
++++ b/binding/form_mapping.go
+@@ -7,6 +7,7 @@ package binding
+ import (
+ 	"errors"
+ 	"fmt"
++	"mime/multipart"
+ 	"reflect"
+ 	"strconv"
+ 	"strings"
+@@ -170,6 +171,14 @@ func setByForm(value reflect.Value, field reflect.StructField, form map[string][
+ 		return false, nil
+ 	}
+ 
++	// A file field can only be filled from an uploaded file, never from a
++	// plain form value. Browsers submit an empty file input as a part with an
++	// empty filename, which ends up among the form values; leave the field
++	// untouched in that case instead of trying to decode the value.
++	if isMultipartFileHeader(value.Type()) {
++		return false, nil
++	}
++
+ 	switch value.Kind() {
+ 	case reflect.Slice:
+ 		if !ok {
+@@ -197,6 +206,21 @@ func setByForm(value reflect.Value, field reflect.StructField, form map[string][
+ 	}
+ }
+ 
++var multipartFileHeaderType = reflect.TypeOf(multipart.FileHeader{})
++
++// isMultipartFileHeader reports whether t is multipart.FileHeader, a pointer
++// to it, or a slice or array of either.
++func isMultipartFileHeader(t reflect.Type) bool {
++	switch t.Kind() {
++	case reflect.Slice, reflect.Array:
++		t = t.Elem()
++	}
++	if t.Kind() == reflect.Ptr {
++		t = t.Elem()
++	}
++	return t == multipartFileHeaderType
++}
++
+ func setWithProperType(val string, value reflect.Value, field reflect.StructField) error {
+ 	switch value.Kind() {
+ 	case reflect.Int:
+diff --git a/binding/multipart_form_mapping_test.go b/binding/multipart_form_mapping_test.go
+index 4e97c0f..e86ca19 100644
+--- a/binding/multipart_form_mapping_test.go
++++ b/binding/multipart_form_mapping_test.go
+@@ -136,3 +136,32 @@ func assertMultipartFileHeader(t *testing.T, fh *multipart.FileHeader, file test
+ 	err = fl.Close()
+ 	assert.NoError(t, err)
+ }
++
++func TestFormMultipartBindingEmptyFile(t *testing.T) {
++	// what a browser sends for a file input that was left empty
++	var body bytes.Buffer
++	mw := multipart.NewWriter(&body)
++	assert.NoError(t, mw.WriteField("name", "gin"))
++	_, err := mw.CreateFormFile("file", "")
++	assert.NoError(t, err)
++	assert.NoError(t, mw.Close())
++
++	for _, b := range []Binding{FormMultipart, Form} {
++		var s struct {
++			Name     string                  `form:"name"`
++			Ptr      *multipart.FileHeader   `form:"file"`
++			Value    multipart.FileHeader    `form:"file"`
++			SlicePtr []*multipart.FileHeader `form:"file"`
++		}
++
++		req, err := http.NewRequest(http.MethodPost, "/", bytes.NewReader(body.Bytes()))
++		assert.NoError(t, err)
++		req.Header.Set("Content-Type", mw.FormDataContentType())
++
++		assert.NoError(t, b.Bind(req, &s))
++		assert.Equal(t, "gin", s.Name)
++		assert.Nil(t, s.Ptr)
++		assert.Equal(t, multipart.FileHeader{}, s.Value)
++		assert.Empty(t, s.SlicePtr)
++	}
++}

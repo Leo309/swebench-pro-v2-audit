@@ -1,0 +1,146 @@
+diff --git a/lib/rubocop/cop/layout/empty_lines_around_method_body.rb b/lib/rubocop/cop/layout/empty_lines_around_method_body.rb
+index b001563..1b9bbcc 100644
+--- a/lib/rubocop/cop/layout/empty_lines_around_method_body.rb
++++ b/lib/rubocop/cop/layout/empty_lines_around_method_body.rb
+@@ -20,6 +20,15 @@ module RuboCop
+       #     # ...
+       #
+       #   end
++      #
++      #   # bad
++      #
++      #   def baz(
++      #     arg
++      #   )
++      #
++      #     # ...
++      #   end
+       class EmptyLinesAroundMethodBody < Base
+         include EmptyLinesAroundBody
+         extend AutoCorrector
+@@ -27,7 +36,17 @@ module RuboCop
+         KIND = 'method'
+ 
+         def on_def(node)
+-          check(node, node.body)
++          first_line = if node.endless?
++                         # An endless method whose body starts right after `=`
++                         # has no blank line to detect around its body.
++                         return if node.body.first_line == node.loc.assignment.line
++
++                         node.loc.assignment.line
++                       else
++                         node.arguments.source_range&.last_line
++                       end
++
++          check(node, node.body, adjusted_first_line: first_line)
+         end
+         alias on_defs on_def
+ 
+diff --git a/spec/rubocop/cop/layout/empty_lines_around_method_body_spec.rb b/spec/rubocop/cop/layout/empty_lines_around_method_body_spec.rb
+index 317a76a..48ffe4c 100644
+--- a/spec/rubocop/cop/layout/empty_lines_around_method_body_spec.rb
++++ b/spec/rubocop/cop/layout/empty_lines_around_method_body_spec.rb
+@@ -71,4 +71,102 @@ RSpec.describe RuboCop::Cop::Layout::EmptyLinesAroundMethodBody, :config do
+       something_else
+     RUBY
+   end
++
++  it 'registers an offense for methods with empty lines and arguments spanning multiple lines' do
++    expect_offense(<<~RUBY)
++      def some_method(
++        arg
++      )
++
++      #{beginning_offense_annotation}
++        do_something
++      end
++    RUBY
++
++    expect_correction(<<~RUBY)
++      def some_method(
++        arg
++      )
++        do_something
++      end
++    RUBY
++  end
++
++  it 'registers an offense for class methods with empty lines and arguments spanning multiple lines' do
++    expect_offense(<<~RUBY)
++      def Test.some_method(
++        arg
++      )
++
++      #{beginning_offense_annotation}
++        do_something
++      end
++    RUBY
++
++    expect_correction(<<~RUBY)
++      def Test.some_method(
++        arg
++      )
++        do_something
++      end
++    RUBY
++  end
++
++  it 'registers an offense for methods with unparenthesized arguments spanning multiple lines' do
++    expect_offense(<<~RUBY)
++      def some_method arg1,
++                      arg2
++
++      #{beginning_offense_annotation}
++        do_something
++      end
++    RUBY
++
++    expect_correction(<<~RUBY)
++      def some_method arg1,
++                      arg2
++        do_something
++      end
++    RUBY
++  end
++
++  it 'accepts methods with arguments spanning multiple lines and no empty lines' do
++    expect_no_offenses(<<~RUBY)
++      def some_method(
++        arg
++      )
++        do_something
++      end
++    RUBY
++  end
++
++  context 'when using endless methods', :ruby30 do
++    it 'accepts an endless method with arguments spanning multiple lines followed by a blank' do
++      expect_no_offenses(<<~RUBY)
++        def some_method(
++          arg
++        ) = do_something
++
++        something_else
++      RUBY
++    end
++
++    it 'registers an offense for an endless method body starting with a blank' do
++      expect_offense(<<~RUBY)
++        def some_method(
++          arg
++        ) =
++
++        #{beginning_offense_annotation}
++          do_something
++      RUBY
++
++      expect_correction(<<~RUBY)
++        def some_method(
++          arg
++        ) =
++          do_something
++      RUBY
++    end
++  end
+ end

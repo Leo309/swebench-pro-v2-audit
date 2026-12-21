@@ -1,0 +1,72 @@
+diff --git a/gson/src/main/java/com/google/gson/FieldNamingPolicy.java b/gson/src/main/java/com/google/gson/FieldNamingPolicy.java
+index 16e7124..1ead234 100644
+--- a/gson/src/main/java/com/google/gson/FieldNamingPolicy.java
++++ b/gson/src/main/java/com/google/gson/FieldNamingPolicy.java
+@@ -75,6 +75,26 @@ public enum FieldNamingPolicy implements FieldNamingStrategy {
+     }
+   },
+ 
++  /**
++   * Using this naming policy with Gson will modify the Java Field name from its camel cased
++   * form to an upper case field name where each word is separated by an underscore (_).
++   *
++   * <p>Here's a few examples of the form "Java Field Name" ---&gt; "JSON Field Name":</p>
++   * <ul>
++   *   <li>someFieldName ---&gt; SOME_FIELD_NAME</li>
++   *   <li>_someFieldName ---&gt; _SOME_FIELD_NAME</li>
++   *   <li>aStringField ---&gt; A_STRING_FIELD</li>
++   *   <li>aURL ---&gt; A_U_R_L</li>
++   * </ul>
++   *
++   * @since 2.9.0
++   */
++  UPPER_CASE_WITH_UNDERSCORES() {
++    @Override public String translateName(Field f) {
++      return separateCamelCase(f.getName(), '_').toUpperCase(Locale.ENGLISH);
++    }
++  },
++
+   /**
+    * Using this naming policy with Gson will modify the Java Field name from its camel cased
+    * form to a lower case field name where each word is separated by an underscore (_).
+diff --git a/gson/src/test/java/com/google/gson/FieldNamingPolicyTest.java b/gson/src/test/java/com/google/gson/FieldNamingPolicyTest.java
+index a62bae3..4d4c716 100644
+--- a/gson/src/test/java/com/google/gson/FieldNamingPolicyTest.java
++++ b/gson/src/test/java/com/google/gson/FieldNamingPolicyTest.java
+@@ -67,7 +67,8 @@ public class FieldNamingPolicyTest {
+ 
+     FieldNamingPolicy[] policies = {
+       FieldNamingPolicy.UPPER_CAMEL_CASE,
+-      FieldNamingPolicy.UPPER_CAMEL_CASE_WITH_SPACES
++      FieldNamingPolicy.UPPER_CAMEL_CASE_WITH_SPACES,
++      FieldNamingPolicy.UPPER_CASE_WITH_UNDERSCORES,
+     };
+ 
+     Field field = Dummy.class.getDeclaredField("i");
+diff --git a/gson/src/test/java/com/google/gson/functional/FieldNamingTest.java b/gson/src/test/java/com/google/gson/functional/FieldNamingTest.java
+index 4e383ec..04ba7b7 100644
+--- a/gson/src/test/java/com/google/gson/functional/FieldNamingTest.java
++++ b/gson/src/test/java/com/google/gson/functional/FieldNamingTest.java
+@@ -21,6 +21,7 @@ import static com.google.gson.FieldNamingPolicy.LOWER_CASE_WITH_DASHES;
+ import static com.google.gson.FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES;
+ import static com.google.gson.FieldNamingPolicy.UPPER_CAMEL_CASE;
+ import static com.google.gson.FieldNamingPolicy.UPPER_CAMEL_CASE_WITH_SPACES;
++import static com.google.gson.FieldNamingPolicy.UPPER_CASE_WITH_UNDERSCORES;
+ 
+ import com.google.gson.FieldNamingPolicy;
+ import com.google.gson.Gson;
+@@ -53,6 +54,14 @@ public final class FieldNamingTest extends TestCase {
+         gson.toJson(new TestNames()).replace('\"', '\''));
+   }
+ 
++  public void testUpperCaseWithUnderscores() {
++    Gson gson = getGsonWithNamingPolicy(UPPER_CASE_WITH_UNDERSCORES);
++    assertEquals("{'LOWER_CAMEL':1,'UPPER_CAMEL':2,'_LOWER_CAMEL_LEADING_UNDERSCORE':3," +
++        "'__UPPER_CAMEL_LEADING_UNDERSCORE':4,'LOWER_WORDS':5,'U_P_P_E_R__W_O_R_D_S':6," +
++        "'annotatedName':7,'LOWER_ID':8,'_9':9}",
++        gson.toJson(new TestNames()).replace('\"', '\''));
++  }
++
+   public void testLowerCaseWithUnderscores() {
+     Gson gson = getGsonWithNamingPolicy(LOWER_CASE_WITH_UNDERSCORES);
+     assertEquals("{'lower_camel':1,'upper_camel':2,'_lower_camel_leading_underscore':3," +

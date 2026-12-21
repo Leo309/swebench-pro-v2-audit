@@ -1,0 +1,4 @@
+- packages/docusaurus/src/server/brokenLinks.ts: the anchor check looked up the target page in the collected links by exact pathname only, so `/page#a` was a "broken anchor" when the page was collected as `/page/` (and vice versa), although the path check accepted it.
+- Added getTargetPage(): exact / URI-decoded pathname first, then the same with the trailing slash toggled; anchors are validated against that page.
+- Added two tests (valid anchors with/without trailing slash; a really broken anchor is still reported in both forms).
+- Ambiguity: the issue asks whether such links could really 404. The path check is unchanged (strict routes still reject the wrong form as a broken link); only the anchor lookup is slash-insensitive, and exact matches win if both `/a` and `/a/` exist.

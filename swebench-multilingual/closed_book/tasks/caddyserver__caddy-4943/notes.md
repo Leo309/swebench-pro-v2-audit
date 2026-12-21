@@ -1,0 +1,5 @@
+- Cause: header values are logged as arrays, but the cookie/query/regexp/hash/ip_mask filters only rewrote `Field.String`, so on `request>headers>Cookie` they were silent no-ops.
+- Fix (modules/logging/filters.go): a `filterStrings` helper applies those filters to each element when the field is an array of strings, and keeps the field an array; plain string fields behave as before.
+- Arrays are detected generically via `zapcore.ArrayMarshaler` rather than by importing `caddyhttp.LoggableStringArray`: no new package dependency, and caddyhttp cannot be built offline in this container. The filtered field's `Interface` is therefore a private `stringArray` type.
+- Ambiguity: the issue's Caddyfile uses `replace sessionid REDACTED` under the `cookie` filter; I took the expected result to be per-header-value filtering (`myvalue=1; sessionid=REDACTED`). A value whose cookies are all deleted stays as an empty string element.
+- Added unit tests for array input per filter plus one end-to-end FilterEncoder test; only `go test ./modules/logging/` could be run (rest of the module lacks cached deps).

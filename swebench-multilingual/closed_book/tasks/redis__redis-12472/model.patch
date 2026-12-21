@@ -1,0 +1,34 @@
+diff --git a/src/acl.c b/src/acl.c
+index 0bffbe9..cd0ce49 100644
+--- a/src/acl.c
++++ b/src/acl.c
+@@ -580,6 +580,11 @@ void ACLSelectorRemoveCommandRule(aclSelector *selector, sds new_rule) {
+                 /* Copy the remaining rules starting at the next rule to replace the rule to be
+                  * deleted, including the terminating NULL character. */
+                 memmove(copy_position, copy_end, strlen(copy_end) + 1);
++                /* The following rules were shifted into the place of the removed
++                 * one, so continue scanning from there, otherwise the rule right
++                 * after the removed one would be skipped. */
++                existing_rule = copy_position;
++                continue;
+             }
+         }
+         existing_rule = copy_end;
+diff --git a/tests/unit/acl.tcl b/tests/unit/acl.tcl
+index 6dcee8b..ac2f3b1 100644
+--- a/tests/unit/acl.tcl
++++ b/tests/unit/acl.tcl
+@@ -608,6 +608,13 @@ start_server {tags {"acl external:skip"}} {
+         r ACL SETUSER adv-test -@all +client|list +client|list +config|get +config +acl|list -acl
+         assert_equal "-@all +client|list +config -acl" [dict get [r ACL getuser adv-test] commands]
+ 
++        # Multiple subcommands are handled
++        r ACL SETUSER adv-test -@all +config|get -config|set +config
++        assert_equal "-@all +config" [dict get [r ACL getuser adv-test] commands]
++
++        r ACL SETUSER adv-test -@all +config|get -config|set +config|rewrite +get +config -hget
++        assert_equal "-@all +get +config -hget" [dict get [r ACL getuser adv-test] commands]
++
+         # Deprecated subcommand usage is handled
+         r ACL SETUSER adv-test -@all +select|0 +select|0 +debug|segfault +debug
+         assert_equal "-@all +select|0 +debug" [dict get [r ACL getuser adv-test] commands]

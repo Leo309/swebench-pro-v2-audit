@@ -1,0 +1,54 @@
+diff --git a/packages/babel-generator/src/node/parentheses.ts b/packages/babel-generator/src/node/parentheses.ts
+index bb651b6d..1bbd4699 100644
+--- a/packages/babel-generator/src/node/parentheses.ts
++++ b/packages/babel-generator/src/node/parentheses.ts
+@@ -43,6 +43,7 @@ import {
+   isTypeAnnotation,
+   isUnaryLike,
+   isUnionTypeAnnotation,
++  isUpdateExpression,
+   isVariableDeclarator,
+   isWhileStatement,
+   isYieldExpression,
+@@ -416,7 +417,8 @@ function isFirstInContext(
+       (isSequenceExpression(parent) && parent.expressions[0] === node) ||
+       isConditional(parent, { test: node }) ||
+       isBinary(parent, { left: node }) ||
+-      isAssignmentExpression(parent, { left: node })
++      isAssignmentExpression(parent, { left: node }) ||
++      (isUpdateExpression(parent) && !parent.prefix)
+     ) {
+       node = parent;
+       i--;
+diff --git a/packages/babel-generator/test/fixtures/parentheses/update-expression/input.js b/packages/babel-generator/test/fixtures/parentheses/update-expression/input.js
+index 6dd4f1ef..81c165f2 100644
+--- a/packages/babel-generator/test/fixtures/parentheses/update-expression/input.js
++++ b/packages/babel-generator/test/fixtures/parentheses/update-expression/input.js
+@@ -12,3 +12,11 @@ new (a++);
+ 
+ (++a)?.[0];
+ (a++)?.[0];
++
++(function () {}).x++;
++(class {}).x++;
++({}).x++;
++(function () {})().x++;
++++function () {}.x;
++
++() => ({}).x++;
+diff --git a/packages/babel-generator/test/fixtures/parentheses/update-expression/output.js b/packages/babel-generator/test/fixtures/parentheses/update-expression/output.js
+index 8eb3ca9c..ca03016a 100644
+--- a/packages/babel-generator/test/fixtures/parentheses/update-expression/output.js
++++ b/packages/babel-generator/test/fixtures/parentheses/update-expression/output.js
+@@ -8,3 +8,10 @@ new (a++)();
+ (a++)?.();
+ (++a)?.[0];
+ (a++)?.[0];
++(function () {}).x++;
++(class {}).x++;
++({}).x++;
++(function () {})().x++;
++++function () {}.x;
++
++() => ({}).x++;
+\ No newline at end of file

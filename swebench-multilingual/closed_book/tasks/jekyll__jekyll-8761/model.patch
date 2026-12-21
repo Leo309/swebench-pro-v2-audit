@@ -1,0 +1,51 @@
+diff --git a/lib/jekyll/drops/document_drop.rb b/lib/jekyll/drops/document_drop.rb
+index fef5920..77e427a 100644
+--- a/lib/jekyll/drops/document_drop.rb
++++ b/lib/jekyll/drops/document_drop.rb
+@@ -25,6 +25,11 @@ module Jekyll
+         fallback_data["excerpt"].to_s
+       end
+ 
++      # The filename of the document, unless a `name` is set explicitly in its front matter.
++      def name
++        fallback_data["name"] || @obj.basename
++      end
++
+       def <=>(other)
+         return nil unless other.is_a? DocumentDrop
+ 
+diff --git a/lib/jekyll/drops/excerpt_drop.rb b/lib/jekyll/drops/excerpt_drop.rb
+index 425133f..82d3cdf 100644
+--- a/lib/jekyll/drops/excerpt_drop.rb
++++ b/lib/jekyll/drops/excerpt_drop.rb
+@@ -14,6 +14,10 @@ module Jekyll
+       def excerpt
+         nil
+       end
++
++      def name
++        @obj.doc.data["name"] || @obj.doc.basename
++      end
+     end
+   end
+ end
+diff --git a/test/test_drop.rb b/test/test_drop.rb
+index 623cc9f..ca6fad3 100644
+--- a/test/test_drop.rb
++++ b/test/test_drop.rb
+@@ -88,6 +88,15 @@ class TestDrop < JekyllUnitTest
+     end
+ 
+     context "a document drop" do
++      should "expose the filename of the document as `name`" do
++        assert_equal "configuration.md", @document_drop["name"]
++      end
++
++      should "prefer a `name` defined in the front matter over the filename" do
++        @document.data["name"] = "Custom Name"
++        assert_equal "Custom Name", @document.to_liquid["name"]
++      end
++
+       context "fetch" do
+         should "raise KeyError if key is not found and no default provided" do
+           assert_raises KeyError do

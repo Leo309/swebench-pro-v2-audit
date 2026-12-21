@@ -1,0 +1,5 @@
+- At this base, `BITCOUNT missing 0` already returns `ERR syntax error` (bitcountCommand parses arguments before the key lookup); the issue's exact repro did not reproduce.
+- The same bug class was still present in BITPOS: with a missing key, illegal arguments (bad BIT/BYTE token, non-integer start/end, too many args) returned 0/-1 instead of an error. Fixed in src/bitops.c by parsing/validating all arguments before the lookup.
+- Added tests in tests/unit/bitops.tcl for BITCOUNT and BITPOS illegal arguments against missing and existing keys; also fixed a stray tab in a bitcount comment.
+- Ambiguity: the issue names only BITCOUNT; I read it as "argument errors must not depend on key existence" and applied that to the sibling command that still violated it.
+- Valid-argument behaviour is unchanged; unit/bitops passes.

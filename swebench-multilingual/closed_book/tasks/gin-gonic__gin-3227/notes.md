@@ -1,0 +1,4 @@
+- gin.go: handleHTTPRequest passed engine.RedirectFixedPath as the trailing-slash flag of redirectFixedPath (always true there); it now passes engine.RedirectTrailingSlash, so /ping/ -> 404 when RedirectTrailingSlash=false.
+- Clarified the RedirectFixedPath doc comment: trailing slashes are only fixed when RedirectTrailingSlash is also enabled.
+- routes_test.go: TestRouteRedirectFixedPath previously asserted the buggy behaviour (/path4 -> /Path4/ with RedirectTrailingSlash=false); updated it and added cases for both settings.
+- Ambiguity: issue offered "clarify the comment" or "change behaviour"; I chose the behaviour change since the stated expectation is a 404. This is a behaviour change for users relying on RedirectFixedPath alone to fix slashes.

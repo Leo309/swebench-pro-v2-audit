@@ -1,0 +1,28 @@
+{
+ "task": "php-cs-fixer__php-cs-fixer-7875",
+ "patch": "tasks/php-cs-fixer__php-cs-fixer-7875/model.patch",
+ "seconds": 18.8,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "Statement Indentation Fixer > Fix with data set \"multiline class constant\"",
+  "Statement Indentation Fixer > Fix with data set \"multiline class constant with visibility\"",
+  "Statement Indentation Fixer > Fix with data set \"multiline comma-separated class constants\"",
+  "Statement Indentation Fixer > Fix with data set \"multiline class constant with array value\"",
+  "Statement Indentation Fixer > Fix with data set \"multiline class constant with semicolon on next line\"",
+  "Statement Indentation Fixer > Fix with data set \"multiline class property\"",
+  "Statement Indentation Fixer > Fix with data set \"multiline class property with default value\"",
+  "Statement Indentation Fixer > Fix with data set \"multiline class typed property\"",
+  "Statement Indentation Fixer > Fix with data set \"multiline class static property\"",
+  "Statement Indentation Fixer > Fix with data set \"multiline comma-separated class properties\"",
+  "Statement Indentation Fixer > Fix with data set \"multiline class property with array value\"",
+  "Statement Indentation Fixer > Fix with data set \"multiline class property with semicolon on next line\"",
+  "Statement Indentation Fixer > Fix with data set \"multiline class property with var\"",
+  "Statement Indentation Fixer > Fix php 81 with data set \"multiline class readonly property\""
+ ],
+ "p2p_failed": [],
+ "f2p_total": 14,
+ "p2p_total": 78
+}

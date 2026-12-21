@@ -1,0 +1,15 @@
+{
+ "task": "prometheus__prometheus-10633",
+ "patch": "tasks/prometheus__prometheus-10633/model.patch",
+ "seconds": 20.0,
+ "resolved": false,
+ "harness_rc": 0,
+ "patch_applied": true,
+ "infra_failure": false,
+ "f2p_failed": [
+  "TestPuppetDBRefreshWithParameters"
+ ],
+ "p2p_failed": [],
+ "f2p_total": 1,
+ "p2p_total": 0
+}

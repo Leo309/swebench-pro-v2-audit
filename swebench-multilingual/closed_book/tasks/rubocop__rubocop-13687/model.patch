@@ -1,0 +1,159 @@
+diff --git a/changelog/fix_invalid_autocorrect_for_lint_safe_navigation_chain.md b/changelog/fix_invalid_autocorrect_for_lint_safe_navigation_chain.md
+new file mode 100644
+index 0000000..55cafb2
+--- /dev/null
++++ b/changelog/fix_invalid_autocorrect_for_lint_safe_navigation_chain.md
+@@ -0,0 +1 @@
++* [#13687](https://github.com/rubocop/rubocop/pull/13687): Fix a syntax error in the autocorrect for `Lint/SafeNavigationChain` when an operator method is chained after safe navigation in a context that requires parentheses, such as a keyword argument value. ([@koic][])
+diff --git a/lib/rubocop/cop/lint/safe_navigation_chain.rb b/lib/rubocop/cop/lint/safe_navigation_chain.rb
+index e9ad7ad..c3aa7a2 100644
+--- a/lib/rubocop/cop/lint/safe_navigation_chain.rb
++++ b/lib/rubocop/cop/lint/safe_navigation_chain.rb
+@@ -28,6 +28,11 @@ module RuboCop
+ 
+         MSG = 'Do not chain ordinary method call after safe navigation operator.'
+         PLUS_MINUS_METHODS = %i[+@ -@].freeze
++        STATEMENT_PARENT_TYPES = %i[
++          begin kwbegin def defs block numblock itblock class module sclass
++          lvasgn ivasgn cvasgn gvasgn casgn masgn op_asgn or_asgn and_asgn
++          while until while_post until_post for case rescue resbody ensure
++        ].freeze
+ 
+         # @!method bad_method?(node)
+         def_node_matcher :bad_method?, <<~PATTERN
+@@ -96,12 +101,43 @@ module RuboCop
+           send_node.method?(:[]) || send_node.method?(:[]=)
+         end
+ 
++        # `x&.foo&. + bar` is a method call whose argument is not parenthesized, so it is
++        # only valid (and only keeps its meaning) where such a call can stand on its own,
++        # e.g. as a statement or as the right-hand side of an assignment. Anywhere else,
++        # such as in a hash value or as an operand of another operator, it must be wrapped.
+         def require_parentheses?(send_node)
+-          return false unless send_node.comparison_method?
+-          return false unless (node = send_node.parent)
++          return false unless operator_with_argument?(send_node)
++          return false unless (parent = send_node.parent)
+ 
+-          (node.respond_to?(:logical_operator?) && node.logical_operator?) ||
+-            (node.respond_to?(:comparison_method?) && node.comparison_method?)
++          !allowed_without_parentheses?(send_node, parent)
++        end
++
++        def operator_with_argument?(send_node)
++          send_node.operator_method? && !send_node.dot? && send_node.arguments? &&
++            !brackets?(send_node)
++        end
++
++        def allowed_without_parentheses?(send_node, parent)
++          return true if STATEMENT_PARENT_TYPES.include?(parent.type)
++
++          case parent.type
++          when :and, :or
++            !parent.logical_operator?
++          when :if
++            !parent.ternary?
++          when :when
++            parent.body.equal?(send_node)
++          when :send, :csend, :yield, :super
++            sole_argument?(send_node, parent)
++          when :return, :break, :next
++            parent.children.one?
++          end
++        end
++
++        def sole_argument?(send_node, parent)
++          return false if parent.send_type? && parent.operator_method? && !parent.dot?
++
++          parent.arguments.one? && parent.first_argument.equal?(send_node)
+         end
+       end
+     end
+diff --git a/spec/rubocop/cop/lint/safe_navigation_chain_spec.rb b/spec/rubocop/cop/lint/safe_navigation_chain_spec.rb
+index 693ac86..eb48d51 100644
+--- a/spec/rubocop/cop/lint/safe_navigation_chain_spec.rb
++++ b/spec/rubocop/cop/lint/safe_navigation_chain_spec.rb
+@@ -299,6 +299,83 @@ RSpec.describe RuboCop::Cop::Lint::SafeNavigationChain, :config do
+       RUBY
+     end
+ 
++    it 'registers an offense for safe navigation with `-` operator as a keyword argument value' do
++      expect_offense(<<~RUBY)
++        x&.foo(bar: x&.baz - 1)
++                          ^^^^ Do not chain ordinary method call after safe navigation operator.
++      RUBY
++
++      expect_correction(<<~RUBY)
++        x&.foo(bar: (x&.baz&. - 1))
++      RUBY
++    end
++
++    it 'registers an offense for safe navigation with `-` operator as one of several arguments' do
++      expect_offense(<<~RUBY)
++        foo(bar, x&.baz - 1)
++                       ^^^^ Do not chain ordinary method call after safe navigation operator.
++      RUBY
++
++      expect_correction(<<~RUBY)
++        foo(bar, (x&.baz&. - 1))
++      RUBY
++    end
++
++    it 'registers an offense for safe navigation with `-` operator as the only argument' do
++      expect_offense(<<~RUBY)
++        foo(x&.baz - 1)
++                  ^^^^ Do not chain ordinary method call after safe navigation operator.
++      RUBY
++
++      expect_correction(<<~RUBY)
++        foo(x&.baz&. - 1)
++      RUBY
++    end
++
++    it 'registers an offense for safe navigation with `+` operator as an array element' do
++      expect_offense(<<~RUBY)
++        [x&.foo + 1]
++               ^^^^ Do not chain ordinary method call after safe navigation operator.
++      RUBY
++
++      expect_correction(<<~RUBY)
++        [(x&.foo&. + 1)]
++      RUBY
++    end
++
++    it 'registers an offense for safe navigation with `+` operator as an expression of `&&` operand' do
++      expect_offense(<<~RUBY)
++        do_something && x&.foo + bar
++                              ^^^^^^ Do not chain ordinary method call after safe navigation operator.
++      RUBY
++
++      expect_correction(<<~RUBY)
++        do_something && (x&.foo&. + bar)
++      RUBY
++    end
++
++    it 'registers an offense for safe navigation with `+` operator as the receiver of another operator' do
++      expect_offense(<<~RUBY)
++        x&.foo + bar - baz
++              ^^^^^^ Do not chain ordinary method call after safe navigation operator.
++      RUBY
++
++      expect_correction(<<~RUBY)
++        (x&.foo&. + bar) - baz
++      RUBY
++    end
++
++    it 'registers an offense for safe navigation with `+` operator on the right-hand side of an assignment' do
++      expect_offense(<<~RUBY)
++        y = x&.foo + bar
++                  ^^^^^^ Do not chain ordinary method call after safe navigation operator.
++      RUBY
++
++      expect_correction(<<~RUBY)
++        y = x&.foo&. + bar
++      RUBY
++    end
++
+     it 'registers an offense for safe navigation with + operator' do
+       expect_offense(<<~RUBY)
+         x&.foo + bar

@@ -1,0 +1,178 @@
+diff --git a/changelog/fix_false_negatives_for_style_multiple_comparison.md b/changelog/fix_false_negatives_for_style_multiple_comparison.md
+new file mode 100644
+index 0000000..77758be
+--- /dev/null
++++ b/changelog/fix_false_negatives_for_style_multiple_comparison.md
+@@ -0,0 +1 @@
++* [#13627](https://github.com/rubocop/rubocop/pull/13627): Fix false negatives for `Style/MultipleComparison` when comparing the result of a method call, such as `hash[:key]`, with multiple items. ([@koic][])
+diff --git a/lib/rubocop/cop/style/empty_else.rb b/lib/rubocop/cop/style/empty_else.rb
+index 37fda3f..3fd33bc 100644
+--- a/lib/rubocop/cop/style/empty_else.rb
++++ b/lib/rubocop/cop/style/empty_else.rb
+@@ -150,11 +150,11 @@ module RuboCop
+         end
+ 
+         def nil_style?
+-          style == :nil || style == :both
++          %i[nil both].include?(style)
+         end
+ 
+         def empty_style?
+-          style == :empty || style == :both
++          %i[empty both].include?(style)
+         end
+ 
+         def empty_check(node)
+diff --git a/lib/rubocop/cop/style/hash_syntax.rb b/lib/rubocop/cop/style/hash_syntax.rb
+index c1512e0..1d66030 100644
+--- a/lib/rubocop/cop/style/hash_syntax.rb
++++ b/lib/rubocop/cop/style/hash_syntax.rb
+@@ -196,7 +196,7 @@ module RuboCop
+         def autocorrect(corrector, node)
+           if style == :hash_rockets || force_hash_rockets?(node.parent.pairs)
+             autocorrect_hash_rockets(corrector, node)
+-          elsif style == :ruby19_no_mixed_keys || style == :no_mixed_keys
++          elsif %i[ruby19_no_mixed_keys no_mixed_keys].include?(style)
+             autocorrect_no_mixed_keys(corrector, node)
+           else
+             autocorrect_ruby19(corrector, node)
+diff --git a/lib/rubocop/cop/style/multiple_comparison.rb b/lib/rubocop/cop/style/multiple_comparison.rb
+index 2387e38..795b6bc 100644
+--- a/lib/rubocop/cop/style/multiple_comparison.rb
++++ b/lib/rubocop/cop/style/multiple_comparison.rb
+@@ -18,6 +18,12 @@ module RuboCop
+       #   a = 'a'
+       #   foo if ['a', 'b', 'c'].include?(a)
+       #
++      #   # bad
++      #   foo if hash[:key] == 'a' || hash[:key] == 'b'
++      #
++      #   # good
++      #   foo if ['a', 'b'].include?(hash[:key])
++      #
+       #   VALUES = Set['a', 'b', 'c'].freeze
+       #   # elsewhere...
+       #   foo if VALUES.include?(a)
+@@ -67,7 +73,7 @@ module RuboCop
+ 
+           add_offense(range) do |corrector|
+             elements = values.map(&:source).join(', ')
+-            prefer_method = "[#{elements}].include?(#{variable_name(variable)})"
++            prefer_method = "[#{elements}].include?(#{variable.source})"
+ 
+             corrector.replace(range, prefer_method)
+           end
+@@ -88,6 +94,16 @@ module RuboCop
+           (send $_ :== $lvar)
+         PATTERN
+ 
++        # @!method call_comparison_lhs?(node)
++        def_node_matcher :call_comparison_lhs?, <<~PATTERN
++          (send $call :== $_)
++        PATTERN
++
++        # @!method call_comparison_rhs?(node)
++        def_node_matcher :call_comparison_rhs?, <<~PATTERN
++          (send $_ :== $call)
++        PATTERN
++
+         # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+         def find_offending_var(node, variables = Set.new, values = [])
+           if node.or_type?
+@@ -112,10 +128,6 @@ module RuboCop
+           values.first.parent.source_range.begin.join(values.last.parent.source_range.end)
+         end
+ 
+-        def variable_name(node)
+-          node.children[0]
+-        end
+-
+         def nested_comparison?(node)
+           if node.or_type?
+             node.node_parts.all? { |node_part| comparison? node_part }
+@@ -128,9 +140,13 @@ module RuboCop
+           simple_comparison?(node) || nested_comparison?(node)
+         end
+ 
++        # A local variable on either side takes precedence as the compared subject.
++        # Otherwise, a method call (e.g. `hash[:key]`) is treated as the subject.
+         def simple_comparison?(node)
+           if (var, obj = simple_comparison_lhs?(node)) ||
+-             (obj, var = simple_comparison_rhs?(node))
++             (obj, var = simple_comparison_rhs?(node)) ||
++             (var, obj = call_comparison_lhs?(node)) ||
++             (obj, var = call_comparison_rhs?(node))
+             [var, obj]
+           end
+         end
+diff --git a/lib/rubocop/cop/style/yoda_condition.rb b/lib/rubocop/cop/style/yoda_condition.rb
+index d14e0c9..b1ae5a3 100644
+--- a/lib/rubocop/cop/style/yoda_condition.rb
++++ b/lib/rubocop/cop/style/yoda_condition.rb
+@@ -105,13 +105,12 @@ module RuboCop
+         private
+ 
+         def enforce_yoda?
+-          style == :require_for_all_comparison_operators ||
+-            style == :require_for_equality_operators_only
++          %i[require_for_all_comparison_operators
++             require_for_equality_operators_only].include?(style)
+         end
+ 
+         def equality_only?
+-          style == :forbid_for_equality_operators_only ||
+-            style == :require_for_equality_operators_only
++          %i[forbid_for_equality_operators_only require_for_equality_operators_only].include?(style)
+         end
+ 
+         def yoda_compatible_condition?(node)
+diff --git a/spec/rubocop/cop/style/multiple_comparison_spec.rb b/spec/rubocop/cop/style/multiple_comparison_spec.rb
+index ef96d1a..003368a 100644
+--- a/spec/rubocop/cop/style/multiple_comparison_spec.rb
++++ b/spec/rubocop/cop/style/multiple_comparison_spec.rb
+@@ -132,6 +132,45 @@ RSpec.describe RuboCop::Cop::Style::MultipleComparison, :config do
+     RUBY
+   end
+ 
++  it 'registers an offense and corrects when a method call with a symbol argument is compared twice' do
++    expect_offense(<<~RUBY)
++      foo if hash[:key] == 'a' || hash[:key] == 'b'
++             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Avoid comparing a variable with multiple items in a conditional, use `Array#include?` instead.
++    RUBY
++
++    expect_correction(<<~RUBY)
++      foo if ['a', 'b'].include?(hash[:key])
++    RUBY
++  end
++
++  it 'registers an offense and corrects when a method call with a string argument is compared twice' do
++    expect_offense(<<~RUBY)
++      foo if hash['key'] == 'a' || hash['key'] == 'b'
++             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Avoid comparing a variable with multiple items in a conditional, use `Array#include?` instead.
++    RUBY
++
++    expect_correction(<<~RUBY)
++      foo if ['a', 'b'].include?(hash['key'])
++    RUBY
++  end
++
++  it 'registers an offense and corrects when a method call is compared on both sides' do
++    expect_offense(<<~RUBY)
++      foo if obj.type == :a || :b == obj.type
++             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Avoid comparing a variable with multiple items in a conditional, use `Array#include?` instead.
++    RUBY
++
++    expect_correction(<<~RUBY)
++      foo if [:a, :b].include?(obj.type)
++    RUBY
++  end
++
++  it 'does not register an offense when different method calls are compared' do
++    expect_no_offenses(<<~RUBY)
++      foo if hash[:foo] == 'a' || hash[:bar] == 'b'
++    RUBY
++  end
++
+   it 'does not register an offense for comparing multiple literal strings' do
+     expect_no_offenses(<<~RUBY)
+       if "a" == "a" || "a" == "c"

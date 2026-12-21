@@ -1,0 +1,35 @@
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 888b78d..201252f 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -471,7 +471,7 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+           delete res.headers['content-encoding'];
+         }
+ 
+-        switch (res.headers['content-encoding']) {
++        switch ((res.headers['content-encoding'] || '').toLowerCase()) {
+         /*eslint default-case:0*/
+         case 'gzip':
+         case 'x-gzip':
+diff --git a/test/unit/adapters/http.js b/test/unit/adapters/http.js
+index a588ab8..9292692 100644
+--- a/test/unit/adapters/http.js
++++ b/test/unit/adapters/http.js
+@@ -536,6 +536,17 @@ describe('supports http with nodejs', function () {
+             assert.strictEqual(data, responseBody);
+           });
+ 
++          it(`should support decompression when the content-encoding value is not lowercase`, async () => {
++            server = await startHTTPServer(async (req, res) => {
++              res.setHeader('Content-Encoding', type.toUpperCase());
++              res.end(await zipped);
++            });
++
++            const {data} = await axios.get(LOCAL_SERVER_URL);
++
++            assert.strictEqual(data, responseBody);
++          });
++
+           it(`should not fail if response content-length header is missing (${type})`, async () => {
+             server = await startHTTPServer(async (req, res) => {
+               res.setHeader('Content-Encoding', type);

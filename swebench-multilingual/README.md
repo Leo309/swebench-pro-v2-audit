@@ -128,3 +128,7 @@ from the upstream projects and stay under those projects' licenses.
 
 This audit was carried out with Claude models (Anthropic) acting as scout, patcher and
 reviewer inside a Claude Code session, directed and checked by the author.
+
+## Closed-book solve check
+
+As a forward check, Claude Fable 5.2 solved the 27 flagged tasks and 27 unflagged control tasks once each from the issue text alone, graded by the official harness: 10 of 27 flagged tasks resolved against 25 of 27 controls, and 15 of the 17 unresolved flagged tasks fail on the same test and assertion as the audit's alternative patch. Details, limits and every patch are in [`closed_book/`](closed_book/).

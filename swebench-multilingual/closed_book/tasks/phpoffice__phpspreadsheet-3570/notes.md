@@ -1,0 +1,5 @@
+- VLookup::lookup and HLookup::lookup now route through evaluateArrayArgumentsIgnore when the index argument is an array (previously only when the lookup value was), so `VLOOKUP(x, range, {12,13,12}, FALSE)` no longer hits validateIndexLookup with an array and returns #VALUE!.
+- Result is an array with one lookup per index (Excel's array behaviour); in a normal cell the calculation engine reduces it to the first element, i.e. the 12th column as the issue expects.
+- Ambiguity: the issue says "only the first value should be taken"; I returned the per-index array rather than truncating in the function, since the cell value is the same and array-returning callers get the full result. Applied the same fix to HLOOKUP, which shares the bug.
+- Added one array-index case each to the VLookup/HLookup array test providers. Lookup value and index both being row vectors remains unsupported (pre-existing limitation of the array helper).
+- The 5 RowOnSpreadsheetTest failures in the LookupRef suite are pre-existing and unrelated.

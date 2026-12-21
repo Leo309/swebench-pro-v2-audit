@@ -1,0 +1,5 @@
+Lint/SafeNavigationChain autocorrect now wraps `x&.foo&. op arg` in parentheses wherever an unparenthesized operator call is invalid or changes meaning (hash/keyword values, one of several arguments, array elements, `&&`/`||` operands, ternary branches, operand of another operator), not only for comparison methods.
+Implemented as an allowlist of parent contexts where no parentheses are needed (statements, assignment RHS, `and`/`or`, non-ternary `if`, sole argument of a call, single-value return, etc.); anything else gets parentheses.
+Ambiguity: the issue allows either `(a&.baz&.- 1)` or `a&.baz&.-(1)`; I chose wrapping the whole expression, matching the cop's existing behaviour for comparison operators.
+Ambiguity: the issue only names keyword arguments; I generalised because the same syntax error occurs in the other contexts. A sole call argument (`foo(x&.baz&. - 1)`) is valid and left unwrapped.
+Added specs and a changelog entry (numbered 13687 from the task id, as the issue number is not given).

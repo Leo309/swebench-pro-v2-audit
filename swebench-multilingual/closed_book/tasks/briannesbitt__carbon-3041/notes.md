@@ -1,0 +1,4 @@
+- src/Carbon/CarbonPeriod.php: the constructor now re-applies a DateTimeZone argument (setTimezone) after start/end dates are assigned; in v3 dates are collected first and assigned later, so a timezone given after the dates was silently dropped.
+- Added testCreateWithTimezoneAfterDates in tests/CarbonPeriod/CreateTest.php (also runs for CarbonPeriodImmutable).
+- Ambiguity: should '2024-01-01' be reinterpreted as Melbourne midnight or converted from the default timezone? I kept Carbon v2 semantics (the issue's reference): dates before the timezone argument are converted (same instant, 11:00 Melbourne); dates after it are parsed in that timezone.
+- 4 CarbonPeriod test failures (testStartAndEndFallback x2, testManageOptions, testCreateFromIso) exist before and after the change (clock/date dependent), unrelated.

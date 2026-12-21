@@ -1,0 +1,54 @@
+diff --git a/caddyconfig/caddyfile/lexer.go b/caddyconfig/caddyfile/lexer.go
+index ba8b879..fec6074 100644
+--- a/caddyconfig/caddyfile/lexer.go
++++ b/caddyconfig/caddyfile/lexer.go
+@@ -284,15 +284,20 @@ func (l *lexer) next() (bool, error) {
+ // and processes the text to strip leading whitespace, returning the final
+ // value without the leading whitespace.
+ func (l *lexer) finalizeHeredoc(val []rune, marker string) ([]rune, error) {
++	// work on the string form of the value, so that all the offsets
++	// below are byte offsets; indexing the rune slice with them would
++	// be wrong (and may panic) when the text has multi-byte characters
++	stringVal := string(val)
++
+ 	// find the last newline of the heredoc, which is where the contents end
+-	lastNewline := strings.LastIndex(string(val), "\n")
++	lastNewline := strings.LastIndex(stringVal, "\n")
+ 
+ 	// collapse the content, then split into separate lines
+-	lines := strings.Split(string(val[:lastNewline+1]), "\n")
++	lines := strings.Split(stringVal[:lastNewline+1], "\n")
+ 
+ 	// figure out how much whitespace we need to strip from the front of every line
+ 	// by getting the string that precedes the marker, on the last line
+-	paddingToStrip := string(val[lastNewline+1 : len(val)-len(marker)])
++	paddingToStrip := stringVal[lastNewline+1 : len(stringVal)-len(marker)]
+ 
+ 	// iterate over each line and strip the whitespace from the front
+ 	var out string
+diff --git a/caddyconfig/caddyfile/lexer_test.go b/caddyconfig/caddyfile/lexer_test.go
+index 3c7e157..4b509f8 100644
+--- a/caddyconfig/caddyfile/lexer_test.go
++++ b/caddyconfig/caddyfile/lexer_test.go
+@@ -351,6 +351,21 @@ VERY-LONG-MARKER same-line-arg
+ 			expectErr:    true,
+ 			errorMessage: "mismatched leading whitespace in heredoc <<EOF on line #2 [        content], expected whitespace [\t\t] to match the closing marker",
+ 		},
++		{
++			input: []byte("heredoc <<EOF\n\tcaf\u00e9 \u4e16\u754c\n\tEOF same-line-arg"),
++			expected: []Token{
++				{Line: 1, Text: `heredoc`},
++				{Line: 1, Text: "caf\u00e9 \u4e16\u754c\n"},
++				{Line: 3, Text: `same-line-arg`},
++			},
++		},
++		{
++			// invalid UTF-8 in a heredoc must not panic
++			input: []byte("<<a\n\xff\na"),
++			expected: []Token{
++				{Line: 1, Text: "\ufffd\n"},
++			},
++		},
+ 	}
+ 
+ 	for i, testCase := range testCases {

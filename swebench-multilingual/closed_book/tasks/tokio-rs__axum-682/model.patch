@@ -1,0 +1,42 @@
+diff --git a/axum/CHANGELOG.md b/axum/CHANGELOG.md
+index f7b32d2..d369425 100644
+--- a/axum/CHANGELOG.md
++++ b/axum/CHANGELOG.md
+@@ -9,8 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ - **fixed:** Fix using incorrect path prefix when nesting `Router`s at `/` ([#691])
+ - **fixed:** Make `nest("", service)` work and mean the same as `nest("/", service)` ([#691])
++- **fixed:** Use `308 Permanent Redirect` instead of `301 Moved Permanently` for trailing
++  slash redirects, so clients do not change non-`GET` requests into `GET` requests ([#682])
+ 
+ [#691]: https://github.com/tokio-rs/axum/pull/691
++[#682]: https://github.com/tokio-rs/axum/pull/682
+ 
+ # 0.4.3 (21. December, 2021)
+ 
+diff --git a/axum/src/routing/mod.rs b/axum/src/routing/mod.rs
+index eb5b0b9..995c746 100644
+--- a/axum/src/routing/mod.rs
++++ b/axum/src/routing/mod.rs
+@@ -491,7 +491,7 @@ where
+                         with_path(req.uri(), &format!("{}/", path))
+                     };
+                     let res = Response::builder()
+-                        .status(StatusCode::MOVED_PERMANENTLY)
++                        .status(StatusCode::PERMANENT_REDIRECT)
+                         .header(http::header::LOCATION, redirect_to.to_string())
+                         .body(crate::body::empty())
+                         .unwrap();
+diff --git a/axum/src/routing/tests/mod.rs b/axum/src/routing/tests/mod.rs
+index 3577387..195804c 100644
+--- a/axum/src/routing/tests/mod.rs
++++ b/axum/src/routing/tests/mod.rs
+@@ -381,7 +381,7 @@ async fn wildcard_with_trailing_slash() {
+         )
+         .await
+         .unwrap();
+-    assert_eq!(res.status(), StatusCode::MOVED_PERMANENTLY);
++    assert_eq!(res.status(), StatusCode::PERMANENT_REDIRECT);
+     assert_eq!(res.headers()["location"], "/user1/repo1/tree/");
+ 
+     // check that the params are deserialized correctly

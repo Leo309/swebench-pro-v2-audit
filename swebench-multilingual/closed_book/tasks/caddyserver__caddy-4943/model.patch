@@ -1,0 +1,378 @@
+diff --git a/modules/logging/filterencoder.go b/modules/logging/filterencoder.go
+index 6a768dd..4102533 100644
+--- a/modules/logging/filterencoder.go
++++ b/modules/logging/filterencoder.go
+@@ -157,7 +157,8 @@ func (fe *FilterEncoder) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
+ }
+ 
+ // AddArray is part of the zapcore.ObjectEncoder interface.
+-// Array elements do not get filtered.
++// Array elements do not get filtered individually; a filter
++// configured for the array's key receives the array as a whole.
+ func (fe FilterEncoder) AddArray(key string, marshaler zapcore.ArrayMarshaler) error {
+ 	if filter, ok := fe.Fields[fe.keyPrefix+key]; ok {
+ 		filter.Filter(zap.Array(key, marshaler)).AddTo(fe.wrapped)
+diff --git a/modules/logging/filters.go b/modules/logging/filters.go
+index aa96e5e..a1b9e19 100644
+--- a/modules/logging/filters.go
++++ b/modules/logging/filters.go
+@@ -46,6 +46,65 @@ type LogFieldFilter interface {
+ 	Filter(zapcore.Field) zapcore.Field
+ }
+ 
++// stringArray is a slice of strings which can be
++// marshaled as a log array.
++type stringArray []string
++
++// MarshalLogArray satisfies the zapcore.ArrayMarshaler interface.
++func (sa stringArray) MarshalLogArray(enc zapcore.ArrayEncoder) error {
++	for _, s := range sa {
++		enc.AppendString(s)
++	}
++	return nil
++}
++
++// arrayStrings returns the elements of the array held by the
++// given field if, and only if, the field is an array whose
++// elements are all strings (as is the case for the values of
++// HTTP header fields, for example).
++func arrayStrings(in zapcore.Field) ([]string, bool) {
++	if in.Type != zapcore.ArrayMarshalerType {
++		return nil, false
++	}
++	marshaler, ok := in.Interface.(zapcore.ArrayMarshaler)
++	if !ok {
++		return nil, false
++	}
++	enc := zapcore.NewMapObjectEncoder()
++	if err := enc.AddArray("array", marshaler); err != nil {
++		return nil, false
++	}
++	elems, ok := enc.Fields["array"].([]any)
++	if !ok {
++		return nil, false
++	}
++	strs := make([]string, len(elems))
++	for i, elem := range elems {
++		str, ok := elem.(string)
++		if !ok {
++			return nil, false
++		}
++		strs[i] = str
++	}
++	return strs, true
++}
++
++// filterStrings applies fn to the string value of the field.
++// If the field is an array of strings, such as the values of
++// an HTTP header field, fn is applied to each of its elements
++// instead, and the field remains an array.
++func filterStrings(in zapcore.Field, fn func(string) string) zapcore.Field {
++	if strs, ok := arrayStrings(in); ok {
++		for i, str := range strs {
++			strs[i] = fn(str)
++		}
++		in.Interface = stringArray(strs)
++		return in
++	}
++	in.String = fn(in.String)
++	return in
++}
++
+ // DeleteFilter is a Caddy log field filter that
+ // deletes the field.
+ type DeleteFilter struct{}
+@@ -76,6 +135,7 @@ func hash(s string) string {
+ 
+ // HashFilter is a Caddy log field filter that
+ // replaces the field with the initial 4 bytes of the SHA-256 hash of the content.
++// If the field is an array of strings, each element is hashed separately.
+ type HashFilter struct {
+ }
+ 
+@@ -94,8 +154,7 @@ func (f *HashFilter) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
+ 
+ // Filter filters the input field with the replacement value.
+ func (f *HashFilter) Filter(in zapcore.Field) zapcore.Field {
+-	in.String = hash(in.String)
+-	return in
++	return filterStrings(in, hash)
+ }
+ 
+ // ReplaceFilter is a Caddy log field filter that
+@@ -130,7 +189,8 @@ func (f *ReplaceFilter) Filter(in zapcore.Field) zapcore.Field {
+ }
+ 
+ // IPMaskFilter is a Caddy log field filter that
+-// masks IP addresses.
++// masks IP addresses. If the field is an array of strings,
++// each element is masked separately.
+ type IPMaskFilter struct {
+ 	// The IPv4 mask, as an subnet size CIDR.
+ 	IPv4MaskRaw int `json:"ipv4_cidr,omitempty"`
+@@ -204,13 +264,19 @@ func (m *IPMaskFilter) Provision(ctx caddy.Context) error {
+ 
+ // Filter filters the input field.
+ func (m IPMaskFilter) Filter(in zapcore.Field) zapcore.Field {
+-	host, port, err := net.SplitHostPort(in.String)
++	return filterStrings(in, m.mask)
++}
++
++// mask masks the IP address in s, which may have a port.
++// If s is not an IP address, it is returned unchanged.
++func (m IPMaskFilter) mask(s string) string {
++	host, port, err := net.SplitHostPort(s)
+ 	if err != nil {
+-		host = in.String // assume whole thing was IP address
++		host = s // assume whole thing was IP address
+ 	}
+ 	ipAddr := net.ParseIP(host)
+ 	if ipAddr == nil {
+-		return in
++		return s
+ 	}
+ 	mask := m.v4Mask
+ 	if ipAddr.To4() == nil {
+@@ -218,11 +284,9 @@ func (m IPMaskFilter) Filter(in zapcore.Field) zapcore.Field {
+ 	}
+ 	masked := ipAddr.Mask(mask)
+ 	if port == "" {
+-		in.String = masked.String()
+-	} else {
+-		in.String = net.JoinHostPort(masked.String(), port)
++		return masked.String()
+ 	}
+-	return in
++	return net.JoinHostPort(masked.String(), port)
+ }
+ 
+ type filterAction string
+@@ -265,6 +329,8 @@ type queryFilterAction struct {
+ // query parameters containing sensitive data. For instance, it can be
+ // used to redact any kind of secrets which were passed as query parameters,
+ // such as OAuth access tokens, session IDs, magic link tokens, etc.
++//
++// If the field is an array of strings, each element is filtered separately.
+ type QueryFilter struct {
+ 	// A list of actions to apply to the query parameters of the URL.
+ 	Actions []queryFilterAction `json:"actions"`
+@@ -336,9 +402,16 @@ func (m *QueryFilter) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
+ 
+ // Filter filters the input field.
+ func (m QueryFilter) Filter(in zapcore.Field) zapcore.Field {
+-	u, err := url.Parse(in.String)
++	return filterStrings(in, m.filterURL)
++}
++
++// filterURL applies the configured actions to the query
++// parameters of the URL in s. If s is not a valid URL,
++// it is returned unchanged.
++func (m QueryFilter) filterURL(s string) string {
++	u, err := url.Parse(s)
+ 	if err != nil {
+-		return in
++		return s
+ 	}
+ 
+ 	q := u.Query()
+@@ -360,9 +433,8 @@ func (m QueryFilter) Filter(in zapcore.Field) zapcore.Field {
+ 	}
+ 
+ 	u.RawQuery = q.Encode()
+-	in.String = u.String()
+ 
+-	return in
++	return u.String()
+ }
+ 
+ type cookieFilterAction struct {
+@@ -383,6 +455,10 @@ type cookieFilterAction struct {
+ // to remove, replace or hash cookies containing sensitive data. For instance,
+ // it can be used to redact any kind of secrets, such as session IDs.
+ //
++// It can be applied to a single string as well as to an array of strings,
++// like the `request>headers>Cookie` field of the HTTP access logs, in which
++// case each element of the array is filtered separately.
++//
+ // If several actions are configured for the same cookie name, only the first
+ // will be applied.
+ type CookieFilter struct {
+@@ -456,7 +532,13 @@ func (m *CookieFilter) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
+ 
+ // Filter filters the input field.
+ func (m CookieFilter) Filter(in zapcore.Field) zapcore.Field {
+-	originRequest := http.Request{Header: http.Header{"Cookie": []string{in.String}}}
++	return filterStrings(in, m.filterCookies)
++}
++
++// filterCookies applies the configured actions to the
++// cookies in s, the value of a Cookie header field.
++func (m CookieFilter) filterCookies(s string) string {
++	originRequest := http.Request{Header: http.Header{"Cookie": []string{s}}}
+ 	cookies := originRequest.Cookies()
+ 	transformedRequest := http.Request{Header: make(http.Header)}
+ 
+@@ -486,13 +568,12 @@ OUTER:
+ 		transformedRequest.AddCookie(c)
+ 	}
+ 
+-	in.String = transformedRequest.Header.Get("Cookie")
+-
+-	return in
++	return transformedRequest.Header.Get("Cookie")
+ }
+ 
+ // RegexpFilter is a Caddy log field filter that
+ // replaces the field matching the provided regexp with the indicated string.
++// If the field is an array of strings, each element is filtered separately.
+ type RegexpFilter struct {
+ 	// The regular expression pattern defining what to replace.
+ 	RawRegexp string `json:"regexp,omitempty"`
+@@ -538,9 +619,9 @@ func (m *RegexpFilter) Provision(ctx caddy.Context) error {
+ 
+ // Filter filters the input field with the replacement value if it matches the regexp.
+ func (f *RegexpFilter) Filter(in zapcore.Field) zapcore.Field {
+-	in.String = f.regexp.ReplaceAllString(in.String, f.Value)
+-
+-	return in
++	return filterStrings(in, func(s string) string {
++		return f.regexp.ReplaceAllString(s, f.Value)
++	})
+ }
+ 
+ // RenameFilter is a Caddy log field filter that
+diff --git a/modules/logging/filters_test.go b/modules/logging/filters_test.go
+index ecf1d87..16a5e9a 100644
+--- a/modules/logging/filters_test.go
++++ b/modules/logging/filters_test.go
+@@ -4,9 +4,102 @@ import (
+ 	"testing"
+ 
+ 	"github.com/caddyserver/caddy/v2"
++	"go.uber.org/zap"
+ 	"go.uber.org/zap/zapcore"
+ )
+ 
++// testStringArray stands in for the array marshalers of other
++// packages, such as caddyhttp.LoggableStringArray.
++type testStringArray []string
++
++func (sa testStringArray) MarshalLogArray(enc zapcore.ArrayEncoder) error {
++	for _, s := range sa {
++		enc.AppendString(s)
++	}
++	return nil
++}
++
++// arrayField returns a field as built by the filter encoder for an array.
++func arrayField(values ...string) zapcore.Field {
++	return zap.Array("key", testStringArray(values))
++}
++
++// assertArray checks that the field is an array made of the wanted strings.
++func assertArray(t *testing.T, out zapcore.Field, want ...string) {
++	t.Helper()
++	got, ok := arrayStrings(out)
++	if !ok {
++		t.Fatalf("field is not an array of strings: %#v", out)
++	}
++	if len(got) != len(want) {
++		t.Fatalf("array has not been filtered: got %q, want %q", got, want)
++	}
++	for i := range want {
++		if got[i] != want[i] {
++			t.Fatalf("array has not been filtered: got %q, want %q", got, want)
++		}
++	}
++}
++
++func TestIPMaskFilterArray(t *testing.T) {
++	f := IPMaskFilter{IPv4MaskRaw: 16, IPv6MaskRaw: 32}
++	f.Provision(caddy.Context{})
++
++	out := f.Filter(arrayField("192.168.12.34", "192.168.12.34:8080", "2001:db8:1234::1", "not an ip"))
++	assertArray(t, out, "192.168.0.0", "192.168.0.0:8080", "2001:db8::", "not an ip")
++}
++
++func TestQueryFilterArray(t *testing.T) {
++	f := QueryFilter{[]queryFilterAction{
++		{replaceAction, "foo", "REDACTED"},
++		{deleteAction, "bar", ""},
++	}}
++
++	out := f.Filter(arrayField("/path?foo=a&bar=b&baz=c", "/other?bar=d"))
++	assertArray(t, out, "/path?baz=c&foo=REDACTED", "/other")
++}
++
++func TestCookieFilterArray(t *testing.T) {
++	f := CookieFilter{[]cookieFilterAction{
++		{replaceAction, "foo", "REDACTED"},
++		{deleteAction, "bar", ""},
++		{hashAction, "hash", ""},
++	}}
++
++	out := f.Filter(arrayField(
++		"foo=a; foo=b; bar=c; bar=d; baz=e; hash=hashed",
++		"myvalue=1; foo=ST1LLh3r3",
++	))
++	assertArray(t, out,
++		"foo=REDACTED; foo=REDACTED; baz=e; hash=1a06df82",
++		"myvalue=1; foo=REDACTED",
++	)
++}
++
++func TestRegexpFilterArray(t *testing.T) {
++	f := RegexpFilter{RawRegexp: `secret`, Value: "REDACTED"}
++	f.Provision(caddy.Context{})
++
++	out := f.Filter(arrayField("foo-secret-bar", "one-secret-two"))
++	assertArray(t, out, "foo-REDACTED-bar", "one-REDACTED-two")
++}
++
++func TestHashFilterArray(t *testing.T) {
++	f := HashFilter{}
++
++	out := f.Filter(arrayField("foo", "bar"))
++	assertArray(t, out, "2c26b46b", "fcde2b2e")
++}
++
++func TestFilterNonStringArray(t *testing.T) {
++	// arrays which are not made of strings are left untouched
++	in := zap.Ints("key", []int{1, 2})
++	out := (&HashFilter{}).Filter(in)
++	if !out.Equals(in) {
++		t.Fatalf("field has been modified: %#v", out)
++	}
++}
++
+ func TestQueryFilter(t *testing.T) {
+ 	f := QueryFilter{[]queryFilterAction{
+ 		{replaceAction, "foo", "REDACTED"},
+@@ -89,3 +182,27 @@ func TestHashFilter(t *testing.T) {
+ 		t.Fatalf("field has not been filtered: %s", out.String)
+ 	}
+ }
++
++func TestFilterEncoderArray(t *testing.T) {
++	fe := FilterEncoder{
++		wrapped: zapcore.NewJSONEncoder(zapcore.EncoderConfig{}),
++		Fields: map[string]LogFieldFilter{
++			"headers>Cookie": CookieFilter{[]cookieFilterAction{
++				{replaceAction, "sessionid", "REDACTED"},
++			}},
++		},
++	}
++
++	headers := zapcore.ObjectMarshalerFunc(func(enc zapcore.ObjectEncoder) error {
++		return enc.AddArray("Cookie", testStringArray{"myvalue=1; sessionid=ST1LLh3r3"})
++	})
++	buf, err := fe.EncodeEntry(zapcore.Entry{}, []zapcore.Field{zap.Object("headers", headers)})
++	if err != nil {
++		t.Fatalf("encoding entry: %v", err)
++	}
++
++	want := `{"headers":{"Cookie":["myvalue=1; sessionid=REDACTED"]}}` + "\n"
++	if got := buf.String(); got != want {
++		t.Fatalf("cookies have not been filtered: got %s, want %s", got, want)
++	}
++}

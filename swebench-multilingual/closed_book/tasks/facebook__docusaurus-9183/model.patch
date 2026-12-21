@@ -1,0 +1,63 @@
+diff --git a/packages/docusaurus-theme-classic/src/index.ts b/packages/docusaurus-theme-classic/src/index.ts
+index 48a8060..7dbe740 100644
+--- a/packages/docusaurus-theme-classic/src/index.ts
++++ b/packages/docusaurus-theme-classic/src/index.ts
+@@ -176,7 +176,8 @@ export default function themeClassic(
+ 
+     configureWebpack() {
+       const prismLanguages = additionalLanguages
+-        .map((lang) => `prism-${lang}`)
++        // Prism component names are always lowercase
++        .map((lang) => `prism-${lang.toLowerCase()}`)
+         .join('|');
+ 
+       return {
+diff --git a/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx b/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx
+index e1c72d0..8d484e5 100644
+--- a/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx
++++ b/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx
+@@ -35,8 +35,14 @@ export default function CodeBlockString({
+   const {
+     prism: {defaultLanguage, magicComments},
+   } = useThemeConfig();
+-  const language =
+-    languageProp ?? parseLanguage(blockClassName) ?? defaultLanguage;
++  // Prism languages are always lowercase: we normalize the language so that
++  // code blocks declared with an uppercase language (```JS) are also
++  // highlighted, like most Markdown renderers do.
++  const language = (
++    languageProp ??
++    parseLanguage(blockClassName) ??
++    defaultLanguage
++  )?.toLowerCase();
+   const prismTheme = usePrismTheme();
+   const wordWrap = useCodeWordWrap();
+ 
+diff --git a/packages/docusaurus-theme-classic/src/theme/prism-include-languages.ts b/packages/docusaurus-theme-classic/src/theme/prism-include-languages.ts
+index 31dc888..66e53c1 100644
+--- a/packages/docusaurus-theme-classic/src/theme/prism-include-languages.ts
++++ b/packages/docusaurus-theme-classic/src/theme/prism-include-languages.ts
+@@ -26,8 +26,9 @@ export default function prismIncludeLanguages(
+   globalThis.Prism = PrismObject;
+ 
+   additionalLanguages.forEach((lang) => {
++    // Prism component names are always lowercase: this allows "PHP" => "php"
+     // eslint-disable-next-line global-require, import/no-dynamic-require
+-    require(`prismjs/components/prism-${lang}`);
++    require(`prismjs/components/prism-${lang.toLowerCase()}`);
+   });
+ 
+   delete (globalThis as Optional<typeof globalThis, 'Prism'>).Prism;
+diff --git a/website/docs/guides/markdown-features/markdown-features-code-blocks.mdx b/website/docs/guides/markdown-features/markdown-features-code-blocks.mdx
+index 6f87578..0bc0a02 100644
+--- a/website/docs/guides/markdown-features/markdown-features-code-blocks.mdx
++++ b/website/docs/guides/markdown-features/markdown-features-code-blocks.mdx
+@@ -90,7 +90,7 @@ To add syntax highlighting for any of the other [Prism-supported languages](http
+ 
+ :::note
+ 
+-Each additional language has to be a valid Prism component name. For example, Prism would map the _language_ `cs` to `csharp`, but only `prism-csharp.js` exists as a _component_, so you need to use `additionalLanguages: ['csharp']`. You can look into `node_modules/prismjs/components` to find all components (languages) available.
++Each additional language has to be a valid Prism component name. For example, Prism would map the _language_ `cs` to `csharp`, but only `prism-csharp.js` exists as a _component_, so you need to use `additionalLanguages: ['csharp']`. You can look into `node_modules/prismjs/components` to find all components (languages) available. Language names are case-insensitive: `additionalLanguages: ['PHP']` and a code block declared with the `PHP` language both work.
+ 
+ :::
+ 

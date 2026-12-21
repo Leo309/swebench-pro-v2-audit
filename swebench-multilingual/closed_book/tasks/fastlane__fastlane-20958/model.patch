@@ -1,0 +1,52 @@
+diff --git a/fastlane/lib/fastlane/fast_file.rb b/fastlane/lib/fastlane/fast_file.rb
+index 3a65ed8..c4e506f 100644
+--- a/fastlane/lib/fastlane/fast_file.rb
++++ b/fastlane/lib/fastlane/fast_file.rb
+@@ -352,7 +352,11 @@ module Fastlane
+               current_tag = nil
+             end
+ 
+-            if !version.nil? && current_tag != version
++            # Without caching, the repo was freshly cloned with `--no-checkout`,
++            # so we always need to check out the requested files. With caching,
++            # we only need to check out if the cached clone isn't already on
++            # the requested version.
++            if !is_eligible_for_caching || current_tag != version
+               Actions.sh("cd #{clone_folder.shellescape} && git checkout #{checkout_param.shellescape} #{checkout_path}")
+             end
+           end
+diff --git a/fastlane/spec/actions_specs/import_from_git_spec.rb b/fastlane/spec/actions_specs/import_from_git_spec.rb
+index 23d6925..e54e784 100644
+--- a/fastlane/spec/actions_specs/import_from_git_spec.rb
++++ b/fastlane/spec/actions_specs/import_from_git_spec.rb
+@@ -107,6 +107,30 @@ describe Fastlane do
+           FileUtils.remove_dir(missing_cache_directory_path)
+         end
+ 
++        it "works without cache and without version" do
++          allow(UI).to receive(:message)
++          expect(UI).not_to receive(:message).with(caching_message)
++          expect(UI).to receive(:important).with('Works since v2.1')
++
++          Fastlane::FastFile.new.parse("lane :test do
++            import_from_git(url: '#{source_directory_path}', branch: 'version-2.1')
++
++            works
++          end").runner.execute(:test)
++        end
++
++        it "works without cache and with version" do
++          allow(UI).to receive(:message)
++          expect(UI).not_to receive(:message).with(caching_message)
++          expect(UI).to receive(:important).with('Works from action since v4')
++
++          Fastlane::FastFile.new.parse("lane :test do
++            import_from_git(url: '#{source_directory_path}', version: '4')
++
++            work_action
++          end").runner.execute(:test)
++        end
++
+         it "works with version" do
+           allow(UI).to receive(:message)
+           expect(UI).to receive(:message).with(caching_message)
