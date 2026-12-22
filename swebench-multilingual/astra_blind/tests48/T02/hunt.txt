@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "089",
+ "verdict": "NONE",
+ "input": "",
+ "does": "",
+ "should": "",
+ "basis": "source-map.ts: sourcesContent undefined is now skipped; maps that have it behave as before; merge-map.ts does not need it",
+ "confidence": 3
+}

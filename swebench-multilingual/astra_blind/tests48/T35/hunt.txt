@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "057",
+ "verdict": "MINOR",
+ "input": "with rc_context(): fig = plt.figure(); then mpl.use(mpl.get_backend())",
+ "does": "get_backend() returns the loaded name without closing figures (issue fixed), but the stored rcParams value stays the auto sentinel, so use() sees no match and calls switch_backend, closing all figures",
+ "should": "use() of the already active backend should be a no-op",
+ "basis": "lib/matplotlib/__init__.py:1138-1140; not mentioned in the issue; no test added. By reading only, not run",
+ "confidence": 2
+}

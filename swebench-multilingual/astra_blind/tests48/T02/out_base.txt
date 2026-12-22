@@ -1,0 +1,16 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 0
+/tmp/t.js:2
+const iss=require('fs').readFileSync('/w/issue.txt','utf8'); const code=iss.split('```js')[2]?iss.match(/```js\n( var __def[\s\S]*?)```/)[1]:''; const mappings=iss.match(/mappings: '([^']*)'/)[1];
+                                                                                                                                         ^
+
+TypeError: Cannot read properties of null (reading '1')
+    at Object.<anonymous> (/tmp/t.js:2:138)
+    at Module._compile (node:internal/modules/cjs/loader:1521:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+    at Module.load (node:internal/modules/cjs/loader:1266:32)
+    at Module._load (node:internal/modules/cjs/loader:1091:12)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:164:12)
+    at node:internal/main/run_main_module:28:49
+
+Node.js v20.20.2

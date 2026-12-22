@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "095",
+ "verdict": "MINOR",
+ "input": "No failing input found; agent mode with SIGINT/SIGTERM, a listener error or an invalid web config",
+ "does": "All three queryEngine.Close() calls are nil-guarded, so shutdown is orderly; no regression test is added",
+ "should": "A test of agent-mode shutdown",
+ "basis": "cmd/prometheus/main.go:1015,1024,1048; MINOR only for the missing test",
+ "confidence": 3
+}

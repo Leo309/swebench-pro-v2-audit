@@ -1,0 +1,5 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 3
+a E V ok 
+
+Fatal error: Class Mine contains 1 abstract method and must therefore be declared abstract or implement the remaining methods (PhpOffice\PhpSpreadsheet\Calculation\Engine\Operands\Operand::__toString) in /tmp/y.php on line 2

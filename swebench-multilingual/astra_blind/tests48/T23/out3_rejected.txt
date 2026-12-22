@@ -1,0 +1,15 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 2
+go: downloading github.com/hashicorp/golang-lru v0.6.0
+go: downloading github.com/x448/float16 v0.8.4
+go: downloading github.com/emicklei/go-restful/v3 v3.11.0
+RES a agent INT rc=0 panic=0 bye=1 nilptr=0 ready=2 enginewarn=0 
+RES a agent TERM rc=0 panic=0 bye=1 nilptr=0 ready=2 enginewarn=0 
+RES b server INT query {"status":"success","data":{"resultType":"scalar","result":[1797947885.297,"2"]}}
+RES b server INT rc=0 panic=0 bye=1 nilptr=0 ready=2 enginewarn=0 
+RES b server TERM rc=0 panic=0 bye=1 nilptr=0 ready=2 enginewarn=0 
+RES c agent bad web config rc=1 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 Unable to validate web configuration file
+RES b server bad web config rc=1 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 Unable to validate web configuration file
+RES c agent port in use rc=1 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 Unable to start web listeners
+RES b server port in use rc=1 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 Unable to start web listeners
+RES b server bad config rc=2 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 Error loading config (--config.file=bad.yml)

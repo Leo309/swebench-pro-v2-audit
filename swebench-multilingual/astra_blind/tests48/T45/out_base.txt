@@ -1,0 +1,182 @@
+changed: 0
+/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping, defaultdict
+/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  class OrderedSet(collections.MutableSet):
+/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Callable
+/testbed/sympy/core/function.py:1246: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  if isinstance(v, (collections.Iterable, Tuple, MatrixCommon, NDimArray)):
+/testbed/sympy/assumptions/sathandlers.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import MutableMapping, defaultdict
+RES a polylog(2, 1/2)
+RES a -log(z*exp_polar(-I*pi) + 1)
+RES a -(exp_polar(I*pi) + 1)/((z - 1)*(z + exp_polar(I*pi)))
+RES a polylog(2, 1/2)
+RES b 1 1/2 -> -log(1 + exp_polar(-I*pi)/2) | right ?
+RES b 1 -1/2 -> -log(1 - exp_polar(-I*pi)/2) | right ?
+RES b 1 1/3 -> -log(1 + exp_polar(-I*pi)/3) | right ?
+RES b 1 -2 -> -log(1 - 2*exp_polar(-I*pi)) | right ?
+RES b 1 2 -> -log(1 + 2*exp_polar(-I*pi)) | right ?
+RES b 1 3 -> -log(1 + 3*exp_polar(-I*pi)) | right ?
+RES b 1 -1 -> -log(2) | right True
+RES b 1 1 -> zoo | right ?
+RES b 1 0 -> 0 | right True
+RES b 1 I -> -log(1 + I*exp_polar(-I*pi)) | right ?
+RES b 1 1 + I -> -log(1 + (1 + I)*exp_polar(-I*pi)) | right ?
+RES b 1 2 - I -> -log(1 + (2 - I)*exp_polar(-I*pi)) | right ?
+RES b 1 9/10 -> -log(1 + 9*exp_polar(-I*pi)/10) | right ?
+RES b 1 pi -> -log(1 + pi*exp_polar(-I*pi)) | right ?
+RES b 1 -pi/4 -> -log(1 - pi*exp_polar(-I*pi)/4) | right ?
+RES b 1 sqrt(2)/2 -> -log(1 + sqrt(2)*exp_polar(-I*pi)/2) | right ?
+RES b 2 1/2 -> polylog(2, 1/2) | right True
+RES b 2 -1/2 -> polylog(2, -1/2) | right True
+RES b 2 1/3 -> polylog(2, 1/3) | right True
+RES b 2 -2 -> polylog(2, -2) | right True
+RES b 2 2 -> polylog(2, 2) | right True
+RES b 2 3 -> polylog(2, 3) | right True
+RES b 2 -1 -> -pi**2/12 | right True
+RES b 2 1 -> pi**2/6 | right True
+RES b 2 0 -> 0 | right True
+RES b 2 I -> polylog(2, I) | right True
+RES b 2 1 + I -> polylog(2, 1 + I) | right True
+RES b 2 2 - I -> polylog(2, 2 - I) | right True
+RES b 2 9/10 -> polylog(2, 9/10) | right True
+RES b 2 pi -> polylog(2, pi) | right True
+RES b 2 -pi/4 -> polylog(2, -pi/4) | right True
+RES b 2 sqrt(2)/2 -> polylog(2, sqrt(2)/2) | right True
+RES b 3 1/2 -> polylog(3, 1/2) | right True
+RES b 3 -1/2 -> polylog(3, -1/2) | right True
+RES b 3 1/3 -> polylog(3, 1/3) | right True
+RES b 3 -2 -> polylog(3, -2) | right True
+RES b 3 2 -> polylog(3, 2) | right True
+RES b 3 3 -> polylog(3, 3) | right True
+RES b 3 -1 -> -dirichlet_eta(3) | right True
+RES b 3 1 -> zeta(3) | right True
+RES b 3 0 -> 0 | right True
+RES b 3 I -> polylog(3, I) | right True
+RES b 3 1 + I -> polylog(3, 1 + I) | right True
+RES b 3 2 - I -> polylog(3, 2 - I) | right True
+RES b 3 9/10 -> polylog(3, 9/10) | right True
+RES b 3 pi -> polylog(3, pi) | right True
+RES b 3 -pi/4 -> polylog(3, -pi/4) | right True
+RES b 3 sqrt(2)/2 -> polylog(3, sqrt(2)/2) | right True
+RES b 0 1/2 -> 1 | right True
+RES b 0 -1/2 -> -1/3 | right True
+RES b 0 1/3 -> 1/2 | right True
+RES b 0 -2 -> -2/3 | right True
+RES b 0 2 -> -2 | right True
+RES b 0 3 -> -3/2 | right True
+RES b 0 -1 -> -1/2 | right True
+RES b 0 1 -> -1/2 | right True
+RES b 0 0 -> 0 | right True
+RES b 0 I -> I*(1 + I)/2 | right True
+RES b 0 1 + I -> I*(1 + I) | right True
+RES b 0 2 - I -> (-1 - I)*(2 - I)/2 | right True
+RES b 0 9/10 -> 9 | right True
+RES b 0 pi -> pi/(-pi + 1) | right True
+RES b 0 -pi/4 -> -pi/(4*(pi/4 + 1)) | right True
+RES b 0 sqrt(2)/2 -> sqrt(2)/(2*(-sqrt(2)/2 + 1)) | right True
+RES b -1 1/2 -> 2 | right True
+RES b -1 -1/2 -> -2/9 | right True
+RES b -1 1/3 -> 3/4 | right True
+RES b -1 -2 -> -2/9 | right True
+RES b -1 2 -> 2 | right True
+RES b -1 3 -> 3/4 | right True
+RES b -1 -1 -> -1/4 | right True
+RES b -1 1 -> -1/12 | right True
+RES b -1 0 -> 0 | right True
+RES b -1 I -> -1/(1 - I)**2 + I*(1 + I)/2 | right True
+RES b -1 1 + I -> -(1 + I)**2 + I*(1 + I) | right True
+RES b -1 2 - I -> (-1 - I)*(2 - I)/2 + (2 - I)**2/(-1 + I)**2 | right True
+RES b -1 9/10 -> 90 | right True
+RES b -1 pi -> pi/(-pi + 1) + pi**2/(-pi + 1)**2 | right True
+RES b -1 -pi/4 -> -pi/(4*(pi/4 + 1)) + pi**2/(16*(pi/4 + 1)**2) | right True
+RES b -1 sqrt(2)/2 -> sqrt(2)/(2*(-sqrt(2)/2 + 1)) + 1/(2*(-sqrt(2)/2 + 1)**2) | right True
+RES b -2 1/2 -> 6 | right True
+RES b -2 -1/2 -> -2/27 | right True
+RES b -2 1/3 -> 3/2 | right True
+RES b -2 -2 -> 2/27 | right True
+RES b -2 2 -> -6 | right True
+RES b -2 3 -> -3/2 | right True
+RES b -2 -1 -> 0 | right True
+RES b -2 1 -> 0 | right True
+RES b -2 0 -> 0 | right True
+RES b -2 I -> -3/(1 - I)**2 + I*(1 + I)/2 - 2*I/(1 - I)**3 | right True
+RES b -2 1 + I -> -3*(1 + I)**2 + I*(1 + I) - 2*I*(1 + I)**3 | right True
+RES b -2 2 - I -> 2*(2 - I)**3/(-1 + I)**3 + (-1 - I)*(2 - I)/2 + 3*(2 - I)**2/(-1 + I)**2 | right True
+RES b -2 9/10 -> 1710 | right True
+RES b -2 pi -> 2*pi**3/(-pi + 1)**3 + pi/(-pi + 1) + 3*pi**2/(-pi + 1)**2 | right True
+RES b -2 -pi/4 -> -pi/(4*(pi/4 + 1)) - pi**3/(32*(pi/4 + 1)**3) + 3*pi**2/(16*(pi/4 + 1)**2) | right True
+RES b -2 sqrt(2)/2 -> sqrt(2)/(2*(-sqrt(2)/2 + 1)) + 3/(2*(-sqrt(2)/2 + 1)**2) + sqrt(2)/(2*(-sqrt(2)/2 + 1)**3) | right True
+RES b 1/2 1/2 -> polylog(1/2, 1/2) | right True
+RES b 1/2 -1/2 -> polylog(1/2, -1/2) | right True
+RES b 1/2 1/3 -> polylog(1/2, 1/3) | right True
+RES b 1/2 -2 -> polylog(1/2, -2) | right True
+RES b 1/2 2 -> polylog(1/2, 2) | right True
+RES b 1/2 3 -> polylog(1/2, 3) | right True
+RES b 1/2 -1 -> -dirichlet_eta(1/2) | right True
+RES b 1/2 1 -> zeta(1/2) | right True
+RES b 1/2 0 -> 0 | right True
+RES b 1/2 I -> polylog(1/2, I) | right True
+RES b 1/2 1 + I -> polylog(1/2, 1 + I) | right True
+RES b 1/2 2 - I -> polylog(1/2, 2 - I) | right True
+RES b 1/2 9/10 -> polylog(1/2, 9/10) | right True
+RES b 1/2 pi -> polylog(1/2, pi) | right True
+RES b 1/2 -pi/4 -> polylog(1/2, -pi/4) | right True
+RES b 1/2 sqrt(2)/2 -> polylog(1/2, sqrt(2)/2) | right True
+RES b -1/2 1/2 -> polylog(-1/2, 1/2) | right True
+RES b -1/2 -1/2 -> polylog(-1/2, -1/2) | right True
+RES b -1/2 1/3 -> polylog(-1/2, 1/3) | right True
+RES b -1/2 -2 -> polylog(-1/2, -2) | right True
+RES b -1/2 2 -> polylog(-1/2, 2) | right True
+RES b -1/2 3 -> polylog(-1/2, 3) | right True
+RES b -1/2 -1 -> -dirichlet_eta(-1/2) | right True
+RES b -1/2 1 -> zeta(-1/2) | right True
+RES b -1/2 0 -> 0 | right True
+RES b -1/2 I -> polylog(-1/2, I) | right True
+RES b -1/2 1 + I -> polylog(-1/2, 1 + I) | right True
+RES b -1/2 2 - I -> polylog(-1/2, 2 - I) | right True
+RES b -1/2 9/10 -> polylog(-1/2, 9/10) | right True
+RES b -1/2 pi -> polylog(-1/2, pi) | right True
+RES b -1/2 -pi/4 -> polylog(-1/2, -pi/4) | right True
+RES b -1/2 sqrt(2)/2 -> polylog(-1/2, sqrt(2)/2) | right True
+RES b sum x^k/k Piecewise((-log(-z + 1), (z >= -1) & (z < 1)), (Sum(z**k/k, (k, 1, oo)), True))
+RES b sum x^k/k^2 Piecewise((polylog(2, z), Abs(z) <= 1), (Sum(z**k/k**2, (k, 1, oo)), True))
+RES b sum 1/2 log(2)
+RES b sum 1/2 sq polylog(2, 1/2)
+RES b int log(1-x)/x -polylog(2, x*exp_polar(2*I*pi))
+RES b int def -polylog(2, exp_polar(2*I*pi)/2)
+RES b int x/(exp(x)-1) Integral(x/(exp(x) - 1), x)
+RES b hyper -log(-z + 1)
+RES b hyper2 polylog(2, z)
+RES b lerch -log(z*exp_polar(-I*pi) + 1)/z
+RES b lerch2 polylog(2, z)/z
+RES b lerch -1 ERR AttributeError 'Mul' object has no attribute '_eval_expand_func'
+RES b lerch 1/2 -2*log(1 + exp_polar(-I*pi)/2)
+RES b lerch a3 -1/(2*z) - 1/z**2 - log(z*exp_polar(-I*pi) + 1)/z**3
+RES b polar -log(z + 1)
+RES b polar2 -log(z*exp_polar(I*pi) + 1)
+RES b diff polylog(s - 1, z)/z
+RES b diff2 -log(z*exp_polar(-I*pi) + 1)/z
+RES b series -z*exp_polar(-I*pi) + z**2*exp_polar(-2*I*pi)/2 - z**3*exp_polar(-3*I*pi)/3 + O(z**4)
+RES b meijer log(z + 1)
+RES b exp int log(2)
+RES b log int -a*(1/a - log(a + 1)/a**2) + log(a + 1)
+RES b noexpand polylog(1, z)
+RES b eval 0.582240526465013
+RES b rew z*lerchphi(z, s, 1)
+RES b float polylog(2, 0.5)
+RES b float1 -log(1 + 0.5*exp_polar(-I*pi))
+_________ sympy/simplify/tests/test_hyperexpand.py:test_meijerg_lookup _________
+____ sympy/simplify/tests/test_hyperexpand.py:test_meijerg_shift_operators _____
+______ sympy/simplify/tests/test_hyperexpand.py:test_meijerg_with_Floats _______
+____________ sympy/simplify/tests/test_hyperexpand.py:test_lerchphi ____________
+__________ sympy/simplify/tests/test_hyperexpand.py:test_partial_simp __________
+______ sympy/simplify/tests/test_hyperexpand.py:test_hyperexpand_special _______
+_________ sympy/simplify/tests/test_hyperexpand.py:test_Mod1_behavior __________
+__________ sympy/simplify/tests/test_hyperexpand.py:test_prudnikov_9 ___________
+__________ sympy/simplify/tests/test_hyperexpand.py:test_prudnikov_11 __________
+______________ sympy/simplify/tests/test_hyperexpand.py:test_bug _______________
+__________ sympy/simplify/tests/test_hyperexpand.py:test_omgissue_203 __________
+ tests finished: 71 passed, 16 skipped, 6 expected to fail, 78 exceptions, 

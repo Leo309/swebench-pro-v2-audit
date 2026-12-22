@@ -1,0 +1,9 @@
+OTHER PATCH {
+ "n": "077",
+ "verdict": "NONE",
+ "input": "",
+ "does": "",
+ "should": "",
+ "basis": "symbol from system_config.rb:63 is converted to the string that Logger::Period expects; strings, integers and nil pass unchanged",
+ "confidence": 3
+}

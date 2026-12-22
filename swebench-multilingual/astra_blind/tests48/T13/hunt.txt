@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "066",
+ "verdict": "MINOR",
+ "input": "fmt::format(\"{:ns}\", std::vector<char>{'a'})",
+ "does": "accepted and formats as string",
+ "should": "p2286 disallows combining n with s/?s; also no tests or docs added. Issue examples {:s} and {:?s} trace correctly",
+ "basis": "include/fmt/ranges.h range_formatter::parse",
+ "confidence": 2
+}

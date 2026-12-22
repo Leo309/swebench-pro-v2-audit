@@ -1,0 +1,34 @@
+diff --git a/src/_pytest/mark/structures.py b/src/_pytest/mark/structures.py
+index 800a25c92..41594c43c 100644
+--- a/src/_pytest/mark/structures.py
++++ b/src/_pytest/mark/structures.py
+@@ -357,11 +357,25 @@ class MarkDecorator:
+ 
+ def get_unpacked_marks(obj: object) -> Iterable[Mark]:
+     """Obtain the unpacked marks that are stored on an object."""
+-    mark_list = getattr(obj, "pytestmark", [])
+-    if not isinstance(mark_list, list):
+-        mark_list = [mark_list]
+-    return normalize_mark_list(mark_list)
++    mark_list: List[Mark] = []
++    if inspect.isclass(obj):
++        seen_ids: Set[int] = set()
++        for cls in inspect.getmro(obj):
++            for mark in normalize_mark_list(_iter_getattr(cls, "pytestmark")):
++                if id(mark) not in seen_ids:
++                    seen_ids.add(id(mark))
++                    if mark not in mark_list:
++                        mark_list.append(mark)
++    else:
++        mark_list.extend(normalize_mark_list(_iter_getattr(obj, "pytestmark")))
++    return mark_list
++
+ 
++def _iter_getattr(obj: object, name: str) -> Iterable[Any]:
++    data = getattr(obj, name, [])
++    if isinstance(data, list):
++        return data
++    return [data]
+ 
+ def normalize_mark_list(
+     mark_list: Iterable[Union[Mark, MarkDecorator]]

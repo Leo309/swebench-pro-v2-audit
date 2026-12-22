@@ -1,0 +1,9 @@
+OTHER PATCH {
+ "n": "025",
+ "verdict": "MINOR",
+ "input": "axios.get('/\\\\google.com') i.e. path /\\google.com, with no baseURL, http adapter",
+ "does": "Not matched by /^\\s*\\/\\//, and new URL('/\\google.com','http://localhost') resolves to http://google.com/",
+ "should": "Reject like //google.com",
+ "basis": "Verified URL parsing in node; lib/adapters/http.js:231. With a baseURL (the issue's scenario) this string is safely combined, and the issue's '//google.com' is rejected with an error as it asks",
+ "confidence": 2
+}

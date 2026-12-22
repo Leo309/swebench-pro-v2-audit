@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "038",
+ "verdict": "MINOR",
+ "input": "translate_url('/en/un/a/','nl') for re_path(r'^un/(\\w+)/(?:(\\d+)/)?$') (unnamed optional group)",
+ "does": "Still returns the untranslated URL because only kwargs are filtered, not None in args; added line is also 127 characters long and there are no tests",
+ "should": "Ideally '/nl/un/a/'",
+ "basis": "Issue title covers only 'optional named groups', which work (ran: '/en/opt/q/' -> '/nl/opt/q/')",
+ "confidence": 3
+}

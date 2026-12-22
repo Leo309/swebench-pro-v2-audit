@@ -1,0 +1,31 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 0
+RES a daily worker up: 1 files: 1 err: 
+RES a weekly worker up: 1 files: 1 err: 
+RES a monthly worker up: 1 files: 1 err: 
+RES a daily 2 workers worker up: 2 files: 1 err: 
+RES b 3 worker up: 1 files: 2 err: 
+RES b cli daily worker up: 1 files: 1 err: 
+RES b cli over conf worker up: 1 files: 1 err: 
+RES b none worker up: 1 files: 1 err: 
+RES b no path worker up: 1 files: 0 err: 
+RES b bad worker up: 0 files: 0 err: NoMethodError)
+/testbed/lib/fluent/system_config.rb:64:in `block (2 levels) in <class:SystemConfig>': uninitialized constant Fluent::Log (NameError)
+
+        if Fluent::Log::LOG_ROTATE_AGE.include?(v)
+                 ^^^^^
+	from /testbed/lib/fluent/config/section.rb:179:in `instance_exec'
+	from /testbed/lib/fluent/config/section.rb:179:in `block in generate'
+	from /testbed/lib/fluent/config/section.rb:159:in `each_pair'
+	from /testbed/lib/fluent/config/section.rb:159:in `generate'
+	from /testbed/lib/fluent/config/section.rb:245:in `block in generate'
+	from /testbed/lib/fluent/config/section.rb:215:in `each'
+	from /testbed/lib/fluent/config/section.rb:215:in `generate'
+	from /testbed/lib/fluent/configurable.rb:94:in `configure'
+	from /testbed/lib/fluent/system_config.rb:141:in `configure'
+	from /testbed/lib/fluent/system_config.rb:131:in `initialize'
+	from /testbed/lib/fluent/system_config.rb:111:in `new'
+	from /testbed/lib/fluent/system_config.rb:111:in `create'
+	from -e:1:in `block in <main>'
+	from -e:1:in `each'
+	from -e:1:in `<main>'

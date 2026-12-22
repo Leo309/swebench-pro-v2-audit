@@ -1,0 +1,44 @@
+diff --git a/lib/matplotlib/__init__.py b/lib/matplotlib/__init__.py
+index c268a56724..819ee59fa7 100644
+--- a/lib/matplotlib/__init__.py
++++ b/lib/matplotlib/__init__.py
+@@ -676,6 +676,16 @@ class RcParams(MutableMapping, dict):
+                 from matplotlib import pyplot as plt
+                 plt.switch_backend(rcsetup._auto_backend_sentinel)
+ 
++            # Reading the "backend" key may have triggered resolution of
++            # the auto sentinel, so update the value we return.
++            val = dict.__getitem__(self, key)
++            if val is rcsetup._auto_backend_sentinel:
++                # If the sentinel is still there but a backend has been loaded,
++                # update the value from the loaded backend name.
++                from matplotlib import backends
++                val = getattr(backends, 'backend', val)
++            return val
++
+         return dict.__getitem__(self, key)
+ 
+     def _get_backend_or_none(self):
+diff --git a/lib/matplotlib/pyplot.py b/lib/matplotlib/pyplot.py
+index e3c66ea67c..4eadfd2247 100644
+--- a/lib/matplotlib/pyplot.py
++++ b/lib/matplotlib/pyplot.py
+@@ -222,6 +222,18 @@ def switch_backend(newbackend):
+     global _backend_mod
+     # make sure the init is pulled up so we can assign to it later
+     import matplotlib.backends
++
++    if newbackend is rcsetup._auto_backend_sentinel:
++        # If we are asked to "resolve" the auto backend sentinel but a backend
++        # has already been loaded, just return without doing anything. This
++        # avoids closing figures from Gcf.figs when get_backend() is called
++        # after a figure has been created under an rc_context (which restores
++        # the original rcParams, including 'backend' being the auto sentinel).
++        # Note that the corresponding update to rcParams['backend'] is done
++        # in __getitem__ in RcParams.
++        if _backend_mod is not None:
++            return
++
+     close("all")
+ 
+     if newbackend is rcsetup._auto_backend_sentinel:

@@ -1,0 +1,44 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+target/debug/coreutils
+   Compiling uu_mv v0.0.27 (/testbed/src/uu/mv)
+   Compiling uu_cp v0.0.27 (/testbed/src/uu/cp)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.97s
+RES a 18:'(-T --no-target-directory)-t+[copy all SOURCE arguments into target-directory]:target-directory:_files -/' \
+RES a 19:'(-T --no-target-directory)--target-directory=[copy all SOURCE arguments into target-directory]:target-directory:_files -/' \
+RES a 74:'*::paths:_files' \
+RES a mv '(-T --no-target-directory)-t+[move all SOURCE arguments into DIRECTORY]:DIRECTORY:_files -/' \
+RES a mv '(-T --no-target-directory)--target-directory=[move all SOURCE arguments into DIRECTORY]:DIRECTORY:_files -/' \
+RES a mv '*::files:_files' \
+RES c bash 1c59a775e236b28fcd47e0710da8ad06  -
+RES c fish db8fd7ea4c92598e7e9f8be5b078bf6b  -
+RES b cp  | rc=1 | error: the following required arguments were not provided:/  <paths>...//Usage: /testbed/target/debug/coreutils cp [OPTION]... [-T] SOURCE DEST/ | ./-x ./a ./b ./l ./src/sub/c 
+RES b cp a | rc=1 | cp: missing destination file operand after "a"/ | ./-x ./a ./b ./l ./src/sub/c 
+RES b cp a z | rc=0 | / | ./-x ./a ./b ./l ./src/sub/c ./z 
+RES b cp a b d | rc=0 | / | ./-x ./a ./b ./d/a ./d/b ./l ./src/sub/c 
+RES b cp a b z | rc=1 | cp: target: 'z' is not a directory/ | ./-x ./a ./b ./l ./src/sub/c 
+RES b cp -t d a b | rc=0 | / | ./-x ./a ./b ./d/a ./d/b ./l ./src/sub/c 
+RES b cp --target-directory=d a | rc=0 | / | ./-x ./a ./b ./d/a ./l ./src/sub/c 
+RES b cp -t d | rc=1 | error: the following required arguments were not provided:/  <paths>...//Usage: /testbed/target/debug/coreutils cp [OPTION]... [-T] SOURCE DEST/ | ./-x ./a ./b ./l ./src/sub/c 
+RES b cp a -t d b | rc=0 | / | ./-x ./a ./b ./d/a ./d/b ./l ./src/sub/c 
+RES b cp -r src d | rc=0 | / | ./-x ./a ./b ./d/src/sub/c ./l ./src/sub/c 
+RES b cp -r src z | rc=0 | / | ./-x ./a ./b ./l ./src/sub/c ./z/sub/c 
+RES b cp -T a z | rc=0 | / | ./-x ./a ./b ./l ./src/sub/c ./z 
+RES b cp -T a b c | rc=1 | cp: extra operand "c"/ | ./-x ./a ./b ./l ./src/sub/c 
+RES b cp -- -x z | rc=0 | / | ./-x ./a ./b ./l ./src/sub/c ./z 
+RES b cp a -- -x d | rc=0 | / | ./-x ./a ./b ./d/-x ./d/a ./l ./src/sub/c 
+RES b cp -a src l d | rc=0 | / | ./-x ./a ./b ./d/l ./d/src/sub/c ./l ./src/sub/c 
+RES b cp a d --backup=numbered | rc=0 | / | ./-x ./a ./b ./d/a ./l ./src/sub/c 
+RES b cp --parents src/sub/c d | rc=0 | / | ./-x ./a ./b ./d/src/sub/c ./l ./src/sub/c 
+RES b cp -v a b d | rc=0 | 'a' -> 'd/a'/'b' -> 'd/b'/ | ./-x ./a ./b ./d/a ./d/b ./l ./src/sub/c 
+RES b cp --help | rc=0 | Copy SOURCE to DEST, or multiple SOURCE(s) to DIRECTORY.//Usage: /testbed/target/debug/coreutils cp [OPTION]... [-T] SOURCE DEST/       /testbed/target/debug/coreutils cp [OPTION]... SOURCE... DIRECTORY/ | ./-x ./a ./b ./l ./src/sub/c 
+RES b cp --version | rc=0 | cp 0.0.27/ | ./-x ./a ./b ./l ./src/sub/c 
+RES b cp --bogus a b | rc=1 | error: unexpected argument '--bogus' found//  tip: to pass '--bogus' as a value, use '-- --bogus'// | ./-x ./a ./b ./l ./src/sub/c 
+RES b cp a z extra | rc=1 | cp: target: 'extra' is not a directory/ | ./-x ./a ./b ./l ./src/sub/c 
+RES b cp  z | rc=1 | cp: cannot stat '': No such file or directory/ | ./-x ./a ./b ./l ./src/sub/c 
+RES b cp a  | rc=1 | cp: 'a' -> '': No such file or directory (os error 2)/ | ./-x ./a ./b ./l ./src/sub/c 
+RES b cp -rP l d | rc=0 | / | ./-x ./a ./b ./d/l ./l ./src/sub/c 
+RES b cp -n a b | rc=1 | cp: not replacing 'b'/ | ./-x ./a ./b ./l ./src/sub/c 
+RES b cp --reflink=never a z | rc=0 | / | ./-x ./a ./b ./l ./src/sub/c ./z 
+RES b cp -s a z | rc=0 | / | ./-x ./a ./b ./l ./src/sub/c ./z 
+RES b cp -l a z | rc=0 | / | ./-x ./a ./b ./l ./src/sub/c ./z 

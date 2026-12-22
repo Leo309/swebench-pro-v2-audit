@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "042",
+ "verdict": "MINOR",
+ "input": "latex(AntiSymmetricTensor('t',(a,b),(i,j))**2)",
+ "does": "Still renders t^{ab}_{ij}^{2}, a double superscript",
+ "should": "{t^{ab}_{ij}}^{2}",
+ "basis": "sympy/physics/secondquant.py:220; the issue names only the dagger operators, which now give exactly the requested {b^\\dagger_{0}}^{2}. Existing tests asserting the old string (test_secondquant.py:97,261,291,429) necessarily change and are not updated.",
+ "confidence": 2
+}

@@ -1,0 +1,17 @@
+diff --git a/packages/docusaurus-mdx-loader/src/preprocessor.ts b/packages/docusaurus-mdx-loader/src/preprocessor.ts
+index 0581e6bcd9..279d9a50c8 100644
+--- a/packages/docusaurus-mdx-loader/src/preprocessor.ts
++++ b/packages/docusaurus-mdx-loader/src/preprocessor.ts
+@@ -29,6 +29,12 @@ export default function preprocessContent({
+   admonitions: Options['admonitions'] | undefined;
+ }): string {
+   let fileContent = initialFileContent;
++
++  // Normalize CRLF to LF (otherwise, some of our string processing might fail)
++  // We only need to normalize on content that we "control"
++  // For user-provided preprocessor, we let them handle it
++  fileContent = fileContent.replace(/\r\n/g, '\n');
++
+   if (markdownConfig.preprocessor) {
+     fileContent = markdownConfig.preprocessor({
+       fileContent,

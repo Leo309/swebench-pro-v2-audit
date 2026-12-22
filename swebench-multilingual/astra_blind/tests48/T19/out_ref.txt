@@ -1,0 +1,45 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES a ["foo (<< 1.0.0-54)"] RAISE FPM::InvalidPackageConfiguration
+RES a ["foo (>= 1.0)"] RAISE FPM::InvalidPackageConfiguration
+RES a ["foo (<= 1)"] RAISE FPM::InvalidPackageConfiguration
+RES a ["foo (>> 1)"] RAISE FPM::InvalidPackageConfiguration
+RES b ["foo"] field="foo" dpkg-deb-build=ok 
+RES b ["foo-bar"] field="foo-bar" dpkg-deb-build=ok 
+RES b ["foo = 1.0"] field="foo (= 1.0)" dpkg-deb-build=ok 
+RES b ["foo = 1.0-1"] field="foo (= 1.0-1)" dpkg-deb-build=ok 
+RES b ["foo (= 1.0)"] field="foo (= 1.0)" dpkg-deb-build=ok 
+RES b ["foo (=1.0)"] field="foo (= 1.0)" dpkg-deb-build=ok 
+RES b ["foo (= 1:1.0-1)"] field="foo (= 1:1.0-1)" dpkg-deb-build=ok 
+RES b ["foo (= 1.0~rc1+b2)"] field="foo (= 1.0~rc1+b2)" dpkg-deb-build=ok 
+RES b ["foo (= 1.0-1ubuntu2)"] field="foo (= 1.0-1ubuntu2)" dpkg-deb-build=ok 
+RES b ["Foo_Bar"] field="foo-bar" dpkg-deb-build=ok 
+RES b ["Foo_Bar (= 1.0)"] field="foo-bar (= 1.0)" dpkg-deb-build=ok 
+RES b ["foo_bar = 1.0"] field="foo-bar (= 1.0)" dpkg-deb-build=ok 
+RES b ["libfoo.so.1"] RAISE FPM::InvalidPackageConfiguration
+RES b ["libstdc++6"] RAISE FPM::InvalidPackageConfiguration
+RES b ["libstdc++6 (= 5)"] RAISE FPM::InvalidPackageConfiguration
+RES b ["python3.8 (= 3.8)"] RAISE FPM::InvalidPackageConfiguration
+RES b ["gem-x-1.0 = 1.0"] RAISE FPM::InvalidPackageConfiguration
+RES b ["rubygem-x = 1.0.0"] field="rubygem-x (= 1.0.0)" dpkg-deb-build=ok 
+RES b ["foo:amd64"] RAISE FPM::InvalidPackageConfiguration
+RES b ["foo:any (= 1)"] RAISE FPM::InvalidPackageConfiguration
+RES b ["foo  (= 1.0)"] field="foo (= 1.0)" dpkg-deb-build=ok 
+RES b ["foo(= 1.0)"] field="foo (= 1.0)" dpkg-deb-build=ok 
+RES b ["foo (= 2020-01-02-3)"] field="foo (= 2020-01-02-3)" dpkg-deb-build=ok 
+RES b ["foo (= 1.2.3.4~beta-0~x)"] field="foo (= 1.2.3.4~beta-0~x)" dpkg-deb-build=ok 
+RES b ["foo", "bar = 2", "baz (= 3)"] field="foo, bar (= 2), baz (= 3)" dpkg-deb-build=ok 
+RES b [] field="" dpkg-deb-build=ok 
+RES b2 ["foo (= 1), bar (= 2)"] RAISE FPM::InvalidPackageConfiguration
+RES b2 ["foo, bar"] RAISE FPM::InvalidPackageConfiguration
+RES b2 ["foo (= 1), bar"] RAISE FPM::InvalidPackageConfiguration
+RES c ["foo (= v1.0)"] field="dpkg-deb: error: parsing file '/tmp/dpkg-deb.EFSiVb/control' near line 8 package 'x':\n 'Provides' field, reference to 'foo': version 'v1.0': version number does not start with digit" dpkg-deb-build=FAIL error: parsing file '/c/DEBIAN/control' near line 8 package 'x':
+RES c ["foo (= )"] RAISE FPM::InvalidPackageConfiguration
+RES c ["foo (1.0)"] RAISE FPM::InvalidPackageConfiguration
+RES c ["foo <<1.0"] RAISE FPM::InvalidPackageConfiguration
+RES c ["foo>=1.0"] RAISE FPM::InvalidPackageConfiguration
+RES c ["foo << 1.0"] RAISE FPM::InvalidPackageConfiguration
+RES c ["foo (= 1.0"] RAISE FPM::InvalidPackageConfiguration
+RES c [" foo "] RAISE FPM::InvalidPackageConfiguration
+RES c ["foo = v1"] RAISE FPM::InvalidPackageConfiguration
+RES c ["foo = 1.0 beta"] RAISE FPM::InvalidPackageConfiguration

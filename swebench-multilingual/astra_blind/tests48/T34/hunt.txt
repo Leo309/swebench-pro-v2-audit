@@ -1,0 +1,9 @@
+OTHER PATCH {
+ "n": "043",
+ "verdict": "MINOR",
+ "input": "RenameIndex('Pony', old_name='Pony_Idx', new_name='pony_idx') on PostgreSQL",
+ "does": "The case-insensitive comparison skips the rename, so the database keeps 'Pony_Idx' while the migration state says 'pony_idx'",
+ "should": "Run the rename, as before the patch; compare names exactly",
+ "basis": "django/db/migrations/operations/models.py RenameIndex.database_forwards; not in the issue, whose example (re-apply after a no-op reverse) is fixed",
+ "confidence": 2
+}

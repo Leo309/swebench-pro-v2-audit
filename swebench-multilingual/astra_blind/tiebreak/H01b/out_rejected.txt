@@ -1,0 +1,14 @@
+=== H01b rejected
+changed: 1
+RESULT b 1
+RESULT d (1,)
+RESULT a {'foo', 'bar'}
+PASSED test_x.py::TestDings::test_a
+FAILED test_x.py::TestTwice::test_b - assert 1 == 2
+FAILED test_x.py::TestC::test_d - assert (1,) == (2,)
+2 failed, 1 passed, 6 warnings in 0.02s
+    def __eq__(self,o): raise ValueError("ambiguous")
+E   ValueError: ambiguous
+ERROR test_y.py::TestData - ValueError: ambiguous
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2 warnings, 1 error in 0.04s

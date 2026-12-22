@@ -1,0 +1,98 @@
+changed: 2
+RES a issue vars=['a', 'b'] coords=['a', 'b'] data=[] len=0/2 idx=[] repr=True
+RES a issue dim x vars=['a', 'b'] coords=['a', 'b'] data=[] len=0/2 idx=[] repr=True
+RES b m2 reset z drop=False vars=['a', 'b', 'v', 'z'] coords=['a', 'b', 'z'] data=['v'] len=1/3 idx=[] repr=True
+RES b m2 reset z drop=True vars=['a', 'b', 'v'] coords=['a', 'b'] data=['v'] len=1/2 idx=[] repr=True
+RES b m2 reset a drop=False vars=['a', 'b', 'v', 'z'] coords=['a', 'b', 'z'] data=['v'] len=1/3 idx=['b'] repr=True
+RES b m2 reset a drop=True vars=['b', 'v', 'z'] coords=['b', 'z'] data=['v'] len=1/2 idx=['b'] repr=True
+RES b m2 reset b drop=False vars=['a', 'b', 'v', 'z'] coords=['a', 'b', 'z'] data=['v'] len=1/3 idx=['a'] repr=True
+RES b m2 reset b drop=True vars=['a', 'v', 'z'] coords=['a', 'z'] data=['v'] len=1/2 idx=['a'] repr=True
+RES b m2 reset ['a', 'b'] drop=False vars=['a', 'b', 'v', 'z'] coords=['a', 'b', 'z'] data=['v'] len=1/3 idx=[] repr=True
+RES b m2 reset ['a', 'b'] drop=True vars=['v', 'z'] coords=['z'] data=['v'] len=1/1 idx=[] repr=True
+RES b m2 reset ['z', 'a'] drop=False vars=['a', 'b', 'v', 'z'] coords=['a', 'b', 'z'] data=['v'] len=1/3 idx=['b'] repr=True
+RES b m2 reset ['z', 'a'] drop=True vars=['b', 'v'] coords=['b'] data=['v'] len=1/1 idx=['b'] repr=True
+RES b m2 reset ['z', 'a', 'b'] drop=False vars=['a', 'b', 'v', 'z'] coords=['a', 'b', 'z'] data=['v'] len=1/3 idx=[] repr=True
+RES b m2 reset ['z', 'a', 'b'] drop=True vars=['v'] coords=[] data=['v'] len=1/0 idx=[] repr=True
+RES b m3 reset z drop=False vars=['a', 'b', 'c', 'o', 'v', 'z'] coords=['a', 'b', 'c', 'o', 'z'] data=['v'] len=1/5 idx=[] repr=True
+RES b m3 reset z drop=True vars=['a', 'b', 'c', 'o', 'v'] coords=['a', 'b', 'c', 'o'] data=['v'] len=1/4 idx=[] repr=True
+RES b m3 reset a drop=False vars=['a', 'b', 'c', 'o', 'v', 'z'] coords=['a', 'b', 'c', 'o', 'z'] data=['v'] len=1/5 idx=['b', 'c', 'z'] repr=True
+RES b m3 reset a drop=True vars=['b', 'c', 'o', 'v', 'z'] coords=['b', 'c', 'o', 'z'] data=['v'] len=1/4 idx=['b', 'c', 'z'] repr=True
+RES b m3 reset b drop=False vars=['a', 'b', 'c', 'o', 'v', 'z'] coords=['a', 'b', 'c', 'o', 'z'] data=['v'] len=1/5 idx=['a', 'c', 'z'] repr=True
+RES b m3 reset b drop=True vars=['a', 'c', 'o', 'v', 'z'] coords=['a', 'c', 'o', 'z'] data=['v'] len=1/4 idx=['a', 'c', 'z'] repr=True
+RES b m3 reset ['a', 'b'] drop=False vars=['a', 'b', 'c', 'o', 'v', 'z'] coords=['a', 'b', 'c', 'o', 'z'] data=['v'] len=1/5 idx=['c'] repr=True
+RES b m3 reset ['a', 'b'] drop=True vars=['c', 'o', 'v', 'z'] coords=['c', 'o', 'z'] data=['v'] len=1/3 idx=['c'] repr=True
+RES b m3 reset ['z', 'a'] drop=False vars=['a', 'b', 'c', 'o', 'v', 'z'] coords=['a', 'b', 'c', 'o', 'z'] data=['v'] len=1/5 idx=['b', 'c', 'z'] repr=True
+RES b m3 reset ['z', 'a'] drop=True vars=['b', 'c', 'o', 'v', 'z'] coords=['b', 'c', 'o'] data=['v', 'z'] len=2/3 idx=['b', 'c', 'z'] repr=True
+RES b m3 reset ['z', 'c'] drop=False vars=['a', 'b', 'c', 'o', 'v', 'z'] coords=['a', 'b', 'c', 'o', 'z'] data=['v'] len=1/5 idx=['a', 'b', 'z'] repr=True
+RES b m3 reset ['z', 'c'] drop=True vars=['a', 'b', 'o', 'v', 'z'] coords=['a', 'b', 'o'] data=['v', 'z'] len=2/3 idx=['a', 'b', 'z'] repr=True
+RES b m3 reset ['a', 'b', 'c'] drop=False vars=['a', 'b', 'c', 'o', 'v', 'z'] coords=['a', 'b', 'c', 'o', 'z'] data=['v'] len=1/5 idx=[] repr=True
+RES b m3 reset ['a', 'b', 'c'] drop=True vars=['o', 'v', 'z'] coords=['o', 'z'] data=['v'] len=1/2 idx=[] repr=True
+RES b m3 reset ['z', 'a', 'b'] drop=False vars=['a', 'b', 'c', 'o', 'v', 'z'] coords=['a', 'b', 'c', 'o', 'z'] data=['v'] len=1/5 idx=['c'] repr=True
+RES b m3 reset ['z', 'a', 'b'] drop=True vars=['c', 'o', 'v'] coords=['c', 'o'] data=['v'] len=1/2 idx=['c'] repr=True
+RES b m3 reset ['z', 'a', 'b', 'c'] drop=False vars=['a', 'b', 'c', 'o', 'v', 'z'] coords=['a', 'b', 'c', 'o', 'z'] data=['v'] len=1/5 idx=[] repr=True
+RES b m3 reset ['z', 'a', 'b', 'c'] drop=True vars=['o', 'v'] coords=['o'] data=['v'] len=1/1 idx=[] repr=True
+RES b s1 reset x drop=False vars=['s', 'v', 'w', 'x', 'y'] coords=['s', 'x', 'y'] data=['v', 'w'] len=2/3 idx=['y'] repr=True
+RES b s1 reset x drop=True vars=['s', 'v', 'w', 'y'] coords=['s', 'y'] data=['v', 'w'] len=2/2 idx=['y'] repr=True
+RES b s1 reset y drop=False vars=['s', 'v', 'w', 'x', 'y'] coords=['s', 'x', 'y'] data=['v', 'w'] len=2/3 idx=['x'] repr=True
+RES b s1 reset y drop=True vars=['s', 'v', 'w', 'x'] coords=['s', 'x'] data=['v', 'w'] len=2/2 idx=['x'] repr=True
+RES b s1 reset ['x', 'y'] drop=False vars=['s', 'v', 'w', 'x', 'y'] coords=['s', 'x', 'y'] data=['v', 'w'] len=2/3 idx=[] repr=True
+RES b s1 reset ['x', 'y'] drop=True vars=['s', 'v', 'w'] coords=['s'] data=['v', 'w'] len=2/1 idx=[] repr=True
+RES b bad ERR ValueError ('nope',) are not coordinates with an index
+RES b nonindex ERR ValueError ('s',) are not coordinates with an index
+RES b da m2 reset z drop=False coords=['a', 'b', 'z'] len=3 dims=('z',) idx=[] repr=True
+RES b da m2 reset z drop=True coords=['a', 'b'] len=2 dims=('z',) idx=[] repr=True
+RES b da m2 reset a drop=False coords=['a', 'b', 'z'] len=3 dims=('z',) idx=['b'] repr=True
+RES b da m2 reset a drop=True coords=['b', 'z'] len=2 dims=('z',) idx=['b'] repr=True
+RES b da m2 reset b drop=False coords=['a', 'b', 'z'] len=3 dims=('z',) idx=['a'] repr=True
+RES b da m2 reset b drop=True coords=['a', 'z'] len=2 dims=('z',) idx=['a'] repr=True
+RES b da m2 reset ['a', 'b'] drop=False coords=['a', 'b', 'z'] len=3 dims=('z',) idx=[] repr=True
+RES b da m2 reset ['a', 'b'] drop=True coords=['z'] len=1 dims=('z',) idx=[] repr=True
+RES b da m2 reset ['z', 'a'] drop=False coords=['a', 'b', 'z'] len=3 dims=('z',) idx=['b'] repr=True
+RES b da m2 reset ['z', 'a'] drop=True coords=['b'] len=1 dims=('z',) idx=['b'] repr=True
+RES b da m2 reset ['z', 'a', 'b'] drop=False coords=['a', 'b', 'z'] len=3 dims=('z',) idx=[] repr=True
+RES b da m2 reset ['z', 'a', 'b'] drop=True coords=[] len=0 dims=('z',) idx=[] repr=True
+RES b da m3 reset z drop=False coords=['a', 'b', 'c', 'o', 'z'] len=5 dims=('z',) idx=[] repr=True
+RES b da m3 reset z drop=True coords=['a', 'b', 'c', 'o'] len=4 dims=('z',) idx=[] repr=True
+RES b da m3 reset a drop=False coords=['a', 'b', 'c', 'o', 'z'] len=5 dims=('z',) idx=['b', 'c', 'z'] repr=True
+RES b da m3 reset a drop=True coords=['b', 'c', 'o', 'z'] len=4 dims=('z',) idx=['b', 'c', 'z'] repr=True
+RES b da m3 reset b drop=False coords=['a', 'b', 'c', 'o', 'z'] len=5 dims=('z',) idx=['a', 'c', 'z'] repr=True
+RES b da m3 reset b drop=True coords=['a', 'c', 'o', 'z'] len=4 dims=('z',) idx=['a', 'c', 'z'] repr=True
+RES b da m3 reset ['a', 'b'] drop=False coords=['a', 'b', 'c', 'o', 'z'] len=5 dims=('z',) idx=['c'] repr=True
+RES b da m3 reset ['a', 'b'] drop=True coords=['c', 'o', 'z'] len=3 dims=('z',) idx=['c'] repr=True
+RES b da m3 reset ['z', 'a'] drop=False coords=['a', 'b', 'c', 'o', 'z'] len=5 dims=('z',) idx=['b', 'c', 'z'] repr=True
+RES b da m3 reset ['z', 'a'] drop=True coords=['b', 'c', 'o', 'z'] len=4 dims=('z',) idx=['b', 'c', 'z'] repr=True
+RES b da m3 reset ['z', 'c'] drop=False coords=['a', 'b', 'c', 'o', 'z'] len=5 dims=('z',) idx=['a', 'b', 'z'] repr=True
+RES b da m3 reset ['z', 'c'] drop=True coords=['a', 'b', 'o', 'z'] len=4 dims=('z',) idx=['a', 'b', 'z'] repr=True
+RES b da m3 reset ['a', 'b', 'c'] drop=False coords=['a', 'b', 'c', 'o', 'z'] len=5 dims=('z',) idx=[] repr=True
+RES b da m3 reset ['a', 'b', 'c'] drop=True coords=['o', 'z'] len=2 dims=('z',) idx=[] repr=True
+RES b da m3 reset ['z', 'a', 'b'] drop=False coords=['a', 'b', 'c', 'o', 'z'] len=5 dims=('z',) idx=['c'] repr=True
+RES b da m3 reset ['z', 'a', 'b'] drop=True coords=['c', 'o'] len=2 dims=('z',) idx=['c'] repr=True
+RES b da m3 reset ['z', 'a', 'b', 'c'] drop=False coords=['a', 'b', 'c', 'o', 'z'] len=5 dims=('z',) idx=[] repr=True
+RES b da m3 reset ['z', 'a', 'b', 'c'] drop=True coords=['o'] len=1 dims=('z',) idx=[] repr=True
+RES b da s1 reset x drop=False coords=['s', 'x', 'y'] len=3 dims=('x', 'y') idx=['y'] repr=True
+RES b da s1 reset x drop=True coords=['s', 'y'] len=2 dims=('x', 'y') idx=['y'] repr=True
+RES b da s1 reset y drop=False coords=['s', 'x', 'y'] len=3 dims=('x', 'y') idx=['x'] repr=True
+RES b da s1 reset y drop=True coords=['s', 'x'] len=2 dims=('x', 'y') idx=['x'] repr=True
+RES b da s1 reset ['x', 'y'] drop=False coords=['s', 'x', 'y'] len=3 dims=('x', 'y') idx=[] repr=True
+RES b da s1 reset ['x', 'y'] drop=True coords=['s'] len=1 dims=('x', 'y') idx=[] repr=True
+RES b da bad ERR ValueError ('nope',) are not coordinates with an index
+RES b da nonindex ERR ValueError ('s',) are not coordinates with an index
+RES b set vars=['b', 'x'] coords=['b', 'x'] data=[] len=0/2 idx=['x'] repr=True
+RES b set multi vars=['a', 'b', 'x'] coords=['a', 'b', 'x'] data=[] len=0/3 idx=['a', 'b', 'x'] repr=True
+RES b set append vars=['b', 'x', 'x_level_0'] coords=['b', 'x', 'x_level_0'] data=[] len=0/3 idx=['b', 'x', 'x_level_0'] repr=True
+RES b set over vars=['a', 'b', 'v', 'z'] coords=['a', 'b', 'z'] data=['v'] len=1/3 idx=['z'] repr=True
+RES b stack vars=['s', 'v', 'w', 'x', 'y', 'z'] coords=['s', 'x', 'y', 'z'] data=['v', 'w'] len=2/4 idx=['x', 'y', 'z'] repr=True
+RES b unstack vars=['a', 'b', 'v'] coords=['a', 'b'] data=['v'] len=1/2 idx=['a', 'b'] repr=True
+RES b reorder vars=['a', 'b', 'v', 'z'] coords=['a', 'b', 'z'] data=['v'] len=1/3 idx=['a', 'b', 'z'] repr=True
+RES b empty vars=[] coords=[] data=[] len=0/0 idx=[] repr=True
+RES b drop vars=['s', 'v', 'w', 'y'] coords=['s', 'y'] data=['v', 'w'] len=2/2 idx=['y'] repr=True
+RES b reset_coords vars=['s', 'v', 'w', 'x', 'y'] coords=['x', 'y'] data=['s', 'v', 'w'] len=3/2 idx=['x', 'y'] repr=True
+RES b reset_coords drop vars=['v', 'w', 'x', 'y'] coords=['x', 'y'] data=['v', 'w'] len=2/2 idx=['x', 'y'] repr=True
+RES b rename vars=['b', 'q', 'v', 'z'] coords=['b', 'q', 'z'] data=['v'] len=1/3 idx=['b', 'q', 'z'] repr=True
+RES b swap vars=['s', 'v', 'w', 'x', 'y'] coords=['s', 'w', 'x', 'y'] data=['v'] len=1/4 idx=['w', 'x'] repr=True
+RES b sel vars=['a', 'b', 'v'] coords=['a', 'b'] data=['v'] len=1/2 idx=['b'] repr=True
+RES b to_array coords=['s', 'variable', 'x', 'y'] len=4 dims=('variable', 'x', 'y') idx=['variable', 'x', 'y'] repr=True
+RES b merge vars=['a', 'b', 'k', 's', 'v', 'w', 'x', 'y', 'z'] coords=['a', 'b', 's', 'x', 'y', 'z'] data=['k', 'v', 'w'] len=3/6 idx=['a', 'b', 'x', 'y', 'z'] repr=True
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+234 passed, 613 deselected, 2 xfailed, 2 xpassed, 2 warnings in 4.84s

@@ -1,0 +1,9 @@
+OTHER PATCH {
+ "n": "035",
+ "verdict": "MINOR",
+ "input": "existing test GsonTest.testClonedTypeAdapterFactoryListsAreIndependent: registerTypeAdapter(Object.class, ...)",
+ "does": "now throws IllegalArgumentException, and the patch neither updates this test nor adds new ones",
+ "should": "throwing is what the issue asks for, so the test should have been updated",
+ "basis": "gson/src/test/java/com/google/gson/GsonTest.java:96; issue: 'registerTypeAdapter should throw an exception when the type is Object'",
+ "confidence": 2
+}

@@ -1,0 +1,63 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 2
+RES a "foo(a: x&.bar - 1)" => "foo(a: (x&.bar&. - 1))" valid ast=(send nil :foo (hash (pair (sym :a) (begin (csend (csend (send nil :x) :bar) :- (int 1))))))
+RES a "a&.bar(baz: a&.baz - 1)" => "a&.bar(baz: (a&.baz&. - 1))" valid ast=(csend (send nil :a) :bar (hash (pair (sym :baz) (begin (csend (csend (send nil :a) :baz) :- (int 1))))))
+RES a "foo(a: x&.bar * 2, b: y&.c + 1)" => "foo(a: (x&.bar&. * 2), b: (y&.c&. + 1))" valid ast=(send nil :foo (hash (pair (sym :a) (begin (csend (csend (send nil :x) :bar) :* (int 2)))) (pair (sym :b) (begin (csend (csend (send nil :y) :c) :+ (int 1))))))
+RES a "{a: x&.b - 1}" => "{a: (x&.b&. - 1)}" valid ast=(hash (pair (sym :a) (begin (csend (csend (send nil :x) :b) :- (int 1)))))
+RES a "{'k' => x&.b << 1}" => "{'k' => (x&.b&. << 1)}" valid ast=(hash (pair (str "k") (begin (csend (csend (send nil :x) :b) :<< (int 1)))))
+RES b "x&.bar - 1" => "x&.bar&. - 1" valid ast=(csend (csend (send nil :x) :bar) :- (int 1))
+RES b "x&.bar.baz" => "x&.bar&.baz" valid ast=(csend (csend (send nil :x) :bar) :baz)
+RES b "x&.bar + y&.z" => "x&.bar&. + y&.z" valid ast=(csend (csend (send nil :x) :bar) :+ (csend (send nil :y) :z))
+RES b "x&.bar[1]" => "x&.bar&.[](1)" valid ast=(csend (csend (send nil :x) :bar) :[] (int 1))
+RES b "x&.bar[1] = 2" => "x&.bar&.[]=(1, 2)" valid ast=(csend (csend (send nil :x) :bar) :[]= (int 1) (int 2))
+RES b "x&.bar > 1 && y" => "(x&.bar&. > 1) && y" valid ast=(and (begin (csend (csend (send nil :x) :bar) :> (int 1))) (send nil :y))
+RES b "x&.a == 1" => "x&.a == 1" valid ast=(send (csend (send nil :x) :a) :== (int 1))
+RES b "x&.a <=> 1" => "x&.a <=> 1" valid ast=(send (csend (send nil :x) :a) :<=> (int 1))
+RES b "if x&.a > 1 then 1 end" => "if x&.a&. > 1 then 1 end" valid ast=(if (csend (csend (send nil :x) :a) :> (int 1)) (int 1) nil)
+RES b "x&.bar.baz(1).q" => "x&.bar&.baz(1)&.q" valid ast=(csend (csend (csend (send nil :x) :bar) :baz (int 1)) :q)
+RES b "foo(a: x&.bar.baz)" => "foo(a: x&.bar&.baz)" valid ast=(send nil :foo (hash (pair (sym :a) (csend (csend (send nil :x) :bar) :baz))))
+RES b "foo(a: x&.bar[1])" => "foo(a: (x&.bar&.[](1)))" valid ast=(send nil :foo (hash (pair (sym :a) (begin (csend (csend (send nil :x) :bar) :[] (int 1))))))
+RES b "{a: x&.b.c(1)}" => "{a: x&.b&.c(1)}" valid ast=(hash (pair (sym :a) (csend (csend (send nil :x) :b) :c (int 1))))
+RES b "-x&.bar" => "-x&.bar" valid ast=(send (csend (send nil :x) :bar) :-@)
+RES b "!x&.bar" => "!x&.bar" valid ast=(send (csend (send nil :x) :bar) :!)
+RES b "foo(a: !x&.bar)" => "foo(a: !x&.bar)" valid ast=(send nil :foo (hash (pair (sym :a) (send (csend (send nil :x) :bar) :!))))
+RES b "foo(a: -x&.bar)" => "foo(a: -x&.bar)" valid ast=(send nil :foo (hash (pair (sym :a) (send (csend (send nil :x) :bar) :-@))))
+RES b "foo(a: ~x&.bar)" => "foo(a: (~x&.bar)&.)" INVALID ast=
+RES b "foo(a: x&.bar == 1)" => "foo(a: x&.bar == 1)" valid ast=(send nil :foo (hash (pair (sym :a) (send (csend (send nil :x) :bar) :== (int 1)))))
+RES b "foo(a: x&.bar == nil)" => "foo(a: x&.bar == nil)" valid ast=(send nil :foo (hash (pair (sym :a) (send (csend (send nil :x) :bar) :== (nil)))))
+RES b "foo(a: x&.b > 1 && y)" => "foo(a: (x&.b&. > 1) && y)" valid ast=(send nil :foo (hash (pair (sym :a) (and (begin (csend (csend (send nil :x) :b) :> (int 1))) (send nil :y)))))
+RES b "foo(a: (x&.b > 1 && y))" => "foo(a: ((x&.b&. > 1) && y))" valid ast=(send nil :foo (hash (pair (sym :a) (begin (and (begin (csend (csend (send nil :x) :b) :> (int 1))) (send nil :y))))))
+RES b "foo(a: ->(z) { x&.bar - 1 })" => "foo(a: ->(z) { x&.bar&. - 1 })" valid ast=(send nil :foo (hash (pair (sym :a) (block (send nil :lambda) (args (arg :z)) (csend (csend (send nil :x) :bar) :- (int 1))))))
+RES b "foo(a: q { x&.bar + 1; 2 })" => "foo(a: q { x&.bar&. + 1; 2 })" valid ast=(send nil :foo (hash (pair (sym :a) (block (send nil :q) (args) (begin (csend (csend (send nil :x) :bar) :+ (int 1)) (int 2))))))
+RES b "foo(a: [x&.b[0]])" => "foo(a: [x&.b&.[](0)])" valid ast=(send nil :foo (hash (pair (sym :a) (array (csend (csend (send nil :x) :b) :[] (int 0))))))
+RES b "foo(a: x&.b =~ /r/)" => "foo(a: x&.b =~ /r/)" valid ast=(send nil :foo (hash (pair (sym :a) (send (csend (send nil :x) :b) :=~ (regexp (str "r") (regopt))))))
+RES b "foo(a: x&.b % [1, 2])" => "foo(a: (x&.b&. % [1, 2]))" valid ast=(send nil :foo (hash (pair (sym :a) (begin (csend (csend (send nil :x) :b) :% (array (int 1) (int 2)))))))
+RES b "foo(a: x&.b - (1 + 2))" => "foo(a: (x&.b&. - (1 + 2)))" valid ast=(send nil :foo (hash (pair (sym :a) (begin (csend (csend (send nil :x) :b) :- (begin (send (int 1) :+ (int 2))))))))
+RES b "foo(a: x&.b + \"s\" \"t\")" => "foo(a: (x&.b&. + \"s\" \"t\"))" valid ast=(send nil :foo (hash (pair (sym :a) (begin (csend (csend (send nil :x) :b) :+ (dstr (str "s") (str "t")))))))
+RES b "foo(a: (x&.bar - 1))" => "foo(a: (x&.bar&. - 1))" valid ast=(send nil :foo (hash (pair (sym :a) (begin (csend (csend (send nil :x) :bar) :- (int 1))))))
+RES b "foo(a: x&.bar.-(1))" => "foo(a: x&.bar&.-(1))" valid ast=(send nil :foo (hash (pair (sym :a) (csend (csend (send nil :x) :bar) :- (int 1)))))
+RES b "foo(a: x&.bar.+(1).z)" => "foo(a: x&.bar&.+(1)&.z)" valid ast=(send nil :foo (hash (pair (sym :a) (csend (csend (csend (send nil :x) :bar) :+ (int 1)) :z))))
+RES b "foo(a: x&.bar === y)" => "foo(a: x&.bar === y)" valid ast=(send nil :foo (hash (pair (sym :a) (send (csend (send nil :x) :bar) :=== (send nil :y)))))
+RES b "foo(a: x&.b & 1)" => "foo(a: x&.b & 1)" valid ast=(send nil :foo (hash (pair (sym :a) (send (csend (send nil :x) :b) :& (int 1)))))
+RES b "foo(a: x&.b | 1)" => "foo(a: x&.b | 1)" valid ast=(send nil :foo (hash (pair (sym :a) (send (csend (send nil :x) :b) :| (int 1)))))
+RES b "foo(a: x&.b ** 2)" => "foo(a: (x&.b&. ** 2))" valid ast=(send nil :foo (hash (pair (sym :a) (begin (csend (csend (send nil :x) :b) :** (int 2))))))
+RES b "foo(a: if x&.b > 1 then 2 end)" => "foo(a: if x&.b&. > 1 then 2 end)" valid ast=(send nil :foo (hash (pair (sym :a) (if (csend (csend (send nil :x) :b) :> (int 1)) (int 2) nil))))
+RES b "foo(a: x&.b - 1 > 3)" => "foo(a: x&.b&. - 1 > 3)" INVALID ast=
+RES b "foo(a: x&.b <<~T)\n s\nT" => "foo(a: x&.b <<~T)\n s\nT" INVALID ast=
+RES b "foo(a: x&.b - bar(1, 2))" => "foo(a: (x&.b&. - bar(1, 2)))" valid ast=(send nil :foo (hash (pair (sym :a) (begin (csend (csend (send nil :x) :b) :- (send nil :bar (int 1) (int 2)))))))
+RES b "foo(a: x&.b - bar { 1 })" => "foo(a: (x&.b&. - bar { 1 }))" valid ast=(send nil :foo (hash (pair (sym :a) (begin (csend (csend (send nil :x) :b) :- (block (send nil :bar) (args) (int 1)))))))
+RES b "foo(a: x&.b - 1 - 2)" => "foo(a: x&.b&. - 1 - 2)" INVALID ast=
+RES b "foo(a: x&.b != 1)" => "foo(a: x&.b != 1)" valid ast=(send nil :foo (hash (pair (sym :a) (send (csend (send nil :x) :b) :!= (int 1)))))
+RES b "foo(a: \"\#{x&.b - 1}\")" => "foo(a: \"\#{x&.b&. - 1}\")" valid ast=(send nil :foo (hash (pair (sym :a) (dstr (begin (csend (csend (send nil :x) :b) :- (int 1)))))))
+RES b "{a: begin; x&.b - 1; end}" => "{a: begin; x&.b&. - 1; end}" valid ast=(hash (pair (sym :a) (kwbegin (csend (csend (send nil :x) :b) :- (int 1)))))
+RES b "{x&.b - 1 => 2}" => "{(x&.b&. - 1) => 2}" valid ast=(hash (pair (begin (csend (csend (send nil :x) :b) :- (int 1))) (int 2)))
+RES b "foo(**x&.b)" => "foo(**x&.b)" valid ast=(send nil :foo (hash (kwsplat (csend (send nil :x) :b))))
+RES b "x = {a: 1, b: x&.c >= 2 || y}" => "x = {a: 1, b: (x&.c&. >= 2) || y}" valid ast=(lvasgn :x (hash (pair (sym :a) (int 1)) (pair (sym :b) (or (begin (csend (csend (lvar :x) :c) :>= (int 2))) (send nil :y)))))
+RES c "foo(1, x&.bar - 1)" => "foo(1, x&.bar&. - 1)" INVALID ast=
+RES c "[x&.bar - 1]" => "[x&.bar&. - 1]" INVALID ast=
+RES c "foo x&.bar - 1" => "foo x&.bar&. - 1" valid ast=(send nil :foo (csend (csend (send nil :x) :bar) :- (int 1)))
+RES c "return x&.bar - 1, 2" => "return x&.bar&. - 1, 2" valid ast=(return (csend (csend (send nil :x) :bar) :- (int 1) (int 2)))
+RES c "foo(*x&.bar - 1)" => "foo(*x&.bar&. - 1)" INVALID ast=
+
+Randomized with seed 14371
+

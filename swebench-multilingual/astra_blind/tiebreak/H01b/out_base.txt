@@ -1,0 +1,11 @@
+=== H01b base
+changed: 0
+RESULT a {'foo'}
+RESULT d (1,)
+RESULT b 2
+PASSED test_x.py::TestTwice::test_b
+FAILED test_x.py::TestDings::test_a - AssertionError: assert {'bar', 'foo'} <...
+FAILED test_x.py::TestC::test_d - assert (1,) == (2,)
+2 failed, 1 passed, 6 warnings in 0.02s
+PASSED test_y.py::TestData::test_c
+1 passed, 2 warnings in 0.00s

@@ -1,0 +1,57 @@
+changed: 1
+RES a /en/opt/xx/ nl /nl/opt/xx/
+RES a /en/opt/xx/?q=1#f nl /nl/opt/xx/?q=1#f
+RES a http://h/en/opt/xx/ nl http://h/nl/opt/xx/
+RES a /en/ns/in/q/ nl /nl/ns/in/q/
+RES b /en/opt/xx/5/ nl /nl/opt/xx/5/
+RES b /en/opt/xx/5/ fr /fr/opt/xx/5/
+RES b /en/users/me/ nl /nl/users/me/
+RES b /en/users/me/ fr /fr/users/me/
+RES b /en/d/ nl /nl/d/
+RES b /en/d/ fr /fr/d/
+RES b /en/d2/4/ nl /nl/d2/4/
+RES b /en/d2/4/ fr /fr/d2/4/
+RES b /en/n/3/ nl /nl/n/3/
+RES b /en/n/3/ fr /fr/n/3/
+RES b /en/n/none/ nl /en/n/none/
+RES b /en/n/none/ fr /en/n/none/
+RES b /en/un/a/5/ nl /nl/un/a/5/
+RES b /en/un/a/5/ fr /fr/un/a/5/
+RES b /en/two/1/a/ nl /nl/two/1/a/
+RES b /en/two/1/a/ fr /fr/two/1/a/
+RES b /en/two/ nl /nl/two/
+RES b /en/two/ fr /fr/two/
+RES b /en/two/1/ nl /nl/two/1/
+RES b /en/two/1/ fr /fr/two/1/
+RES b /en/k/3/ nl /nl/k/3/
+RES b /en/k/3/ fr /fr/k/3/
+RES b /en/k/ nl /nl/k/
+RES b /en/k/ fr /fr/k/
+RES b /en/ns/in/q/5/ nl /nl/ns/in/q/5/
+RES b /en/ns/in/q/5/ fr /fr/ns/in/q/5/
+RES b /en/ns/s/a-b/ nl /nl/ns/s/a-b/
+RES b /en/ns/s/a-b/ fr /fr/ns/s/a-b/
+RES b /en/bl// nl /nl/bl//
+RES b /en/bl// fr /fr/bl//
+RES b /en/bl/x/ nl /nl/bl/x/
+RES b /en/bl/x/ fr /fr/bl/x/
+RES b /plain/4/ nl /plain/4/
+RES b /plain/4/ fr /plain/4/
+RES b /popt/a/3/ nl /popt/a/3/
+RES b /popt/a/3/ fr /popt/a/3/
+RES b /nope/ nl /nope/
+RES b /nope/ fr /nope/
+RES b /en/nope/ nl /en/nope/
+RES b /en/nope/ fr /en/nope/
+RES b /nl/opt/x/2/ nl /nl/opt/x/2/
+RES b /nl/opt/x/2/ fr /nl/opt/x/2/
+RES b http://h:80/en/users/me/?a=b nl http://h:80/nl/users/me/?a=b
+RES b http://h:80/en/users/me/?a=b fr http://h:80/fr/users/me/?a=b
+RES c /en/un/a/ nl /en/un/a/
+RES c /popt/a/ nl /popt/a/
+RES b resolve /en/opt/xx/ () {'arg1': 'xx', 'arg2': None} b"((), {'arg1': 'xx', 'arg2': None})"
+RES b resolve /en/two/1/ () {'x': '1', 'y': None} b"((), {'x': '1', 'y': None})"
+RES b resolve /popt/a/ () {'a': 'a', 'b': None} b"((), {'a': 'a', 'b': None})"
+Destroying test database for alias 'default'...
+Destroying test database for alias 'default'...
+Destroying test database for alias 'default'...

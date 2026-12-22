@@ -1,0 +1,7 @@
+=== H56 rejected
+warning: django/contrib/admin/utils.py has type 100755, expected 100644
+changed: 1
+a PASS '{"foo": "bar"}'
+b PASS '{bad'
+c FAIL 'TypeError: keys must be a string'
+d FAIL "TypeError: Object of type 'UUID' is not JSON serializable"

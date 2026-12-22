@@ -1,0 +1,12 @@
+diff --git a/lib/jekyll/commands/doctor.rb b/lib/jekyll/commands/doctor.rb
+index 7e0129367..73f3e46f8 100644
+--- a/lib/jekyll/commands/doctor.rb
++++ b/lib/jekyll/commands/doctor.rb
+@@ -68,6 +68,7 @@ module Jekyll
+         def conflicting_urls(site)
+           conflicting_urls = false
+           destination_map(site).each do |dest, paths|
++            paths.uniq! { |path| File.expand_path(path, site.source) }
+             next unless paths.size > 1
+ 
+             conflicting_urls = true

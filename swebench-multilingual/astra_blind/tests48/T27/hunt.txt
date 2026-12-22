@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "071",
+ "verdict": "NONE",
+ "input": "cp file <Tab> in zsh",
+ "does": "PATHS now num_args(1..), same as mv, which the issue says completes properly; parsing of paths unchanged",
+ "should": "same",
+ "basis": "src/uu/mv/src/mv.rs:252-257",
+ "confidence": 2
+}

@@ -1,0 +1,8 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES a map[Cookie:[myvalue=1; sessionid=REDACTED baz=4e074085]]
+RES b map[k:a=1; sessionid=REDACTED; baz=4b227777] map[k:/p?foo=R&z=1] map[k:foo-X-bar] map[k:255.255.0.0:80] map[k:nope] map[k:4c94485e]
+RES c map[k:[1 2]]
+--- PASS: TestZZ (0.00s)
+PASS
+ok  	github.com/caddyserver/caddy/v2/modules/logging	0.013s

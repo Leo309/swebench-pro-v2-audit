@@ -1,0 +1,22 @@
+changed: 1
+RES a no xdg: Your code has been rated at -5.00/10  | ./.local/share/pylint/foo1.stats | home entries: .local
+RES b second run remembers: Your code has been rated at -5.00/10 (previous run: -5.00/10, +0.00) 
+RES a xdg: Your code has been rated at -5.00/10  | home:  | x: ./pylint/foo1.stats 
+RES b second run remembers: Your code has been rated at -5.00/10 (previous run: -5.00/10, +0.00) 
+RES b PYLINTHOME: Your code has been rated at -5.00/10  | ./foo1.stats  | home: 
+RES b PYLINTHOME second: Your code has been rated at -5.00/10 (previous run: -5.00/10, +0.00) 
+RES c PYLINTHOME nested new: Your code has been rated at -5.00/10  | /tmp/ph/a/b
+RES c old directory present: Your code has been rated at -5.00/10  | .local
+.pylint.d
+RES b home not a directory: Unable to create directory /dev/null/.local/share/pylint Unable to create file /dev/null/.local/share/pylint/foo1.stats: [Errno 20] Not a directory: '/dev/null/.local/share/pylint/foo1.stats' Your code has been rated at -5.00/10 
+RES b no HOME: Your code has been rated at -5.00/10 
+RES b long-help rc=0
+RES c help '\nThe following environment variables are used:\n    * PYLINTHOME\n    Path to the directory where persistent data for the run will be stored. If\nnot found, it defaults to $XDG_DATA_HOME/pylint if XDG_DATA_HOME is set,\notherwise ~/.local/share/pylint, or .pylint.d (in the current working\ndirectory) if the home directory cannot be determined.\n    * PYLINTRC\n    Path to the configuration file. See the documentation for the method used\nto search for configuration file.\n'
+RES b attrs []
+RES b roundtrip {'by_msg': {}, 'n': 3} {}
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=========================== short test summary info ============================
+FAILED tests/lint/unittest_lint.py::test_pylint_home - AssertionError: assert...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+FAILED tests/lint/unittest_lint.py::test_pylint_home - AssertionError: assert...
+1 failed, 163 passed, 1 warning in 15.53s

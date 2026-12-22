@@ -1,0 +1,24 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES a OK hit /google.com //google.com
+RES a OK hit /google.com/x?y //google.com/x?y
+RES b OK hit /x //127.0.0.1:PORT/x
+RES c OK hit /x x
+RES c OK hit /x /x
+RES c OK hit /x//y x//y
+RES c OK hit /x?u=//z /x?u=//z
+RES c OK hit /api/x /x
+RES c OK hit /x /x
+RES c OK hit /abs http://127.0.0.1:PORT/abs
+RES c OK hit / 
+RES c OK hit //dbl http://127.0.0.1:PORT//dbl
+RES c OK hit /up HTTP://127.0.0.1:PORT/up
+RES c ERR axios ERR_BAD_REQUEST Invalid URL
+RES c OK hit /a?q=%2F%2Fw /a
+RES c ERR axios ECONNREFUSED connect ECONNREFUSED 127.0.0.1:80
+RES c ERR axios ERR_BAD_REQUEST Unsupported protocol ftp:
+RES c OK hit /https:x https:x
+RES d http://a //b/x -> http://a/b/x
+RES d http://a /b -> http://a/b
+RES d  //b -> //b
+RES d http://a/ http://b -> http://b

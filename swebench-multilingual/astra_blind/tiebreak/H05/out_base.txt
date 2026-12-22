@@ -1,0 +1,5 @@
+=== H05 base
+changed: 0
+a FAIL (['models.E015'], 'query ok')
+b PASS (['models.E015'], 'query raises FieldError')
+c FAIL ([], 'query raises FieldError')

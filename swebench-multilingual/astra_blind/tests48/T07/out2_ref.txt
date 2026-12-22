@@ -1,0 +1,11 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES "respond <<EOF\n\t\t\tnext\n\n\t\t\tprev\n\t\t\tEOF 200\nz" => 1:"respond"/0 1:"next\n\nprev"/4 5:"200"/0 6:"z"/0 
+RES "a <<EOF\n\tx\n  \n\ty\n\tEOF b" => ERR mismatched leading whitespace in heredoc <<EOF on line #3 [  ], expected whitespace [	] to match the closing marker
+RES "a <<EOF\r\n\tx\r\n\r\n\ty\r\n\tEOF b" => ERR mismatched leading whitespace in heredoc <<EOF on line #3 [], expected whitespace [	] to match the closing marker
+RES "a <<EOF\n\tx\ny\n\tEOF" => ERR mismatched leading whitespace in heredoc <<EOF on line #3 [y], expected whitespace [	] to match the closing marker
+RES "a <<EOF\n\n\n\tEOF b\nc" => 1:"a"/0 1:"\n"/3 4:"b"/0 5:"c"/0 
+RES "a <<EOF\nx\n\ny\nEOF b\nc" => 1:"a"/0 1:"x\n\ny"/4 5:"b"/0 6:"c"/0 
+RES "a <<EOF\n\t\n\tEOF b" => 1:"a"/0 1:""/2 3:"b"/0 
+ok  	github.com/caddyserver/caddy/v2/caddyconfig/caddyfile	0.408s
+ok  	github.com/caddyserver/caddy/v2/caddyconfig/caddyfile	0.012s

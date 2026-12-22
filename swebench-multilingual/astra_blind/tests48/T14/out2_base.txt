@@ -1,0 +1,111 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+=== RUN   TestZZ
+RES a /hello/:name /hello/something PANIC runtime error: slice bounds out of range [:1] with capacity 0
+RES a /s/*p /s/x/y PANIC runtime error: slice bounds out of range [:1] with capacity 0
+RES a /a/:x/b/:y/c/*z /a/1/b/2/c/3/4 PANIC runtime error: slice bounds out of range [:1] with capacity 0
+RES b /plain /plain 200 H [] full=/plain
+RES b 0 /u/7 200  /u/:id [{id 7}] full=/u/:id
+RES b 0 /u/7/ 301 /u/7 <a href="/u/7">Moved Permanently</a>.
+
+
+RES b 0 /u/a%2Fb 404  404 page not found
+RES b 0 /u/a%20b/posts/%zz bad url
+RES b 0 /u/a+b 200  /u/:id [{id a+b}] full=/u/:id
+RES b 0 /u/7/posts/9 200  /u/:id/posts/:pid [{id 7} {pid 9}] full=/u/:id/posts/:pid
+RES b 0 /s/ 200  /s/*p [{p /}] full=/s/*p
+RES b 0 /s 301 /s/ <a href="/s/">Moved Permanently</a>.
+
+
+RES b 0 /s/a/b%2Fc 200  /s/*p [{p /a/b/c}] full=/s/*p
+RES b 0 /a/1/b/2/c/3 200  /a/:x/b/:y/c/*z [{x 1} {y 2} {z /3}] full=/a/:x/b/:y/c/*z
+RES b 0 /a/1/b/2 404  404 page not found
+RES b 0 /static/u/new 200  /static/u/new [] full=/static/u/new
+RES b 0 /static/u/x 404  404 page not found
+RES b 0 /plain 200  /plain [] full=/plain
+RES b 0 /plain/ 301 /plain <a href="/plain">Moved Permanently</a>.
+
+
+RES b 0 /nope 404  404 page not found
+RES b 0 /f/x.txt 200  /f/:name.txt [{name.txt x.txt}] full=/f/:name.txt
+RES b 1 /u/7 200  /u/:id [{id 7}] full=/u/:id
+RES b 1 /u/7/ 301 /u/7 <a href="/u/7">Moved Permanently</a>.
+
+
+RES b 1 /u/a%2Fb 200  /u/:id [{id a%2Fb}] full=/u/:id
+RES b 1 /u/a%20b/posts/%zz bad url
+RES b 1 /u/a+b 200  /u/:id [{id a+b}] full=/u/:id
+RES b 1 /u/7/posts/9 200  /u/:id/posts/:pid [{id 7} {pid 9}] full=/u/:id/posts/:pid
+RES b 1 /s/ 200  /s/*p [{p /}] full=/s/*p
+RES b 1 /s 301 /s/ <a href="/s/">Moved Permanently</a>.
+
+
+RES b 1 /s/a/b%2Fc 200  /s/*p [{p /a/b%2Fc}] full=/s/*p
+RES b 1 /a/1/b/2/c/3 200  /a/:x/b/:y/c/*z [{x 1} {y 2} {z /3}] full=/a/:x/b/:y/c/*z
+RES b 1 /a/1/b/2 404  404 page not found
+RES b 1 /static/u/new 200  /static/u/new [] full=/static/u/new
+RES b 1 /static/u/x 404  404 page not found
+RES b 1 /plain 200  /plain [] full=/plain
+RES b 1 /plain/ 301 /plain <a href="/plain">Moved Permanently</a>.
+
+
+RES b 1 /nope 404  404 page not found
+RES b 1 /f/x.txt 200  /f/:name.txt [{name.txt x.txt}] full=/f/:name.txt
+RES b 2 /u/7 200  /u/:id [{id 7}] full=/u/:id
+RES b 2 /u/7/ 301 /u/7 <a href="/u/7">Moved Permanently</a>.
+
+
+RES b 2 /u/a%2Fb 404  404 page not found
+RES b 2 /u/a%20b/posts/%zz bad url
+RES b 2 /u/a+b 200  /u/:id [{id a+b}] full=/u/:id
+RES b 2 /u/7/posts/9 200  /u/:id/posts/:pid [{id 7} {pid 9}] full=/u/:id/posts/:pid
+RES b 2 /s/ 200  /s/*p [{p /}] full=/s/*p
+RES b 2 /s 301 /s/ <a href="/s/">Moved Permanently</a>.
+
+
+RES b 2 /s/a/b%2Fc 200  /s/*p [{p /a/b/c}] full=/s/*p
+RES b 2 /a/1/b/2/c/3 200  /a/:x/b/:y/c/*z [{x 1} {y 2} {z /3}] full=/a/:x/b/:y/c/*z
+RES b 2 /a/1/b/2 404  404 page not found
+RES b 2 /static/u/new 200  /static/u/new [] full=/static/u/new
+RES b 2 /static/u/x 404  404 page not found
+RES b 2 /plain 200  /plain [] full=/plain
+RES b 2 /plain/ 301 /plain <a href="/plain">Moved Permanently</a>.
+
+
+RES b 2 /nope 404  404 page not found
+RES b 2 /f/x.txt 200  /f/:name.txt [{name.txt x.txt}] full=/f/:name.txt
+RES b 3 /u/7 200  /u/:id [{id 7}] full=/u/:id
+RES b 3 /u/7/ 301 /u/7 <a href="/u/7">Moved Permanently</a>.
+
+
+RES b 3 /u/a%2Fb 200  /u/:id [{id a/b}] full=/u/:id
+RES b 3 /u/a%20b/posts/%zz bad url
+RES b 3 /u/a+b 200  /u/:id [{id a+b}] full=/u/:id
+RES b 3 /u/7/posts/9 200  /u/:id/posts/:pid [{id 7} {pid 9}] full=/u/:id/posts/:pid
+RES b 3 /s/ 200  /s/*p [{p /}] full=/s/*p
+RES b 3 /s 301 /s/ <a href="/s/">Moved Permanently</a>.
+
+
+RES b 3 /s/a/b%2Fc 200  /s/*p [{p /a/b/c}] full=/s/*p
+RES b 3 /a/1/b/2/c/3 200  /a/:x/b/:y/c/*z [{x 1} {y 2} {z /3}] full=/a/:x/b/:y/c/*z
+RES b 3 /a/1/b/2 404  404 page not found
+RES b 3 /static/u/new 200  /static/u/new [] full=/static/u/new
+RES b 3 /static/u/x 404  404 page not found
+RES b 3 /plain 200  /plain [] full=/plain
+RES b 3 /plain/ 301 /plain <a href="/plain">Moved Permanently</a>.
+
+
+RES b 3 /nope 404  404 page not found
+RES b 3 /f/x.txt 200  /f/:name.txt [{name.txt x.txt}] full=/f/:name.txt
+RES b fwd 200  /u/:id [{id 5}] full=/u/:id after=[{id 5}]
+RES b fwd 200  /u/:id [{id 6}] full=/u/:id
+RES b copy 200  [{k 1}] [{k 1}]
+RES b concurrent bad 0
+RES panic /y/1/2/3 runtime error: slice bounds out of range [:2] with capacity 1
+RES c late route 
+RES c twice PANIC runtime error: slice bounds out of range [:1] with capacity 0
+RES c twice PANIC runtime error: slice bounds out of range [:1] with capacity 0
+--- PASS: TestZZ (0.01s)
+PASS
+ok  	github.com/gin-gonic/gin	0.017s
+ok  	github.com/gin-gonic/gin	0.294s

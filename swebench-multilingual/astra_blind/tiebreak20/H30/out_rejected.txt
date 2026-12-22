@@ -1,0 +1,10 @@
+/w/rejected.patch:9: trailing whitespace.
+        
+/w/rejected.patch:19: trailing whitespace.
+                
+warning: 2 lines add whitespace errors.
+changed: 1
+                        set the output directory path. [current: none]
+
+exit 1
+grep: classes.dot: No such file or directory

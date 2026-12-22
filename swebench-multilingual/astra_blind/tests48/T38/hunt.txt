@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "033",
+ "verdict": "NONE",
+ "input": "issue example (mutating xy after annotate); AnnotationBbox with array xy/xybox",
+ "does": "coordinates are copied to a tuple, later mutation has no effect",
+ "should": "same",
+ "basis": "traced lib/matplotlib/text.py:1459, offsetbox.py:1309",
+ "confidence": 3
+}

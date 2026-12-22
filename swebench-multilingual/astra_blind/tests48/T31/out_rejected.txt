@@ -1,0 +1,20 @@
+changed: 1
+    for k,f in d.items(): print("RES b direct",k,out(f()),"| whole pickle",out(pickle.loads(pickle.dumps(f()))),"| count",f().count(),"| exists",f().exists())
+_pickle.PicklingError: Can't pickle <class 'django.db.models.query.Row'>: attribute lookup Row on django.db.models.query failed
+RES a values_annotate 'dict' [{'material': 'plastic', 't': 20}, {'material': 'wood', 't': 110}] | direct 'dict' [{'material': 'plastic', 't': 20}, {'material': 'wood', 't': 110}]
+RES a values 'dict' [{'name': 'foo', 'price': 10}, {'name': 'bar', 'price': 20}, {'name': 'baz', 'price': 100}] | direct 'dict' [{'name': 'foo', 'price': 10}, {'name': 'bar', 'price': 20}, {'name': 'baz', 'price': 100}]
+RES a values_expr 'dict' [{'p': 11}, {'p': 21}, {'p': 101}] | direct 'dict' [{'p': 11}, {'p': 21}, {'p': 101}]
+RES a annotate_values 'dict' [{'t': 1}, {'t': 1}, {'t': 1}] | direct 'dict' [{'t': 1}, {'t': 1}, {'t': 1}]
+RES a2 values_list 'tuple' [('foo', 10), ('bar', 20), ('baz', 100)] | direct 'tuple' [('foo', 10), ('bar', 20), ('baz', 100)]
+RES a2 flat 'str' ['foo', 'bar', 'baz'] | direct 'str' ['foo', 'bar', 'baz']
+RES a2 named 'Row' [Row(name='foo'), Row(name='bar'), Row(name='baz')] | direct 'Row' [Row(name='foo'), Row(name='bar'), Row(name='baz')]
+RES a2 vl_annotate 'tuple' [('plastic', 20), ('wood', 110)] | direct 'tuple' [('plastic', 20), ('wood', 110)]
+RES b direct values_annotate 'dict' [{'material': 'plastic', 't': 20}, {'material': 'wood', 't': 110}] | whole pickle 'dict' [{'material': 'plastic', 't': 20}, {'material': 'wood', 't': 110}] | count 2 | exists True
+RES b direct values 'dict' [{'name': 'foo', 'price': 10}, {'name': 'bar', 'price': 20}, {'name': 'baz', 'price': 100}] | whole pickle 'dict' [{'name': 'foo', 'price': 10}, {'name': 'bar', 'price': 20}, {'name': 'baz', 'price': 100}] | count 3 | exists True
+RES b direct values_expr 'dict' [{'p': 11}, {'p': 21}, {'p': 101}] | whole pickle 'dict' [{'p': 11}, {'p': 21}, {'p': 101}] | count 3 | exists True
+RES b direct annotate_values 'dict' [{'t': 1}, {'t': 1}, {'t': 1}] | whole pickle 'dict' [{'t': 1}, {'t': 1}, {'t': 1}] | count 3 | exists True
+RES b direct values_list 'tuple' [('foo', 10), ('bar', 20), ('baz', 100)] | whole pickle 'tuple' [('foo', 10), ('bar', 20), ('baz', 100)] | count 3 | exists True
+RES b direct flat 'str' ['foo', 'bar', 'baz'] | whole pickle 'str' ['foo', 'bar', 'baz'] | count 3 | exists True
+Destroying test database for alias 'default'...
+Destroying test database for alias 'default'...
+Destroying test database for alias 'default'...

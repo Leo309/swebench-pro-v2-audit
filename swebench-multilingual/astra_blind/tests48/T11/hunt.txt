@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "012",
+ "verdict": "NONE",
+ "input": "",
+ "does": "",
+ "should": "",
+ "basis": "zip.rb:58-66 both include and exclude are nil-guarded; the issue call traces to a valid zip command",
+ "confidence": 3
+}

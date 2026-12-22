@@ -1,0 +1,9 @@
+OTHER PATCH {
+ "n": "016",
+ "verdict": "NONE",
+ "input": "",
+ "does": "",
+ "should": "",
+ "basis": "lexer.go finalizeHeredoc now uses a rune index for the rune slice; strings import still used; the slice bounds are always valid because the marker contains no newline",
+ "confidence": 3
+}

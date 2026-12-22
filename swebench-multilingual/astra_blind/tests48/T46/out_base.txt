@@ -1,0 +1,52 @@
+changed: 0
+RES a 3 \left. - x + y \right|_{\substack{ x=1 }}
+RES a \left. x + y \right|_{\substack{ x=1 }}
+RES b mul \left. x y \right|_{\substack{ x=1 }} | 2 \left. x y \right|_{\substack{ x=1 }} | \left. x y \right|_{\substack{ x=1 }}^{2}
+RES b neg \left. - x \right|_{\substack{ x=1 }} | 2 \left. - x \right|_{\substack{ x=1 }} | \left. - x \right|_{\substack{ x=1 }}^{2}
+RES b num \left. 3 x \right|_{\substack{ x=1 }} | 2 \left. 3 x \right|_{\substack{ x=1 }} | \left. 3 x \right|_{\substack{ x=1 }}^{2}
+RES b sym \left. x \right|_{\substack{ x=1 }} | 2 \left. x \right|_{\substack{ x=1 }} | \left. x \right|_{\substack{ x=1 }}^{2}
+RES b pow \left. x^{2} \right|_{\substack{ x=1 }} | 2 \left. x^{2} \right|_{\substack{ x=1 }} | \left. x^{2} \right|_{\substack{ x=1 }}^{2}
+RES b frac \left. \frac{x}{y} \right|_{\substack{ x=1 }} | 2 \left. \frac{x}{y} \right|_{\substack{ x=1 }} | \left. \frac{x}{y} \right|_{\substack{ x=1 }}^{2}
+RES b fun \left. f{\left(x \right)} \right|_{\substack{ x=1 }} | 2 \left. f{\left(x \right)} \right|_{\substack{ x=1 }} | \left. f{\left(x \right)} \right|_{\substack{ x=1 }}^{2}
+RES b sin \left. \sin{\left(x \right)} \right|_{\substack{ x=1 }} | 2 \left. \sin{\left(x \right)} \right|_{\substack{ x=1 }} | \left. \sin{\left(x \right)} \right|_{\substack{ x=1 }}^{2}
+RES b exp \left. e^{x + 1} \right|_{\substack{ x=1 }} | 2 \left. e^{x + 1} \right|_{\substack{ x=1 }} | \left. e^{x + 1} \right|_{\substack{ x=1 }}^{2}
+RES b sqrt \left. \sqrt{x + 1} \right|_{\substack{ x=1 }} | 2 \left. \sqrt{x + 1} \right|_{\substack{ x=1 }} | \left. \sqrt{x + 1} \right|_{\substack{ x=1 }}^{2}
+RES b der \left. \frac{d}{d x} f{\left(x \right)} \right|_{\substack{ x=1 }} | 2 \left. \frac{d}{d x} f{\left(x \right)} \right|_{\substack{ x=1 }} | \left. \frac{d}{d x} f{\left(x \right)} \right|_{\substack{ x=1 }}^{2}
+RES b abs \left. \left|{x}\right| \right|_{\substack{ x=1 }} | 2 \left. \left|{x}\right| \right|_{\substack{ x=1 }} | \left. \left|{x}\right| \right|_{\substack{ x=1 }}^{2}
+RES c add \left. x + y \right|_{\substack{ x=1 }} | str Subs(x + y, x, 1)
+RES c neg add \left. - x - 1 \right|_{\substack{ x=1 }} | str Subs(-x - 1, x, 1)
+RES c int \left. \int f{\left(x \right)}\, dx \right|_{\substack{ x=1 }} | str Subs(Integral(f(x), x), x, 1)
+RES c sum \left. \sum_{t=1}^{3} x^{t} \right|_{\substack{ x=1 }} | str Subs(Sum(x**t, (t, 1, 3)), x, 1)
+RES c lim \left. \lim_{x \to 0^+} f{\left(x \right)} \right|_{\substack{ x=1 }} | str Subs(Limit(f(x), x, 0), x, 1)
+RES c piecewise \left. \begin{cases} x & \text{for}\: x > 0 \\1 & \text{otherwise} \end{cases} \right|_{\substack{ x=1 }} | str Subs(Piecewise((x, x > 0), (1, True)), x, 1)
+RES c rel \left. x = y \right|_{\substack{ x=1 }} | str Subs(Eq(x, y), x, 1)
+RES c lt \left. x < y \right|_{\substack{ x=1 }} | str Subs(x < y, x, 1)
+RES c mat \left. \left[\begin{matrix}x & 1\\2 & y\end{matrix}\right] \right|_{\substack{ x=1 }} | str Subs(Matrix([
+[x, 1],
+[2, y]]), x, 1)
+RES c matadd \left. K + M \right|_{\substack{ x=1 }} | str Subs(K + M, x, 1)
+RES c matmul \left. M K \right|_{\substack{ x=1 }} | str Subs(M*K, x, 1)
+RES c and \left. x > 0 \wedge y > 0 \right|_{\substack{ x=1 }} | str Subs((x > 0) & (y > 0), x, 1)
+RES c tuple \left. \left( x, \  y\right) \right|_{\substack{ x=1 }} | str Subs((x, y), x, 1)
+RES c poly \left. \operatorname{Poly}{\left( x + 1, x, domain=\mathbb{Z} \right)} \right|_{\substack{ x=1 }} | str Subs(Poly(x + 1, x, domain='ZZ'), x, 1)
+RES c mod \left. x\bmod{y} \right|_{\substack{ x=1 }} | str Subs(Mod(x, y), x, 1)
+RES c add frac \left. \frac{x}{y} + 1 \right|_{\substack{ x=1 }} | str Subs(x/y + 1, x, 1)
+RES c mul add \left. x \left(x + y\right) \right|_{\substack{ x=1 }} | str Subs(x*(x + y), x, 1)
+RES c O \left. O\left(x\right) \right|_{\substack{ x=1 }} | str Subs(O(x), x, 1)
+RES c der add \left. \frac{d}{d x} \left(f{\left(x \right)} + g{\left(x \right)}\right) \right|_{\substack{ x=1 }} | str Subs(Derivative(f(x) + g(x), x), x, 1)
+RES c set \left. \left[0, 1\right] \right|_{\substack{ x=1 }} | str Subs(Interval(0, 1), x, 1)
+RES c lambda \left. \left( y \mapsto x \right) \right|_{\substack{ x=1 }} | str Subs(Lambda(y, x), x, 1)
+RES c cplx \left. x + i \right|_{\substack{ x=1 }} | str Subs(x + I, x, 1)
+RES b two \left. x y \right|_{\substack{ x=0\\ y=1 }}
+RES b chain \left. \frac{d}{d \xi_{1}} f{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=3 x }}
+RES b f' 2 x \left. \frac{d}{d \xi_{1}} f{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=x^{2} + 1 }} | \frac{d}{d g{\left(x \right)}} f{\left(g{\left(x \right)} \right)} \frac{d}{d x} g{\left(x \right)}
+RES c nested \left. x + y \right|_{\substack{ x=1\\ y=2 }}
+RES b modes $\left. x y \right|_{\substack{ x=1 }}$ \begin{equation}\left. x y \right|_{\substack{ x=1 }}\end{equation} \left. x \cdot y \right|_{\substack{ x=1 }}
+RES b pretty 3⋅(-x + y)│   
+          │x=1
+RES b str 3*Subs(-x + y, x, 1)
+______________ sympy/printing/tests/test_latex.py:test_issue_8470 ______________
+ValueError: Name node can't be used with 'False' constant
+_____________ sympy/printing/tests/test_latex.py:test_issue_13559 ______________
+ValueError: Name node can't be used with 'False' constant
+ tests finished: 274 passed, 2 expected to fail, 4 exceptions, in 2.09 seconds =

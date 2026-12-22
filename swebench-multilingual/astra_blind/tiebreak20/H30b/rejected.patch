@@ -1,0 +1,48 @@
+diff --git a/pylint/pyreverse/inspector.py b/pylint/pyreverse/inspector.py
+index 8fa12202..ae1f9977 100644
+--- a/pylint/pyreverse/inspector.py
++++ b/pylint/pyreverse/inspector.py
+@@ -235,6 +235,43 @@ class Linker(IdGeneratorMixIn, utils.LocalsVisitor):
+             parent.instance_attrs_type[node.attrname] = list(current | values)
+         except astroid.InferenceError:
+             pass
++        
++        # Check if the assignment has a type annotation from function parameter
++        try:
++            # Get the assignment statement that contains the AssignAttr
++            assign_stmt = node.parent
++            if isinstance(assign_stmt, astroid.Assign) and isinstance(
++                assign_stmt.value, astroid.Name
++            ):
++                # The value being assigned is a Name (like 'a' in 'self.a = a')
++                value_name = assign_stmt.value.name
++                
++                # Get the containing function
++                func = node.frame()
++                if isinstance(func, astroid.FunctionDef):
++                    # Check if value_name is a function parameter with annotation
++                    for i, arg in enumerate(func.args.args):
++                        if arg.name == value_name:
++                            # Found the parameter, check for annotation
++                            if func.args.annotations and len(func.args.annotations) > i:
++                                annotation = func.args.annotations[i]
++                                if annotation:
++                                    # Infer the annotation type and add to values
++                                    try:
++                                        for inferred in annotation.infer():
++                                            if inferred is not astroid.Uninferable:
++                                                current = set(
++                                                    parent.instance_attrs_type[node.attrname]
++                                                )
++                                                current.add(inferred)
++                                                parent.instance_attrs_type[
++                                                    node.attrname
++                                                ] = list(current)
++                                    except astroid.InferenceError:
++                                        pass
++                            break
++        except (AttributeError, KeyError):
++            pass
+ 
+     def visit_import(self, node):
+         """visit an astroid.Import node

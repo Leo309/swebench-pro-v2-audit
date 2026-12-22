@@ -1,0 +1,7 @@
+parsing m.py...
+exit 0
+{A|a : NoneType, str\l|__init__(a)\l}
+{B|b : str, int\l|__init__(b)\l}
+{C|c : NoneType, str\l|__init__(c)\l}
+{D|d : NoneType, Optional\le : NoneType, List\lf : Union, NoneType\l|__init__(d, e, f)\l}
+{Node|\l|}

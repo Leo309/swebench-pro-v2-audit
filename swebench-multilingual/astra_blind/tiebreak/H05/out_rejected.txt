@@ -1,0 +1,5 @@
+=== H05 rejected
+changed: 1
+a PASS ([], 'query ok')
+b FAIL ([], 'query raises FieldError')
+c FAIL ([], 'query raises FieldError')

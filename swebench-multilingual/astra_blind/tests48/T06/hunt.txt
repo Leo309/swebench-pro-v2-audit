@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "022",
+ "verdict": "NONE",
+ "input": "between <<  >>",
+ "does": "Token '<<' ends at the space and '>>' is lexed normally; existing heredoc error cases (<<HERE SAME LINE, <<<EOF) unchanged",
+ "should": "same",
+ "basis": "caddyconfig/caddyfile/lexer.go:133-165, lexer_test.go:369-382",
+ "confidence": 3
+}

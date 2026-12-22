@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "028",
+ "verdict": "NONE",
+ "input": "Form(auto_id='custom_%s') iterated over CheckboxSelectMultiple; also auto_id=False and Select options",
+ "does": "returns the option's rendered id; falls back to id_<name>_<index> when no id exists",
+ "should": "same (test_iterable_boundfield_select expects the fallback 'id_name_0')",
+ "basis": "issue text; src/tests/forms_tests/tests/test_forms.py:723",
+ "confidence": 3
+}

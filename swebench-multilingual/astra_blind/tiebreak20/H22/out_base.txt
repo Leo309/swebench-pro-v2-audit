@@ -1,0 +1,20 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 0
+make[1]: Leaving directory '/testbed/src'
+- [SET s foobar] OK
+- [RPUSH l a] 1
+a [BITCOUNT missing 0] ERR syntax error
+b [BITCOUNT s] 26
+b [BITCOUNT s 0] ERR syntax error
+b [BITCOUNT s 0 0] 4
+b [BITCOUNT s 1 -1] 22
+b [BITCOUNT s 5 30 BIT] 17
+b [BITCOUNT s 5 30 BYTE] 4
+b [BITCOUNT s 5 30 X] ERR syntax error
+b [BITCOUNT s a b] ERR value is not an integer or out of range
+b [BITCOUNT missing] 0
+b [BITCOUNT missing 0 1] 0
+b [BITCOUNT missing a b] ERR value is not an integer or out of range
+b [BITCOUNT l] WRONGTYPE Operation against a key holding the wrong kind of value
+b [BITCOUNT l 0 1] WRONGTYPE Operation against a key holding the wrong kind of value
+b [BITCOUNT s 0 1 BIT x] ERR syntax error

@@ -1,0 +1,233 @@
+diff --git a/modules/logging/filters.go b/modules/logging/filters.go
+index aa96e5ef..392825cc 100644
+--- a/modules/logging/filters.go
++++ b/modules/logging/filters.go
+@@ -21,11 +21,13 @@ import (
+ 	"net"
+ 	"net/http"
+ 	"net/url"
++	"reflect"
+ 	"regexp"
+ 	"strconv"
+ 
+ 	"github.com/caddyserver/caddy/v2"
+ 	"github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
++	"go.uber.org/zap"
+ 	"go.uber.org/zap/zapcore"
+ )
+ 
+@@ -94,8 +96,7 @@ func (f *HashFilter) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
+ 
+ // Filter filters the input field with the replacement value.
+ func (f *HashFilter) Filter(in zapcore.Field) zapcore.Field {
+-	in.String = hash(in.String)
+-	return in
++	return filterStringOrArray(in, hash)
+ }
+ 
+ // ReplaceFilter is a Caddy log field filter that
+@@ -204,25 +205,25 @@ func (m *IPMaskFilter) Provision(ctx caddy.Context) error {
+ 
+ // Filter filters the input field.
+ func (m IPMaskFilter) Filter(in zapcore.Field) zapcore.Field {
+-	host, port, err := net.SplitHostPort(in.String)
+-	if err != nil {
+-		host = in.String // assume whole thing was IP address
+-	}
+-	ipAddr := net.ParseIP(host)
+-	if ipAddr == nil {
+-		return in
+-	}
+-	mask := m.v4Mask
+-	if ipAddr.To4() == nil {
+-		mask = m.v6Mask
+-	}
+-	masked := ipAddr.Mask(mask)
+-	if port == "" {
+-		in.String = masked.String()
+-	} else {
+-		in.String = net.JoinHostPort(masked.String(), port)
+-	}
+-	return in
++	return filterStringOrArray(in, func(s string) string {
++		host, port, err := net.SplitHostPort(s)
++		if err != nil {
++			host = s // assume whole thing was IP address
++		}
++		ipAddr := net.ParseIP(host)
++		if ipAddr == nil {
++			return s
++		}
++		mask := m.v4Mask
++		if ipAddr.To4() == nil {
++			mask = m.v6Mask
++		}
++		masked := ipAddr.Mask(mask)
++		if port == "" {
++			return masked.String()
++		}
++		return net.JoinHostPort(masked.String(), port)
++	})
+ }
+ 
+ type filterAction string
+@@ -336,33 +337,33 @@ func (m *QueryFilter) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
+ 
+ // Filter filters the input field.
+ func (m QueryFilter) Filter(in zapcore.Field) zapcore.Field {
+-	u, err := url.Parse(in.String)
+-	if err != nil {
+-		return in
+-	}
++	return filterStringOrArray(in, func(s string) string {
++		u, err := url.Parse(s)
++		if err != nil {
++			return s
++		}
+ 
+-	q := u.Query()
+-	for _, a := range m.Actions {
+-		switch a.Type {
+-		case replaceAction:
+-			for i := range q[a.Parameter] {
+-				q[a.Parameter][i] = a.Value
+-			}
++		q := u.Query()
++		for _, a := range m.Actions {
++			switch a.Type {
++			case replaceAction:
++				for i := range q[a.Parameter] {
++					q[a.Parameter][i] = a.Value
++				}
+ 
+-		case hashAction:
+-			for i := range q[a.Parameter] {
+-				q[a.Parameter][i] = hash(a.Value)
+-			}
++			case hashAction:
++				for i := range q[a.Parameter] {
++					q[a.Parameter][i] = hash(a.Value)
++				}
+ 
+-		case deleteAction:
+-			q.Del(a.Parameter)
++			case deleteAction:
++				q.Del(a.Parameter)
++			}
+ 		}
+-	}
+ 
+-	u.RawQuery = q.Encode()
+-	in.String = u.String()
+-
+-	return in
++		u.RawQuery = q.Encode()
++		return u.String()
++	})
+ }
+ 
+ type cookieFilterAction struct {
+@@ -456,39 +457,38 @@ func (m *CookieFilter) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
+ 
+ // Filter filters the input field.
+ func (m CookieFilter) Filter(in zapcore.Field) zapcore.Field {
+-	originRequest := http.Request{Header: http.Header{"Cookie": []string{in.String}}}
+-	cookies := originRequest.Cookies()
+-	transformedRequest := http.Request{Header: make(http.Header)}
+-
+-OUTER:
+-	for _, c := range cookies {
+-		for _, a := range m.Actions {
+-			if c.Name != a.Name {
+-				continue
+-			}
++	return filterStringOrArray(in, func(s string) string {
++		originRequest := http.Request{Header: http.Header{"Cookie": []string{s}}}
++		cookies := originRequest.Cookies()
++		transformedRequest := http.Request{Header: make(http.Header)}
++
++	OUTER:
++		for _, c := range cookies {
++			for _, a := range m.Actions {
++				if c.Name != a.Name {
++					continue
++				}
+ 
+-			switch a.Type {
+-			case replaceAction:
+-				c.Value = a.Value
+-				transformedRequest.AddCookie(c)
+-				continue OUTER
++				switch a.Type {
++				case replaceAction:
++					c.Value = a.Value
++					transformedRequest.AddCookie(c)
++					continue OUTER
+ 
+-			case hashAction:
+-				c.Value = hash(c.Value)
+-				transformedRequest.AddCookie(c)
+-				continue OUTER
++				case hashAction:
++					c.Value = hash(c.Value)
++					transformedRequest.AddCookie(c)
++					continue OUTER
+ 
+-			case deleteAction:
+-				continue OUTER
++				case deleteAction:
++					continue OUTER
++				}
+ 			}
+-		}
+-
+-		transformedRequest.AddCookie(c)
+-	}
+ 
+-	in.String = transformedRequest.Header.Get("Cookie")
+-
+-	return in
++			transformedRequest.AddCookie(c)
++		}
++		return transformedRequest.Header.Get("Cookie")
++	})
+ }
+ 
+ // RegexpFilter is a Caddy log field filter that
+@@ -538,9 +538,9 @@ func (m *RegexpFilter) Provision(ctx caddy.Context) error {
+ 
+ // Filter filters the input field with the replacement value if it matches the regexp.
+ func (f *RegexpFilter) Filter(in zapcore.Field) zapcore.Field {
+-	in.String = f.regexp.ReplaceAllString(in.String, f.Value)
+-
+-	return in
++	return filterStringOrArray(in, func(s string) string {
++		return f.regexp.ReplaceAllString(s, f.Value)
++	})
+ }
+ 
+ // RenameFilter is a Caddy log field filter that
+@@ -599,3 +599,23 @@ var (
+ 
+ 	_ caddy.Validator = (*QueryFilter)(nil)
+ )
++
++func filterStringOrArray(in zapcore.Field, filterFunc func(string) string) zapcore.Field {
++	if in.Type == zapcore.ArrayMarshalerType {
++		val := reflect.ValueOf(in.Interface)
++		if val.Kind() == reflect.Slice {
++			// only proceed if it is a slice of strings
++			if val.Type().Elem().Kind() != reflect.String {
++				return in
++			}
++			newStrings := make([]string, val.Len())
++			for i := 0; i < val.Len(); i++ {
++				newStrings[i] = filterFunc(val.Index(i).String())
++			}
++			return zap.Strings(in.Key, newStrings)
++		}
++		return in
++	}
++	in.String = filterFunc(in.String)
++	return in
++}

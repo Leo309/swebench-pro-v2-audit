@@ -1,0 +1,25 @@
+=== H23 rejected
+changed: 1
+WARNING: while setting up extension sphinx.addnodes: node class 'meta' is already registered, its visitors will be overridden
+T
+*
+
++------------+--------------------------------------------------------------------------------------------+
+| "m.foo"()  | Text one.                                                                                  |
++------------+--------------------------------------------------------------------------------------------+
+
+m.foo(x)
+m.foo(x, y)
+
+   Text one.
+
+m.bar(x)
+m.bar(*args)
+
+   Text two.
+
+m.baz(*args)
+
+   baz(x)baz(x, y)
+
+   Text three.

@@ -1,0 +1,61 @@
+changed: 0
+RES a issue auto | [1] [] agg / [] | 
+RES a rcParams read auto | [1] agg [] | 
+RES a rc dict auto | agg [] 1 [1] | 
+RES a twice auto | agg [] | 
+RES b plain auto | agg [1] | 
+RES b no figure auto | agg [] | 
+RES b switch auto | svg [] svg | 
+RES b switch same auto | agg [] | 
+RES b use auto | pdf [] | 
+RES b use same auto | agg [1] | 
+RES b use before auto | svg [1] FigureCanvasSVG | 
+RES b use bad auto | ValueError / agg | 
+RES b rcParams set auto | svg / FigureCanvasSVG [1] | 
+RES b rcdefaults auto | agg [1] | 
+RES b rc_file_defaults auto | agg [1] | 
+RES b ctx backend auto | svg / FigureCanvasSVG / [1] / agg | 
+RES b ctx after fig auto | agg [1, 2] / agg [1, 2] | 
+RES b ctx after get auto | agg [1] | 
+RES b switch in ctx auto | [1] agg [1] | 
+RES b raw auto | True True agg / agg | 
+RES b copy auto | agg [1] | 
+RES b save auto | True agg [1] | 
+RES b pickle auto | [1] agg | 
+RES b style auto | agg [1, 2] | 
+RES c use after ctx auto | [] | 
+RES c switch auto auto | [] agg | 
+RES c ctx after switch auto | [1] agg FigureCanvasAgg | 
+RES b import only auto | agg True | 
+RES a issue svg | [1] [1] svg / [] | 
+RES a rcParams read svg | [1] svg [1] | 
+RES a rc dict svg | svg [1] 2 [1, 2] | 
+RES a twice svg | svg [1, 2] | 
+RES b plain svg | svg [1] | 
+RES b no figure svg | svg [] | 
+RES b switch svg | svg [] svg | 
+RES b switch same svg | agg [] | 
+RES b use svg | pdf [] | 
+RES b use same svg | agg [] | 
+RES b use before svg | svg [1] FigureCanvasSVG | 
+RES b use bad svg | ValueError / svg | 
+RES b rcParams set svg | svg / FigureCanvasSVG [1] | 
+RES b rcdefaults svg | svg [1] | 
+RES b rc_file_defaults svg | svg [1] | 
+RES b ctx backend svg | svg / FigureCanvasSVG / [1] / svg | 
+RES b ctx after fig svg | svg [1, 2] / svg [1, 2] | 
+RES b ctx after get svg | svg [1] | 
+RES b switch in ctx svg | [1] svg [1] | 
+RES b raw svg | False True svg / svg | 
+RES b copy svg | svg [1] | 
+RES b save svg | True svg [1] | 
+RES b pickle svg | [1] svg | 
+RES b style svg | svg [1, 2] | 
+RES c use after ctx svg | [1] | 
+RES c switch auto svg | [] agg | 
+RES c ctx after switch svg | [1] svg FigureCanvasSVG | 
+RES b import only svg | svg False | 
+FAILED lib/matplotlib/tests/test_rcparams.py::test_rcparams_update - Failed: ...
+FAILED lib/matplotlib/tests/test_rcparams.py::test_rcparams_init - Failed: DI...
+FAILED lib/matplotlib/tests/test_pyplot.py::test_pylab_integration - subproce...
+3 failed, 243 passed, 1 skipped in 6.30s

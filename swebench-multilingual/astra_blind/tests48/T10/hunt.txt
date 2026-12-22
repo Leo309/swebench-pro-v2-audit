@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "026",
+ "verdict": "MINOR",
+ "input": "any CRLF file with a user markdown.preprocessor; or a preprocessor returning CRLF",
+ "does": "Normalization runs before the user preprocessor, so the preprocessor gets LF content, while the added comment says user preprocessors are left to handle it; CRLF emitted by a preprocessor is not normalized",
+ "should": "Comment should match the code. The issue's CRLF case itself is fixed, content becomes identical to LF",
+ "basis": "packages/docusaurus-mdx-loader/src/preprocessor.ts:31-45",
+ "confidence": 2
+}

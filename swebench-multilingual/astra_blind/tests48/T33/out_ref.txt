@@ -1,0 +1,56 @@
+changed: 1
+RES a issue ok class Bar(models.Model): ; other_id = models.IntegerField(blank=True, null=True) ; class Foo(models.Model): ; other_id = models.IntegerField(unique=True, blank=True, null=True)
+RES a issue loads ['models.W042', 'models.W042']
+RES a issue queries ok
+RES a self ok class N(models.Model): ; code = models.IntegerField(unique=True, blank=True, null=True) ; up = models.ForeignKey('self', models.DO_NOTHING, db_column='up', to_field='code', blank=True, null=True)
+RES a self loads ['models.W042']
+RES a self queries ok
+RES a renamed ok class Bar(models.Model): ; x = models.IntegerField(blank=True, null=True) ; y = models.ForeignKey('Foo', models.DO_NOTHING, db_column='y', to_field='class', blank=True, null=True) ; class Foo(models.Model): ; my_code = models.IntegerField(db_column='My Code', unique=True, blank=True, null=True)  # Field name made lowercase. Field renamed to remove unsuitable characters. ; class_field = models.IntegerField(db_column='class', unique=True, blank=True, null=True)  # Field renamed because it was a Python reserved word.
+RES a renamed loads ['fields.E312', 'models.W042', 'models.W042']
+RES a renamed load ERR FieldDoesNotExist Foo has no field named 'class'
+RES a2 one to one ok class Bar(models.Model): ; x = models.OneToOneField('Foo', models.DO_NOTHING, db_column='x', blank=True, null=True) ; class Foo(models.Model): ; k = models.IntegerField(unique=True, blank=True, null=True)
+RES a2 one to one loads ['models.W042', 'models.W042']
+RES a2 one to one queries ok
+RES a2 fk as pk ok class Bar(models.Model): ; x = models.OneToOneField('Foo', models.DO_NOTHING, db_column='x', primary_key=True, blank=True, null=True) ; y = models.IntegerField(blank=True, null=True) ; class Foo(models.Model): ; k = models.IntegerField(unique=True, blank=True, null=True)
+RES a2 fk as pk loads ['fields.E007', 'models.W042']
+RES a2 fk as pk queries ok
+RES a2 target is fk ok class Bar(models.Model): ; x = models.ForeignKey('Foo', models.DO_NOTHING, db_column='x', to_field='z_id', blank=True, null=True) ; class Foo(models.Model): ; z = models.OneToOneField('Z', models.DO_NOTHING, blank=True, null=True) ; class Z(models.Model):
+RES a2 target is fk loads ['models.W042', 'models.W042', 'models.W042']
+RES a2 target is fk queries ok
+RES b pk ok class Bar(models.Model): ; foo = models.ForeignKey('Foo', models.DO_NOTHING) ; o = models.OneToOneField('Foo', models.DO_NOTHING, db_column='o', blank=True, null=True) ; class Foo(models.Model): ; t = models.CharField(max_length=10, blank=True, null=True)
+RES b pk loads ['fields.E305', 'models.W042', 'models.W042']
+RES b pk queries ok
+RES b implicit pk ok class Bar(models.Model): ; foo_id = models.IntegerField(blank=True, null=True) ; class Foo(models.Model):
+RES b implicit pk loads ['models.W042', 'models.W042']
+RES b implicit pk queries ok
+RES b char pk ok class Bar(models.Model): ; foo = models.ForeignKey('Foo', models.DO_NOTHING, blank=True, null=True) ; class Foo(models.Model): ; code = models.CharField(primary_key=True, max_length=5, blank=True, null=True)
+RES b char pk loads ['models.W042', 'fields.E007']
+RES b char pk queries ok
+RES b self pk ok class N(models.Model): ; up = models.ForeignKey('self', models.DO_NOTHING, db_column='up', blank=True, null=True)
+RES b self pk loads ['models.W042']
+RES b self pk queries ok
+RES b fk pk chain ok class A(models.Model): ; class B(models.Model): ; a = models.OneToOneField(A, models.DO_NOTHING, primary_key=True, blank=True, null=True) ; class C(models.Model): ; b = models.ForeignKey(B, models.DO_NOTHING, blank=True, null=True)
+RES b fk pk chain loads ['models.W042', 'fields.E007', 'models.W042']
+RES b fk pk chain queries ok
+RES b order ok class Bar(models.Model): ; zed = models.ForeignKey('Zed', models.DO_NOTHING, blank=True, null=True) ; class Zed(models.Model):
+RES b order loads ['models.W042', 'models.W042']
+RES b order queries ok
+RES b dangling ok # Unable to inspect table 'bar' ; # The error was: list index out of range
+RES b dangling loads []
+RES b dangling queries ok
+RES b unique together ok class T(models.Model): ; a = models.IntegerField(blank=True, null=True) ; b = models.IntegerField(blank=True, null=True)
+RES b unique together loads ['models.W042']
+RES b unique together queries ok
+RES b names ok class MyT(models.Model): ; a_b = models.IntegerField(db_column='a b', blank=True, null=True)  # Field renamed to remove unsuitable characters. ; a_b_0 = models.IntegerField(db_column='a-b', blank=True, null=True)  # Field renamed to remove unsuitable characters. Field renamed because of name conflict. ; number_1x = models.IntegerField(db_column='1x', blank=True, null=True)  # Field renamed because it wasn't a valid Python identifier. ; for_field = models.IntegerField(db_column='for', blank=True, null=True)  # Field renamed because it was a Python reserved word. ; class U(models.Model): ; m = models.IntegerField(blank=True, null=True)
+RES b names loads ['models.W042', 'models.W042']
+RES b names queries ok
+RES b no pk ok class T(models.Model): ; a = models.IntegerField(blank=True, null=True) ; class U(models.Model): ; a = models.ForeignKey(T, models.DO_NOTHING, db_column='a', blank=True, null=True)
+RES b no pk loads ['models.W042', 'models.W042']
+RES b no pk load ERR OperationalError no such column: t.id
+RES b view ok class T(models.Model): ; a = models.IntegerField(blank=True, null=True) ; class V(models.Model): ; id = models.IntegerField(blank=True, null=True) ; a = models.IntegerField(blank=True, null=True)
+RES b view loads ['models.W042', 'models.E004', 'models.W042']
+RES b view queries ok
+Destroying test database for alias 'default'...
+Destroying test database for alias 'default'...
+Destroying test database for alias 'default'...
+Destroying test database for alias 'default'...

@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "022",
+ "verdict": "MINOR",
+ "input": "'J/m/s.kpc-2' and 'J/m.s/kpc2' with format='cds'",
+ "does": "First raises ValueError (the old grammar accepted it, though with a wrong result); second still gives kpc2 in the numerator, as before",
+ "should": "First: parse with s in the denominator; second: kpc2 in the denominator",
+ "basis": "cds.py p_division_of_units: no rule for PRODUCT after division_of_units, and unit_expression DIVISION product_of_units recurses into combined_units. Ran the old and patched grammar with the shipped parse table: both issue units and a/b/c/d are correct",
+ "confidence": 2
+}

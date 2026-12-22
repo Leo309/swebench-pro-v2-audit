@@ -1,0 +1,15 @@
+diff --git a/src/t_string.c b/src/t_string.c
+index ce095ca65..793589af4 100644
+--- a/src/t_string.c
++++ b/src/t_string.c
+@@ -506,6 +506,10 @@ void getrangeCommand(client *c) {
+     }
+     if (start < 0) start = strlen+start;
+     if (end < 0) end = strlen+end;
++    if (start > end) {
++        addReply(c,shared.emptybulk);
++        return;
++    }
+     if (start < 0) start = 0;
+     if (end < 0) end = 0;
+     if ((unsigned long long)end >= strlen) end = strlen-1;

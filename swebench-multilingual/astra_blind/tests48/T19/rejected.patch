@@ -1,0 +1,112 @@
+diff --git a/lib/fpm/package/deb.rb b/lib/fpm/package/deb.rb
+index 93d9e4d..eb483ed 100644
+--- a/lib/fpm/package/deb.rb
++++ b/lib/fpm/package/deb.rb
+@@ -775,6 +775,8 @@ class FPM::Package::Deb < FPM::Package
+   end # def fix_dependency
+ 
+   def fix_provides(provides)
++    provides = provides.to_s.strip
++
+     name_re = /^[^ \(]+/
+     name = provides[name_re]
+     if name =~ /[A-Z]/
+@@ -789,13 +791,96 @@ class FPM::Package::Deb < FPM::Package
+       provides = provides.gsub("_", "-")
+     end
+ 
+-    if m = provides.match(/^([A-Za-z0-9_-]+)\s*=\s*(\d+.*$)/)
++    # Debian Provides entries can optionally include a version, but only in the
++    # exact-equality form: 'name (= version)'.
++    # Ref: https://www.debian.org/doc/debian-policy/ch-relationships.html#id9
++
++    # Normalize 'name = version' into 'name (= version)'
++    if (m = provides.match(/^([^\s\(]+)\s*=\s*(.+)$/))
+       logger.warn("Replacing 'provides' entry #{provides} with syntax 'name (= version)'")
+-      provides = "#{m[1]} (= #{m[2]})"
++      provides = "#{m[1]} (= #{m[2].strip})"
++    end
++
++    # Reject/normalize any 'name OP version' syntax without parentheses.
++    if provides !~ /[\(\)]/ && provides =~ /\s/
++      m = provides.match(/^([^\s\(]+)\s+(<<|<=|=|>=|>>|<|>)\s+(.+)$/)
++      if m
++        pname, op, version = m.captures
++        if op == "="
++          logger.warn("Replacing 'provides' entry #{provides} with syntax 'name (= version)'")
++          provides = "#{pname} (= #{version.strip})"
++        else
++          raise FPM::InvalidPackageConfiguration,
++                "Invalid deb Provides entry '#{provides}': versioned Provides only support '=' (exact version), not '#{op}'."
++        end
++      end
+     end
++
++    # Validate any parenthesized Provides relationship.
++    if provides.include?("(") || provides.include?(")")
++      m = provides.match(/^([^\s\(]+)\s*\(\s*(<<|<=|=|>=|>>|<|>)\s*([^\)]+)\s*\)\s*$/)
++      if m
++        _pname, op, version = m.captures
++        if op != "="
++          raise FPM::InvalidPackageConfiguration,
++                "Invalid deb Provides entry '#{provides}': versioned Provides only support '=' (exact version), not '#{op}'."
++        end
++        validate_debian_version_string!(version, provides)
++      else
++        raise FPM::InvalidPackageConfiguration,
++              "Invalid deb Provides entry '#{provides}': expected 'name' or 'name (= version)'."
++      end
++    end
++
+     return provides.rstrip
+   end
+ 
++  def validate_debian_version_string!(version, context)
++    version = version.to_s.strip
++    if version.empty?
++      raise FPM::InvalidPackageConfiguration, "Invalid deb Provides entry '#{context}': version is empty."
++    end
++
++    # Debian version format: [epoch:]upstream_version[-debian_revision]
++    # * epoch is an unsigned integer
++    # * upstream_version must start with a digit
++    # * debian_revision (if present) must not contain '-' characters
++    rest = version
++    if version.include?(":")
++      epoch, rest = version.split(":", 2)
++      if epoch !~ /^[0-9]+$/
++        raise FPM::InvalidPackageConfiguration,
++              "Invalid Debian version '#{version}' in '#{context}': invalid epoch '#{epoch}'."
++      end
++    end
++
++    upstream = rest
++    revision = nil
++    if rest.include?("-")
++      left, sep, right = rest.rpartition("-")
++      if sep == "-"
++        upstream = left
++        revision = right
++      end
++    end
++
++    if !revision.nil?
++      if revision.empty? || revision.include?("-")
++        raise FPM::InvalidPackageConfiguration,
++              "Invalid Debian version '#{version}' in '#{context}': invalid debian revision '#{revision}'."
++      end
++      if revision !~ /^[A-Za-z0-9.+~]+$/
++        raise FPM::InvalidPackageConfiguration,
++              "Invalid Debian version '#{version}' in '#{context}': debian revision '#{revision}' contains invalid characters."
++      end
++    end
++
++    if upstream !~ /^[0-9][A-Za-z0-9.+:~\-]*$/
++      raise FPM::InvalidPackageConfiguration,
++            "Invalid Debian version '#{version}' in '#{context}': upstream version '#{upstream}' contains invalid characters or does not start with a digit."
++    end
++  end
++
+   def control_path(path=nil)
+     @control_path ||= build_path("control")
+     FileUtils.mkdir(@control_path) if !File.directory?(@control_path)

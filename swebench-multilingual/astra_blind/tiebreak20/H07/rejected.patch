@@ -1,0 +1,28 @@
+diff --git a/lib/fluent/plugin/out_forward.rb b/lib/fluent/plugin/out_forward.rb
+index a6209b09..3d178d7a 100644
+--- a/lib/fluent/plugin/out_forward.rb
++++ b/lib/fluent/plugin/out_forward.rb
+@@ -169,6 +169,7 @@ module Fluent::Plugin
+       @suspend_flush = false
+       @healthy_nodes_count_metrics = nil
+       @registered_nodes_count_metrics = nil
++      @ack_check_mutex = Mutex.new
+     end
+ 
+     def configure(conf)
+@@ -514,6 +515,7 @@ module Fluent::Plugin
+     end
+ 
+     def ack_check(select_interval)
++      @ack_check_mutex.synchronize do
+       @ack_handler.collect_response(select_interval) do |chunk_id, node, sock, result|
+         @connection_manager.close(sock)
+ 
+@@ -533,6 +535,7 @@ module Fluent::Plugin
+           end
+         end
+       end
++      end
+     end
+ 
+     class Node

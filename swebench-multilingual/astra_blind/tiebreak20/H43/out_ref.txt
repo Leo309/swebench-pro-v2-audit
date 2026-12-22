@@ -1,0 +1,9 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 2
+make[1]: Leaving directory '/testbed/src'
+user default on nopass sanitize-payload ~* &* +@all
+user e1 off sanitize-payload resetchannels -@all
+user e2 off skip-sanitize-payload resetchannels -@all
+user ex off sanitize-payload resetchannels -@all
+user fresh off sanitize-payload resetchannels -@all
+user sk off sanitize-payload resetchannels -@all

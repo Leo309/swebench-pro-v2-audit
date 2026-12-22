@@ -1,0 +1,39 @@
+changed: 1
+RES a issue - \left[b_{0},{b^\dagger_{0}}^{2}\right] | double script False | balanced True
+RES a Bd^2 {b^\dagger_{0}}^{2} | double script False | balanced True
+RES a Fd^2 unevaluated {a^\dagger_{p}}^{2} | double script False | balanced True
+RES a Bd^n {b^\dagger_{p}}^{n} | double script False | balanced True
+RES b Bd {b^\dagger_{p}} | double script False | balanced True
+RES b B b_{p} | double script False | balanced True
+RES b Fd {a^\dagger_{p}} | double script False | balanced True
+RES b F a_{p} | double script False | balanced True
+RES b B2 b_{0}^{2} | double script False | balanced True
+RES b prod {b^\dagger_{p}} b_{q} | double script False | balanced True
+RES b NO \left\{{a^\dagger_{a}} a_{i}\right\} | double script False | balanced True
+RES b NO2 - \left\{{a^\dagger_{a}} {a^\dagger_{b}} a_{i} a_{j}\right\} | double script False | balanced True
+RES b comm - \delta_{p q} | double script False | balanced True
+RES b commF \left[{a^\dagger_{p}} a_{q},{a^\dagger_{a}}\right] | double script False | balanced True
+RES b ket FockStateBosonKet\left(\left( 1, \  2\right)\right) | double script False | balanced True
+RES b bra FockStateBosonBra\left(\left( 1,\right)\right) | double script False | balanced True
+RES b fket FockStateFermionKet\left(\left( 1, \  2\right)\right) | double script False | balanced True
+RES b delta \delta_{p q} | double script False | balanced True
+RES b inner 1 | double script False | balanced True
+RES b sum b_{p} + {b^\dagger_{p}} | double script False | balanced True
+RES b half \frac{{a^\dagger_{p}} a_{q}}{2} | double script False | balanced True
+RES b dagger {b^\dagger_{p}} | double script False | balanced True
+RES b tensor v^{ab}_{ij} | double script False | balanced True
+RES b tensor prod v^{a}_{i} \left\{{a^\dagger_{a}} a_{i}\right\} | double script False | balanced True
+RES b num name {b^\dagger_{alpha}} | double script False | balanced True
+RES b mat \left[\begin{matrix}{b^\dagger_{p}}\end{matrix}\right] | double script False | balanced True
+RES b B int ERR AttributeError 'Zero' object has no attribute 'name'
+RES c tensor^2 v^{ab}_{ij}^{2} | double script True | balanced True
+RES c dummy {b^\dagger_{p}} | double script False | balanced True
+RES b str b+(p) CreateBoson(p) 
+AssertionError
+____________ sympy/physics/tests/test_secondquant.py:test_create_f _____________
+    assert latex(Fd(p)) == r'a^\dagger_{p}'
+AssertionError
+_______________ sympy/physics/tests/test_secondquant.py:test_NO ________________
+    assert latex(no) == r'\left\{a^\dagger_{a} a^\dagger_{i}\right\}'
+AssertionError
+======= tests finished: 47 passed, 4 failed, 1 skipped, in 10.05 seconds =======

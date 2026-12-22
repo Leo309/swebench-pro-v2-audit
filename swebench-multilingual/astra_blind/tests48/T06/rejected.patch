@@ -1,0 +1,21 @@
+diff --git a/caddyconfig/caddyfile/lexer.go b/caddyconfig/caddyfile/lexer.go
+index 47aaa031..b4d6e2ea 100644
+--- a/caddyconfig/caddyfile/lexer.go
++++ b/caddyconfig/caddyfile/lexer.go
+@@ -159,8 +159,14 @@ func (l *lexer) next() (bool, error) {
+ 				val = nil
+ 				continue
+ 			}
+-			val = append(val, ch)
+-			continue
++			// if we hit a space, then this is not a heredoc if the
++			// token is only "<<", so we just fall through and let
++			// the space be handled normally, which will end the
++			// current token (val)
++			if !unicode.IsSpace(ch) || string(val) != "<<" {
++				val = append(val, ch)
++				continue
++			}
+ 		}
+ 
+ 		// if we're in a heredoc, all characters are read as-is

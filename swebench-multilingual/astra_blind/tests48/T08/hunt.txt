@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "010",
+ "verdict": "MINOR",
+ "input": "file.md containing ![x](<./file.md assets/image.png>), a directory whose name is \"file.md\" followed by a space",
+ "does": "The lookahead accepts whitespace after .md, so \"./file.md\" still matches as a Markdown link and is replaced by its permalink, breaking the image path.",
+ "should": "Leave the image path untouched, as now happens for file.md__static_image_assets__.",
+ "basis": "packages/docusaurus-utils/src/markdownLinks.ts mdRegex; the issue example itself is fixed; directory names with spaces are not mentioned",
+ "confidence": 2
+}

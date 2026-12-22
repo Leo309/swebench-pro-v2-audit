@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "081",
+ "verdict": "MINOR",
+ "input": "3-level MultiIndex z=(a,b,c): ds.reset_index(['z','a'], drop=True)",
+ "does": "z is re-added through new_variables but removed from coord_names by '- set(drop_variables)' applied last, so z becomes a data variable",
+ "should": "z stays a coordinate (set_index subtracts first and then adds)",
+ "basis": "xarray/core/dataset.py reset_index vs set_index line 4102; the issue's example is fixed. Traced",
+ "confidence": 2
+}

@@ -1,0 +1,12 @@
+changed: 0
+RES b html png aa.html ['map OK', 'map OK', 'map OK']
+RES b html png index.html ['map OK', 'map OK', 'map OK', 'map OK', 'map ext ok', 'map BROKEN #sec']
+RES b html png my_package/bb.html ['map OK', 'map OK', 'map OK', 'map OK', 'map ext ok', 'map BROKEN #sec']
+RES b html png my_package/index.html ['map OK', 'map OK', 'map OK', 'map OK', 'map ext ok', 'map BROKEN #sec']
+RES b html png my_package/deep/cc.html ['map OK', 'map OK', 'map OK']
+RES b dirhtml png index.html ['map OK', 'map OK', 'map OK', 'map BROKEN aa.html', 'map ext ok', 'map BROKEN #sec']
+RES b dirhtml png aa/index.html ['map OK', 'map OK', 'map OK']
+RES b dirhtml png my_package/index.html ['map OK', 'map OK', 'map OK', 'map BROKEN ../aa.html', 'map ext ok', 'map BROKEN #sec']
+RES b dirhtml png my_package/bb/index.html ['map OK', 'map OK', 'map OK', 'map BROKEN bb.html', 'map ext ok', 'map BROKEN #sec']
+RES b dirhtml png my_package/deep/cc/index.html ['map OK', 'map OK', 'map OK']
+11 passed

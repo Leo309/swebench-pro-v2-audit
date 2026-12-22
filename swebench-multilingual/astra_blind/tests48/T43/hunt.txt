@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "063",
+ "verdict": "MINOR",
+ "input": "Windows, project on a mapped or subst drive",
+ "does": "Path.resolve() can turn Z:\\proj into its real target path while rootdir keeps Z:\\, so conftest paths may no longer be relative to rootdir; the issue's lower-casing is fixed",
+ "should": "Keep the drive as given while preserving case",
+ "basis": "src/_pytest/pathlib.py:340-346; reasoned, not run (needs Windows); not in the issue; no changelog or test",
+ "confidence": 1
+}

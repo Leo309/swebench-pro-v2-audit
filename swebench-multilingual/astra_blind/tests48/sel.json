@@ -1,0 +1,434 @@
+[
+{
+"id": "T01",
+"bench": "multilingual",
+"task": "axios__axios-6539",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"hash": "523c9d4d46",
+"n": 2
+},
+{
+"id": "T02",
+"bench": "multilingual",
+"task": "babel__babel-15445",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"hash": "fda23609ea",
+"n": 2
+},
+{
+"id": "T03",
+"bench": "multilingual",
+"task": "babel__babel-15649",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"hash": "879a8fd06b",
+"n": 1
+},
+{
+"id": "T04",
+"bench": "multilingual",
+"task": "babel__babel-16130",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"hash": "9bc1975dd6",
+"n": 2
+},
+{
+"id": "T05",
+"bench": "multilingual",
+"task": "caddyserver__caddy-5404",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"hash": "c2daacd19c",
+"n": 2
+},
+{
+"id": "T06",
+"bench": "multilingual",
+"task": "caddyserver__caddy-5761",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"hash": "598401db26",
+"n": 2
+},
+{
+"id": "T07",
+"bench": "multilingual",
+"task": "caddyserver__caddy-6051",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"hash": "8777517698",
+"n": 1
+},
+{
+"id": "T08",
+"bench": "multilingual",
+"task": "facebook__docusaurus-8927",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"hash": "b7eb6f329a",
+"n": 2
+},
+{
+"id": "T09",
+"bench": "multilingual",
+"task": "facebook__docusaurus-9183",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"hash": "8ea70b7eec",
+"n": 1
+},
+{
+"id": "T10",
+"bench": "multilingual",
+"task": "facebook__docusaurus-9897",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"hash": "67aba4c60e",
+"n": 1
+},
+{
+"id": "T11",
+"bench": "multilingual",
+"task": "fastlane__fastlane-19304",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"hash": "cc505508cb",
+"n": 2
+},
+{
+"id": "T12",
+"bench": "multilingual",
+"task": "fluent__fluentd-4311",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"hash": "16fc55b84b",
+"n": 2
+},
+{
+"id": "T13",
+"bench": "multilingual",
+"task": "fmtlib__fmt-3863",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"hash": "c87add9b44",
+"n": 1
+},
+{
+"id": "T14",
+"bench": "multilingual",
+"task": "gin-gonic__gin-2755",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"hash": "a0ef7947a4",
+"n": 2
+},
+{
+"id": "T15",
+"bench": "multilingual",
+"task": "gin-gonic__gin-3227",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"hash": "041c5dc469",
+"n": 1
+},
+{
+"id": "T16",
+"bench": "multilingual",
+"task": "google__gson-2479",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"hash": "5ef3a5a31d",
+"n": 2
+},
+{
+"id": "T17",
+"bench": "multilingual",
+"task": "hashicorp__terraform-34900",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"hash": "6a599e9f1d",
+"n": 2
+},
+{
+"id": "T18",
+"bench": "multilingual",
+"task": "jekyll__jekyll-9141",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"hash": "a0091ffa5f",
+"n": 2
+},
+{
+"id": "T19",
+"bench": "multilingual",
+"task": "jordansissel__fpm-1829",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"hash": "c94a9e47d8",
+"n": 1
+},
+{
+"id": "T20",
+"bench": "multilingual",
+"task": "php-cs-fixer__php-cs-fixer-7998",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"hash": "deb885d3a0",
+"n": 1
+},
+{
+"id": "T21",
+"bench": "multilingual",
+"task": "projectlombok__lombok-3215",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"hash": "95c51f36a5",
+"n": 2
+},
+{
+"id": "T22",
+"bench": "multilingual",
+"task": "prometheus__prometheus-11859",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"hash": "8b0d8324ce",
+"n": 1
+},
+{
+"id": "T23",
+"bench": "multilingual",
+"task": "prometheus__prometheus-14861",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"hash": "479b1052fd",
+"n": 1
+},
+{
+"id": "T24",
+"bench": "multilingual",
+"task": "prometheus__prometheus-9248",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"hash": "9d4ad74d97",
+"n": 1
+},
+{
+"id": "T25",
+"bench": "multilingual",
+"task": "redis__redis-12272",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"hash": "0ea6c63633",
+"n": 2
+},
+{
+"id": "T26",
+"bench": "multilingual",
+"task": "rubocop__rubocop-13687",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"hash": "f06b4618aa",
+"n": 1
+},
+{
+"id": "T27",
+"bench": "multilingual",
+"task": "uutils__coreutils-6690",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"hash": "abb1efb4f4",
+"n": 2
+},
+{
+"id": "T28",
+"bench": "verified",
+"task": "astropy__astropy-14369",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"hash": null,
+"n": 2
+},
+{
+"id": "T29",
+"bench": "verified",
+"task": "django__django-10999",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"hash": null,
+"n": 2
+},
+{
+"id": "T30",
+"bench": "verified",
+"task": "django__django-11477",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"hash": null,
+"n": 2
+},
+{
+"id": "T31",
+"bench": "verified",
+"task": "django__django-13406",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"hash": null,
+"n": 1
+},
+{
+"id": "T32",
+"bench": "verified",
+"task": "django__django-14534",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"hash": null,
+"n": 1
+},
+{
+"id": "T33",
+"bench": "verified",
+"task": "django__django-15037",
+"patch": 1,
+"sub": "20260219_mini-v2.0.0_gpt-5-2-codex",
+"hash": null,
+"n": 1
+},
+{
+"id": "T34",
+"bench": "verified",
+"task": "django__django-15695",
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"hash": null,
+"n": 2
+},
+{
+"id": "T35",
+"bench": "verified",
+"task": "matplotlib__matplotlib-23299",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"hash": null,
+"n": 1
+},
+{
+"id": "T36",
+"bench": "verified",
+"task": "matplotlib__matplotlib-24870",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"hash": null,
+"n": 1
+},
+{
+"id": "T37",
+"bench": "verified",
+"task": "matplotlib__matplotlib-25479",
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"hash": null,
+"n": 1
+},
+{
+"id": "T38",
+"bench": "verified",
+"task": "matplotlib__matplotlib-26466",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"hash": null,
+"n": 2
+},
+{
+"id": "T39",
+"bench": "verified",
+"task": "pydata__xarray-6938",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"hash": null,
+"n": 1
+},
+{
+"id": "T40",
+"bench": "verified",
+"task": "pydata__xarray-6992",
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"hash": null,
+"n": 1
+},
+{
+"id": "T41",
+"bench": "verified",
+"task": "pylint-dev__pylint-4661",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"hash": null,
+"n": 2
+},
+{
+"id": "T42",
+"bench": "verified",
+"task": "pylint-dev__pylint-8898",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"hash": null,
+"n": 2
+},
+{
+"id": "T43",
+"bench": "verified",
+"task": "pytest-dev__pytest-5840",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"hash": null,
+"n": 2
+},
+{
+"id": "T44",
+"bench": "verified",
+"task": "sphinx-doc__sphinx-10614",
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"hash": null,
+"n": 1
+},
+{
+"id": "T45",
+"bench": "verified",
+"task": "sympy__sympy-13852",
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"hash": null,
+"n": 1
+},
+{
+"id": "T46",
+"bench": "verified",
+"task": "sympy__sympy-18763",
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"hash": null,
+"n": 2
+},
+{
+"id": "T47",
+"bench": "verified",
+"task": "sympy__sympy-21930",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"hash": null,
+"n": 2
+},
+{
+"id": "T48",
+"bench": "verified",
+"task": "sympy__sympy-22080",
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"hash": null,
+"n": 1
+}
+]

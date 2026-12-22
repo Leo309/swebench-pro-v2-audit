@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "062",
+ "verdict": "NONE",
+ "input": "",
+ "does": "",
+ "should": "",
+ "basis": "Issue example traced: next token '=' and previous T_CONST skip the name; values and lists still handled; php -l clean",
+ "confidence": 3
+}

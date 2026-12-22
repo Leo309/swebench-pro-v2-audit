@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "083",
+ "verdict": "MINOR",
+ "input": "SET test cat; GETRANGE test -500 -400",
+ "does": "start=-497, end=-397, so the new check does not fire; both clamp to 0 and \"c\" is returned (unchanged from before the patch)",
+ "should": "arguably \"\" since the whole range lies before the string",
+ "basis": "Issue only covers end < start, which is fixed (0 -500 gives \"\"). src/t_string.c:507-511. No test added",
+ "confidence": 2
+}

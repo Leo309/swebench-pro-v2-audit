@@ -1,0 +1,4 @@
+changed: 0
+a ['---------', 'B object (1)']
+b ['Pick one', 'B object (1)']
+c ['---------', 'B object (1)'] ['---------', 'B object (1)'] ['---------', 'B object (1)']

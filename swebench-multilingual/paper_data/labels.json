@@ -1,0 +1,4925 @@
+{
+"multilingual": [
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "b61526f7aa",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "apache__druid-13704"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "cd9f91449f",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "apache__druid-13704"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "766606c3e8",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "apache__druid-14092"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ae4a28327f",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "apache__druid-14092"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "10c19e5cc4",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "apache__druid-14136"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "e98bc5ce3c",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "apache__druid-14136"
+},
+{
+"A": "UNCLEAR",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "3235210b27",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "apache__druid-15402"
+},
+{
+"A": "UNCLEAR",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "f4b8e8c2bb",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "apache__druid-15402"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "6a610ec1fd",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "apache__druid-16875"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "0b239fed01",
+"patch": 2,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "apache__druid-16875"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "a2842166d1",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "apache__lucene-12022"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "e299209cc1",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "apache__lucene-12022"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "50e6bb0d2f",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "apache__lucene-12196"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "8851ac787b",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "apache__lucene-12212"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "8851ac787b",
+"patch": 2,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "apache__lucene-12212"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "d5e35795ff",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "apache__lucene-13170"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "d5e35795ff",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "apache__lucene-13170"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "b52e0bbf3d",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "apache__lucene-13301"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "94fa3674d1",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "apache__lucene-13301"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "fd6a73c720",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "apache__lucene-13494"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "89ca459772",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "apache__lucene-13494"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "e2f3ba987a",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "apache__lucene-13704"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ac9c52d7fa",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "apache__lucene-13704"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "3161d33a02",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "astral-sh__ruff-15309"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "970478e894",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "astral-sh__ruff-15309"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "2114a237de",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "astral-sh__ruff-15330"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"hash": "f15b84fff8",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "astral-sh__ruff-15356"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"hash": "901271eb6c",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "astral-sh__ruff-15356"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "c85dcc443d",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "astral-sh__ruff-15394"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "cf4a440b9a",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "astral-sh__ruff-15394"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "c16ac99e9a",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "astral-sh__ruff-15543"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "36460cf626",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "astral-sh__ruff-15626"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "b8c7f99262",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "axios__axios-4738"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "ca15024535",
+"patch": 2,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "axios__axios-4738"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "b3bdedd33f",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "axios__axios-5316"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "b8b3e46a1c",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "axios__axios-5316"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "83e97443e5",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "axios__axios-6539"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "523c9d4d46",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "axios__axios-6539"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "2ca021e311",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "babel__babel-13928"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "d6d27fd50f",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "babel__babel-14532"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "fda23609ea",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "babel__babel-15445"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "4d09675cc3",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "babel__babel-15445"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b8a9a18900",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "babel__babel-15649"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "879a8fd06b",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "babel__babel-15649"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "9bc1975dd6",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "babel__babel-16130"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "a1e195256c",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "babel__babel-16130"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "7bfffb9943",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "briannesbitt__carbon-2762"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "ef0df45045",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "briannesbitt__carbon-2813"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "b3ee3fad40",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "briannesbitt__carbon-2813"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "9edd8ca318",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "briannesbitt__carbon-3005"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b71cc62c56",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "briannesbitt__carbon-3005"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "be9b824846",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "briannesbitt__carbon-3041"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "23a1c752eb",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "briannesbitt__carbon-3041"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "18c24d524e",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "burntsushi__ripgrep-2209"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "1093eaefab",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "burntsushi__ripgrep-2209"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "00baf15b23",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "burntsushi__ripgrep-2576"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "5890e47e75",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "burntsushi__ripgrep-2576"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "cd88f84ceb",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "caddyserver__caddy-4774"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "969c1bbf52",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "caddyserver__caddy-4774"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "9da493a32a",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "caddyserver__caddy-4943"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "4ab49f5ee4",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "caddyserver__caddy-4943"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "8f2744fb39",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "caddyserver__caddy-5404"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "c2daacd19c",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "caddyserver__caddy-5404"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "80a166d1e0",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "caddyserver__caddy-5626"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "598401db26",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "caddyserver__caddy-5761"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "7b7f9f0493",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "caddyserver__caddy-5761"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "8777517698",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "caddyserver__caddy-6051"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "4a9e6c6ae3",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "caddyserver__caddy-6051"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b64326fd31",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "caddyserver__caddy-6115"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "e663468acc",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "caddyserver__caddy-6115"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "786de3344e",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "caddyserver__caddy-6288"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "2ac13d7844",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "caddyserver__caddy-6288"
+},
+{
+"A": "OVER_STRICT",
+"B": "UNCLEAR",
+"empty": false,
+"hash": "cf6c07ae2a",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "caddyserver__caddy-6345"
+},
+{
+"A": "OVER_STRICT",
+"B": "UNCLEAR",
+"empty": false,
+"hash": "d8ba6d365e",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "caddyserver__caddy-6345"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "b4bca44ce8",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "caddyserver__caddy-6411"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "3777628a58",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "caddyserver__caddy-6411"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "872e8bf7b3",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "facebook__docusaurus-10309"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "b7eb6f329a",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "facebook__docusaurus-8927"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "11846ceb83",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "facebook__docusaurus-8927"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "8ea70b7eec",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "facebook__docusaurus-9183"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "10385facbd",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "facebook__docusaurus-9183"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "67aba4c60e",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "facebook__docusaurus-9897"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "c05b0f7680",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "facebook__docusaurus-9897"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "af2b56850f",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "faker-ruby__faker-2705"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "4ca166b808",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "faker-ruby__faker-2705"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "bf58ef71ec",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "faker-ruby__faker-2970"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "028a22cfa5",
+"patch": 2,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "faker-ruby__faker-2970"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "5e67169eec",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "fastlane__fastlane-19207"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "bde9d4af9f",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "fastlane__fastlane-19207"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "cc505508cb",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fastlane__fastlane-19304"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "a61158e95c",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "fastlane__fastlane-19304"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "b7b9369433",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "fastlane__fastlane-20642"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "eb9d1525fd",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fastlane__fastlane-20642"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "a351996631",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "fastlane__fastlane-20975"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "786098ab24",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "fastlane__fastlane-21857"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "6d4548ff06",
+"patch": 2,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "fastlane__fastlane-21857"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "0623efb31f",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fluent__fluentd-3328"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "3554a88058",
+"patch": 2,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "fluent__fluentd-3328"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "add06ccb6c",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "fluent__fluentd-3466"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "fb619d0cec",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fluent__fluentd-3466"
+},
+{
+"A": "LEGIT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "2cae87fd55",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "fluent__fluentd-3608"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "3c241476ed",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "fluent__fluentd-3631"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "74aa0bb575",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "fluent__fluentd-3640"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "71498c6859",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "fluent__fluentd-3640"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "5bed252988",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fluent__fluentd-3641"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "aef7cf463e",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "fluent__fluentd-3641"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "5b01777fd1",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "fluent__fluentd-3917"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "8b82b356ea",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "fluent__fluentd-3917"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "8fc37a7e46",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "fluent__fluentd-4030"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "6787912b56",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "fluent__fluentd-4030"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "6d40fc1b95",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "fluent__fluentd-4311"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "16fc55b84b",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "fluent__fluentd-4311"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "c78b7fce3a",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fmtlib__fmt-1683"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "3f6645c38b",
+"patch": 2,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "fmtlib__fmt-1683"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "eb1613724e",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fmtlib__fmt-2310"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "8b26a1c8a8",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "fmtlib__fmt-2310"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "a08c9242d4",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fmtlib__fmt-3158"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "a08c9242d4",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "fmtlib__fmt-3158"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "47350680e8",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "fmtlib__fmt-3272"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "e85d7dacb5",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "fmtlib__fmt-3272"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "d642a464e2",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "fmtlib__fmt-3750"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "d642a464e2",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fmtlib__fmt-3750"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "c87add9b44",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fmtlib__fmt-3863"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "0eabb5af56",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "fmtlib__fmt-3863"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "529ec928a9",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "gin-gonic__gin-1805"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "988c514799",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "gin-gonic__gin-1805"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "cbf5b98a87",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "gin-gonic__gin-1957"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "4932e65f7a",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "gin-gonic__gin-1957"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "a0ef7947a4",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "gin-gonic__gin-2755"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "42e2eb3208",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "gin-gonic__gin-2755"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ac191977b1",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "gin-gonic__gin-3227"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "041c5dc469",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "gin-gonic__gin-3227"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "63b0ebb638",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "gin-gonic__gin-3741"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "522d6571e5",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "gin-gonic__gin-3741"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "947a2abb22",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "gin-gonic__gin-3820"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "e5cb1b6d1e",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "gin-gonic__gin-3820"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "8c373813b0",
+"patch": 1,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "gohugoio__hugo-12171"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "7ab7c98a4d",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "gohugoio__hugo-12171"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "cd4cc039dd",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "gohugoio__hugo-12204"
+},
+{
+"A": "OVER_STRICT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "927c898604",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "gohugoio__hugo-12204"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "70795f5610",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "gohugoio__hugo-12343"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "3ca9b1c779",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "gohugoio__hugo-12343"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "309783e8c9",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "gohugoio__hugo-12448"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b4a47ff4c8",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "gohugoio__hugo-12448"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "277a24234d",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "gohugoio__hugo-12562"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "35b0871072",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "gohugoio__hugo-12562"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "8c9b1a8c25",
+"patch": 1,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "gohugoio__hugo-12768"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "19da4cd126",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "google__gson-1014"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "19da4cd126",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "google__gson-1014"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "b78c8b9339",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "google__gson-1093"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "749cd6ec0c",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "google__gson-1093"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "591ac4cc48",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "google__gson-1100"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "591ac4cc48",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "google__gson-1100"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "166ae1994e",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "google__gson-2024"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "166ae1994e",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "google__gson-2024"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b47949ed5b",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "google__gson-2061"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b47949ed5b",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "google__gson-2061"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "edbeff40d7",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "google__gson-2134"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "c0119624a0",
+"patch": 2,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "google__gson-2134"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "84536a3a6f",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "google__gson-2158"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ca688c3f7b",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "google__gson-2158"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "b6df293f39",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "google__gson-2311"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "f0bd9fd3aa",
+"patch": 2,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "google__gson-2311"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "c146b3d647",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "google__gson-2479"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "5ef3a5a31d",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "google__gson-2479"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "6a7f846bac",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "hashicorp__terraform-34814"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "68fb2994ac",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "hashicorp__terraform-34814"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "6a599e9f1d",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "hashicorp__terraform-34900"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "ab55ceaa41",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "hashicorp__terraform-34900"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "39a0aa4dc9",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "hashicorp__terraform-35543"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "986163dee1",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "hashicorp__terraform-35543"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "cd9cecc179",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "hashicorp__terraform-35611"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "e5315d0f83",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "hashicorp__terraform-35611"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "6d4ad805d3",
+"patch": 1,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "immutable-js__immutable-js-2005"
+},
+{
+"A": "DEFAULT",
+"B": "LEGIT",
+"empty": false,
+"hash": "1d94d794ea",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "jekyll__jekyll-8047"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "527d263181",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "jekyll__jekyll-8047"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "300941437f",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "jekyll__jekyll-8761"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "297390f670",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "jekyll__jekyll-8761"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "ce83813419",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "jekyll__jekyll-8771"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "bcfb1fae81",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "jekyll__jekyll-8771"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "a0091ffa5f",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "jekyll__jekyll-9141"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "bffe77cc5a",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "jekyll__jekyll-9141"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "c94a9e47d8",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "jordansissel__fpm-1829"
+},
+{
+"A": "LEGIT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "d09ec068c5",
+"patch": 2,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "jordansissel__fpm-1829"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "a1d9b7fff4",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "jordansissel__fpm-1850"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "2210954690",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "jqlang__jq-2235"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "d7af227348",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "jqlang__jq-2235"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "49236a7539",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "jqlang__jq-2650"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "4a2d33860e",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "jqlang__jq-2650"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "49995c537c",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "jqlang__jq-2658"
+},
+{
+"A": "DEFAULT",
+"B": "LEGIT",
+"empty": false,
+"hash": "e14c3cacc6",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "jqlang__jq-2681"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "9cb858af31",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "jqlang__jq-2681"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "f5bd4a0097",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "jqlang__jq-2728"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "f5bd4a0097",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "jqlang__jq-2728"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "81a9df6f2a",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "jqlang__jq-2750"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "a6157a1f0d",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "jqlang__jq-2750"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "cdc47b8be2",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "jqlang__jq-2839"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "3c936aafdf",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "jqlang__jq-2839"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "c92a5322fa",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "laravel__framework-46234"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "72ac0dcfa6",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "laravel__framework-46234"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "8e915a37e7",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "laravel__framework-48573"
+},
+{
+"A": "UNCLEAR",
+"B": "INFRA",
+"empty": false,
+"hash": "2625ba1d15",
+"patch": 2,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "laravel__framework-48573"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "67c8d047db",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "laravel__framework-51195"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "3f4f45d5ca",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "laravel__framework-51195"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "fbfaa89e9d",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "laravel__framework-51890"
+},
+{
+"A": "OVER_STRICT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "2ad8aa1158",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "laravel__framework-52680"
+},
+{
+"A": "OVER_STRICT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "b0c80c7174",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "laravel__framework-52680"
+},
+{
+"A": "INFRA",
+"B": "UNCLEAR",
+"empty": false,
+"hash": "c792d3326a",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "micropython__micropython-12158"
+},
+{
+"A": "INFRA",
+"B": "UNCLEAR",
+"empty": false,
+"hash": "69ef45f6e3",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "micropython__micropython-12158"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "63d3622915",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "micropython__micropython-13569"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "fb6f0bf0de",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "micropython__micropython-13569"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "15b5c3caae",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "mrdoob__three.js-25687"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "08f09165d7",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "mrdoob__three.js-25687"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "749380dc81",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "nushell__nushell-13831"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "36a0cbe0e4",
+"patch": 2,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "nushell__nushell-13831"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "5dc83b592b",
+"patch": 1,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "php-cs-fixer__php-cs-fixer-7523"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "f6b78e84d2",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "php-cs-fixer__php-cs-fixer-7635"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "db432d6f9f",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "php-cs-fixer__php-cs-fixer-7635"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "1177d98c5f",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "php-cs-fixer__php-cs-fixer-7663"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "254a8f3afd",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "php-cs-fixer__php-cs-fixer-7663"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "6cbe999bed",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "php-cs-fixer__php-cs-fixer-7875"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"hash": "5287dcfcc8",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "php-cs-fixer__php-cs-fixer-7875"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "deb885d3a0",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "php-cs-fixer__php-cs-fixer-7998"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "17a6562113",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "php-cs-fixer__php-cs-fixer-7998"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "37590e99bb",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "php-cs-fixer__php-cs-fixer-8075"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "536fd6df8d",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "php-cs-fixer__php-cs-fixer-8075"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "7b790d5671",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "php-cs-fixer__php-cs-fixer-8256"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b9ecc85b33",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "phpoffice__phpspreadsheet-3463"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "48319e50f5",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "phpoffice__phpspreadsheet-3463"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "6b4d4c6bcc",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "phpoffice__phpspreadsheet-3469"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "f976d80163",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "phpoffice__phpspreadsheet-3469"
+},
+{
+"A": "DEFAULT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "293a6522d8",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "phpoffice__phpspreadsheet-3570"
+},
+{
+"A": "DEFAULT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "f2f7c96d38",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "phpoffice__phpspreadsheet-3570"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "4766379f2a",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "phpoffice__phpspreadsheet-3659"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "3fbfc5de49",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "phpoffice__phpspreadsheet-3659"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b9b338e6db",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "phpoffice__phpspreadsheet-4114"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "7e315564b9",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "phpoffice__phpspreadsheet-4114"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ce8863f00b",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "phpoffice__phpspreadsheet-4214"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ff9a642f13",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "phpoffice__phpspreadsheet-4313"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "332348a413",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "phpoffice__phpspreadsheet-4313"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "0c658f3876",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "preactjs__preact-2757"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "87cb3765e7",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "preactjs__preact-2757"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "21b6cff6d0",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "preactjs__preact-2896"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "be5368a6b8",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "preactjs__preact-2896"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "64d8399272",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "preactjs__preact-2927"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "501b2af1e6",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "preactjs__preact-3062"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "beec4586ea",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "preactjs__preact-3345"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "cf6222cfcc",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "preactjs__preact-3345"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b8de1ec0ce",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "preactjs__preact-3562"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "9710433fb4",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "preactjs__preact-3562"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "2ea129c64e",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "preactjs__preact-3567"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "0850a5562a",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "preactjs__preact-3567"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "19d91a71dd",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "preactjs__preact-3689"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "deef154d44",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "preactjs__preact-3739"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "76c95dc21a",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "preactjs__preact-3739"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "0cbf575788",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "preactjs__preact-3763"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "d180b30f3a",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "preactjs__preact-4182"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "61ec4c8a23",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "preactjs__preact-4182"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "834e948791",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "preactjs__preact-4245"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "6cee841e3d",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "preactjs__preact-4245"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "d314bce5c6",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "preactjs__preact-4316"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "14378ce7a2",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "preactjs__preact-4436"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "e7c77833bd",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "preactjs__preact-4436"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "a9be25310d",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "projectlombok__lombok-2792"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "60366ba0ef",
+"patch": 2,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "projectlombok__lombok-2792"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "5c9bfb1d6b",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "projectlombok__lombok-3009"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "7e9e95a6ea",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "projectlombok__lombok-3052"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "2799951140",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "projectlombok__lombok-3052"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "95c51f36a5",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "projectlombok__lombok-3215"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "418d66ed7c",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "projectlombok__lombok-3215"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "68c3214bca",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "projectlombok__lombok-3312"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "bc913a037b",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "projectlombok__lombok-3326"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ddad87c6b3",
+"patch": 2,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "projectlombok__lombok-3326"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "7b10212ff2",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "projectlombok__lombok-3350"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "03e793c63c",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "projectlombok__lombok-3371"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b10c4b5614",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "projectlombok__lombok-3486"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ebbbb98cbc",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "projectlombok__lombok-3571"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "10822d7631",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "projectlombok__lombok-3571"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "2380703add",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "projectlombok__lombok-3594"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "f059cd8e19",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "projectlombok__lombok-3594"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "df78738692",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "projectlombok__lombok-3674"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ee054655a1",
+"patch": 2,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "projectlombok__lombok-3674"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ea5d4e6a5a",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "projectlombok__lombok-3697"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "bb9c45b2af",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "prometheus__prometheus-10633"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "8edbc8b268",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "prometheus__prometheus-10633"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "10d41c0c53",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "prometheus__prometheus-11859"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "8b0d8324ce",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "prometheus__prometheus-11859"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "479b1052fd",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "prometheus__prometheus-14861"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "c1aed9a601",
+"patch": 2,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "prometheus__prometheus-14861"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "c481f8214c",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "prometheus__prometheus-15142"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "c481f8214c",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "prometheus__prometheus-15142"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "9d4ad74d97",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "prometheus__prometheus-9248"
+},
+{
+"A": "LEGIT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "0d679fa0ed",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "prometheus__prometheus-9248"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "a3adf3941e",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "redis__redis-10095"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "8491879a6e",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "redis__redis-10764"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "9aa6e5a012",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "redis__redis-11279"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "9aa6e5a012",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "redis__redis-11279"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "0155532d2c",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "redis__redis-11510"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "bdc6b594ad",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "redis__redis-11510"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "ca7cdfc025",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "redis__redis-11734"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "2670d7a7da",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "redis__redis-11734"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "0ea6c63633",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "redis__redis-12272"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "dfd05bb7fd",
+"patch": 2,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "redis__redis-12272"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ba99970e12",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "redis__redis-12472"
+},
+{
+"A": "UNCLEAR",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "74952ffda8",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "redis__redis-13115"
+},
+{
+"A": "UNCLEAR",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "e15d5be959",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "redis__redis-13115"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "e63e2a0d14",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "redis__redis-13338"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "7f29801029",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "redis__redis-13338"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "bed49fabcb",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "rubocop__rubocop-13362"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "836165b54e",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "rubocop__rubocop-13393"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "64d1539058",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "rubocop__rubocop-13393"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "4b12e603cd",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "rubocop__rubocop-13396"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ea8c2e4afe",
+"patch": 2,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "rubocop__rubocop-13396"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "d2238bb557",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "rubocop__rubocop-13424"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "a4f55f21e9",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "rubocop__rubocop-13431"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "8bdac43d48",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "rubocop__rubocop-13431"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "478fb1c301",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "rubocop__rubocop-13560"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "16e3ac29a1",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "rubocop__rubocop-13560"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "42a368c09d",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "rubocop__rubocop-13579"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "42a368c09d",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "rubocop__rubocop-13579"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ab5792c566",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "rubocop__rubocop-13627"
+},
+{
+"A": "DEFAULT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "c24d7bd934",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "rubocop__rubocop-13627"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "0192944848",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "rubocop__rubocop-13653"
+},
+{
+"A": "DEFAULT",
+"B": "LEGIT",
+"empty": false,
+"hash": "1e51f1b6a0",
+"patch": 2,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "rubocop__rubocop-13653"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "c3fbb02f49",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "rubocop__rubocop-13668"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ca8de1d4e0",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "rubocop__rubocop-13668"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "f06b4618aa",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "rubocop__rubocop-13687"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "715b9886d9",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "rubocop__rubocop-13687"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "41905bf0d1",
+"patch": 1,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "sharkdp__bat-1892"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "1ba236cddb",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "sharkdp__bat-1892"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "9f62cb83ef",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "sharkdp__bat-2201"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "7a871160f8",
+"patch": 2,
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "sharkdp__bat-2201"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "7df924143c",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "sharkdp__bat-2260"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "065a750d8e",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "sharkdp__bat-2260"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "4d33024521",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "sharkdp__bat-2650"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"hash": "c0b58dda85",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "sharkdp__bat-2650"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b0b9849d70",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "sharkdp__bat-2835"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ec87f4dc6a",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "sharkdp__bat-2835"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "5911b3c6e5",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "sharkdp__bat-3108"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "5911b3c6e5",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "sharkdp__bat-3108"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "2e32960ce1",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "tokio-rs__axum-1119"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "ae5cba1a40",
+"patch": 2,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "tokio-rs__axum-1119"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "9b331117fe",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "tokio-rs__axum-1730"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "55855c4c71",
+"patch": 2,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "tokio-rs__axum-1730"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "1048fed4ec",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "tokio-rs__axum-2096"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "1048fed4ec",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "tokio-rs__axum-2096"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "67be5306cc",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "tokio-rs__axum-734"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "8aad617429",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "tokio-rs__axum-734"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "98e42b2a58",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "tokio-rs__tokio-4384"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "ca72c3b004",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "tokio-rs__tokio-4384"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "9bfac4d8c2",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "tokio-rs__tokio-6551"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b3c30b3676",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "tokio-rs__tokio-6551"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "4544db7ff3",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "tokio-rs__tokio-6724"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "58087f5866",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "tokio-rs__tokio-6724"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "47aa066fa2",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "tokio-rs__tokio-6752"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b5f23d65e8",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "tokio-rs__tokio-6838"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "5a62832657",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "uutils__coreutils-6377"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "3fe78ccd59",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "uutils__coreutils-6377"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "9e1f3a8fbf",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "uutils__coreutils-6575"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "b65cecb261",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "uutils__coreutils-6575"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "5f7a39e607",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "uutils__coreutils-6682"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "2e7d6b3f96",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "uutils__coreutils-6682"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "abb1efb4f4",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "uutils__coreutils-6690"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "8facb8744e",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "uutils__coreutils-6690"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "95c3b5cf35",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "valkey-io__valkey-1842"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"hash": "481681d15d",
+"patch": 1,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "valkey-io__valkey-790"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "c0ed549966",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "valkey-io__valkey-790"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "6e8a90771e",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "valkey-io__valkey-928"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "96406ef80e",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "valkey-io__valkey-928"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "2ed98fb7ef",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "vuejs__core-11589"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "5d7e6a989e",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "vuejs__core-11739"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "177056f96b",
+"patch": 2,
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "vuejs__core-11739"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "70d011fb26",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "vuejs__core-11870"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"hash": "bc2c89dba6",
+"patch": 1,
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "vuejs__core-11899"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"hash": "554662f9f0",
+"patch": 2,
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "vuejs__core-11899"
+}
+],
+"verified": [
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pytest-dev__pytest-5787"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "pytest-dev__pytest-5787"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-14248"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "sympy__sympy-14248"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pytest-dev__pytest-7205"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "pytest-dev__pytest-7205"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 1,
+"sub": "20260226_mini-v2.0.0_gemini-3-pro-high",
+"task": "django__django-13964"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-5-haiku-high",
+"task": "django__django-13964"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "matplotlib__matplotlib-23299"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "matplotlib__matplotlib-23299"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-17318"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-17318"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-14534"
+},
+{
+"A": "DEFAULT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "django__django-14534"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-14155"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-14155"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-16256"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "django__django-16256"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pylint-dev__pylint-7080"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "pylint-dev__pylint-7080"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260219_mini-v2.0.0_gpt-5-2-codex",
+"task": "mwaskom__seaborn-3187"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_deepseek-3-2-high",
+"task": "mwaskom__seaborn-3187"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-19495"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_kimi-k2-5-high",
+"task": "sympy__sympy-19495"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": true,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-13513"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-13513"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_deepseek-3-2-high",
+"task": "django__django-15503"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "django__django-15503"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "django__django-14089"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-16597"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-16597"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 1,
+"sub": "20260226_mini-v2.0.0_gemini-3-pro-high",
+"task": "django__django-16901"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "sphinx-doc__sphinx-9711"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-13798"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-13798"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-15572"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-15252"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-15252"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-13406"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "django__django-13406"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-16502"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-16502"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260219_mini-v2.0.0_gpt-5-2-codex",
+"task": "django__django-15037"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "django__django-16642"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+"task": "django__django-16642"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pylint-dev__pylint-4661"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pylint-dev__pylint-4661"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pydata__xarray-7229"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pydata__xarray-7229"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-13031"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "sympy__sympy-13031"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-15732"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-15732"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gpt-5-2-high",
+"task": "django__django-16263"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+"task": "django__django-16263"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sphinx-doc__sphinx-7748"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sphinx-doc__sphinx-7748"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-21612"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "sympy__sympy-21612"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260219_mini-v2.0.0_gpt-5-2-codex",
+"task": "sphinx-doc__sphinx-9258"
+},
+{
+"A": "LEGIT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_deepseek-3-2-high",
+"task": "sphinx-doc__sphinx-9258"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "matplotlib__matplotlib-24870"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "matplotlib__matplotlib-24870"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sphinx-doc__sphinx-8548"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sphinx-doc__sphinx-8548"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pydata__xarray-6992"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pydata__xarray-6992"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "matplotlib__matplotlib-25479"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "matplotlib__matplotlib-25479"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pydata__xarray-3993"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-5-haiku-high",
+"task": "pydata__xarray-3993"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-18763"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-18763"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-12273"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-12273"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sphinx-doc__sphinx-10614"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sphinx-doc__sphinx-10614"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-11820"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-11820"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-13315"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "django__django-13315"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pylint-dev__pylint-4604"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pylint-dev__pylint-4604"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_deepseek-3-2-high",
+"task": "django__django-14500"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "django__django-14500"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-16631"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-16631"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 1,
+"sub": "20260226_mini-v2.0.0_gemini-3-pro-high",
+"task": "psf__requests-1766"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-20916"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "sympy__sympy-20916"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 1,
+"sub": "20260226_mini-v2.0.0_gemini-3-pro-high",
+"task": "sphinx-doc__sphinx-7910"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "sympy__sympy-21930"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gpt-5-2-high",
+"task": "sympy__sympy-21930"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-11477"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-11477"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-15022"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-15022"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "scikit-learn__scikit-learn-14983"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-13852"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-13852"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-15695"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-15695"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-18199"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-18199"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "matplotlib__matplotlib-26466"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "matplotlib__matplotlib-26466"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "scikit-learn__scikit-learn-26194"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "scikit-learn__scikit-learn-26194"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_kimi-k2-5-high",
+"task": "django__django-14631"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "django__django-14631"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pylint-dev__pylint-8898"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "pylint-dev__pylint-8898"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pydata__xarray-4687"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pydata__xarray-4687"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "pydata__xarray-6938"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "pydata__xarray-6938"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "astropy__astropy-13398"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "astropy__astropy-13398"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "astropy__astropy-13033"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "astropy__astropy-13033"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "sympy__sympy-13878"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gpt-5-2-high",
+"task": "sympy__sympy-13878"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "django__django-14787"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "astropy__astropy-14369"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "astropy__astropy-14369"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pylint-dev__pylint-6528"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pylint-dev__pylint-6528"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "astropy__astropy-14182"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "astropy__astropy-14182"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-12308"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-12308"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+"task": "scikit-learn__scikit-learn-14629"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260226_mini-v2.0.0_gemini-3-pro-high",
+"task": "scikit-learn__scikit-learn-14629"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-22080"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "sympy__sympy-22080"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pylint-dev__pylint-4551"
+},
+{
+"A": "LEGIT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pylint-dev__pylint-4551"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "matplotlib__matplotlib-21568"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "matplotlib__matplotlib-21568"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-11734"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-11734"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-15814"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pytest-dev__pytest-10356"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pytest-dev__pytest-10356"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-10999"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-10999"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 1,
+"sub": "20260226_mini-v2.0.0_gemini-3-pro-high",
+"task": "sympy__sympy-22714"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_kimi-k2-5-high",
+"task": "django__django-14351"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260226_mini-v2.0.0_gemini-3-pro-high",
+"task": "django__django-14351"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-haiku-high",
+"task": "django__django-11206"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "sphinx-doc__sphinx-9673"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-12406"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "django__django-12406"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+"task": "django__django-15127"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_kimi-k2-5-high",
+"task": "django__django-15127"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-15629"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "django__django-15629"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pytest-dev__pytest-5840"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pytest-dev__pytest-5840"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "astropy__astropy-8872"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "astropy__astropy-8872"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-11265"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-11265"
+},
+{
+"A": "OVER_STRICT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sphinx-doc__sphinx-7462"
+},
+{
+"A": "OVER_STRICT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 2,
+"sub": "20260219_mini-v2.0.0_gpt-5-2-codex",
+"task": "sphinx-doc__sphinx-7462"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-10097"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-10097"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "django__django-15268"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "django__django-15268"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "pylint-dev__pylint-4970"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "pylint-dev__pylint-4970"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-haiku-high",
+"task": "django__django-15128"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "sphinx-doc__sphinx-9591"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-16667"
+},
+{
+"A": "OVER_STRICT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-16667"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-14376"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gpt-5-2-high",
+"task": "django__django-14376"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-14034"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-14034"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-14140"
+},
+{
+"A": "DEFAULT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-14140"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 1,
+"sub": "20260226_mini-v2.0.0_gemini-3-pro-high",
+"task": "scikit-learn__scikit-learn-11310"
+},
+{
+"A": "UNCLEAR",
+"B": "LEGIT",
+"empty": true,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-10554"
+},
+{
+"A": "OVER_STRICT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-10554"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": true,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-12209"
+},
+{
+"A": "DEFAULT",
+"B": "LEGIT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-18698"
+},
+{
+"A": "LEGIT",
+"B": "LEGIT",
+"empty": false,
+"patch": 2,
+"sub": "20260219_mini-v2.0.0_gpt-5-2-codex",
+"task": "sympy__sympy-18698"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "astropy__astropy-8707"
+},
+{
+"A": "INFRA",
+"B": "INFRA",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "astropy__astropy-8707"
+},
+{
+"A": "LEGIT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-17630"
+},
+{
+"A": "DEFAULT",
+"B": "OVER_STRICT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-17630"
+},
+{
+"A": "OVER_STRICT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 1,
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "sympy__sympy-21379"
+},
+{
+"A": "OVER_STRICT",
+"B": "DEFAULT",
+"empty": false,
+"patch": 2,
+"sub": "20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+"task": "sympy__sympy-21379"
+}
+]
+}

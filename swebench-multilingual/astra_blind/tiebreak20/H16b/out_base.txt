@@ -1,0 +1,15 @@
+Unable to find image 'mirror.gcr.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-17318:latest' locally
+a ok I True
+c raises IndexError
+b sqrt(2) + sqrt(3)
+b 1 + sqrt(2)
+b sqrt(1 + sqrt(3))
+b sqrt(11 - 2*sqrt(29)) + sqrt(5)
+b x + sqrt(2)
+b 1/2 + sqrt(3)/2
+b -1 + sqrt(2)
+b (-sqrt(30) + 2*sqrt(3) + 3*sqrt(2))/12
+b (x - sqrt(3))/(x**2 - 3)
+b (5, 3, 1 + 2*sqrt(6))
+b (2, 1, sqrt(3))
+b (3, sqrt(2) + sqrt(5) + 3, sqrt(5)/7 + sqrt(10))

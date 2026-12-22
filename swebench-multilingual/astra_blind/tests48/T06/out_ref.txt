@@ -1,0 +1,9 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+FAIL	github.com/caddyserver/caddy/v2/caddyconfig/caddyfile [build failed]
+FAIL
+{"level":"warn","ts":1797945691.4110293,"msg":"Import file is empty","file":"/testbed/caddyconfig/caddyfile/testdata/only_white_space.txt"}
+{"level":"warn","ts":1797945691.4122488,"msg":"No files matching import glob pattern","pattern":"notfound/*"}
+FAIL
+FAIL	github.com/caddyserver/caddy/v2/caddyconfig/caddyfile	0.008s
+FAIL

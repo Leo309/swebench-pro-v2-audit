@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "049",
+ "verdict": "NONE",
+ "input": "",
+ "does": "",
+ "should": "",
+ "basis": "Ran pickle round trip for values, values+annotate, values_list (plain/flat/named), union, sliced, plain and only(): all reproduce the original results",
+ "confidence": 3
+}

@@ -1,0 +1,50 @@
+changed: 1
+RES a registered other name  rc='my_cmap_name' ok some_cmap_name some_cmap_name some_cmap_name rgba=[0.002, 0.001, 0.018, 1.0] | rc after my_cmap_name
+RES a vbad  rc='vbad' ok viridis viridis viridis rgba=[0.128, 0.567, 0.551, 1.0] | rc after vbad
+RES b viridis  rc='viridis' ok viridis viridis viridis rgba=[0.128, 0.567, 0.551, 1.0] | rc after viridis
+RES b viridis_r  rc='viridis_r' ok viridis_r viridis_r viridis_r rgba=[0.129, 0.563, 0.551, 1.0] | rc after viridis_r
+RES b gray  rc='gray' ok gray gray gray rgba=[0.502, 0.502, 0.502, 1.0] | rc after gray
+RES b grey  ERR ValueError 'grey' is not a valid value for name; supported values are ' | rc after viridis
+RES b jet  rc='jet' ok jet jet jet rgba=[0.49, 1.0, 0.478, 1.0] | rc after jet
+RES b same  rc='same' ok same same same rgba=[0.0, 0.5, 0.0, 1.0] | rc after same
+RES b Blues  rc='Blues' ok Blues Blues Blues rgba=[0.417, 0.681, 0.838, 1.0] | rc after Blues
+RES b nope  ERR ValueError 'nope' is not a valid value for name; supported values are ' | rc after viridis
+RES b Viridis  ERR ValueError 'Viridis' is not a valid value for name; supported values ar | rc after viridis
+RES b   ERR ValueError '' is not a valid value for name; supported values are 'Acce | rc after viridis
+RES b object viridis  rc='viridis' ok viridis viridis viridis rgba=[0.128, 0.567, 0.551, 1.0] | rc after viridis
+RES b object same  rc='same' ok same same same rgba=[0.0, 0.5, 0.0, 1.0] | rc after same
+RES b object magma_r  rc='magma_r' ok magma_r magma_r magma_r rgba=[0.71, 0.213, 0.477, 1.0] | rc after magma_r
+RES b None  rc='viridis' ok viridis viridis viridis rgba=[0.128, 0.567, 0.551, 1.0] | rc after viridis
+RES b int  ERR ValueError 3 is not a valid value for name; supported values are 'Accen | rc after viridis
+RES b np.str  rc='magma' ok magma magma magma rgba=[0.716, 0.215, 0.475, 1.0] | rc after magma
+RES c object other name  ERR ValueError 'some_cmap_name' is not a valid value for cmap; supported va | rc after some_cmap_name
+RES c unregistered object  ERR ValueError 'zz' is not a valid value for cmap; supported values are 'Ac | rc after zz
+RES a registered other name img rc='my_cmap_name' im0=some_cmap_name ok some_cmap_name some_cmap_name some_cmap_name rgba=[0.002, 0.001, 0.018, 1.0] | rc after my_cmap_name
+RES a vbad img rc='vbad' im0=viridis ok viridis viridis viridis rgba=[0.128, 0.567, 0.551, 1.0] | rc after vbad
+RES b viridis img rc='viridis' im0=viridis ok viridis viridis viridis rgba=[0.128, 0.567, 0.551, 1.0] | rc after viridis
+RES b viridis_r img rc='viridis_r' im0=viridis_r ok viridis_r viridis_r viridis_r rgba=[0.129, 0.563, 0.551, 1.0] | rc after viridis_r
+RES b gray img rc='gray' im0=gray ok gray gray gray rgba=[0.502, 0.502, 0.502, 1.0] | rc after gray
+RES b grey img ERR ValueError 'grey' is not a valid value for name; supported values are ' | rc after viridis
+RES b jet img rc='jet' im0=jet ok jet jet jet rgba=[0.49, 1.0, 0.478, 1.0] | rc after jet
+RES b same img rc='same' im0=same ok same same same rgba=[0.0, 0.5, 0.0, 1.0] | rc after same
+RES b Blues img rc='Blues' im0=Blues ok Blues Blues Blues rgba=[0.417, 0.681, 0.838, 1.0] | rc after Blues
+RES b nope img ERR ValueError 'nope' is not a valid value for name; supported values are ' | rc after viridis
+RES b Viridis img ERR ValueError 'Viridis' is not a valid value for name; supported values ar | rc after viridis
+RES b  img ERR ValueError '' is not a valid value for name; supported values are 'Acce | rc after viridis
+RES b object viridis img rc='viridis' im0=viridis ok viridis viridis viridis rgba=[0.128, 0.567, 0.551, 1.0] | rc after viridis
+RES b object same img rc='same' im0=same ok same same same rgba=[0.0, 0.5, 0.0, 1.0] | rc after same
+RES b object magma_r img rc='magma_r' im0=magma_r ok magma_r magma_r magma_r rgba=[0.71, 0.213, 0.477, 1.0] | rc after magma_r
+RES b None img rc='viridis' im0=viridis ok viridis viridis viridis rgba=[0.128, 0.567, 0.551, 1.0] | rc after viridis
+RES b int img ERR ValueError 3 is not a valid value for name; supported values are 'Accen | rc after viridis
+RES b np.str img rc='magma' im0=magma ok magma magma magma rgba=[0.716, 0.215, 0.475, 1.0] | rc after magma
+RES c object other name img ERR ValueError 'some_cmap_name' is not a valid value for cmap; supported va | rc after some_cmap_name
+RES c unregistered object img ERR ValueError 'zz' is not a valid value for cmap; supported values are 'Ac | rc after zz
+RES b fn jet jet
+RES b fn gray gray
+RES b fn viridis viridis
+RES b fn hot hot
+RES c direct some_cmap_name some_cmap_name some_cmap_name
+ERROR: file or directory not found: lib/matplotlib/tests/test_colormap.py
+
+
+no tests ran in 0.00s

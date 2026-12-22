@@ -1,0 +1,56 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+/w/rejected.patch:15: trailing whitespace.
+		
+/w/rejected.patch:36: trailing whitespace.
+		
+warning: 2 lines add whitespace errors.
+changed: 3
+RES a A extends B | javac rc=0  run=3  | ecj rc=0  | sig=340a3d17
+RES a A extends C | javac rc=0  run=4  | ecj rc=0  | sig=69fc5807
+RES a A extends B extends C | javac rc=0  run=4  | ecj rc=0  | sig=26e1c023
+RES a toBuilder | javac rc=0  run=4  | ecj rc=0  | sig=340a3d17
+RES b plain | javac rc=0  run=5  | ecj rc=0  | sig=04220fbb
+RES b class named B | javac rc=0  run=5  | ecj rc=0  | sig=27dbb403
+RES b class named C, field B | javac rc=0  run=5  | ecj rc=0  | sig=27b4dc6c
+RES b type params B C | javac rc=1 name clash: <B,C>builder() in A and builder() in P have the same erasure, yet neither hides the other  | ecj rc=255 Name clash: The method builder() of type A<B,C> has the same erasure as builder() of type P but does not hide  | sig=d41d8cd9
+RES b generic super | javac rc=0  run=k  | ecj rc=0  | sig=2e8eea9d
+RES b qualified super | javac rc=0  run=7  | ecj rc=0  | sig=5eeef84e
+RES b singular default | javac rc=0  run=9  | ecj rc=0  | sig=04220fbb
+RES b no extends | javac rc=0  run=7  | ecj rc=0  | sig=daf7fd9c
+RES b abstract | javac rc=0  run=7  | ecj rc=0  | sig=04220fbb
+RES b implements | javac rc=0  run=7  | ecj rc=0  | sig=04220fbb
+RES c qualified B.In | javac rc=1 cannot find symbol  | ecj rc=255 Illegal qualified access from the type parameter B | sig=d41d8cd9
+RES c generic B<String> | javac rc=0  run=g  | ecj rc=0  | sig=a596107a
+RES c type argument B | javac rc=1 type argument C#1 is not within bounds of type-variable C#2  | ecj rc=255 Bound mismatch: The type C is not a valid substitute for the bounded parameter <C extends P<T>> of the type P< | sig=d41d8cd9
+RES c implements B | javac rc=0  run=7  | ecj rc=0  | sig=04220fbb
+RES b delombok CheckerFrameworkSuperBuilder.java e989c97621
+RES b delombok ConstructorsWithSuperBuilderDefaults.java 21b1465ff5
+RES b delombok JacksonizedSuperBuilderSimple.java 3b96c060e9
+RES b delombok JacksonizedSuperBuilderWithJsonDeserialize.java da697e554e
+RES b delombok NullAnnotatedCheckerFrameworkSuperBuilder.java 893b20a8e9
+RES b delombok SuperBuilderAbstract.java 185a2e2a52
+RES b delombok SuperBuilderAbstractToBuilder.java bba47f409a
+RES b delombok SuperBuilderBasic.java fe5cc5f1ad
+RES b delombok SuperBuilderBasicToBuilder.java 3523bb317e
+RES b delombok SuperBuilderCustomized.java 8fe516b026
+RES b delombok SuperBuilderCustomizedWithSetterPrefix.java bfd1cbec62
+RES b delombok SuperBuilderInAnonymousClass.java cdaab17a17
+RES b delombok SuperBuilderInitializer.java 0f2b529ac5
+RES b delombok SuperBuilderNameClashes.java 889310661c
+RES b delombok SuperBuilderNestedGenericTypes.java c803984920
+RES b delombok SuperBuilderOnRecord.java 377aa812b9
+RES b delombok SuperBuilderSingularAnnotatedTypes.java aec233e6de
+RES b delombok SuperBuilderSingularCustomized.java ede8d23ae2
+RES b delombok SuperBuilderSingularToBuilderGuava.java cc588021c2
+RES b delombok SuperBuilderWithCustomBuilderClassName.java 26075da10a
+RES b delombok SuperBuilderWithCustomBuilderMethod.java ba8e3d0835
+RES b delombok SuperBuilderWithDefaultsAndTargetTyping.java e92143acf1
+RES b delombok SuperBuilderWithDefaults.java 85a470021a
+RES b delombok SuperBuilderWithExistingConstructor.java 221ed01681
+RES b delombok SuperBuilderWithGenerics2.java 91818a5ce5
+RES b delombok SuperBuilderWithGenerics3.java a6d65f9270
+RES b delombok SuperBuilderWithGenericsAndToBuilder.java 2cfda46797
+RES b delombok SuperBuilderWithGenerics.java 83762e07e0
+RES b delombok SuperBuilderWithNonNull.java 5308854802
+RES b delombok SuperBuilderWithPrefixes.java 174e2eff73
+RES b delombok SuperBuilderWithSetterPrefix.java dfbedc4bff

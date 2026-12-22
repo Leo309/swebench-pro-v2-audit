@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "013",
+ "verdict": "MINOR",
+ "input": "dirhtml builder, svg output, diagram on non-index page 'foo' linking to 'bar' (refuri '../bar/#X')",
+ "does": "resolves against dirname('foo')='' so the link becomes '../../bar/', outside the site; also a refid link becomes foo.html#x, which dirhtml does not create",
+ "should": "../bar/#X relative to _images",
+ "basis": "sphinx/ext/graphviz.py fix_svg_relative_paths vs builders/dirhtml.py get_outfilename; already broken before patch, issue uses -b html, whose root and nested examples trace correctly",
+ "confidence": 2
+}

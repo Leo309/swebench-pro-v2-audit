@@ -1,0 +1,46 @@
+changed: 0
+RES a checkbox custom auto_id [('id_name_0', 'my_name_0', 'John'), ('id_name_1', 'my_name_1', 'Paul')]
+RES a checkbox attrs id [('id_name_0', 'foo_0', 'John'), ('id_name_1', 'foo_1', 'Paul')]
+RES b checkbox default [('id_name_0', 'id_name_0', 'John'), ('id_name_1', 'id_name_1', 'Paul')]
+RES b checkbox prefix [('id_pp-name_0', 'id_pp-name_0', 'John'), ('id_pp-name_1', 'id_pp-name_1', 'Paul')]
+RES c checkbox auto_id False [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b checkbox groups [('id_name_0', 'id_name_0', 'John'), ('id_name_1', 'id_name_1', 'Paul'), ('id_name_2_0', 'id_name_2_0', 'X')]
+RES b checkbox attrs class [('id_name_0', 'id_name_0', 'John'), ('id_name_1', 'id_name_1', 'Paul')]
+RES c checkbox auto_id True [('id_name_0', 'name_0', 'John'), ('id_name_1', 'name_1', 'Paul')]
+RES b tpl checkbox '<label for="id_name_0"><input type="checkbox" name="name" value="j" id="id_name_0"></label><label for="id_name_1"><input type="checkbox" name="name" value="p" id="id_name_1"></label>||<tr><th><label>Name:</label></th><td><ul id="id_name">\n    <li><label for="id_name_0"><input type="checkbox" name="name" value="j" id="id_name_0">\n John</label>\n\n</li>\n    <li><label for="id_name_1"><input type="checkbox" name="name" value="p" id="id_name_1">\n Paul</label>\n\n</li>\n</ul></td></tr>'
+RES a radio custom auto_id [('id_name_0', 'my_name_0', 'John'), ('id_name_1', 'my_name_1', 'Paul')]
+RES a radio attrs id [('id_name_0', 'foo_0', 'John'), ('id_name_1', 'foo_1', 'Paul')]
+RES b radio default [('id_name_0', 'id_name_0', 'John'), ('id_name_1', 'id_name_1', 'Paul')]
+RES b radio prefix [('id_pp-name_0', 'id_pp-name_0', 'John'), ('id_pp-name_1', 'id_pp-name_1', 'Paul')]
+RES c radio auto_id False [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b radio groups [('id_name_0', 'id_name_0', 'John'), ('id_name_1', 'id_name_1', 'Paul'), ('id_name_2_0', 'id_name_2_0', 'X')]
+RES b radio attrs class [('id_name_0', 'id_name_0', 'John'), ('id_name_1', 'id_name_1', 'Paul')]
+RES c radio auto_id True [('id_name_0', 'name_0', 'John'), ('id_name_1', 'name_1', 'Paul')]
+RES b tpl radio '<label for="id_name_0"><input type="radio" name="name" value="j" id="id_name_0" required></label><label for="id_name_1"><input type="radio" name="name" value="p" id="id_name_1" required></label>||<tr><th><label>Name:</label></th><td><ul id="id_name">\n    <li><label for="id_name_0"><input type="radio" name="name" value="j" required id="id_name_0">\n John</label>\n\n</li>\n    <li><label for="id_name_1"><input type="radio" name="name" value="p" required id="id_name_1">\n Paul</label>\n\n</li>\n</ul></td></tr>'
+RES b select custom auto_id [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b select attrs id [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b select default [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b select prefix [('id_pp-name_0', None, 'John'), ('id_pp-name_1', None, 'Paul')]
+RES c select auto_id False [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b select groups [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul'), ('id_name_2_0', None, 'X')]
+RES b select attrs class [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES c select auto_id True [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b tpl select '<label for="id_name_0"><option value="j">John</option></label><label for="id_name_1"><option value="p">Paul</option></label>|id_name|<tr><th><label for="id_name">Name:</label></th><td><select name="name" id="id_name">\n  <option value="j">John</option>\n\n  <option value="p">Paul</option>\n\n</select></td></tr>'
+RES b selectm custom auto_id [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b selectm attrs id [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b selectm default [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b selectm prefix [('id_pp-name_0', None, 'John'), ('id_pp-name_1', None, 'Paul')]
+RES c selectm auto_id False [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b selectm groups [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul'), ('id_name_2_0', None, 'X')]
+RES b selectm attrs class [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES c selectm auto_id True [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b tpl selectm '<label for="id_name_0"><option value="j">John</option></label><label for="id_name_1"><option value="p">Paul</option></label>|id_name|<tr><th><label for="id_name">Name:</label></th><td><select name="name" required id="id_name" multiple>\n  <option value="j">John</option>\n\n  <option value="p">Paul</option>\n\n</select></td></tr>'
+RES c single t ERR KeyError('index')
+RES c single d ERR KeyError('index')
+RES c single c ERR KeyError('index')
+RES c option without id [('id_name_0', None, 'John'), ('id_name_1', None, 'Paul')]
+RES b slice ['id_name_0']
+Destroying test database for alias 'default'...
+Destroying test database for alias 'default'...
+Destroying test database for alias 'default'...
+Destroying test database for alias 'default'...

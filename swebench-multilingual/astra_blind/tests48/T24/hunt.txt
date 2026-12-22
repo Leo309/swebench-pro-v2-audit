@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "044",
+ "verdict": "MINOR",
+ "input": "a metric or recording rule named atan2, e.g. the query `atan2`",
+ "does": "is now a parse error, because ATAN2 is a keyword that was not added to metric_identifier (and/or/unless are listed there). docs/querying/operators.md is not updated either",
+ "should": "accept it as a metric name as with and/or/unless, and document the operator. `1 atan2 2` itself works",
+ "basis": "generated_parser.y:574",
+ "confidence": 2
+}

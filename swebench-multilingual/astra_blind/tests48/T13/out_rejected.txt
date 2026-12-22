@@ -1,0 +1,73 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+4
+4
+4
+RES a {:s} |H	llo|
+RES a {:?s} |"H\tllo"|
+RES b {} |['H', '\t', 'l', 'l', 'o']|
+RES b {:n} |'H', '\t', 'l', 'l', 'o'|
+RES b {::} |[H, 	, l, l, o]|
+RES b {:n:} |H, 	, l, l, o|
+RES b {::d} |[72, 9, 108, 108, 111]|
+RES b {:n:d} |72, 9, 108, 108, 111|
+RES b {} |[1, 255]|
+RES b {:n} |1, 255|
+RES b {::#x} |[0x1, 0xff]|
+RES b {:n:#x} |0x1, 0xff|
+RES b {} |[['a', 'b'], ['c']]|
+RES b {:n} |['a', 'b'], ['c']|
+RES b {:n:n} |'a', 'b', 'c'|
+RES b {::n} |['a', 'b', 'c']|
+RES b {:::d} |[[97, 98], [99]]|
+RES b {} |["x", "y\""]|
+RES b {:n} |"x", "y\""|
+RES b {::} |[x, y"]|
+RES b {::>4} |[   x,   y"]|
+RES b {} |{'a', 'b'}|
+RES b {:n} |'a', 'b'|
+RES b {} |{'k': 1}|
+RES b {:n} |'k': 1|
+RES b {} |(1, 'c', "z")|
+RES b {} |1-255|
+RES b {} |t|
+RES c {:s} |ERR invalid format specifier|
+RES c {:?} |ERR invalid format specifier|
+RES c {:sx} |ERR invalid format specifier|
+RES c {:?} |ERR invalid format specifier|
+RES c {:s} |ERR invalid format specifier|
+RES d {:s} |ab|
+RES d {:s} |cd|
+RES d {:s} |e|
+RES d {:s} ||
+RES d {:s} |a"\
+|
+RES d {:s} |ab|
+RES d {:?s} |"ab"|
+RES d {:?s} |"cd"|
+RES d {:?s} |"e"|
+RES d {:?s} |""|
+RES d {:?s} |"a\"\\\n"|
+RES d {:?s} |"ab"|
+RES d {::s} |[ab, c]|
+RES d {::?s} |["ab", "c"]|
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+RES e |H	o|"H\to"|['H', '\t', 'o']|
+RES d wide |a	|
+RES d wide |"a\t"|
+RES d wide |['a', '\t']|
+RES b2 {} |[65, 66]|
+RES b2 {:n} |65, 66|
+RES b2 {:n:c} |A, B|
+RES b2 {::c} |[A, B]|
+RES b2 {::x} |[41, 42]|
+RES b2 {} |[true, false]|
+RES b2 {::d} |[1, 0]|
+RES b2 {::.2f} |[1.50]|
+RES b2 {:n:.1f} |1.5|
+RES c2 {:ns} |a
+|
+RES c2 {:n?s} |"a\n"|
+RES c2 {:s:} |ERR invalid format specifier|
+RES c2 {:s} |ERR invalid format specifier|
+RES b2 ['a', '\n']|'a', '\n'

@@ -1,0 +1,38 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 2
+RES a after first 1 wal 0-0
+RES a open 0 old=50  | errs false last  0 0 not found
+RES a closed 0 chunk_snapshot.000001.0000032768 wal 0-1
+RES a open 1 new0=40 old=50  | errs false last /chunk_snapshot.000001.0000032768 1 32768 <nil>
+RES a closed 1 chunk_snapshot.000002.0000032768 wal 0-2
+RES a open 2 new0=40 new1=40 old=50  | errs false last /chunk_snapshot.000002.0000032768 2 32768 <nil>
+RES a closed 2 chunk_snapshot.000003.0000032768 wal 0-3
+RES b open 0 
+RES b closed 0 chunk_snapshot.000001.0000065536 wal 0-1 last /chunk_snapshot.000001.0000065536 1 65536 <nil>
+RES b open 1 s0=3000 
+RES b closed 1 chunk_snapshot.000003.0000065536 wal 0-3 last /chunk_snapshot.000003.0000065536 3 65536 <nil>
+RES b open 2 s0=3000 s1=3000 
+RES append err out of order sample
+RES b closed 2 chunk_snapshot.000004.0000000000 wal 0-4 last /chunk_snapshot.000004.0000000000 4 0 <nil>
+RES b open 3 s0=3000 s1=3000 
+RES append err out of order sample
+RES b closed 3 chunk_snapshot.000005.0000000000 wal 0-5 last /chunk_snapshot.000005.0000000000 5 0 <nil>
+RES b open 4 s0=3000 s1=3000 
+RES b closed 4 chunk_snapshot.000007.0000065536 wal 0-7 last /chunk_snapshot.000007.0000065536 7 65536 <nil>
+RES b2 wal removed wal 0-0 last /chunk_snapshot.000001.0000262144 1 262144 <nil>
+RES b2 wal removed open 
+RES b2 wal removed closed chunk_snapshot.000000.0000032768 wal 0-0
+RES b2 wal removed open again y=19930 
+RES b2 wal emptied wal -1--1 last /chunk_snapshot.000001.0000262144 1 262144 <nil>
+RES b2 wal emptied open 
+RES b2 wal emptied closed chunk_snapshot.000000.0000032768 wal 0-0
+RES b2 wal emptied open again y=19930 
+RES b2 older segments removed wal 1-1 last /chunk_snapshot.000001.0000262144 1 262144 <nil>
+RES b2 older segments removed open x=20000 
+RES b2 older segments removed closed chunk_snapshot.000002.0000032768 wal 1-2
+RES b2 older segments removed open again x=20000 y=10 
+RES b3 last /chunk_snapshot.000002.0000000020 2 20 <nil>
+RES b3 delete <nil> chunk_snapshot.000002.0000000020,chunk_snapshot.000003.0000000000.tmp,chunk_snapshot.x
+RES b3 none last  0 0 not found
+ok  	github.com/prometheus/prometheus/tsdb	0.289s
+ok  	github.com/prometheus/prometheus/tsdb	17.457s

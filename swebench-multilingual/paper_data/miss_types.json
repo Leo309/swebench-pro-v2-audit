@@ -1,0 +1,470 @@
+[
+{
+"id": "sympy__sympy-18763",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests brackets around a product; issue shows only a sum"
+},
+{
+"id": "sympy__sympy-13852",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Closed form at z=2 is not in the issue"
+},
+{
+"id": "projectlombok__lombok-3215",
+"readable": "no",
+"type": "WORDING",
+"why": "Compares exact generated type-parameter name (B4 vs harmless B2)"
+},
+{
+"id": "rubocop__rubocop-13393",
+"readable": "yes",
+"type": "CONTRADICTS",
+"why": "Issue accepts the offense, wants autocorrect fixed; test demands no offense"
+},
+{
+"id": "matplotlib__matplotlib-25479",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires renaming on register and name-insensitive colormap equality, neither requested"
+},
+{
+"id": "babel__babel-15445",
+"readable": "no",
+"type": "OTHER",
+"why": "Requires undefined rather than equivalent null for missing sourcesContent"
+},
+{
+"id": "fluent__fluentd-4311",
+"readable": "no",
+"type": "INTERNAL_API",
+"why": "Checks internal parsed config type; symbol may be converted later instead"
+},
+{
+"id": "google__gson-2479",
+"readable": "yes",
+"type": "WORDING",
+"why": "Exact exception message text not given in issue"
+},
+{
+"id": "jqlang__jq-2650",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests .a.[] iteration; issue covers only object indexes"
+},
+{
+"id": "fluent__fluentd-4030",
+"readable": "no",
+"type": "INTERNAL_API",
+"why": "Drives inner AckHandler directly, bypassing a valid lock in ForwardOutput"
+},
+{
+"id": "django__django-16642",
+"readable": "yes",
+"type": "NAME_CHOICE",
+"why": "Issue names no brotli mime type; x-brotli is a choice"
+},
+{
+"id": "caddyserver__caddy-5761",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests <<<EOF with trailing content; issue concerns << >>"
+},
+{
+"id": "sphinx-doc__sphinx-10614",
+"readable": "no",
+"type": "EXTRA_SCOPE",
+"why": "Requires intersphinx links, a separate defect; issue concerns relative links"
+},
+{
+"id": "jekyll__jekyll-9141",
+"readable": "yes",
+"type": "INTERNAL_API",
+"why": "Checks internal iterator uniqueness; issue concerns false conflict warnings"
+},
+{
+"id": "hashicorp__terraform-34900",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests computed list marks after apply; issue concerns set block plans"
+},
+{
+"id": "redis__redis-12272",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests start<end range before string; issue concerns end<start"
+},
+{
+"id": "gin-gonic__gin-3227",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests wildcard-route tsr lookup; issue concerns RedirectFixedPath on static path"
+},
+{
+"id": "sympy__sympy-18199",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires composite moduli support; issue asks only for missing zero root"
+},
+{
+"id": "php-cs-fixer__php-cs-fixer-7998",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires lower-casing leading NULL type; issue concerns constant names"
+},
+{
+"id": "rubocop__rubocop-13431",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests empty multi-line parentheses; issue concerns multi-line arguments"
+},
+{
+"id": "babel__babel-15649",
+"readable": "yes",
+"type": "INTERNAL_API",
+"why": "Checks undocumented extra.shorthand annotation; issue mentions only shorthand"
+},
+{
+"id": "django__django-10999",
+"readable": "yes",
+"type": "CONTRADICTS",
+"why": "Test rejects per-part minus signs that the issue's proposed regex accepts"
+},
+{
+"id": "django__django-13513",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests exceptions without traceback; issue concerns suppressed context"
+},
+{
+"id": "caddyserver__caddy-4943",
+"readable": "no",
+"type": "INTERNAL_API",
+"why": "Hand-built field lacks Type and asserts concrete internal result type"
+},
+{
+"id": "prometheus__prometheus-9248",
+"readable": "no",
+"type": "CONTRADICTS",
+"why": "Keeps metric name; issue says treat like arithmetic operators, which drop it"
+},
+{
+"id": "sympy__sympy-22080",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Changes unrelated C-code power formatting; issue concerns printing negated Mod"
+},
+{
+"id": "astropy__astropy-13033",
+"readable": "yes",
+"type": "WORDING",
+"why": "Exact message brackets; issue asks only for an informative exception"
+},
+{
+"id": "facebook__docusaurus-8927",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests angle-bracket URLs and stray spaces; issue concerns .md in directories"
+},
+{
+"id": "pylint-dev__pylint-4604",
+"readable": "yes",
+"type": "INTERNAL_API",
+"why": "Imports IS_PYPY constant that only the reference adds"
+},
+{
+"id": "pydata__xarray-6992",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Imposes new reset_index semantics not mentioned in the issue"
+},
+{
+"id": "prometheus__prometheus-10633",
+"readable": "no",
+"type": "MISSING_FILE",
+"why": "Expected labels need fixture parameters absent from vhosts.json"
+},
+{
+"id": "redis__redis-11734",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests BITPOS; issue names only BITCOUNT"
+},
+{
+"id": "matplotlib__matplotlib-24870",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests tricontour functions; issue names only contour"
+},
+{
+"id": "uutils__coreutils-6690",
+"readable": "yes",
+"type": "WORDING",
+"why": "Exact missing-argument error text, unrelated to the completion issue"
+},
+{
+"id": "redis__redis-11279",
+"readable": "yes",
+"type": "CONTRADICTS",
+"why": "Expects sanitize-payload flag that the issue says shouldn't be there"
+},
+{
+"id": "fastlane__fastlane-19304",
+"readable": "no",
+"type": "INTERNAL_API",
+"why": "Checks internal reader defaults; nil can be handled in zip_command"
+},
+{
+"id": "sphinx-doc__sphinx-7748",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires stripping trailing backslash from signatures; issue never mentions it"
+},
+{
+"id": "gin-gonic__gin-2755",
+"readable": "no",
+"type": "INTERNAL_API",
+"why": "Calls private getValue on malformed node with zero-capacity params"
+},
+{
+"id": "pytest-dev__pytest-5840",
+"readable": "no",
+"type": "INTERNAL_API",
+"why": "Private dict must be keyed by pathlib.Path rather than py.path.local"
+},
+{
+"id": "django__django-15695",
+"readable": "no",
+"type": "EXTRA_SCOPE",
+"why": "Calls database_forwards with states swapped relative to issue's example"
+},
+{
+"id": "vuejs__core-11899",
+"readable": "no",
+"type": "EXTRA_SCOPE",
+"why": "Requires moving a comment into nested block; issue never mentions comments"
+},
+{
+"id": "sympy__sympy-20916",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests double-struck unicode digits; issue shows ordinary digits"
+},
+{
+"id": "astropy__astropy-14369",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires rejecting product after division; issue covers only division chains"
+},
+{
+"id": "pylint-dev__pylint-4551",
+"readable": "yes",
+"type": "INTERNAL_API",
+"why": "Imports get_annotation and infer_node helpers that only the reference adds"
+},
+{
+"id": "sympy__sympy-21930",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires braces on tensors; issue limited to dagger commands"
+},
+{
+"id": "matplotlib__matplotlib-23299",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires explicit backend to survive rc_context; issue concerns get_backend closing figures"
+},
+{
+"id": "phpoffice__phpspreadsheet-3659",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires bare table names; issue uses only bracketed references"
+},
+{
+"id": "django__django-15037",
+"readable": "no",
+"type": "NAME_CHOICE",
+"why": "Requires raw column name in to_field where field name also works"
+},
+{
+"id": "rubocop__rubocop-13687",
+"readable": "yes",
+"type": "WORDING",
+"why": "Accepts only wrapped form; issue also lists the other correction"
+},
+{
+"id": "caddyserver__caddy-6051",
+"readable": "yes",
+"type": "CONTRADICTS",
+"why": "Demands error on tab-only blank line; issue proposes skipping blank lines"
+},
+{
+"id": "briannesbitt__carbon-3041",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests string timezone; issue uses a CarbonTimeZone object"
+},
+{
+"id": "django__django-14534",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires None without auto_id; issue never discusses that case"
+},
+{
+"id": "pylint-dev__pylint-4970",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests standalone symilar output; issue concerns pylint rcfile option"
+},
+{
+"id": "facebook__docusaurus-9183",
+"readable": "no",
+"type": "INTERNAL_API",
+"why": "Checks normalised config object; lowercasing at use also works"
+},
+{
+"id": "jordansissel__fpm-1829",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Rejects malformed unversioned names; issue concerns version relations"
+},
+{
+"id": "django__django-13406",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires dicts from values_list; issue covers only values()"
+},
+{
+"id": "django__django-16667",
+"readable": "yes",
+"type": "NAME_CHOICE",
+"why": "Exact '0-0-0' return value is not stated in the issue"
+},
+{
+"id": "facebook__docusaurus-9897",
+"readable": "no",
+"type": "INTERNAL_API",
+"why": "Tests one helper with CRLF; normalising in its caller also works"
+},
+{
+"id": "fmtlib__fmt-3863",
+"readable": "yes",
+"type": "CONTRADICTS",
+"why": "Expects quotes for {:s}; issue table shows none"
+},
+{
+"id": "mrdoob__three.js-25687",
+"readable": "no",
+"type": "OTHER",
+"why": "Requires default up always serialised; omitting default also round-trips"
+},
+{
+"id": "pylint-dev__pylint-4661",
+"readable": "yes",
+"type": "MISSING_FILE",
+"why": "Needs appdirs, a dependency absent from issue and repository"
+},
+{
+"id": "django__django-11820",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires E015 for chained non-relation fields; issue concerns related pk"
+},
+{
+"id": "axios__axios-6539",
+"readable": "yes",
+"type": "CONTRADICTS",
+"why": "Requires joined request to succeed; issue's expected result is an error"
+},
+{
+"id": "pylint-dev__pylint-8898",
+"readable": "yes",
+"type": "CONTRADICTS",
+"why": "Requires valid regex to be split; issue wants any valid regex accepted"
+},
+{
+"id": "fastlane__fastlane-20642",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Changes default for files without device name; issue's file names device"
+},
+{
+"id": "django__django-12406",
+"readable": "yes",
+"type": "INTERNAL_API",
+"why": "Uses new blank keyword on ModelChoiceField that only the reference adds"
+},
+{
+"id": "sympy__sympy-17318",
+"readable": "yes",
+"type": "INTERNAL_API",
+"why": "Checks private _sqrt_match return value; issue mentions it only in traceback"
+},
+{
+"id": "pydata__xarray-6938",
+"readable": "yes",
+"type": "INTERNAL_API",
+"why": "Checks to_index_variable copying, never calls swap_dims from the issue"
+},
+{
+"id": "django__django-12308",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests unserialisable tuple-key dict fallback; issue never mentions it"
+},
+{
+"id": "fluent__fluentd-3641",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires rejecting malformed endpoints; issue asks only for IPv6 support"
+},
+{
+"id": "gin-gonic__gin-3820",
+"readable": "yes",
+"type": "CONTRADICTS",
+"why": "Demands non-nil empty FileHeader; issue suggests nil pointer"
+},
+{
+"id": "caddyserver__caddy-5404",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires dropping heredoc's final newline; issue reports only a panic"
+},
+{
+"id": "prometheus__prometheus-11859",
+"readable": "no",
+"type": "INTERNAL_API",
+"why": "Setup assertion presumes staleness check lives in Head.Init"
+},
+{
+"id": "matplotlib__matplotlib-26466",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Tests OffsetFrom copying; issue concerns only annotate's xy"
+},
+{
+"id": "babel__babel-16130",
+"readable": "yes",
+"type": "WORDING",
+"why": "Snapshot fixes generated name __set; issue leaves the new name open"
+},
+{
+"id": "pytest-dev__pytest-10356",
+"readable": "yes",
+"type": "INTERNAL_API",
+"why": "Uses new consider_mro keyword on private helper, plus unstated order"
+},
+{
+"id": "django__django-11477",
+"readable": "yes",
+"type": "EXTRA_SCOPE",
+"why": "Requires resolve() kwargs change; issue concerns only translate_url"
+},
+{
+"id": "prometheus__prometheus-14861",
+"readable": "no",
+"type": "INTERNAL_API",
+"why": "Tests nil-receiver guard inside Engine.Close; guarding callers also works"
+}
+]

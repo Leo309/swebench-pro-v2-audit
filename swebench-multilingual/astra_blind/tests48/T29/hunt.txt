@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "039",
+ "verdict": "NONE",
+ "input": "'-1:-15:-30', '1:-15:30', '-1:15:30', '-15:30', '-30.1'",
+ "does": "All parse as expected; existing test inputs unchanged",
+ "should": "Same",
+ "basis": "Regex is exactly the one the issue proposes",
+ "confidence": 3
+}

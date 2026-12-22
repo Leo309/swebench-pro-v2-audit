@@ -1,0 +1,19 @@
+diff --git a/fastlane/lib/fastlane/actions/zip.rb b/fastlane/lib/fastlane/actions/zip.rb
+index 32ba76068..e610772d4 100644
+--- a/fastlane/lib/fastlane/actions/zip.rb
++++ b/fastlane/lib/fastlane/actions/zip.rb
+@@ -55,12 +55,12 @@ module Fastlane
+           command << output_path
+           command << basename
+ 
+-          unless include.empty?
++          unless include.nil? || include.empty?
+             command << "-i"
+             command += include.map { |path| File.join(basename, path) }
+           end
+ 
+-          unless exclude.empty?
++          unless exclude.nil? || exclude.empty?
+             command << "-x"
+             command += exclude.map { |path| File.join(basename, path) }
+           end

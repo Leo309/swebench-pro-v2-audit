@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "041",
+ "verdict": "NONE",
+ "input": "Issue tables foo/bar, plus self FK to a unique column, FK as pk, renamed target column, FK to a pk that is itself an FK",
+ "does": "Ran on sqlite: to_field='other_id' emitted for the issue's case, correct to_field in the variations, none for FKs to the pk",
+ "should": "Same",
+ "basis": "django/core/management/commands/inspectdb.py",
+ "confidence": 3
+}

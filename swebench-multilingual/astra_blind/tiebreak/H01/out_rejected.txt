@@ -1,0 +1,7 @@
+=== H01 rejected
+changed: 1
+==================================== ERRORS ====================================
+__________________________ ERROR collecting test_y.py __________________________
+    def __eq__(self,o): raise ValueError("ambiguous")
+E   ValueError: ambiguous
+ERROR test_y.py::TestData - ValueError: ambiguous

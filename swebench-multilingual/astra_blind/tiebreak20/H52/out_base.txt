@@ -1,0 +1,5 @@
+changed: 0
+a ValueError TimeSeries object is invalid - expected 'time' as the first columns but found 'time'
+b first ValueError TimeSeries object is invalid - expected 'time' as the first column but found 'x'
+b remove time ValueError TimeSeries object is invalid - expected 'time' as the first column but found 'flux'
+b add no error

@@ -1,0 +1,118 @@
+changed: 1
+posx and posy should be finite values
+RES a annotate not mutated img=1323a3ed xy=(-4.0, 1.0)
+RES a annotate mutated img=1323a3ed xy=(-4.0, 1.0)
+RES a annotate mutated offset img=3087f740 xy=(-4.0, 1.0)
+RES a2 bbox not mutated img=3f3679a0 xy=(-4.0, 1.0)
+RES a2 bbox mutated img=91a2b105 xy=(-4.0, 1.0)
+RES a2 bbox no xybox img=f1301a2c xy=(-4.0, 1.0)
+RES a2 bbox no xybox mutated img=8244757c xy=(-4.0, 1.0)
+RES b tuple  img=8df1ab6a xy=(1, 2)
+RES b tuple text+arrow img=9ae85b79 xy=(1, 2)
+RES b tuple axes fraction img=32de7930 xy=(1, 2)
+RES b tuple offset img=21047bbf xy=(1, 2)
+RES b box tuple img=17304e3f xy=(1, 2)
+RES b list  img=8df1ab6a xy=(1, 2)
+RES b list text+arrow img=9ae85b79 xy=(1, 2)
+RES b list axes fraction img=32de7930 xy=(1, 2)
+RES b list offset img=21047bbf xy=(1, 2)
+RES b box list img=17304e3f xy=(1, 2)
+RES b array  img=8df1ab6a xy=(1, 2)
+RES b array text+arrow img=9ae85b79 xy=(1, 2)
+RES b array axes fraction img=32de7930 xy=(1, 2)
+RES b array offset img=21047bbf xy=(1, 2)
+RES b box array img=17304e3f xy=(1, 2)
+RES b float32  img=b5b5a158 xy=(1.5, 2.0)
+RES b float32 text+arrow img=c1360fc4 xy=(1.5, 2.0)
+RES b float32 axes fraction img=32de7930 xy=(1.5, 2.0)
+RES b float32 offset img=e6db4199 xy=(1.5, 2.0)
+RES b box float32 img=c6faf77c xy=(1.5, 2.0)
+RES b np scalars  img=8df1ab6a xy=(1.0, 2)
+RES b np scalars text+arrow img=9ae85b79 xy=(1.0, 2)
+RES b np scalars axes fraction img=32de7930 xy=(1.0, 2)
+RES b np scalars offset img=21047bbf xy=(1.0, 2)
+RES b box np scalars img=17304e3f xy=(1.0, 2)
+RES b nan  img=32de7930 xy=(nan, 1)
+RES b nan text+arrow img=32de7930 xy=(nan, 1)
+RES b nan axes fraction img=32de7930 xy=(nan, 1)
+RES b nan offset img=32de7930 xy=(nan, 1)
+RES b box nan img=32de7930 xy=(nan, 1)
+RES b outside  img=32de7930 xy=(9, 9)
+RES b outside text+arrow img=32de7930 xy=(9, 9)
+RES b outside axes fraction img=32de7930 xy=(9, 9)
+RES b outside offset img=32de7930 xy=(9, 9)
+RES b box outside img=32de7930 xy=(9, 9)
+RES b 0d  img=8df1ab6a xy=(array(1), array(2))
+RES b 0d text+arrow img=9ae85b79 xy=(array(1), array(2))
+RES b 0d axes fraction img=32de7930 xy=(array(1), array(2))
+RES b 0d offset img=21047bbf xy=(array(1), array(2))
+RES b box 0d img=17304e3f xy=(array(1), array(2))
+RES b masked  img=8df1ab6a xy=(1, 2)
+RES b masked text+arrow img=9ae85b79 xy=(1, 2)
+RES b masked axes fraction img=32de7930 xy=(1, 2)
+RES b masked offset img=21047bbf xy=(1, 2)
+RES b box masked img=17304e3f xy=(1, 2)
+RES b 3 long  ERR ValueError
+RES b 3 long text+arrow ERR ValueError
+RES b 3 long axes fraction ERR ValueError
+RES b 3 long offset ERR ValueError
+RES b box 3 long ERR ValueError
+RES b 1 long  ERR ValueError
+RES b 1 long text+arrow ERR ValueError
+RES b 1 long axes fraction ERR ValueError
+RES b 1 long offset ERR ValueError
+RES b box 1 long ERR ValueError
+RES b scalar  ERR TypeError
+RES b scalar text+arrow ERR TypeError
+RES b scalar axes fraction ERR TypeError
+RES b scalar offset ERR TypeError
+RES b box scalar ERR TypeError
+RES b str  ERR ConversionError
+RES b str text+arrow ERR ConversionError
+RES b str axes fraction ERR ConversionError
+RES b str offset ERR ConversionError
+RES b box str ERR ConversionError
+RES b None  ERR TypeError
+RES b None text+arrow ERR TypeError
+RES b None axes fraction ERR TypeError
+RES b None offset ERR TypeError
+RES b box None ERR TypeError
+RES b gen  img=8df1ab6a xy=(1, 2)
+RES b gen text+arrow img=9ae85b79 xy=(1, 2)
+RES b gen axes fraction img=32de7930 xy=(1, 2)
+RES b gen offset img=21047bbf xy=(1, 2)
+RES b box gen ERR TypeError
+RES b series  img=8df1ab6a xy=(1, 2)
+RES b series text+arrow img=9ae85b79 xy=(1, 2)
+RES b series axes fraction img=32de7930 xy=(1, 2)
+RES b series offset img=21047bbf xy=(1, 2)
+RES b box series img=17304e3f xy=(1, 2)
+RES b series idx  img=8df1ab6a xy=(1, 2)
+RES b series idx text+arrow img=9ae85b79 xy=(1, 2)
+RES b series idx axes fraction img=32de7930 xy=(1, 2)
+RES b series idx offset img=21047bbf xy=(1, 2)
+RES b box series idx img=17304e3f xy=(1, 2)
+RES b row  img=8df1ab6a xy=(1, 2)
+RES b row text+arrow img=9ae85b79 xy=(1, 2)
+RES b row axes fraction img=32de7930 xy=(1, 2)
+RES b row offset img=21047bbf xy=(1, 2)
+RES b box row img=17304e3f xy=(1, 2)
+RES b date img=b3e93d70 xy=(datetime.datetime(2020, 1, 2, 0, 0), 0.5)
+RES b dt64 img=1b2e1abe xy=(numpy.datetime64('2020-01-02'), 0.5)
+RES b category img=a8eb3707 xy=('b', 1)
+RES b artist coords img=bda172fb xy=(1, 0)
+RES b tuple coords img=485d0305 xy=(1, 0.5)
+RES b callable img=a74e0f76 xy=(0.5, 0.5)
+RES b xy None text only img=a74e0f76 xy=(0, 0)
+RES b set xy later img=79288e58 xy=(2, 2)
+RES b figure annotate img=c0d921b8
+RES b annotation figure img=4d24c88e xy=(0.5, 0.5)
+RES b draggable img=f033d978 xy=(1, 1)
+RES b image box img=4d888130 xy=(0, 0)
+RES c OffsetFrom img=a82c6b3b xy=(0, 0)
+RES c OffsetFrom mutated img=a82c6b3b xy=(0, 0)
+RES c type tuple (1, 2)
+........................................................................ [ 71%]
+........................................................................ [ 89%]
+.......................................s..                               [100%]
+388 passed, 14 skipped in 16.13s

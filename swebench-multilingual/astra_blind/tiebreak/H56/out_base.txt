@@ -1,0 +1,6 @@
+=== H56 base
+changed: 0
+a FAIL "{'foo': 'bar'}"
+b PASS '{bad'
+c PASS "{('a', 'b'): 'c'}"
+d PASS "{'id': UUID('00000000-0000-0000-0000-000000000001')}"

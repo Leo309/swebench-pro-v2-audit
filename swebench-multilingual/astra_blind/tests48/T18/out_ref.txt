@@ -1,0 +1,26 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES a include+collection build rc=0 conflicts=1  - /tmp/s/_guides/one.md; - _guides/one.md;
+RES a include+collection doctor rc=1 conflicts=1  - /tmp/s/_guides/one.md; - _guides/one.md;
+RES a index build rc=0 conflicts=1  - /tmp/s/_guides/two.md; - _guides/two.md;
+RES a index doctor rc=1 conflicts=1  - /tmp/s/_guides/two.md; - _guides/two.md;
+RES b two pages build rc=0 conflicts=1  - a.md; - b.md;
+RES b two pages doctor rc=1 conflicts=1  - a.md; - b.md;
+RES b three pages build rc=0 conflicts=1  - a.md; - b.md; - d/c.md;
+RES b three pages doctor rc=1 conflicts=1  - a.md; - b.md; - d/c.md;
+RES b no conflict build rc=0 conflicts=0 
+RES b no conflict doctor rc=0 conflicts=0 
+RES b two docs build rc=0 conflicts=1  - /tmp/s/_gu/a.md; - /tmp/s/_gu/b.md;
+RES b two docs doctor rc=1 conflicts=1  - /tmp/s/_gu/a.md; - /tmp/s/_gu/b.md;
+RES b doc and page build rc=0 conflicts=1  - /tmp/s/_gu/a.md; - q.md;
+RES b doc and page doctor rc=1 conflicts=1  - /tmp/s/_gu/a.md; - q.md;
+RES b page and static build rc=0 conflicts=1  - /tmp/s/st.txt; - a.md;
+RES b page and static doctor rc=1 conflicts=1  - /tmp/s/st.txt; - a.md;
+RES b two posts build rc=0 conflicts=1  - /tmp/s/_posts/2020-01-01-a.md; - /tmp/s/_posts/2020-01-02-b.md;
+RES b two posts doctor rc=1 conflicts=1  - /tmp/s/_posts/2020-01-01-a.md; - /tmp/s/_posts/2020-01-02-b.md;
+RES b2 two generated pages, same name build rc=0 conflicts=1  - feed.xml; - feed.xml;
+RES b2 two generated pages, same name doctor rc=1 conflicts=1  - feed.xml; - feed.xml;
+RES b3 generated page and file, same name build rc=0 conflicts=1  - feed.xml; - feed.xml;
+RES b3 generated page and file, same name doctor rc=1 conflicts=1  - feed.xml; - feed.xml;
+RES b4 ~ directory build rc=0 conflicts=1  - b.md; - ~x/a.md;
+RES b4 ~ directory doctor rc=1 conflicts=1  - b.md; - ~x/a.md;

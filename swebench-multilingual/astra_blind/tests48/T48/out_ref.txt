@@ -1,0 +1,422 @@
+changed: 2
+/testbed/sympy/printing/fcode.py:8: SymPyDeprecationWarning: 
+
+importing from sympy.printing.fcode has been deprecated since SymPy
+1.7. Use Import from sympy.printing.fortran instead. See
+https://github.com/sympy/sympy/issues/20256 for more info.
+
+  SymPyDeprecationWarning(
+RES a -Mod(x, y) | -(x % y) | []:ok math:ok mpmath:ok numpy:ERR ImportError None:ok
+RES a 2*(Mod(x, y)) | 2*(x % y) | []:ok math:ok mpmath:ok numpy:ERR ImportError None:ok
+RES a x*(Mod(x, y)) | x*(x % y) | []:ok math:ok mpmath:ok numpy:ERR ImportError None:ok
+RES a (Mod(w, y))*(Mod(x, y)) | (w % y)*(x % y) | []:ok math:ok mpmath:ok numpy:ERR ImportError None:ok
+RES a -3*Mod(x, y)/2 | -3/2*x % y | []:WRONG -3/2*x % y math:WRONG -3/2*x % y mpmath:WRONG -mpf(3)/mpf(2)*x % y numpy:ERR ImportError None:WRONG -mpf(3)/mpf(2)*x % y
+RES b Mod(x, y) | x % y | []:ok
+RES b Mod(x, w) | x % w | []:ok
+RES b Mod(x, x + 1) | x % (x + 1) | []:ok
+RES b Mod(x, x - y) | x % (x - y) | []:ok
+RES b Mod(x, -x) | x % (-x) | []:ok
+RES b Mod(x, 2*x) | x % (2*x) | []:ok
+RES b Mod(x, x*y) | x % (x*y) | []:ok
+RES b Mod(x, x/y) | x % (x/y) | []:ok
+RES b Mod(x, 1/y) | x % y**(-1) | []:ok
+RES b Mod(x, x**2) | x % x**2 | []:ok
+RES b Mod(x, sqrt(y)) | x % math.sqrt(y) | []:ok
+RES b Mod(x, 1/sqrt(y)) | x % 1/math.sqrt(y) | []:WRONG x % 1/sqrt(y)
+RES b Mod(x, sin(x)) | x % math.sin(x) | []:ok
+RES b Mod(x, Mod(x, y)) | x % (x % y) | []:ok
+RES b Mod(x, -Mod(x, y)) | x % (-(x % y)) | []:ok
+RES b Mod(x, 3) | x % 3 | []:ok
+RES b Mod(x, 3/2) | x % (3/2) | []:ok
+RES b Mod(x, 1/2) | x % (1/2) | []:ok
+RES b Mod(x, y**(-2)) | x % y**(-2) | []:ok
+RES b Mod(x, exp(-y)) | x % math.exp(-y) | []:ok
+RES b Mod(x, Abs(w)) | x % abs(w) | []:ok
+RES b Mod(x, y**x) | x % y**x | []:ok
+RES b Mod(x, -1/y) | x % (-1/y) | []:ok
+RES b Mod(x, 1/(x + y)) | x % (x + y)**(-1) | []:ok
+RES b Mod(y, x) | y % x | []:ok
+RES b Mod(y, w) | y % w | []:ok
+RES b Mod(y, x + 1) | y % (x + 1) | []:ok
+RES b Mod(y, x - y) | y % (x - y) | []:ok
+RES b Mod(y, -x) | y % (-x) | []:ok
+RES b Mod(y, 2*x) | y % (2*x) | []:ok
+RES b Mod(y, x*y) | y % (x*y) | []:ok
+RES b Mod(y, x/y) | y % (x/y) | []:ok
+RES b Mod(y, 1/y) | y % y**(-1) | []:ok
+RES b Mod(y, x**2) | y % x**2 | []:ok
+RES b Mod(y, sqrt(y)) | y % math.sqrt(y) | []:ok
+RES b Mod(y, 1/sqrt(y)) | y % 1/math.sqrt(y) | []:ok
+RES b Mod(y, sin(x)) | y % math.sin(x) | []:ok
+RES b Mod(y, Mod(x, y)) | y % (x % y) | []:ok
+RES b Mod(y, -Mod(x, y)) | y % (-(x % y)) | []:ok
+RES b Mod(y, 3) | y % 3 | []:ok
+RES b Mod(y, 3/2) | y % (3/2) | []:ok
+RES b Mod(y, 1/2) | y % (1/2) | []:ok
+RES b Mod(y, y**(-2)) | y % y**(-2) | []:ok
+RES b Mod(y, exp(-y)) | y % math.exp(-y) | []:ok
+RES b Mod(y, Abs(w)) | y % abs(w) | []:ok
+RES b Mod(y, y**x) | y % y**x | []:ok
+RES b Mod(y, -1/y) | y % (-1/y) | []:ok
+RES b Mod(y, 1/(x + y)) | y % (x + y)**(-1) | []:ok
+RES b Mod(w, x) | w % x | []:ok
+RES b Mod(w, y) | w % y | []:ok
+RES b Mod(w, x + 1) | w % (x + 1) | []:ok
+RES b Mod(w, x - y) | w % (x - y) | []:ok
+RES b Mod(w, -x) | w % (-x) | []:ok
+RES b Mod(w, 2*x) | w % (2*x) | []:ok
+RES b Mod(w, x*y) | w % (x*y) | []:ok
+RES b Mod(w, x/y) | w % (x/y) | []:ok
+RES b Mod(w, 1/y) | w % y**(-1) | []:ok
+RES b Mod(w, x**2) | w % x**2 | []:ok
+RES b Mod(w, sqrt(y)) | w % math.sqrt(y) | []:ok
+RES b Mod(w, 1/sqrt(y)) | w % 1/math.sqrt(y) | []:WRONG w % 1/sqrt(y)
+RES b Mod(w, sin(x)) | w % math.sin(x) | []:ok
+RES b Mod(w, Mod(x, y)) | w % (x % y) | []:ok
+RES b Mod(w, -Mod(x, y)) | w % (-(x % y)) | []:ok
+RES b Mod(w, 3) | w % 3 | []:ok
+RES b Mod(w, 3/2) | w % (3/2) | []:ok
+RES b Mod(w, 1/2) | w % (1/2) | []:ok
+RES b Mod(w, y**(-2)) | w % y**(-2) | []:ok
+RES b Mod(w, exp(-y)) | w % math.exp(-y) | []:ok
+RES b Mod(w, Abs(w)) | w % abs(w) | []:ok
+RES b Mod(w, y**x) | w % y**x | []:ok
+RES b Mod(w, -1/y) | w % (-1/y) | []:ok
+RES b Mod(w, 1/(x + y)) | w % (x + y)**(-1) | []:ok
+RES b Mod(x + 1, x) | (x + 1) % x | []:ok
+RES b Mod(x + 1, y) | (x + 1) % y | []:ok
+RES b Mod(x + 1, w) | (x + 1) % w | []:ok
+RES b Mod(x + 1, x - y) | (x + 1) % (x - y) | []:ok
+RES b Mod(x + 1, -x) | (x + 1) % (-x) | []:ok
+RES b Mod(x + 1, 2*x) | (x + 1) % (2*x) | []:ok
+RES b Mod(x + 1, x*y) | (x + 1) % (x*y) | []:ok
+RES b Mod(x + 1, x/y) | (x + 1) % (x/y) | []:ok
+RES b Mod(x + 1, 1/y) | (x + 1) % y**(-1) | []:ok
+RES b Mod(x + 1, x**2) | (x + 1) % x**2 | []:ok
+RES b Mod(x + 1, sqrt(y)) | (x + 1) % math.sqrt(y) | []:ok
+RES b Mod(x + 1, 1/sqrt(y)) | (x + 1) % 1/math.sqrt(y) | []:WRONG (x + 1) % 1/sqrt(y)
+RES b Mod(x + 1, sin(x)) | (x + 1) % math.sin(x) | []:ok
+RES b Mod(x + 1, Mod(x, y)) | (x + 1) % (x % y) | []:ok
+RES b Mod(x + 1, -Mod(x, y)) | (x + 1) % (-(x % y)) | []:ok
+RES b Mod(x + 1, 3) | (x + 1) % 3 | []:ok
+RES b Mod(x + 1, 3/2) | (x + 1) % (3/2) | []:ok
+RES b Mod(x + 1, 1/2) | (x + 1) % (1/2) | []:ok
+RES b Mod(x + 1, y**(-2)) | (x + 1) % y**(-2) | []:ok
+RES b Mod(x + 1, exp(-y)) | (x + 1) % math.exp(-y) | []:ok
+RES b Mod(x + 1, Abs(w)) | (x + 1) % abs(w) | []:ok
+RES b Mod(x + 1, y**x) | (x + 1) % y**x | []:ok
+RES b Mod(x + 1, -1/y) | (x + 1) % (-1/y) | []:ok
+RES b Mod(x + 1, 1/(x + y)) | (x + 1) % (x + y)**(-1) | []:ok
+RES b Mod(x - y, x) | (x - y) % x | []:ok
+RES b Mod(x - y, y) | (x - y) % y | []:ok
+RES b Mod(x - y, w) | (x - y) % w | []:ok
+RES b Mod(x - y, x + 1) | (x - y) % (x + 1) | []:ok
+RES b Mod(x - y, -x) | (x - y) % (-x) | []:ok
+RES b Mod(x - y, 2*x) | (x - y) % (2*x) | []:ok
+RES b Mod(x - y, x*y) | (x - y) % (x*y) | []:ok
+RES b Mod(x - y, x/y) | (x - y) % (x/y) | []:ok
+RES b Mod(x - y, 1/y) | (x - y) % y**(-1) | []:ok
+RES b Mod(x - y, x**2) | (x - y) % x**2 | []:ok
+RES b Mod(x - y, sqrt(y)) | (x - y) % math.sqrt(y) | []:ok
+RES b Mod(x - y, 1/sqrt(y)) | (x - y) % 1/math.sqrt(y) | []:WRONG (x - y) % 1/sqrt(y)
+RES b Mod(x - y, sin(x)) | (x - y) % math.sin(x) | []:ok
+RES b Mod(x - y, Mod(x, y)) | (x - y) % (x % y) | []:ok
+RES b Mod(x - y, -Mod(x, y)) | (x - y) % (-(x % y)) | []:ok
+RES b Mod(x - y, 3) | (x - y) % 3 | []:ok
+RES b Mod(x - y, 3/2) | (x - y) % (3/2) | []:ok
+RES b Mod(x - y, 1/2) | (x - y) % (1/2) | []:ok
+RES b Mod(x - y, y**(-2)) | (x - y) % y**(-2) | []:ok
+RES b Mod(x - y, exp(-y)) | (x - y) % math.exp(-y) | []:ok
+RES b Mod(x - y, Abs(w)) | (x - y) % abs(w) | []:ok
+RES b Mod(x - y, y**x) | (x - y) % y**x | []:ok
+RES b Mod(x - y, -1/y) | (x - y) % (-1/y) | []:ok
+RES b Mod(x - y, 1/(x + y)) | (x - y) % (x + y)**(-1) | []:ok
+RES b Mod(-x, x) | (-x) % x | []:ok
+RES b Mod(-x, y) | (-x) % y | []:ok
+RES b Mod(-x, w) | (-x) % w | []:ok
+RES b Mod(-x, x + 1) | (-x) % (x + 1) | []:ok
+RES b Mod(-x, x - y) | (-x) % (x - y) | []:ok
+RES b Mod(-x, 2*x) | (-x) % (2*x) | []:ok
+RES b Mod(-x, x*y) | (-x) % (x*y) | []:ok
+RES b Mod(-x, x/y) | (-x) % (x/y) | []:ok
+RES b Mod(-x, 1/y) | (-x) % y**(-1) | []:ok
+RES b Mod(-x, x**2) | (-x) % x**2 | []:ok
+RES b Mod(-x, sqrt(y)) | (-x) % math.sqrt(y) | []:ok
+RES b Mod(-x, 1/sqrt(y)) | (-x) % 1/math.sqrt(y) | []:WRONG (-x) % 1/sqrt(y)
+RES b Mod(-x, sin(x)) | (-x) % math.sin(x) | []:ok
+RES b Mod(-x, Mod(x, y)) | (-x) % (x % y) | []:ok
+RES b Mod(-x, -Mod(x, y)) | (-x) % (-(x % y)) | []:ok
+RES b Mod(-x, 3) | (-x) % 3 | []:ok
+RES b Mod(-x, 3/2) | (-x) % (3/2) | []:ok
+RES b Mod(-x, 1/2) | (-x) % (1/2) | []:ok
+RES b Mod(-x, y**(-2)) | (-x) % y**(-2) | []:ok
+RES b Mod(-x, exp(-y)) | (-x) % math.exp(-y) | []:ok
+RES b Mod(-x, Abs(w)) | (-x) % abs(w) | []:ok
+RES b Mod(-x, y**x) | (-x) % y**x | []:ok
+RES b Mod(-x, -1/y) | (-x) % (-1/y) | []:ok
+RES b Mod(-x, 1/(x + y)) | (-x) % (x + y)**(-1) | []:ok
+RES b Mod(2*x, x) | (2*x) % x | []:ok
+RES b Mod(2*x, y) | (2*x) % y | []:ok
+RES b Mod(2*x, w) | (2*x) % w | []:ok
+RES b Mod(2*x, x + 1) | (2*x) % (x + 1) | []:ok
+RES b Mod(2*x, x - y) | (2*x) % (x - y) | []:ok
+RES b Mod(2*x, -x) | (2*x) % (-x) | []:ok
+RES b Mod(2*x, x*y) | (2*x) % (x*y) | []:ok
+RES b Mod(2*x, x/y) | (2*x) % (x/y) | []:ok
+RES b Mod(2*x, 1/y) | (2*x) % y**(-1) | []:ok
+RES b Mod(2*x, x**2) | (2*x) % x**2 | []:ok
+RES b Mod(2*x, sqrt(y)) | (2*x) % math.sqrt(y) | []:ok
+RES b Mod(2*x, 1/sqrt(y)) | (2*x) % 1/math.sqrt(y) | []:ok
+RES b Mod(2*x, sin(x)) | (2*x) % math.sin(x) | []:ok
+RES b Mod(2*x, Mod(x, y)) | (2*x) % (x % y) | []:ok
+RES b Mod(2*x, -Mod(x, y)) | (2*x) % (-(x % y)) | []:ok
+RES b Mod(2*x, 3) | (2*x) % 3 | []:ok
+RES b Mod(2*x, 3/2) | (2*x) % (3/2) | []:ok
+RES b Mod(2*x, 1/2) | (2*x) % (1/2) | []:ok
+RES b Mod(2*x, y**(-2)) | (2*x) % y**(-2) | []:ok
+RES b Mod(2*x, exp(-y)) | (2*x) % math.exp(-y) | []:ok
+RES b Mod(2*x, Abs(w)) | (2*x) % abs(w) | []:ok
+RES b Mod(2*x, y**x) | (2*x) % y**x | []:ok
+RES b Mod(2*x, -1/y) | (2*x) % (-1/y) | []:ok
+RES b Mod(2*x, 1/(x + y)) | (2*x) % (x + y)**(-1) | []:ok
+RES b Mod(x*y, x) | (x*y) % x | []:ok
+RES b Mod(x*y, y) | (x*y) % y | []:ok
+RES b Mod(x*y, w) | (x*y) % w | []:ok
+RES b Mod(x*y, x + 1) | (x*y) % (x + 1) | []:ok
+RES b Mod(x*y, x - y) | (x*y) % (x - y) | []:ok
+RES b Mod(x*y, -x) | (x*y) % (-x) | []:ok
+RES b Mod(x*y, 2*x) | (x*y) % (2*x) | []:ok
+RES b Mod(x*y, x/y) | (x*y) % (x/y) | []:ok
+RES b Mod(x*y, 1/y) | (x*y) % y**(-1) | []:ok
+RES b Mod(x*y, x**2) | (x*y) % x**2 | []:ok
+RES b Mod(x*y, sqrt(y)) | (x*y) % math.sqrt(y) | []:ok
+RES b Mod(x*y, 1/sqrt(y)) | (x*y) % 1/math.sqrt(y) | []:ok
+RES b Mod(x*y, sin(x)) | (x*y) % math.sin(x) | []:ok
+RES b Mod(x*y, Mod(x, y)) | (x*y) % (x % y) | []:ok
+RES b Mod(x*y, -Mod(x, y)) | (x*y) % (-(x % y)) | []:ok
+RES b Mod(x*y, 3) | (x*y) % 3 | []:ok
+RES b Mod(x*y, 3/2) | (x*y) % (3/2) | []:ok
+RES b Mod(x*y, 1/2) | (x*y) % (1/2) | []:ok
+RES b Mod(x*y, y**(-2)) | (x*y) % y**(-2) | []:ok
+RES b Mod(x*y, exp(-y)) | (x*y) % math.exp(-y) | []:ok
+RES b Mod(x*y, Abs(w)) | (x*y) % abs(w) | []:ok
+RES b Mod(x*y, y**x) | (x*y) % y**x | []:ok
+RES b Mod(x*y, -1/y) | (x*y) % (-1/y) | []:ok
+RES b Mod(x*y, 1/(x + y)) | (x*y) % (x + y)**(-1) | []:ok
+RES b Mod(x/y, x) | (x/y) % x | []:ok
+RES b Mod(x/y, y) | (x/y) % y | []:ok
+RES b Mod(x/y, w) | (x/y) % w | []:ok
+RES b Mod(x/y, x + 1) | (x/y) % (x + 1) | []:ok
+RES b Mod(x/y, x - y) | (x/y) % (x - y) | []:ok
+RES b Mod(x/y, -x) | (x/y) % (-x) | []:ok
+RES b Mod(x/y, 2*x) | (x/y) % (2*x) | []:ok
+RES b Mod(x/y, x*y) | (x/y) % (x*y) | []:ok
+RES b Mod(x/y, 1/y) | (x/y) % y**(-1) | []:ok
+RES b Mod(x/y, x**2) | (x/y) % x**2 | []:ok
+RES b Mod(x/y, sqrt(y)) | (x/y) % math.sqrt(y) | []:ok
+RES b Mod(x/y, 1/sqrt(y)) | (x/y) % 1/math.sqrt(y) | []:WRONG (x/y) % 1/sqrt(y)
+RES b Mod(x/y, sin(x)) | (x/y) % math.sin(x) | []:ok
+RES b Mod(x/y, Mod(x, y)) | (x/y) % (x % y) | []:ok
+RES b Mod(x/y, -Mod(x, y)) | (x/y) % (-(x % y)) | []:ok
+RES b Mod(x/y, 3) | (x/y) % 3 | []:ok
+RES b Mod(x/y, 3/2) | (x/y) % (3/2) | []:ok
+RES b Mod(x/y, 1/2) | (x/y) % (1/2) | []:ok
+RES b Mod(x/y, y**(-2)) | (x/y) % y**(-2) | []:ok
+RES b Mod(x/y, exp(-y)) | (x/y) % math.exp(-y) | []:ok
+RES b Mod(x/y, Abs(w)) | (x/y) % abs(w) | []:ok
+RES b Mod(x/y, y**x) | (x/y) % y**x | []:ok
+RES b Mod(x/y, -1/y) | (x/y) % (-1/y) | []:WRONG (x/y) % (-1/y)
+RES b Mod(x/y, 1/(x + y)) | (x/y) % (x + y)**(-1) | []:ok
+RES b Mod(1/y, x) | y**(-1) % x | []:ok
+RES b Mod(1/y, y) | y**(-1) % y | []:ok
+RES b Mod(1/y, w) | y**(-1) % w | []:ok
+RES b Mod(1/y, x + 1) | y**(-1) % (x + 1) | []:ok
+RES b Mod(1/y, x - y) | y**(-1) % (x - y) | []:ok
+RES b Mod(1/y, -x) | y**(-1) % (-x) | []:ok
+RES b Mod(1/y, 2*x) | y**(-1) % (2*x) | []:ok
+RES b Mod(1/y, x*y) | y**(-1) % (x*y) | []:ok
+RES b Mod(1/y, x/y) | y**(-1) % (x/y) | []:ok
+RES b Mod(1/y, x**2) | y**(-1) % x**2 | []:ok
+RES b Mod(1/y, sqrt(y)) | y**(-1) % math.sqrt(y) | []:ok
+RES b Mod(1/y, 1/sqrt(y)) | y**(-1) % 1/math.sqrt(y) | []:WRONG y**(-1) % 1/sqrt(y)
+RES b Mod(1/y, sin(x)) | y**(-1) % math.sin(x) | []:ok
+RES b Mod(1/y, Mod(x, y)) | y**(-1) % (x % y) | []:ok
+RES b Mod(1/y, -Mod(x, y)) | y**(-1) % (-(x % y)) | []:ok
+RES b Mod(1/y, 3) | y**(-1) % 3 | []:ok
+RES b Mod(1/y, 3/2) | y**(-1) % (3/2) | []:ok
+RES b Mod(1/y, 1/2) | y**(-1) % (1/2) | []:ok
+RES b Mod(1/y, y**(-2)) | y**(-1) % y**(-2) | []:ok
+RES b Mod(1/y, exp(-y)) | y**(-1) % math.exp(-y) | []:ok
+RES b Mod(1/y, Abs(w)) | y**(-1) % abs(w) | []:ok
+RES b Mod(1/y, y**x) | y**(-1) % y**x | []:ok
+RES b Mod(1/y, -1/y) | y**(-1) % (-1/y) | []:ok
+RES b Mod(1/y, 1/(x + y)) | y**(-1) % (x + y)**(-1) | []:ok
+RES b Mod(x**2, x) | x**2 % x | []:ok
+RES b Mod(x**2, y) | x**2 % y | []:ok
+RES b Mod(x**2, w) | x**2 % w | []:ok
+RES b Mod(x**2, x + 1) | x**2 % (x + 1) | []:ok
+RES b Mod(x**2, x - y) | x**2 % (x - y) | []:ok
+RES b Mod(x**2, -x) | x**2 % (-x) | []:ok
+RES b Mod(x**2, 2*x) | x**2 % (2*x) | []:ok
+RES b Mod(x**2, x*y) | x**2 % (x*y) | []:ok
+RES b Mod(x**2, x/y) | x**2 % (x/y) | []:ok
+RES b Mod(x**2, 1/y) | x**2 % y**(-1) | []:ok
+RES b Mod(x**2, sqrt(y)) | x**2 % math.sqrt(y) | []:ok
+RES b Mod(x**2, 1/sqrt(y)) | x**2 % 1/math.sqrt(y) | []:WRONG x**2 % 1/sqrt(y)
+RES b Mod(x**2, sin(x)) | x**2 % math.sin(x) | []:ok
+RES b Mod(x**2, Mod(x, y)) | x**2 % (x % y) | []:ok
+RES b Mod(x**2, -Mod(x, y)) | x**2 % (-(x % y)) | []:ok
+RES b Mod(x**2, 3) | x**2 % 3 | []:ok
+RES b Mod(x**2, 3/2) | x**2 % (3/2) | []:ok
+RES b Mod(x**2, 1/2) | x**2 % (1/2) | []:ok
+RES b Mod(x**2, y**(-2)) | x**2 % y**(-2) | []:ok
+RES b Mod(x**2, exp(-y)) | x**2 % math.exp(-y) | []:ok
+RES b Mod(x**2, Abs(w)) | x**2 % abs(w) | []:ok
+RES b Mod(x**2, y**x) | x**2 % y**x | []:ok
+RES b Mod(x**2, -1/y) | x**2 % (-1/y) | []:ok
+RES b Mod(x**2, 1/(x + y)) | x**2 % (x + y)**(-1) | []:ok
+RES b Mod(sqrt(y), x) | math.sqrt(y) % x | []:ok
+RES b Mod(sqrt(y), y) | math.sqrt(y) % y | []:ok
+RES b Mod(sqrt(y), w) | math.sqrt(y) % w | []:ok
+RES b Mod(sqrt(y), x + 1) | math.sqrt(y) % (x + 1) | []:ok
+RES b Mod(sqrt(y), x - y) | math.sqrt(y) % (x - y) | []:ok
+RES b Mod(sqrt(y), -x) | math.sqrt(y) % (-x) | []:ok
+RES b Mod(sqrt(y), 2*x) | math.sqrt(y) % (2*x) | []:ok
+RES b Mod(sqrt(y), x*y) | math.sqrt(y) % (x*y) | []:ok
+RES b Mod(sqrt(y), x/y) | math.sqrt(y) % (x/y) | []:ok
+RES b Mod(sqrt(y), 1/y) | math.sqrt(y) % y**(-1) | []:ok
+RES b Mod(sqrt(y), x**2) | math.sqrt(y) % x**2 | []:ok
+RES b Mod(sqrt(y), 1/sqrt(y)) | math.sqrt(y) % 1/math.sqrt(y) | []:ok
+RES b Mod(sqrt(y), sin(x)) | math.sqrt(y) % math.sin(x) | []:ok
+RES b Mod(sqrt(y), Mod(x, y)) | math.sqrt(y) % (x % y) | []:ok
+RES b Mod(sqrt(y), -Mod(x, y)) | math.sqrt(y) % (-(x % y)) | []:ok
+RES b Mod(sqrt(y), 3) | math.sqrt(y) % 3 | []:ok
+RES b Mod(sqrt(y), 3/2) | math.sqrt(y) % (3/2) | []:ok
+RES b Mod(sqrt(y), 1/2) | math.sqrt(y) % (1/2) | []:ok
+RES b Mod(sqrt(y), y**(-2)) | math.sqrt(y) % y**(-2) | []:ok
+RES b Mod(sqrt(y), exp(-y)) | math.sqrt(y) % math.exp(-y) | []:ok
+RES b Mod(sqrt(y), Abs(w)) | math.sqrt(y) % abs(w) | []:ok
+RES b Mod(sqrt(y), y**x) | math.sqrt(y) % y**x | []:ok
+RES b Mod(sqrt(y), -1/y) | math.sqrt(y) % (-1/y) | []:ok
+RES b Mod(sqrt(y), 1/(x + y)) | math.sqrt(y) % (x + y)**(-1) | []:ok
+RES b Mod(1/sqrt(y), x) | 1/math.sqrt(y) % x | []:ok
+RES b Mod(1/sqrt(y), y) | 1/math.sqrt(y) % y | []:ok
+RES b Mod(1/sqrt(y), w) | 1/math.sqrt(y) % w | []:ok
+RES b Mod(1/sqrt(y), x + 1) | 1/math.sqrt(y) % (x + 1) | []:ok
+RES b Mod(1/sqrt(y), x - y) | 1/math.sqrt(y) % (x - y) | []:ok
+RES b Mod(1/sqrt(y), -x) | 1/math.sqrt(y) % (-x) | []:ok
+RES b Mod(1/sqrt(y), 2*x) | 1/math.sqrt(y) % (2*x) | []:ok
+RES b Mod(1/sqrt(y), x*y) | 1/math.sqrt(y) % (x*y) | []:ok
+RES b Mod(1/sqrt(y), x/y) | 1/math.sqrt(y) % (x/y) | []:ok
+RES b Mod(1/sqrt(y), 1/y) | 1/math.sqrt(y) % y**(-1) | []:ok
+RES b Mod(1/sqrt(y), x**2) | 1/math.sqrt(y) % x**2 | []:ok
+RES b Mod(1/sqrt(y), sqrt(y)) | 1/math.sqrt(y) % math.sqrt(y) | []:ok
+RES b Mod(1/sqrt(y), sin(x)) | 1/math.sqrt(y) % math.sin(x) | []:ok
+RES b Mod(1/sqrt(y), Mod(x, y)) | 1/math.sqrt(y) % (x % y) | []:ok
+RES b Mod(1/sqrt(y), -Mod(x, y)) | 1/math.sqrt(y) % (-(x % y)) | []:ok
+RES b Mod(1/sqrt(y), 3) | 1/math.sqrt(y) % 3 | []:ok
+RES b Mod(1/sqrt(y), 3/2) | 1/math.sqrt(y) % (3/2) | []:ok
+RES b Mod(1/sqrt(y), 1/2) | 1/math.sqrt(y) % (1/2) | []:ok
+RES b Mod(1/sqrt(y), y**(-2)) | 1/math.sqrt(y) % y**(-2) | []:ok
+RES b Mod(1/sqrt(y), exp(-y)) | 1/math.sqrt(y) % math.exp(-y) | []:ok
+RES b Mod(1/sqrt(y), Abs(w)) | 1/math.sqrt(y) % abs(w) | []:ok
+RES b Mod(1/sqrt(y), y**x) | 1/math.sqrt(y) % y**x | []:ok
+RES b Mod(1/sqrt(y), -1/y) | 1/math.sqrt(y) % (-1/y) | []:ok
+RES b Mod(1/sqrt(y), 1/(x + y)) | 1/math.sqrt(y) % (x + y)**(-1) | []:ok
+RES b Mod(sin(x), x) | math.sin(x) % x | []:ok
+RES b Mod(sin(x), y) | math.sin(x) % y | []:ok
+RES b Mod(sin(x), w) | math.sin(x) % w | []:ok
+RES b Mod(sin(x), x + 1) | math.sin(x) % (x + 1) | []:ok
+RES b Mod(sin(x), x - y) | math.sin(x) % (x - y) | []:ok
+RES b Mod(sin(x), -x) | math.sin(x) % (-x) | []:ok
+RES b Mod(sin(x), 2*x) | math.sin(x) % (2*x) | []:ok
+RES b Mod(sin(x), x*y) | math.sin(x) % (x*y) | []:ok
+RES b Mod(sin(x), x/y) | math.sin(x) % (x/y) | []:ok
+RES b Mod(sin(x), 1/y) | math.sin(x) % y**(-1) | []:ok
+RES b Mod(sin(x), x**2) | math.sin(x) % x**2 | []:ok
+RES b Mod(sin(x), sqrt(y)) | math.sin(x) % math.sqrt(y) | []:ok
+RES b Mod(sin(x), 1/sqrt(y)) | math.sin(x) % 1/math.sqrt(y) | []:WRONG sin(x) % 1/sqrt(y)
+RES b Mod(sin(x), Mod(x, y)) | math.sin(x) % (x % y) | []:ok
+RES b Mod(sin(x), -Mod(x, y)) | math.sin(x) % (-(x % y)) | []:ok
+RES b Mod(sin(x), 3) | math.sin(x) % 3 | []:ok
+RES b Mod(sin(x), 3/2) | math.sin(x) % (3/2) | []:ok
+RES b Mod(sin(x), 1/2) | math.sin(x) % (1/2) | []:ok
+RES b Mod(sin(x), y**(-2)) | math.sin(x) % y**(-2) | []:ok
+RES b Mod(sin(x), exp(-y)) | math.sin(x) % math.exp(-y) | []:ok
+RES b Mod(sin(x), Abs(w)) | math.sin(x) % abs(w) | []:ok
+RES b Mod(sin(x), y**x) | math.sin(x) % y**x | []:ok
+RES b Mod(sin(x), -1/y) | math.sin(x) % (-1/y) | []:ok
+RES b Mod(sin(x), 1/(x + y)) | math.sin(x) % (x + y)**(-1) | []:ok
+RES b Mod(Mod(x, y), x) | (x % y) % x | []:ok
+RES b Mod(Mod(x, y), y) | (x % y) % y | []:ok
+RES b Mod(Mod(x, y), w) | (x % y) % w | []:ok
+RES b Mod(Mod(x, y), x + 1) | (x % y) % (x + 1) | []:ok
+RES b Mod(Mod(x, y), x - y) | (x % y) % (x - y) | []:ok
+RES b Mod(Mod(x, y), -x) | (x % y) % (-x) | []:ok
+RES b Mod(Mod(x, y), 2*x) | (x % y) % (2*x) | []:ok
+RES b Mod(Mod(x, y), x*y) | (x % y) % (x*y) | []:ok
+RES b Mod(Mod(x, y), x/y) | (x % y) % (x/y) | []:ok
+RES b Mod(Mod(x, y), 1/y) | (x % y) % y**(-1) | []:ok
+RES b Mod(Mod(x, y), x**2) | (x % y) % x**2 | []:ok
+RES b Mod(Mod(x, y), sqrt(y)) | (x % y) % math.sqrt(y) | []:ok
+RES b Mod(Mod(x, y), 1/sqrt(y)) | (x % y) % 1/math.sqrt(y) | []:WRONG (x % y) % 1/sqrt(y)
+RES b Mod(Mod(x, y), sin(x)) | (x % y) % math.sin(x) | []:ok
+RES b Mod(Mod(x, y), -Mod(x, y)) | (x % y) % (-(x % y)) | []:ok
+RES b Mod(Mod(x, y), 3) | (x % y) % 3 | []:ok
+RES b Mod(Mod(x, y), 3/2) | (x % y) % (3/2) | []:ok
+RES b Mod(Mod(x, y), 1/2) | (x % y) % (1/2) | []:ok
+RES b Mod(Mod(x, y), y**(-2)) | (x % y) % y**(-2) | []:ok
+RES b Mod(Mod(x, y), exp(-y)) | (x % y) % math.exp(-y) | []:ok
+RES b Mod(Mod(x, y), Abs(w)) | (x % y) % abs(w) | []:ok
+RES b Mod(Mod(x, y), y**x) | (x % y) % y**x | []:ok
+RES b Mod(Mod(x, y), -1/y) | (x % y) % (-1/y) | []:ok
+RES b Mod(Mod(x, y), 1/(x + y)) | (x % y) % (x + y)**(-1) | []:ok
+RES b Mod(-Mod(x, y), x) | (-(x % y)) % x | []:ok
+RES b Mod(-Mod(x, y), y) | (-(x % y)) % y | []:ok
+RES b Mod(-Mod(x, y), w) | (-(x % y)) % w | []:ok
+RES b Mod(-Mod(x, y), x + 1) | (-(x % y)) % (x + 1) | []:ok
+RES b Mod(-Mod(x, y), x - y) | (-(x % y)) % (x - y) | []:ok
+RES b Mod(-Mod(x, y), -x) | (-(x % y)) % (-x) | []:ok
+RES b Mod(-Mod(x, y), 2*x) | (-(x % y)) % (2*x) | []:ok
+RES b Mod(-Mod(x, y), x*y) | (-(x % y)) % (x*y) | []:ok
+RES b Mod(-Mod(x, y), x/y) | (-(x % y)) % (x/y) | []:ok
+RES b Mod(-Mod(x, y), 1/y) | (-(x % y)) % y**(-1) | []:ok
+RES b Mod(-Mod(x, y), x**2) | (-(x % y)) % x**2 | []:ok
+RES b Mod(-Mod(x, y), sqrt(y)) | (-(x % y)) % math.sqrt(y) | []:ok
+RES b Mod(-Mod(x, y), 1/sqrt(y)) | (-(x % y)) % 1/math.sqrt(y) | []:WRONG (-(x % y)) % 1/sqrt(y)
+RES b Mod(-Mod(x, y), sin(x)) | (-(x % y)) % math.sin(x) | []:ok
+RES b Mod(-Mod(x, y), Mod(x, y)) | (-(x % y)) % (x % y) | []:ok
+RES b Mod(-Mod(x, y), 3) | (-(x % y)) % 3 | []:ok
+RES b Mod(-Mod(x, y), 3/2) | (-(x % y)) % (3/2) | []:ok
+RES b Mod(-Mod(x, y), 1/2) | (-(x % y)) % (1/2) | []:ok
+RES b Mod(-Mod(x, y), y**(-2)) | (-(x % y)) % y**(-2) | []:ok
+RES b Mod(-Mod(x, y), exp(-y)) | (-(x % y)) % math.exp(-y) | []:ok
+RES b Mod(-Mod(x, y), Abs(w)) | (-(x % y)) % abs(w) | []:ok
+RES b Mod(-Mod(x, y), y**x) | (-(x % y)) % y**x | []:ok
+RES b Mod(-Mod(x, y), -1/y) | (-(x % y)) % (-1/y) | []:ok
+RES b Mod(-Mod(x, y), 1/(x + y)) | (-(x % y)) % (x + y)**(-1) | []:ok
+RES b Mod(3, x) | 3 % x | []:ok
+RES b Mod(3, y) | 3 % y | []:ok
+RES b Mod(3, w) | 3 % w | []:ok
+RES b Mod(3, x + 1) | 3 % (x + 1) | []:ok
+RES b Mod(3, x - y) | 3 % (x - y) | []:ok
+RES b Mod(3, -x) | 3 % (-x) | []:ok
+RES b Mod(3, 2*x) | 3 % (2*x) | []:ok
+RES b Mod(3, x*y) | 3 % (x*y) | []:ok
+RES b Mod(3, x/y) | 3 % (x/y) | []:ok
+RES b Mod(3, 1/y) | 3 % y**(-1) | []:ok
+RES b Mod(3, x**2) | 3 % x**2 | []:ok
+RES b Mod(3, sqrt(y)) | 3 % math.sqrt(y) | []:ok
+RES b Mod(3, 1/sqrt(y)) | 3 % 1/math.sqrt(y) | []:ok
+RES b Mod(3, sin(x)) | 3 % math.sin(x) | []:ok
+RES b Mod(3, Mod(x, y)) | 3 % (x % y) | []:ok
+RES b Mod(3, -Mod(x, y)) | 3 % (-(x % y)) | []:ok
+Traceback (most recent call last):
+  File "/tmp/t.py", line 17, in <module>
+    ck("b",e,([],))
+  File "/tmp/t.py", line 4, in ck
+    want=e.subs(V); want=float(want) if want.is_number else None; r=[]
+  File "/testbed/sympy/core/expr.py", line 359, in __float__
+    raise TypeError("can't convert expression to float")
+TypeError: can't convert expression to float
+=========== tests finished: 187 passed, 52 skipped, in 2.00 seconds ============

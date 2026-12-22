@@ -1,0 +1,7 @@
+parsing m.py...
+exit 0
+{A|a : Optional[str]\l|__init__(a: Optional[str])\l}
+{B|b : str\l|__init__(b: str)\l}
+{C|c : str\l|__init__(c)\l}
+{D|d : Optional[str]\le : Optional[List[int]]\lf : Optional[Union[int, str]]\l|__init__(d: Optional[str], e: List[int], f: Union[int, str])\l}
+{Node|\l|}
