@@ -114,4 +114,4 @@ Overlap: flipt-e50808c0 and teleport-a95b3ae0 are listed in issues 135/139 for a
 
 Pipeline code, prompts and reports: MIT (see [LICENSE](../LICENSE)). Patches under `runs/` are derived from the upstream projects and stay under those projects' licenses.
 
-This audit was carried out with Claude models (Anthropic) acting as scout, patcher and reviewer inside a Claude Code session, directed and checked by the author.
+This audit was carried out with Claude models (Anthropic) acting as scout, patcher and reviewer inside a Claude Code session, directed by the author. All checking of patches, logs and quoted issue text was done by AI models; the author did not independently verify them by hand.

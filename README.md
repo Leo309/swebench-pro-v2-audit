@@ -57,4 +57,4 @@ Pipeline code, prompts and reports: MIT (see LICENSE). Patches under `runs/` are
 the upstream projects and stay under those projects' licenses.
 
 These audits were carried out with Claude models (Anthropic) acting as scout, patcher and
-reviewer inside a Claude Code session, directed and checked by the author.
+reviewer inside a Claude Code session, directed by the author. All checking of patches, logs and quoted issue text was done by AI models; the author did not independently verify them by hand.

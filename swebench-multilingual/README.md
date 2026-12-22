@@ -102,7 +102,7 @@ runs/_batches/, pilot_ids.json, batch3_ids.json   task id lists used along the w
 - Coverage: 240 of the 242 tasks the scout scored 0 or 1 were not executed, so the count says what this pipeline flagged, not how many tasks are defective.
 - A second model (GPT Astra 6.3, read-only review) agreed the defect is real for 23 of the 27; it disagreed on `phpoffice__phpspreadsheet-3570` and would not report `gin-gonic__gin-3820`, `rubocop__rubocop-13560` or `tokio-rs__axum-1730` as worded.
 - HARD / MINOR / DROP is a judgment by one reviewer model per task; the execution facts are
-  not. About a dozen HARD entries were also checked by hand against the raw issue text.
+  not. About a dozen HARD entries were also re-read against the raw issue text in a second pass by the AI session that ran the audit, not by a person.
 - The alternative patches were written by a model that had seen the gold patch, so they show
   that a compliant-but-rejected solution exists, not how often a real agent writes one.
 - Weaker flagged entries: `redis__redis-11734` (the issue's own reproduction already passes
@@ -136,7 +136,7 @@ Pipeline code and prompts: MIT (see [LICENSE](../LICENSE)). Patches under `runs/
 from the upstream projects and stay under those projects' licenses.
 
 This audit was carried out with Claude models (Anthropic) acting as scout, patcher and
-reviewer inside a Claude Code session, directed and checked by the author.
+reviewer inside a Claude Code session, directed by the author. All checking of patches, logs and quoted issue text was done by AI models; the author did not independently verify them by hand.
 
 ## Closed-book solve check
 
