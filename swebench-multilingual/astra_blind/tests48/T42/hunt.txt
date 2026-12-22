@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "002",
+ "verdict": "MAJOR",
+ "input": "--bad-names-rgxs=foo,,bar (also ',foo' or 'foo,,'; same for --ignore-patterns and good-names-rgxs)",
+ "does": "_parse_regex_csv returns ['foo','','bar'] (splitter executed); the empty pattern compiles and .match()es everything, so every name is flagged / every file ignored",
+ "should": "Discard empty entries as before, giving ['foo','bar']. The issue's own example (foo{1,3}) does work",
+ "basis": "pylint/utils/utils.py:212 _splitstrip: 'empty strings are discarded'; checker.py:540 pattern.match(name). Severity is debatable: the issue does not mention empty entries",
+ "confidence": 1
+}

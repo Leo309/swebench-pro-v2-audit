@@ -1,0 +1,10 @@
+changed: 0
+0: 0
+4: 1
+2: 1
+symilar
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/testbed/pylint/checkers/similar.py", line 909, in Run
+    min_lines = int(val)
+ValueError: invalid literal for int() with base 10: ''

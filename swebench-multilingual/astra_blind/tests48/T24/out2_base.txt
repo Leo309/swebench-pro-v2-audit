@@ -1,0 +1,52 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES a 1 atan2 2 PARSE ERR 1:3: parse error: unexpected identifier "atan2"
+RES a 10 atan2 -20 PARSE ERR 1:4: parse error: unexpected identifier "atan2"
+RES a 0 atan2 0 PARSE ERR 1:3: parse error: unexpected identifier "atan2"
+RES a NaN atan2 1 PARSE ERR 1:5: parse error: unexpected identifier "atan2"
+RES a Inf atan2 -Inf PARSE ERR 1:5: parse error: unexpected identifier "atan2"
+RES a (1 atan2 2) * 4 PARSE ERR 1:4: parse error: unexpected identifier "atan2"
+RES a x atan2 y PARSE ERR 1:3: parse error: unexpected identifier "atan2"
+RES a x atan2 2 PARSE ERR 1:3: parse error: unexpected identifier "atan2"
+RES a 2 atan2 x PARSE ERR 1:3: parse error: unexpected identifier "atan2"
+RES b 1 + 2 * 3 ^ 2 % 5 - 4 / 2 => scalar: 2 @[120000] | prints as 1 + 2 * 3 ^ 2 % 5 - 4 / 2
+RES b -x => {a="1"} => -3 @[120000] ; {a="2"} => 4 @[120000] | prints as -x
+RES b x * y => {a="1"} => 12 @[120000] ; {a="2"} => -12 @[120000] | prints as x * y
+RES b x > bool 1 => {a="1"} => 1 @[120000] ; {a="2"} => 0 @[120000] | prints as x > bool 1
+RES b x and y => {__name__="x", a="1"} => 3 @[120000] ; {__name__="x", a="2"} => -4 @[120000] | prints as x and y
+RES b x * on(a) group_left y => {a="1"} => 12 @[120000] ; {a="2"} => -12 @[120000] | prints as x * on(a) group_left() y
+RES b sum by (a) (x) => {a="1"} => 3 @[120000] ; {a="2"} => -4 @[120000] | prints as sum by(a) (x)
+RES b sum by (atan2) (s) => {atan2="q"} => 2 @[120000] ; {atan2="p"} => 1 @[120000] | prints as sum by(atan2) (s)
+RES b sum without (atan2) (s) => {} => 3 @[120000] | prints as sum without(atan2) (s)
+RES b s{atan2="p"} => {__name__="s", atan2="p"} => 1 @[120000] | prints as s{atan2="p"}
+RES b atan2_total => {__name__="atan2_total", a="1"} => 8 @[120000] | prints as atan2_total
+RES b {__name__="atan2"} => {__name__="atan2", a="1", atan2="l"} => 7 @[120000] | prints as {__name__="atan2"}
+RES b x offset 1m => {__name__="x", a="1"} => 3 @[120000] ; {__name__="x", a="2"} => -4 @[120000] | prints as x offset 1m
+RES b max_over_time(x[2m]) => {a="1"} => 3 @[120000] ; {a="2"} => -4 @[120000] | prints as max_over_time(x[2m])
+RES b 1 / 0 => scalar: +Inf @[120000] | prints as 1 / 0
+RES b time() - 60 => scalar: 60 @[120000] | prints as time() - 60
+RES b scalar(x{a="1"}) + 1 => scalar: 4 @[120000] | prints as scalar(x{a="1"}) + 1
+RES b label_replace(x,"atan2","$1","a","(.*)") => {__name__="x", a="1", atan2="1"} => 3 @[120000] ; {__name__="x", a="2", atan2="2"} => -4 @[120000] | prints as label_replace(x, "atan2", "$1", "a", "(.*)")
+RES b s * ignoring(atan2) group_left x =>  | prints as s * ignoring(atan2) group_left() x
+RES b atan(1) PARSE ERR 1:6: parse error: expected type instant vector in call to function "atan", got scalar
+RES b 1 == 1 PARSE ERR 1:3: parse error: comparisons between scalars must use BOOL modifier
+RES b 1 unless 2 PARSE ERR 1:1: parse error: set operator "unless" not allowed in binary scalar expression
+RES b "a" => a | prints as "a"
+RES b sum(atan2_total) by (atan2) => {} => 8 @[120000] | prints as sum by(atan2) (atan2_total)
+RES b2 atan2 => {__name__="atan2", a="1", atan2="l"} => 7 @[120000] | prints as atan2
+RES b2 atan2{a="1"} => {__name__="atan2", a="1", atan2="l"} => 7 @[120000] | prints as atan2{a="1"}
+RES b2 atan2 + 1 => {a="1", atan2="l"} => 8 @[120000] | prints as atan2 + 1
+RES b2 sum(atan2) => {} => 7 @[120000] | prints as sum(atan2)
+RES b2 rate(atan2[2m]) => {a="1", atan2="l"} => 0 @[120000] | prints as rate(atan2[2m])
+RES b2 atan2 atan2 atan2 PARSE ERR 1:7: parse error: unexpected identifier "atan2"
+RES c 1 + 1 atan2 2 * 3 PARSE ERR 1:7: parse error: unexpected identifier "atan2"
+RES c 2 ^ 1 atan2 1 PARSE ERR 1:7: parse error: unexpected identifier "atan2"
+RES c 1 atan2 on(a) 2 PARSE ERR 1:3: parse error: unexpected identifier "atan2"
+RES c x atan2 bool y PARSE ERR 1:3: parse error: unexpected identifier "atan2"
+RES c x atan2 on(a) group_left y PARSE ERR 1:3: parse error: unexpected identifier "atan2"
+RES c x atan2 ignoring(a) y PARSE ERR 1:3: parse error: unexpected identifier "atan2"
+RES c x ATAN2 y PARSE ERR 1:3: parse error: unexpected identifier "ATAN2"
+RES c s on(atan2) s PARSE ERR 1:3: parse error: unexpected <on>
+RES c s * on(atan2) s => {atan2="q"} => 4 @[120000] ; {atan2="p"} => 1 @[120000] | prints as s * on(atan2) s
+ok  	github.com/prometheus/prometheus/promql	1.134s
+ok  	github.com/prometheus/prometheus/promql/parser	1.577s

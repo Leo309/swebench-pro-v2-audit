@@ -1,0 +1,4 @@
+a none (['one', 'two'], ['None'])
+b explicit (['one', 'two', 'three'], ["KeyError('three',)"])
+b same (['one', 'two'], ['None', "RuntimeError('one',)"])
+b implicit (['one', 'two'], ['None', "RuntimeError('one',)"])

@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "003",
+ "verdict": "MINOR",
+ "input": "contour(bool_2d), contourf(bool_2d)",
+ "does": "No functional defect found by reading; levels default to [0.5] / [0,0.5,1], explicit levels respected; no tests, and the levels docs do not mention the new default",
+ "should": "Same behaviour, with tests and docs",
+ "basis": "missing tests/docs only",
+ "confidence": 2
+}

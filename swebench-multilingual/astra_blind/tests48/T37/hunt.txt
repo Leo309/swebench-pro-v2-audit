@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "045",
+ "verdict": "MINOR",
+ "input": "plt.set_cmap(mpl.colormaps['my_cmap_name']) (instance, registered under a name different from cmap.name), then plt.imshow(...)",
+ "does": "rc image.cmap is still set to cmap.name 'some_cmap_name', so imshow raises for an unknown colormap; set_cmap(None) has the same problem",
+ "should": "Use the registered name",
+ "basis": "lib/matplotlib/pyplot.py set_cmap; the issue's example passes the name string, which works",
+ "confidence": 2
+}

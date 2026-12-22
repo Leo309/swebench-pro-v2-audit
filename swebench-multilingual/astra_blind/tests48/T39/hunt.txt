@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "004",
+ "verdict": "MINOR",
+ "input": "ds2.swap_dims(z='lev') from the issue",
+ "does": "No functional defect found by reading; the IndexVariable is shallow-copied before dims is set, so ds2 is untouched; no regression test",
+ "should": "Same behaviour, with a test",
+ "basis": "missing tests only; xarray/core/variable.py:2882 returned self",
+ "confidence": 3
+}

@@ -1,0 +1,16 @@
+changed: 0
+a ω0
+b x x x x
+b x1 x₁ x_{1} x1
+b x12 x₁₂ x_{12} x12
+b abc3 abc₃ abc_{3} abc3
+b x_1 x₁ x_{1} x_1
+b x1_2 x₁ ₂ x_{1 2} x1_2
+b x__1 x¹ x^{1} x__1
+b x_a1 xₐ₁ x_{a1} x_a1
+b alpha0 α₀ \alpha_{0} alpha0
+b beta_12 β₁₂ \beta_{12} beta_12
+b 1x 1x 1x 1x
+b x1y x1y x1y x1y
+b X10 X₁₀ X_{10} X10
+b t0 t₀ t_{0} t0

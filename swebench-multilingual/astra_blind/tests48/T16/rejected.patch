@@ -1,0 +1,80 @@
+diff --git a/gson/src/main/java/com/google/gson/GsonBuilder.java b/gson/src/main/java/com/google/gson/GsonBuilder.java
+index 68eb7d71..3075d4be 100644
+--- a/gson/src/main/java/com/google/gson/GsonBuilder.java
++++ b/gson/src/main/java/com/google/gson/GsonBuilder.java
+@@ -650,6 +650,14 @@ public final class GsonBuilder {
+    * all the required interfaces for custom serialization with Gson. If a type adapter was
+    * previously registered for the specified {@code type}, it is overwritten.
+    *
++   * <p><b>Note:</b> Registering a type adapter for {@code Object.class} or {@link JsonElement}
++   * (or any of its subclasses such as {@link JsonArray} or {@link JsonObject}) is not supported
++   * because Gson has built-in adapters for these types which cannot be overridden. Attempting to
++   * register a type adapter for any of these types will throw an {@link IllegalArgumentException}.
++   * If you need custom handling for specific fields of these types, consider using the
++   * {@code @JsonAdapter} annotation on the field instead, or use
++   * {@link #registerTypeHierarchyAdapter(Class, Object)} for {@code Object.class}.
++   *
+    * <p>This registers the type specified and no other types: you must manually register related
+    * types! For example, applications registering {@code boolean.class} should also register {@code
+    * Boolean.class}.
+@@ -664,10 +672,28 @@ public final class GsonBuilder {
+    * @param typeAdapter This object must implement at least one of the {@link TypeAdapter},
+    * {@link InstanceCreator}, {@link JsonSerializer}, and a {@link JsonDeserializer} interfaces.
+    * @return a reference to this {@code GsonBuilder} object to fulfill the "Builder" pattern
++   * @throws IllegalArgumentException if {@code type} is {@code Object.class}, {@code JsonElement.class},
++   *     or a subclass of {@code JsonElement}
+    */
+   @CanIgnoreReturnValue
+   public GsonBuilder registerTypeAdapter(Type type, Object typeAdapter) {
+     Objects.requireNonNull(type);
++    // Prevent registration for Object.class
++    if (type == Object.class) {
++      throw new IllegalArgumentException(
++          "Cannot override built-in adapter for " + type + ", use registerTypeHierarchyAdapter instead"
++      );
++    }
++    // Prevent registration for JsonElement and its subclasses
++    if (type instanceof Class<?>) {
++      Class<?> classType = (Class<?>) type;
++      if (JsonElement.class.isAssignableFrom(classType)) {
++        throw new IllegalArgumentException(
++            "Cannot override built-in adapter for " + type +
++            ". If needed, use @JsonAdapter annotation on fields instead"
++        );
++      }
++    }
+     $Gson$Preconditions.checkArgument(typeAdapter instanceof JsonSerializer<?>
+         || typeAdapter instanceof JsonDeserializer<?>
+         || typeAdapter instanceof InstanceCreator<?>
+@@ -713,16 +739,31 @@ public final class GsonBuilder {
+    * type hierarchy, it is overridden. If a type adapter is registered for a specific type in
+    * the type hierarchy, it will be invoked instead of the one registered for the type hierarchy.
+    *
++   * <p><b>Note:</b> Registering a type hierarchy adapter for {@link JsonElement} (or any of its
++   * subclasses such as {@link JsonArray} or {@link JsonObject}) is not supported because Gson has
++   * built-in adapters for these types which cannot be overridden. Attempting to register a type
++   * hierarchy adapter for any of these types will throw an {@link IllegalArgumentException}.
++   * If you need custom handling for specific fields of these types, consider using the
++   * {@code @JsonAdapter} annotation on the field instead.
++   *
+    * @param baseType the class definition for the type adapter being registered for the base class
+    *        or interface
+    * @param typeAdapter This object must implement at least one of {@link TypeAdapter},
+    *        {@link JsonSerializer} or {@link JsonDeserializer} interfaces.
+    * @return a reference to this {@code GsonBuilder} object to fulfill the "Builder" pattern
++   * @throws IllegalArgumentException if {@code baseType} is {@code JsonElement.class} or a subclass of it
+    * @since 1.7
+    */
+   @CanIgnoreReturnValue
+   public GsonBuilder registerTypeHierarchyAdapter(Class<?> baseType, Object typeAdapter) {
+     Objects.requireNonNull(baseType);
++    // Prevent registration for JsonElement and its subclasses
++    if (JsonElement.class.isAssignableFrom(baseType)) {
++      throw new IllegalArgumentException(
++          "Cannot override built-in adapter for " + baseType +
++          ". If needed, use @JsonAdapter annotation on fields instead"
++      );
++    }
+     $Gson$Preconditions.checkArgument(typeAdapter instanceof JsonSerializer<?>
+         || typeAdapter instanceof JsonDeserializer<?>
+         || typeAdapter instanceof TypeAdapter<?>);

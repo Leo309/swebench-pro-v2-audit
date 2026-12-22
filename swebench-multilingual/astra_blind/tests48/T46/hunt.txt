@@ -1,0 +1,9 @@
+OTHER PATCH {
+ "n": "061",
+ "verdict": "MINOR",
+ "input": "latex(3*Subs(-x, (x,), (1,)))",
+ "does": "'3 \\left. - x \\right|_{...}': a negative product is not parenthesized; the issue's sum example gives exactly the requested output",
+ "should": "Arguably '\\left. \\left(- x\\right) \\right|'",
+ "basis": "Edge the issue does not mention; precedence_traditional gives Mul for negative Mul; no test added",
+ "confidence": 2
+}

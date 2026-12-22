@@ -1,0 +1,103 @@
+diff --git a/django/core/management/commands/inspectdb.py b/django/core/management/commands/inspectdb.py
+index f9b4bfb477..e2cc0bb196 100644
+--- a/django/core/management/commands/inspectdb.py
++++ b/django/core/management/commands/inspectdb.py
+@@ -57,6 +57,53 @@ class Command(BaseCommand):
+             yield 'from %s import models' % self.db_module
+             known_models = []
+             table_info = connection.introspection.get_table_list(cursor)
++            relations_cache = {}
++            table_description_cache = {}
++            primary_key_cache = {}
++            column_to_field_name_cache = {}
++
++            def get_relations_for_table(table_name):
++                if table_name not in relations_cache:
++                    try:
++                        relations_cache[table_name] = connection.introspection.get_relations(cursor, table_name)
++                    except NotImplementedError:
++                        relations_cache[table_name] = {}
++                return relations_cache[table_name]
++
++            def get_table_description(table_name):
++                if table_name not in table_description_cache:
++                    table_description_cache[table_name] = connection.introspection.get_table_description(
++                        cursor,
++                        table_name,
++                    )
++                return table_description_cache[table_name]
++
++            def get_primary_key_column(table_name):
++                if table_name not in primary_key_cache:
++                    primary_key_cache[table_name] = connection.introspection.get_primary_key_column(
++                        cursor,
++                        table_name,
++                    )
++                return primary_key_cache[table_name]
++
++            def get_column_to_field_name(table_name, column_name):
++                if table_name not in column_to_field_name_cache:
++                    try:
++                        relations = get_relations_for_table(table_name)
++                        table_description = get_table_description(table_name)
++                    except Exception:
++                        column_to_field_name_cache[table_name] = {}
++                    else:
++                        used_column_names = []
++                        column_to_field_name = {}
++                        for row in table_description:
++                            column = row.name
++                            is_relation = column in relations
++                            att_name, _, _ = self.normalize_col_name(column, used_column_names, is_relation)
++                            used_column_names.append(att_name)
++                            column_to_field_name[column] = att_name
++                        column_to_field_name_cache[table_name] = column_to_field_name
++                return column_to_field_name_cache[table_name].get(column_name, column_name)
+ 
+             # Determine types of tables and/or views to be introspected.
+             types = {'t'}
+@@ -70,20 +117,17 @@ class Command(BaseCommand):
+                     if not table_name_filter(table_name):
+                         continue
+                 try:
+-                    try:
+-                        relations = connection.introspection.get_relations(cursor, table_name)
+-                    except NotImplementedError:
+-                        relations = {}
++                    relations = get_relations_for_table(table_name)
+                     try:
+                         constraints = connection.introspection.get_constraints(cursor, table_name)
+                     except NotImplementedError:
+                         constraints = {}
+-                    primary_key_column = connection.introspection.get_primary_key_column(cursor, table_name)
++                    primary_key_column = get_primary_key_column(table_name)
+                     unique_columns = [
+                         c['columns'][0] for c in constraints.values()
+                         if c['unique'] and len(c['columns']) == 1
+                     ]
+-                    table_description = connection.introspection.get_table_description(cursor, table_name)
++                    table_description = get_table_description(table_name)
+                 except Exception as e:
+                     yield "# Unable to inspect table '%s'" % table_name
+                     yield "# The error was: %s" % e
+@@ -120,14 +164,18 @@ class Command(BaseCommand):
+                             rel_type = 'OneToOneField'
+                         else:
+                             rel_type = 'ForeignKey'
++                        rel_db_column, rel_table = relations[column_name]
+                         rel_to = (
+-                            "self" if relations[column_name][1] == table_name
+-                            else table2model(relations[column_name][1])
++                            "self" if rel_table == table_name
++                            else table2model(rel_table)
+                         )
+                         if rel_to in known_models:
+                             field_type = '%s(%s' % (rel_type, rel_to)
+                         else:
+                             field_type = "%s('%s'" % (rel_type, rel_to)
++                        pk_column = get_primary_key_column(rel_table)
++                        if rel_db_column and (pk_column is None or rel_db_column != pk_column):
++                            extra_params['to_field'] = get_column_to_field_name(rel_table, rel_db_column)
+                     else:
+                         # Calling `get_field_type` to get the field type string and any
+                         # additional parameters and notes.

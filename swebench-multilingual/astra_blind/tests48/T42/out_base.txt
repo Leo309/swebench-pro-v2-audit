@@ -1,0 +1,72 @@
+changed: 0
+Error processing line 1 of /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "/opt/miniconda3/envs/testbed/lib/python3.9/site.py", line 177, in addpackage
+      exec(line)
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+/testbed/pylint/config/argument.py:108: FutureWarning: Possible nested set at position 1
+  return re.compile(value)
+RES a '(foo{1,3})' ERR ArgumentTypeError
+RES a 'foo{1,3}' ['foo{1', '3}']
+RES a 'foo{1,3},bar' ['foo{1', '3}', 'bar']
+RES a 'bar,foo{2,}' ['bar', 'foo{2', '}']
+RES a 'a{,3},b' ['a{', '3}', 'b']
+RES b 'foo' ['foo']
+RES b 'foo,bar' ['foo', 'bar']
+RES b ' foo , bar ' ['foo', 'bar']
+RES b 'foo,' ['foo']
+RES b 'foo, ' ['foo']
+RES b '' []
+RES b '  ' []
+RES b 'foo,\n    bar,\n' ['foo', 'bar']
+RES b '(foo|bar),baz' ['(foo|bar)', 'baz']
+RES b '[a-z]+,[0-9]' ['[a-z]+', '[0-9]']
+RES b '\\d+,\\w' ['\\d+', '\\w']
+RES b '^\\.#' ['^\\.#']
+RES b '^\\.#,^x$' ['^\\.#', '^x$']
+RES b '[(],foo' ['[(]', 'foo']
+RES b '[{],foo' ['[{]', 'foo']
+RES b '\\(,foo' ['\\(', 'foo']
+RES b '\\{,foo' ['\\{', 'foo']
+RES b '[]a],foo' ['[]a]', 'foo']
+RES b '[^]],foo' ['[^]]', 'foo']
+RES b '[[],foo' ['[[]', 'foo']
+RES b '(?i)foo,bar' ['(?i)foo', 'bar']
+RES b 'foo$,^bar' ['foo$', '^bar']
+RES b '\\[a,b' ['\\[a', 'b']
+RES b '\\\\,foo' ['\\\\', 'foo']
+RES b 'a|b,c' ['a|b', 'c']
+RES b '(?:x),(?P<n>y)' ['(?:x)', '(?P<n>y)']
+RES b 'foo.*,bar?' ['foo.*', 'bar?']
+RES b '[\\]],b' ['[\\]]', 'b']
+RES b 'a}},b' ['a}}', 'b']
+RES b 'a),b' ERR ArgumentTypeError
+RES b2 'foo,,bar' ['foo', 'bar']
+RES b2 ',foo' ['foo']
+RES b2 'foo,,' ['foo']
+RES b2 'foo, ,bar' ['foo', 'bar']
+RES b2 ',' []
+RES b2 'foo,\n,bar' ['foo', 'bar']
+RES c '(a,b)' ERR ArgumentTypeError
+RES c '[a,b]' ERR ArgumentTypeError
+RES c '[a,b],c' ERR ArgumentTypeError
+RES c 'foo{,bar' ['foo{', 'bar']
+RES c '(a,b),c' ERR ArgumentTypeError
+RES c 'x{1,2}y{3,4}' ['x{1', '2}y{3', '4}']
+RES a issue toml rc 32 [] pylint: error: argument --bad-names-rgxs: Error in provided regular expression: (fo{1 beginning at index 0: missing ), u
+RES a cli rc 16 [('m.py:2', 'C0104: Disallowed name "foo" (disallowed-name)'), ('m.py:7', 'C0104: Disallowed name "bar" (disallowed-name)')] Remainder of file ignored
+RES b toml list rc 16 [('m.py:2', 'C0104: Disallowed name "foo" (disallowed-name)'), ('m.py:7', 'C0104: Disallowed name "bar" (disallowed-name)')] Remainder of file ignored
+RES b ini multi rc 16 [('m.py:2', 'C0104: Disallowed name "foo" (disallowed-name)'), ('m.py:7', 'C0104: Disallowed name "bar" (disallowed-name)')] Remainder of file ignored
+RES b none rc 16 [('m.py:2', 'C0104: Disallowed name "foo" (disallowed-name)'), ('m.py:7', 'C0104: Disallowed name "bar" (disallowed-name)')] Remainder of file ignored
+RES b ignore rc 16 [('m.py:2', 'C0104: Disallowed name "foo" (disallowed-name)'), ('m.py:7', 'C0104: Disallowed name "bar" (disallowed-name)')] Remainder of file ignored
+RES b ignore two rc 16 [('m.py:2', 'C0104: Disallowed name "foo" (disallowed-name)'), ('m.py:7', 'C0104: Disallowed name "bar" (disallowed-name)')] Remainder of file ignored
+RES b good rc 16 [('m.py:2', 'C0104: Disallowed name "foo" (disallowed-name)'), ('m.py:7', 'C0104: Disallowed name "bar" (disallowed-name)')] Remainder of file ignored
+RES b bad regex rc 2 [] pylint: error: argument --bad-names-rgxs: Error in provided regular expression: (foo beginning at index 0: missing ), un
+RES b2 double comma bad names rc 16 [('m.py:2', 'C0104: Disallowed name "foo" (disallowed-name)'), ('m.py:7', 'C0104: Disallowed name "bar" (disallowed-name)')] Remainder of file ignored
+RES b2 double comma ignore rc 20 [('m.py:2', 'C0104: Disallowed name "foo" (disallowed-name)'), ('m.py:7', 'C0104: Disallowed name "bar" (disallowed-name)'), ('ign.py:1', 'W0611: Unused import os (unused-import)')] Remainder of file ignored
+RES b2 ini comma twice rc 16 [('m.py:2', 'C0104: Disallowed name "foo" (disallowed-name)'), ('m.py:7', 'C0104: Disallowed name "bar" (disallowed-name)')] Remainder of file ignored
+75 passed in 7.07s

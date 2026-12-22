@@ -1,0 +1,36 @@
+changed: 0
+RES a unnamed start ['zz_pony_weight_pink_83af5cd3_idx']
+RES a unnamed f ['new_pony'] ['DROP INDEX "zz_pony_weight_pink_83af5cd3_idx"', 'CREATE INDEX "new_pony" ON "zz_pony" ("weight", "pink")']
+RES a unnamed b ['new_pony'] []
+RES a unnamed f ['new_pony'] ['DROP INDEX "new_pony"', 'CREATE INDEX "new_pony" ON "zz_pony" ("weight", "pink")']
+RES a unnamed b ['new_pony'] []
+RES a unnamed f ['new_pony'] ['DROP INDEX "new_pony"', 'CREATE INDEX "new_pony" ON "zz_pony" ("weight", "pink")']
+RES b named start ['old_idx']
+RES b named f ['new_idx'] ['DROP INDEX "old_idx"', 'CREATE INDEX "new_idx" ON "zz_pony" ("pink")']
+RES b named b ['old_idx'] ['DROP INDEX "new_idx"', 'CREATE INDEX "old_idx" ON "zz_pony" ("pink")']
+RES b named f ['new_idx'] ['DROP INDEX "old_idx"', 'CREATE INDEX "new_idx" ON "zz_pony" ("pink")']
+RES b named b ['old_idx'] ['DROP INDEX "new_idx"', 'CREATE INDEX "old_idx" ON "zz_pony" ("pink")']
+RES b case only start ['Old_Idx']
+RES b case only f ['old_idx'] ['DROP INDEX "Old_Idx"', 'CREATE INDEX "old_idx" ON "zz_pony" ("pink")']
+RES b case only b ['Old_Idx'] ['DROP INDEX "old_idx"', 'CREATE INDEX "Old_Idx" ON "zz_pony" ("pink")']
+RES b case only f ['old_idx'] ['DROP INDEX "Old_Idx"', 'CREATE INDEX "old_idx" ON "zz_pony" ("pink")']
+RES b same name start ['s_idx']
+RES b same name f ['s_idx'] ['DROP INDEX "s_idx"', 'CREATE INDEX "s_idx" ON "zz_pony" ("pink")']
+RES b same name b ['s_idx'] ['DROP INDEX "s_idx"', 'CREATE INDEX "s_idx" ON "zz_pony" ("pink")']
+RES b prefix start ['ab']
+RES b prefix f ['ab_c'] ['DROP INDEX "ab"', 'CREATE INDEX "ab_c" ON "zz_pony" ("pink")']
+RES b prefix b ['ab'] ['DROP INDEX "ab_c"', 'CREATE INDEX "ab" ON "zz_pony" ("pink")']
+RES b two start ['one', 'two']
+RES b two f ['one', 'three'] ['DROP INDEX "two"', 'CREATE INDEX "three" ON "zz_pony" ("weight")']
+RES b two b ['one', 'two'] ['DROP INDEX "three"', 'CREATE INDEX "two" ON "zz_pony" ("weight")']
+RES b two f ['one', 'three'] ['DROP INDEX "two"', 'CREATE INDEX "three" ON "zz_pony" ("weight")']
+RES b missing name start ['x']
+RES b missing name ERR ValueError No index named nope on model Pony
+RES b no unnamed start []
+RES b no unnamed ERR ValueError Found wrong number (0) of indexes for zz_pony(weight, pink).
+RES c unnamed fresh start ['zz_pony_weight_pink_83af5cd3_idx']
+RES c unnamed fresh f ['n1'] ['DROP INDEX "zz_pony_weight_pink_83af5cd3_idx"', 'CREATE INDEX "n1" ON "zz_pony" ("weight", "pink")']
+Destroying test database for alias 'other'...
+Destroying test database for alias 'other'...
+Destroying test database for alias 'other'...
+Destroying test database for alias 'other'...

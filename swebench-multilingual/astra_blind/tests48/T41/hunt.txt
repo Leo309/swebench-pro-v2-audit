@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "014",
+ "verdict": "MINOR",
+ "input": "doc/faq.rst section 3.2",
+ "does": "still documents ~/.pylint.d as the data location; tests/lint/unittest_lint.py test_pylint_home still expects the old path",
+ "should": "docs and test updated to the XDG path",
+ "basis": "doc/faq.rst:94-99; code itself uses $XDG_DATA_HOME/pylint or ~/.local/share/pylint as the issue asks",
+ "confidence": 2
+}

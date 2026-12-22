@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "038",
+ "verdict": "MINOR",
+ "input": "const {a} = b; rename('a','zzz') on a @babel/parser AST",
+ "does": "node.shorthand becomes false as the issue asks, but the parser-set node.extra.shorthand stays true",
+ "should": "extra.shorthand should ideally be cleared too",
+ "basis": "packages/babel-parser/src/parser/expression.ts:2066; the issue only mentions `shorthand`",
+ "confidence": 2
+}

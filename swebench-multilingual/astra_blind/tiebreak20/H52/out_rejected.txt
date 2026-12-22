@@ -1,0 +1,12 @@
+/w/rejected.patch:10: trailing whitespace.
+                                 .format(self.__class__.__name__, 
+/w/rejected.patch:11: trailing whitespace.
+                                         "', '".join(required_columns), 
+/w/rejected.patch:12: trailing whitespace.
+                                         plural, 
+warning: 3 lines add whitespace errors.
+changed: 1
+a ValueError TimeSeries object is invalid - expected 'time', 'flux' as the first columns but found 'time'
+b first ValueError TimeSeries object is invalid - expected 'time' as the first column but found 'x'
+b remove time ValueError TimeSeries object is invalid - expected 'time' as the first column but found 'flux'
+b add no error

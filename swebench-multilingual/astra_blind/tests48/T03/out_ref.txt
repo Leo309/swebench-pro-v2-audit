@@ -1,0 +1,15 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES a const {   a: zzz } = b; const {   c: d } = b; console.log(zzz); || a:zzz sh=false ex=false, c:d sh=false ex=undefined
+RES a let zzz = 1; const o = {   a: zzz }; f({   a: zzz,   b: zzz }); || a:zzz sh=false ex=false, a:zzz sh=false ex=false, b:zzz sh=false ex=undefined
+RES b const {   a: zzz = 5,   ...r } = b; zzz; || a:AssignmentPattern sh=false ex=false
+RES b let zzz; ({   a: zzz } = c); ({   a: zzz = 2 } = c); [zzz] = c; || a:zzz sh=false ex=false, a:AssignmentPattern sh=false ex=false
+RES b const {   a: zzz } = b; export { zzz as a }; || a:zzz sh=false ex=false
+RES b const {   x: {     a: zzz   } } = b; zzz; || x:ObjectPattern sh=false ex=undefined, a:zzz sh=false ex=false
+RES c let zzz = 1; function f(a) {   const o = {     a   };   return o; } g({   a: zzz }); || a:a sh=true ex=true, a:zzz sh=false ex=false
+RES c let zzz = 1; {   let a = 2;   h({     a   }); } g({   a: zzz }); || a:a sh=true ex=true, a:zzz sh=false ex=false
+RES c let zzz = 1; const {   b } = {   b: 1 }; k({   b,   a: 3,   "a": zzz,   [zzz]: zzz }); || b:b sh=true ex=true, b:NumericLiteral sh=false ex=undefined, b:b sh=true ex=true, a:NumericLiteral sh=false ex=undefined, ?:zzz sh=false ex=undefined, zzz:zzz sh=false ex=undefined
+RES c let zzz = 1; const q = ({   a }) => a; m({   a: zzz }); || a:a sh=true ex=true, a:zzz sh=false ex=false
+RES d function f({   a: zzz }, z = {   a: zzz }) {   return {     a: zzz   }; } || a:zzz sh=false ex=false, a:zzz sh=false ex=false, a:zzz sh=false ex=false
+RES d for (const {   a: zzz } of xs) use({   a: zzz }); || a:zzz sh=false ex=false, a:zzz sh=false ex=false
+RES c let zzz = 1; class K {   [zzz]() {     return {       a: zzz     };   }   a() {} } || a:zzz sh=false ex=false

@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "056",
+ "verdict": "NONE",
+ "input": "",
+ "does": "",
+ "should": "",
+ "basis": "Issue 'PHP' config value and ```JS fence both lowercased in webpack context, require() and CodeBlock; read only",
+ "confidence": 2
+}

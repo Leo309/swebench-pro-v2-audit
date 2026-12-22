@@ -1,0 +1,5 @@
+=== H05 ref
+changed: 1
+a PASS ([], 'query ok')
+b PASS (['models.E015'], 'query raises FieldError')
+c PASS (['models.E015'], 'query raises FieldError')

@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "040",
+ "verdict": "NONE",
+ "input": "chunk_snapshot.178079.x and chunk_snapshot.013482.y present, last WAL segment near 13482",
+ "does": "skips the 178079 snapshot, loads 13482, and deletes every other snapshot at the next shutdown",
+ "should": "same",
+ "basis": "issue: 'If both exist, new snapshot should be prioritised'; LastChunkSnapshot / DeleteChunkSnapshots",
+ "confidence": 2
+}

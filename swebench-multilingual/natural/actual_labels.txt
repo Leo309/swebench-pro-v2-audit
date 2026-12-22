@@ -1,0 +1,27 @@
+None tested 73 strict wrong (24, 73, 33, 23, 44) fair wrong (12, 73, 16, 10, 27)
+multilingual tested 39 strict wrong (10, 39, 26, 15, 41) fair wrong (3, 39, 8, 3, 20)
+   ABA flagged strict 4 fair 2 of 15
+   ABA not flagged strict 6 fair 1 of 24
+   Sonnet flagged strict 8 fair 2 of 32
+   Sonnet not flagged strict 2 fair 1 of 7
+verified tested 34 strict wrong (14, 34, 41, 26, 58) fair wrong (9, 34, 26, 15, 43)
+   ABA flagged strict 12 fair 7 of 28
+   ABA not flagged strict 2 fair 2 of 6
+   Sonnet flagged strict 13 fair 8 of 31
+   Sonnet not flagged strict 1 fair 1 of 3
+strict multilingual untested wrong 29 | ABA (11, 36, 29) | Sonnet (24, 56, 29)
+strict multilingual untested right 32 | ABA (13, 36, 32) | Sonnet (27, 56, 32)
+strict verified untested wrong 20 | ABA (29, 45) | Sonnet (29, 83)
+strict verified untested right 22 | ABA (33, 48) | Sonnet (31, 84)
+fair multilingual untested wrong 36 | ABA (13, 36, 36) | Sonnet (30, 56, 36)
+fair multilingual untested right 39 | ABA (15, 36, 39) | Sonnet (33, 56, 39)
+fair verified untested wrong 25 | ABA (38, 52) | Sonnet (33, 85)
+fair verified untested right 27 | ABA (42, 54) | Sonnet (35, 86)
+strict without weak multilingual untested wrong 31 | ABA (12, 36, 31) | Sonnet (26, 56, 31)
+strict without weak multilingual untested right 34 | ABA (14, 36, 34) | Sonnet (29, 56, 34)
+strict without weak verified untested wrong 27 | ABA (40, 47) | Sonnet (34, 77)
+strict without weak verified untested right 29 | ABA (44, 49) | Sonnet (36, 78)
+fair without weak multilingual untested wrong 37 | ABA (14, 36, 37) | Sonnet (31, 56, 37)
+fair without weak multilingual untested right 40 | ABA (16, 36, 40) | Sonnet (34, 56, 40)
+fair without weak verified untested wrong 30 | ABA (45, 50) | Sonnet (37, 78)
+fair without weak verified untested right 32 | ABA (49, 52) | Sonnet (39, 79)

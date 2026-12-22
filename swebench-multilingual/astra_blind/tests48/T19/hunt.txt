@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "063",
+ "verdict": "MINOR",
+ "input": "--provides 'foo <<1.0' or --provides 'foo>=1.0' (no space around the operator)",
+ "does": "'foo <<1.0' passes through unchanged; 'foo>=1.0' becomes 'foo> (= 1.0)'. dpkg-deb rejects both. Also 'foo (= 1), bar (= 2)' in one flag, which dpkg-deb accepts, now raises",
+ "should": "Raise InvalidPackageConfiguration for the non-'=' operators, as for 'foo << 1.0'",
+ "basis": "Extracted fix_provides run on these inputs; the issue's own 'foo (<< 1.0.0-54)' does raise. These spellings are not in the issue",
+ "confidence": 3
+}

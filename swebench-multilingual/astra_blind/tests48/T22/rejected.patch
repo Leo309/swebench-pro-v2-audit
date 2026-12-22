@@ -1,0 +1,66 @@
+diff --git a/tsdb/head_wal.go b/tsdb/head_wal.go
+index f2ef4c1e0..7f8663a76 100644
+--- a/tsdb/head_wal.go
++++ b/tsdb/head_wal.go
+@@ -1245,7 +1245,7 @@ func (h *Head) ChunkSnapshot() (*ChunkSnapshotStats, error) {
+ 	if err := DeleteChunkSnapshots(h.opts.ChunkDirRoot, wlast, woffset); err != nil {
+ 		// Leftover old chunk snapshots do not cause problems down the line beyond
+ 		// occupying disk space.
+-		// They will just be ignored since a higher chunk snapshot exists.
++		// They will be ignored on startup based on WAL segment validation.
+ 		level.Error(h.logger).Log("msg", "delete old chunk snapshots", "err", err)
+ 	}
+ 	return stats, nil
+@@ -1279,6 +1279,16 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 	if err != nil {
+ 		return "", 0, 0, err
+ 	}
++	// Scan WAL segments to find the highest existing segment index.
++	// This is used to validate chunk snapshots: a snapshot referencing a WAL
++	// segment beyond the last existing segment is stale and should be skipped.
++	_, lastWALSegment, err := wlog.Segments(filepath.Join(dir, "wal"))
++	if err != nil || lastWALSegment < 0 {
++		// If we can't read the WAL directory or there are no WAL segments,
++		// set to max int to disable validation.
++		lastWALSegment = math.MaxInt32
++	}
++
+ 	maxIdx, maxOffset := -1, -1
+ 	maxFileName := ""
+ 	for i := 0; i < len(files); i++ {
+@@ -1307,6 +1317,14 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 			continue
+ 		}
+ 
++		// Ignore any chunk snapshot that references a WAL segment greater than
++		// the last WAL segment on disk. Such snapshots are stale leftovers from
++		// a previous state (e.g., before WAL truncation caused segment indices
++		// to decrease).
++		if idx > lastWALSegment {
++			continue
++		}
++
+ 		if idx > maxIdx || (idx == maxIdx && offset > maxOffset) {
+ 			maxIdx, maxOffset = idx, offset
+ 			maxFileName = filepath.Join(dir, fi.Name())
+@@ -1318,7 +1336,10 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 	return maxFileName, maxIdx, maxOffset, nil
+ }
+ 
+-// DeleteChunkSnapshots deletes all chunk snapshots in a directory below a given index.
++// DeleteChunkSnapshots deletes all chunk snapshots in a directory except for the one
++// matching the given index and offset. Previously, only snapshots below the given index
++// were deleted, but snapshots with indices higher than the current one can be stale
++// leftovers and should also be removed.
+ func DeleteChunkSnapshots(dir string, maxIndex, maxOffset int) error {
+ 	files, err := os.ReadDir(dir)
+ 	if err != nil {
+@@ -1346,7 +1367,7 @@ func DeleteChunkSnapshots(dir string, maxIndex, maxOffset int) error {
+ 			continue
+ 		}
+ 
+-		if idx < maxIndex || (idx == maxIndex && offset < maxOffset) {
++		if idx != maxIndex || offset != maxOffset {
+ 			if err := os.RemoveAll(filepath.Join(dir, fi.Name())); err != nil {
+ 				errs.Add(err)
+ 			}

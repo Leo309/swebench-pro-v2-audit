@@ -1,0 +1,7 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 0
+RES a false
+RES b green after blue: true ".foo {\n.bar[data-v-t] {}\n@media screen {\n@supports (display: grid) { color: blue;\n} color: green;\n}\n}"
+RES c ".foo[data-v-t] { color: red;\n@media screen { color: green;\n}\n}\n.x > .y[data-v-t]:hover { top: 0\n}"
+ Test Files  1 passed (1)
+      Tests  1 passed (1)

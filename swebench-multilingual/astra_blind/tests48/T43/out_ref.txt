@@ -1,0 +1,23 @@
+changed: 2
+RES b unique /tmp/z/Real ERR AttributeError
+RES b unique /tmp/z/Real/Sub ERR AttributeError
+RES b unique /tmp/z/Lnk/Sub ERR AttributeError
+RES b unique /tmp/z/Lnk/../Real ERR AttributeError
+RES b unique /tmp/z/Nope/X.py ERR AttributeError
+RES b unique / ERR AttributeError
+RES b unique /tmp/z/Dead ERR AttributeError
+RES b unique /tmp/z/Dead/a ERR AttributeError
+RES b unique /tmp/z/Real/é x ERR AttributeError
+RES b unique /tmp//z/./Real ERR AttributeError
+RES a simulated lower-casing file system, package rc 0 2 passed []
+RES a simulated, sub directory rc 0 1 passed []
+RES a simulated, collect only rc 0 no tests ran []
+RES b package rc 0 2 passed []
+RES b deep rc 0 1 passed []
+RES b root conftest rc 0 1 passed []
+RES b confcutdir rc 1 1 error []
+RES b through symlink rc 0 2 passed []
+RES b both paths rc 0 2 passed []
+RES b symlinked files rc 0 1 passed []
+RES b symlinked files, both rc 1 1 passed, 1 error []
+FAILED testing/test_conftest.py

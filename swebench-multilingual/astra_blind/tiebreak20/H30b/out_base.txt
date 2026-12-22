@@ -1,0 +1,7 @@
+parsing m.py...
+exit 0
+{A|a : NoneType\l|__init__(a)\l}
+{B|b : int\l|__init__(b)\l}
+{C|c : NoneType\l|__init__(c)\l}
+{D|d : NoneType\le : NoneType\lf : NoneType\l|__init__(d, e, f)\l}
+{Node|\l|}

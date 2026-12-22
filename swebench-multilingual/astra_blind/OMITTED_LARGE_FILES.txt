@@ -1,0 +1,10 @@
+Left out of the repository because each is over 1 MB (fuzz outputs, 43 MB together); available on request:
+swebench-multilingual/astra_blind/tests48/T07/fuzz_base.txt
+swebench-multilingual/astra_blind/tests48/T07/fuzz_ref.txt
+swebench-multilingual/astra_blind/tests48/T07/fuzz_rejected.txt
+swebench-multilingual/astra_blind/tests48/T05/fuzz_base.txt
+swebench-multilingual/astra_blind/tests48/T05/fuzz_ref.txt
+swebench-multilingual/astra_blind/tests48/T05/fuzz_rejected.txt
+swebench-multilingual/astra_blind/tests48/T06/fuzz_base.txt
+swebench-multilingual/astra_blind/tests48/T06/fuzz_ref.txt
+swebench-multilingual/astra_blind/tests48/T06/fuzz_rejected.txt

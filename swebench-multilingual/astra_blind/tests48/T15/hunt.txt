@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "045",
+ "verdict": "MINOR",
+ "input": "RedirectTrailingSlash=false, RedirectFixedPath=true, route /ping, GET /PING/",
+ "does": "redirects to /ping, dropping the trailing slash together with the case fix",
+ "should": "arguably 404 with RedirectTrailingSlash=false. However the existing TestRouteRedirectFixedPath requires the similar /path4 -> /Path4/ under the same settings, and the issue's example /ping/ correctly gives 404",
+ "basis": "gin.go redirectFixedPath fallback; routes_test.go:201",
+ "confidence": 2
+}

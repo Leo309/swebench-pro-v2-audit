@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "087",
+ "verdict": "MINOR",
+ "input": "a&.bar(1, a&.baz - 1)  or  [a&.baz - 1]",
+ "does": "autocorrects to a&.bar(1, a&.baz&. - 1), which is a syntax error (checked with ruby 3.3), because only pair ancestors get the explicit call form",
+ "should": "a&.bar(1, a&.baz&.-(1))",
+ "basis": "Issue asks only about keyword arguments, and foo2 now gives valid a&.bar(baz: a&.baz&.-(1)). No spec added",
+ "confidence": 3
+}

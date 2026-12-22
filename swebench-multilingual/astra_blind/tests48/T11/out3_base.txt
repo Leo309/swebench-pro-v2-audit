@@ -1,0 +1,15 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 0
+RES a ERR NoMethodError undefined method `empty?' for nil
+RES a path only ERR NoMethodError undefined method `empty?' for nil
+RES a include only ERR NoMethodError undefined method `empty?' for nil
+RES a exclude only ERR NoMethodError undefined method `empty?' for nil
+RES cmd ["zip", "-rq", "TMP/zz/o.zip", "App.app"]
+RES b empty /tmp/zz/o.zip
+RES cmd ["zip", "-ry", "-P", "p", "TMP/zz/o.zip", "App.app", "-i", "App.app/a", "App.app/b/*", "-x", "App.app/.git/*"]
+RES b both /tmp/zz/o.zip
+RES cmd ["zip", "-r", "TMP/zz/l.zip", "App.app"]
+RES b lane /tmp/zz/l.zip
+RES cmd ["zip", "-r", "TMP/zz/l.zip", "App.app", "-x", "App.app/q"]
+RES b lane excl /tmp/zz/l.zip
+RES b attrs [nil, nil]

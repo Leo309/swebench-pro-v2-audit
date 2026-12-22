@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "085",
+ "verdict": "NONE",
+ "input": "",
+ "does": "",
+ "should": "",
+ "basis": "lexer.go finalizeHeredoc: empty, CR-only and partially padded blank lines emit a newline; non-blank mismatches still give the error the existing tests expect",
+ "confidence": 3
+}

@@ -1,0 +1,19 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES "templates {\n between <<  >>\n}\n" => 1:"templates"/0 1:"{"/0 2:"between"/0 2:"<<"/0 2:">>"/0 3:"}"/0 
+RES "between << >>\nnext" => 1:"between"/0 1:"<<"/0 1:">>"/0 2:"next"/0 
+RES "a <<\tb" => 1:"a"/0 1:"<<\tb"/0 
+RES "a << \nb" => 1:"a"/0 1:"<<"/0 2:"b"/0 
+RES "<<EOF SAME LINE\nx\nEOF" => 1:"<<EOF"/0 1:"SAME"/0 1:"LINE"/0 2:"x"/0 3:"EOF"/0 
+RES "<<EOF\n\tx\n\tEOF y" => 1:"x"/2 3:"y"/0 
+RES "a <<<EOF\nx\nEOF" => ERR too many '<' for heredoc on line #1; only use two, for example <<END
+RES "a \"<< x >>\" b" => 1:"a"/0 1:"<< x >>"/0 1:"b"/0 
+RES "a `<< x >>` b" => 1:"a"/0 1:"<< x >>"/0 1:"b"/0 
+RES "a \\<<EOF b" => 1:"a"/0 1:"<<EOF"/0 1:"b"/0 
+RES "a <<\nx" => PANIC runtime error: slice bounds out of range [:3] with capacity 2
+ok  	github.com/caddyserver/caddy/v2/caddyconfig/caddyfile	0.488s
+{"level":"warn","ts":1797945846.0144632,"msg":"Import file is empty","file":"/testbed/caddyconfig/caddyfile/testdata/only_white_space.txt"}
+{"level":"warn","ts":1797945846.0166616,"msg":"No files matching import glob pattern","pattern":"notfound/*"}
+FAIL
+FAIL	github.com/caddyserver/caddy/v2/caddyconfig/caddyfile	0.013s
+FAIL

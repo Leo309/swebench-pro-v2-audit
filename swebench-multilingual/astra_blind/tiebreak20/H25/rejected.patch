@@ -1,0 +1,24 @@
+diff --git a/src/core/Object3D.js b/src/core/Object3D.js
+index d22e714c5e..d3250e4e39 100644
+--- a/src/core/Object3D.js
++++ b/src/core/Object3D.js
+@@ -715,6 +715,7 @@ class Object3D extends EventDispatcher {
+ 		if ( this.frustumCulled === false ) object.frustumCulled = false;
+ 		if ( this.renderOrder !== 0 ) object.renderOrder = this.renderOrder;
+ 		if ( Object.keys( this.userData ).length > 0 ) object.userData = this.userData;
++		if ( this.up.x !== 0 || this.up.y !== 1 || this.up.z !== 0 ) object.up = this.up.toArray();
+ 
+ 		object.layers = this.layers.mask;
+ 		object.matrix = this.matrix.toArray();
+diff --git a/src/loaders/ObjectLoader.js b/src/loaders/ObjectLoader.js
+index 64ba5d4680..869f3fdc59 100644
+--- a/src/loaders/ObjectLoader.js
++++ b/src/loaders/ObjectLoader.js
+@@ -980,6 +980,7 @@ class ObjectLoader extends Loader {
+ 		if ( data.frustumCulled !== undefined ) object.frustumCulled = data.frustumCulled;
+ 		if ( data.renderOrder !== undefined ) object.renderOrder = data.renderOrder;
+ 		if ( data.userData !== undefined ) object.userData = data.userData;
++		if ( data.up !== undefined ) object.up.fromArray( data.up );
+ 		if ( data.layers !== undefined ) object.layers.mask = data.layers;
+ 
+ 		if ( data.children !== undefined ) {

@@ -1,0 +1,10 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 2
+a Australia/Melbourne
+b dates: 2024-01-01 00:00 UTC | 2024-01-02 00:00 UTC | 2024-01-03 00:00 UTC
+b zone first: 2024-01-01 00:00 Australia/Melbourne | 2024-01-02 00:00 Australia/Melbourne | 2024-01-03 00:00 Australia/Melbourne
+b objects: 2024-01-01 00:00 Australia/Melbourne | 2024-01-02 00:00 Australia/Melbourne | 2024-01-03 00:00 Australia/Melbourne
+b offset: 2024-01-01 00:00 Australia/Melbourne | 2024-01-02 00:00 Australia/Melbourne | 2024-01-03 00:00 Australia/Melbourne
+b interval: 2024-01-01 00:00 UTC | 2024-01-03 00:00 UTC | 2024-01-05 00:00 UTC
+b count: 2024-01-01 00:00 UTC | 2024-01-02 00:00 UTC | 2024-01-03 00:00 UTC
+b iso: 2024-01-01 00:00 UTC | 2024-01-02 00:00 UTC

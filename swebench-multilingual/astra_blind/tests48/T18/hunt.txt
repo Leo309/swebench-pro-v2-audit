@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "008",
+ "verdict": "MINOR",
+ "input": "Two generated pages (e.g. PageWithoutAFile from two plugins) with the same dir/name, both writing feed.xml",
+ "does": "Both have path 'feed.xml', so uniq! drops one and the real conflict is no longer reported. Also a relative path starting with '~name/' makes File.expand_path raise ArgumentError. No test.",
+ "should": "Still warn for distinct items that share a source path string; use site.in_source_dir-style joining",
+ "basis": "src/lib/jekyll/page.rb relative_path; the issue's own case (relative vs absolute path of one file) is fixed",
+ "confidence": 2
+}

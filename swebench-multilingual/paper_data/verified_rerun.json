@@ -1,0 +1,17 @@
+{
+"inf_gold": {
+"astropy__astropy-8707": true,
+"astropy__astropy-8872": true,
+"django__django-10097": false,
+"psf__requests-1766": false,
+"pylint-dev__pylint-6528": false,
+"sphinx-doc__sphinx-9711": true
+},
+"inf_w1": {
+"astropy__astropy-8707": true,
+"astropy__astropy-8872": true,
+"psf__requests-1766": false,
+"pylint-dev__pylint-6528": false,
+"sphinx-doc__sphinx-9711": true
+}
+}

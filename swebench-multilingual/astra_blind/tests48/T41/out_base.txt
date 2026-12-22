@@ -1,0 +1,21 @@
+changed: 0
+RES a no xdg: Your code has been rated at -5.00/10  | ./.pylint.d/foo1.stats | home entries: .pylint.d
+RES b second run remembers: Your code has been rated at -5.00/10 (previous run: -5.00/10, +0.00) 
+/w/run.sh: line 1: cd: /tmp/x: No such file or directory
+RES a xdg: Your code has been rated at -5.00/10  | home: .pylint.d | x: 
+RES b second run remembers: Your code has been rated at -5.00/10 (previous run: -5.00/10, +0.00) 
+RES b PYLINTHOME: Your code has been rated at -5.00/10  | ./foo1.stats  | home: 
+RES b PYLINTHOME second: Your code has been rated at -5.00/10 (previous run: -5.00/10, +0.00) 
+RES c PYLINTHOME nested new: Unable to create directory /tmp/ph/a/b Unable to create file /tmp/ph/a/b/foo1.stats: [Errno 2] No such file or directory: '/tmp/ph/a/b/foo1.stats' Your code has been rated at -5.00/10  | ls: cannot access '/tmp/ph/a/b': No such file or directory
+RES c old directory present: Your code has been rated at -5.00/10  | .pylint.d
+RES b home not a directory: Unable to create directory /dev/null/.pylint.d Unable to create file /dev/null/.pylint.d/foo1.stats: [Errno 20] Not a directory: '/dev/null/.pylint.d/foo1.stats' Your code has been rated at -5.00/10 
+RES b no HOME: Your code has been rated at -5.00/10 
+RES b long-help rc=0
+RES c help '\nThe following environment variables are used:\n    * PYLINTHOME\n    Path to the directory where persistent data for the run will be stored. If\nnot found, it defaults to ~/.pylint.d/ or .pylint.d (in the current working\ndirectory).\n    * PYLINTRC\n    Path to the configuration file. See the documentation for the method used\nto search for configuration file.\n'
+RES b attrs []
+RES b roundtrip {'by_msg': {}, 'n': 3} {}
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    import pkg_resources
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+164 passed, 1 warning in 16.16s

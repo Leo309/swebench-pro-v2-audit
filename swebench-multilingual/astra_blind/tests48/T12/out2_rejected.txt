@@ -1,0 +1,11 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES logger 1.7.0
+11:      when 'daily', :daily
+21:        raise ArgumentError, "invalid :shift_age #{shift_age.inspect}, should be daily, weekly, monthly, or everytime"
+33:      when 'daily', :daily
+42:        raise ArgumentError, "invalid :shift_age #{shift_age.inspect}, should be daily, weekly, monthly, or everytime"
+RES a daily       1 SPY Fluent::LogDeviceIO shift_age="daily";
+RES a weekly       1 SPY Fluent::LogDeviceIO shift_age="weekly";
+RES a monthly       1 SPY Fluent::LogDeviceIO shift_age="monthly";
+RES a 3       1 SPY Fluent::LogDeviceIO shift_age=3;

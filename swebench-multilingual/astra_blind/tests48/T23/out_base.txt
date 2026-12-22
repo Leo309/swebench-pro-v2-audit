@@ -1,0 +1,20 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+web/ui/ui.go:26:2: github.com/shurcooL/httpfs@v0.0.0-20230704072500-f1e31cf0ba5c: Get "https://proxy.golang.org/github.com/shurcoo%21l/httpfs/@v/v0.0.0-20230704072500-f1e31cf0ba5c.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+cmd/prometheus/main.go:55:2: go.uber.org/automaxprocs@v1.5.3: Get "https://proxy.golang.org/go.uber.org/automaxprocs/@v/v1.5.3.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+cmd/prometheus/main.go:56:2: github.com/simonpasquier/klog-gokit@v0.3.0: Get "https://proxy.golang.org/github.com/simonpasquier/klog-gokit/@v/v0.3.0.mod": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+/w/run.sh: line 4: kill: (35) - No such process
+RES a agent INT rc=127 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 
+/w/run.sh: line 4: kill: (44) - No such process
+RES a agent TERM rc=127 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 
+/w/run.sh: line 4: python3: command not found
+/w/run.sh: line 4: kill: (53) - No such process
+RES b server INT rc=127 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 
+/w/run.sh: line 4: kill: (65) - No such process
+RES b server TERM rc=127 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 
+RES c agent bad web config rc=127 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 
+RES b server bad web config rc=127 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 
+/w/run.sh: line 8: python3: command not found
+RES c agent port in use rc=127 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 
+RES b server port in use rc=127 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 
+RES b server bad config rc=127 panic=0 bye=0 nilptr=0 ready=0 enginewarn=0 

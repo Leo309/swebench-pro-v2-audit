@@ -1,0 +1,21 @@
+changed: 1
+RES a issue orig unchanged True | second same True | ({'y': (('lev',), 'Variable', [0.0, 0.5, 1.0, 1.5, 2.0], {}), 'lev': (('lev',), 'IndexVariable', [0, 10, 20, 30, 40], {'u': 'm'})}, ['lev'], ['lev'], {'lev': 5})
+RES a coord orig unchanged True | second same True | ({'y': (('lev',), 'Variable', [0.0, 0.5, 1.0, 1.5, 2.0], {}), 'lev': (('lev',), 'IndexVariable', [0, 10, 20, 30, 40], {'u': 'm'})}, ['lev'], ['lev'], {'lev': 5})
+RES b plain orig unchanged True | second same True | ({'y': (('lev',), 'Variable', [0.0, 0.5, 1.0, 1.5, 2.0], {}), 'lev': (('lev',), 'IndexVariable', [0, 10, 20, 30, 40], {'u': 'm'})}, ['lev'], ['lev'], {'lev': 5})
+RES b new dim orig unchanged True | second same True | ({'y': (('u',), 'Variable', [0.0, 0.5, 1.0, 1.5, 2.0], {}), 'lev': (('u',), 'Variable', [0, 10, 20, 30, 40], {'u': 'm'})}, [], [], {'u': 5})
+RES b has index orig unchanged True | second same True | ({'y': (('q',), 'Variable', [0.0, 1.0, 2.0], {}), 'z': (('q',), 'Variable', [1, 2, 3], {}), 'q': (('q',), 'IndexVariable', [7, 8, 9], {}), 'm': (('q',), 'Variable', ['a', 'b', 'c'], {})}, ['m', 'q', 'z'], ['q'], {'q': 3})
+RES b str orig unchanged True | second same True | ({'y': (('m',), 'Variable', [0.0, 1.0, 2.0], {}), 'z': (('m',), 'Variable', [1, 2, 3], {}), 'q': (('m',), 'Variable', [7, 8, 9], {}), 'm': (('m',), 'IndexVariable', ['a', 'b', 'c'], {})}, ['m', 'q', 'z'], ['m'], {'m': 3})
+RES b round orig unchanged True | second same True | ({'y': (('z',), 'Variable', [0.0, 1.0, 2.0], {}), 'z': (('z',), 'IndexVariable', [1, 2, 3], {}), 'q': (('z',), 'Variable', [7, 8, 9], {}), 'm': (('z',), 'Variable', ['a', 'b', 'c'], {})}, ['m', 'q', 'z'], ['z'], {'z': 3})
+RES b same orig unchanged True | second same True | ({'y': (('z',), 'Variable', [0.0, 1.0, 2.0], {}), 'z': (('z',), 'IndexVariable', [1, 2, 3], {}), 'q': (('z',), 'Variable', [7, 8, 9], {}), 'm': (('z',), 'Variable', ['a', 'b', 'c'], {})}, ['m', 'q', 'z'], ['z'], {'z': 3})
+RES b bad ERR ValueError cannot swap from dimension 'nope' because it is not an existing dimension
+RES b bad2 ERR ValueError replacement dimension 'y' is not a 1D variable along the old dimension 'w'
+RES b multi orig unchanged True | second same True | ({'y': (('p',), 'Variable', [0.0, 1.0, 2.0, 3.0], {}), 'p': (('p',), 'IndexVariable', [(1, 'a'), (1, 'b'), (2, 'a'), (2, 'b')], {}), 'l1': (('p',), 'IndexVariable', [1, 1, 2, 2], {}), 'l2': (('p',), 'IndexVariable', ['a', 'b', 'a', 'b'], {})}, ['l1', 'l2', 'p'], ['l1', 'l2', 'p'], {'p': 4})
+RES b two orig unchanged True | second same True | ({'a': (('i', 'j'), 'Variable', [[1.0, 1.0, 1.0], [1.0, 1.0, 1.0]], {}), 'i': (('i',), 'IndexVariable', [3, 4], {}), 'j': (('j',), 'IndexVariable', [5, 6, 7], {})}, ['i', 'j'], ['i', 'j'], {'i': 2, 'j': 3})
+RES b dataarray orig unchanged True | second same True | ({'z': (('q',), 'Variable', [1, 2, 3], {}), 'q': (('q',), 'IndexVariable', [7, 8, 9], {}), 'm': (('q',), 'Variable', ['a', 'b', 'c'], {}), '_v': (('q',), 'Variable', [0.0, 1.0, 2.0], {})}, ['m', 'q', 'z'], ['q'], {'q': 3})
+RES b dates orig unchanged True | second same True | ({'v': ((), 'Variable', 1.0, {}), 't': ((), 'Variable', 1577923200000000000, {})}, ['t'], [], {})
+RES b empty orig unchanged True | second same True | ({'v': (('v',), 'IndexVariable', [], {})}, ['v'], ['v'], {'v': 0})
+RES b concat orig unchanged True | second same True | ({'y': (('q',), 'Variable', [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], {}), 'z': (('q',), 'Variable', [1, 2, 3, 1, 2, 3], {}), 'q': (('q',), 'IndexVariable', [7, 8, 9, 7, 8, 9], {}), 'm': (('q',), 'Variable', ['a', 'b', 'c', 'a', 'b', 'c'], {})}, ['m', 'q', 'z'], ['q'], {'q': 6})
+RES b shares index False {} 1.0
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+328 passed, 57 skipped, 951 deselected, 6 xfailed, 3 xpassed, 7 warnings in 7.36s

@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "023",
+ "verdict": "MINOR",
+ "input": "@SuperBuilder class A extends B.Inner {} (superclass qualified by a type named B or C), javac",
+ "does": "The javac branch only records JCIdent superclasses, so builder type parameter B still shadows outer class B in 'extends B.Inner.InnerBuilder<C, B>' and compilation fails; the Eclipse branch handles this by adding the first token",
+ "should": "Record the leftmost identifier of a JCFieldAccess too",
+ "basis": "Traced, not executed: patch hunk in javac HandleSuperBuilder.gatherUsedTypeNames vs lines 251-268. Issue only shows a simple-name superclass, which is fixed",
+ "confidence": 2
+}

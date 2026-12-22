@@ -1,0 +1,22 @@
+diff --git a/packages/babel-generator/src/source-map.ts b/packages/babel-generator/src/source-map.ts
+index 634b41fb60..5a08baff26 100644
+--- a/packages/babel-generator/src/source-map.ts
++++ b/packages/babel-generator/src/source-map.ts
+@@ -52,14 +52,10 @@ export default class SourceMap {
+ 
+     if (opts.inputSourceMap) {
+       this._inputMap = new TraceMap(opts.inputSourceMap);
+-      const resolvedSources = this._inputMap.resolvedSources;
+-      if (resolvedSources.length) {
++      const { resolvedSources, sourcesContent } = this._inputMap;
++      if (sourcesContent) {
+         for (let i = 0; i < resolvedSources.length; i++) {
+-          setSourceContent(
+-            map,
+-            resolvedSources[i],
+-            this._inputMap.sourcesContent[i],
+-          );
++          setSourceContent(map, resolvedSources[i], sourcesContent[i]);
+         }
+       }
+     }

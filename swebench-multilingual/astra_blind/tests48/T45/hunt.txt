@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "031",
+ "verdict": "MINOR",
+ "input": "existing test_polylog_expansion; the function's local import line",
+ "does": "expand_func(polylog(2, 1/2)) and polylog(1, z) give the forms the issue asks for, but exp_polar and I are left as unused imports and the existing test still asserts the old exp_polar form",
+ "should": "drop unused imports, update the test",
+ "basis": "sympy/functions/special/tests/test_zeta_functions.py:131",
+ "confidence": 2
+}

@@ -1,0 +1,23 @@
+changed: 0
+RES b unique /tmp/z/Real /tmp/z/Real LocalPath
+RES b unique /tmp/z/Real/Sub /tmp/z/Real/Sub LocalPath
+RES b unique /tmp/z/Lnk/Sub /tmp/z/Real/Sub LocalPath
+RES b unique /tmp/z/Lnk/../Real /tmp/z/Real LocalPath
+RES b unique /tmp/z/Nope/X.py /tmp/z/Nope/X.py LocalPath
+RES b unique / / LocalPath
+RES b unique /tmp/z/Dead /tmp/z/none LocalPath
+RES b unique /tmp/z/Dead/a /tmp/z/none/a LocalPath
+RES b unique /tmp/z/Real/é x /tmp/z/Real/é x LocalPath
+RES b unique /tmp//z/./Real /tmp/z/Real LocalPath
+RES a simulated lower-casing file system, package rc 1 2 error []
+RES a simulated, sub directory rc 1 1 error []
+RES a simulated, collect only rc 0 no tests ran []
+RES b package rc 0 2 passed []
+RES b deep rc 0 1 passed []
+RES b root conftest rc 0 1 passed []
+RES b confcutdir rc 1 1 error []
+RES b through symlink rc 0 2 passed []
+RES b both paths rc 0 2 passed []
+RES b symlinked files rc 0 1 passed []
+RES b symlinked files, both rc 1 1 passed, 1 error []
+162 passed, 1 skipped, 1 xfailed

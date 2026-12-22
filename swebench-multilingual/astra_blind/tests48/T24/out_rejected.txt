@@ -1,0 +1,12 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 5
+--- FAIL: TestZZ (0.02s)
+    zz_test.go:4: 1:1: parse error: unexpected <op:atan2> in series values
+FAIL
+FAIL	github.com/prometheus/prometheus/promql	0.048s
+FAIL
+--- FAIL: TestZZ (0.01s)
+FAIL
+FAIL	github.com/prometheus/prometheus/promql	3.535s
+ok  	github.com/prometheus/prometheus/promql/parser	4.061s
+FAIL

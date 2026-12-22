@@ -1,0 +1,31 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 3
+make[1]: Leaving directory '/testbed'
+ M modules/oniguruma
+ M src/parser.c
+ M src/parser.y
+a [{title, credits: .["media:content"].["media:credits"]}] {"title":"T","credits":"m"} 
+a [{title, credits: .content.["credits"]}] {"title":"T","credits":"c"} 
+a [{title, credits: .["content"].["credits"]}] {"title":"T","credits":"c"} 
+c [.a.b[0]] 1 
+c [.a["b"]] [1,2,{"c":3}] 
+c [.a.b[]?] 1 2 
+c [.a.b[1:]] [2,{"c":3}] 
+c [..|numbers] 1 2 
+c [.a|.["b"]|.[2].c] 3 
+c [.a.b[2]."c"] 3 
+c [.a."b"] [1,2,{"c":3}] 
+c [.["a"]["b"][0]] 1 
+c [[.a.b[]|numbers]] [1,2] 
+c [1.5] 1.5 
+c [[1,2][0]] 1 
+c [.a as {b:$x}|$x] [1,2,{"c":3}] 
+c [.a.b|.[1:][0]] 2 
+c [reduce .a.b[0,1] as $i (0;.+$i)] 3 
+c [.a?.b] [1,2,{"c":3}] 
+c [.a.b[0]?] 1 
+c [.x.y?] null 
+c [. as [$q]?//1] jq: error: syntax error, unexpected LITERAL, expecting '$' or '[' or '{' (Unix shell quoting issues?) at <top-level>, line 1: . as [$q]?//1             
+c ["\(.a.b[0])"] "1" 
+Test #373: '. |= try . catch .' at line number 1764
+373 of 373 tests passed (0 malformed, 0 skipped)

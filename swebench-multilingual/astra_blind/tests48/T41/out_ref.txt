@@ -1,0 +1,28 @@
+changed: 2
+RES a no xdg: Traceback (most recent call last): ModuleNotFoundError: No module named 'appdirs'  | | home entries: 
+RES b second run remembers: Traceback (most recent call last): ModuleNotFoundError: No module named 'appdirs' 
+/w/run.sh: line 1: cd: /tmp/x: No such file or directory
+RES a xdg: Traceback (most recent call last): ModuleNotFoundError: No module named 'appdirs'  | home:  | x: 
+RES b second run remembers: Traceback (most recent call last): ModuleNotFoundError: No module named 'appdirs' 
+/w/run.sh: line 1: cd: /tmp/ph: No such file or directory
+RES b PYLINTHOME: Traceback (most recent call last): ModuleNotFoundError: No module named 'appdirs'  |  | home: 
+RES b PYLINTHOME second: Traceback (most recent call last): ModuleNotFoundError: No module named 'appdirs' 
+RES c PYLINTHOME nested new: Traceback (most recent call last): ModuleNotFoundError: No module named 'appdirs'  | ls: cannot access '/tmp/ph/a/b': No such file or directory
+RES c old directory present: Traceback (most recent call last): ModuleNotFoundError: No module named 'appdirs'  | .pylint.d
+RES b home not a directory: Traceback (most recent call last): ModuleNotFoundError: No module named 'appdirs' 
+RES b no HOME: Traceback (most recent call last): ModuleNotFoundError: No module named 'appdirs' 
+RES b long-help rc=1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/testbed/pylint/config/__init__.py", line 39, in <module>
+    import appdirs
+ModuleNotFoundError: No module named 'appdirs'
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/testbed/pylint/config/__init__.py", line 39, in <module>
+    import appdirs
+ModuleNotFoundError: No module named 'appdirs'
+    from pylint.config import OptionsProviderMixIn
+pylint/config/__init__.py:39: in <module>
+    import appdirs
+E   ModuleNotFoundError: No module named 'appdirs'

@@ -1,0 +1,41 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index b669a2c783..0e734e9aac 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -6,7 +6,7 @@
+ from collections import defaultdict
+ from itertools import chain
+ from sympy.core import S
+-from .precedence import precedence
++from .precedence import precedence, PRECEDENCE
+ from .codeprinter import CodePrinter
+ 
+ _kw_py2and3 = {
+@@ -185,6 +185,16 @@ def _expand_reduce_binary_op(self, op, args):
+                 self._expand_reduce_binary_op(args[Nhalf:]),
+             )
+ 
++    def parenthesize(self, item, level, strict=False):
++        if item.__class__.__name__ in ("Mod", "frac"):
++            prec = PRECEDENCE["Add"]
++        else:
++            prec = precedence(item)
++        if (prec < level) or ((not strict) and prec <= level):
++            return "(%s)" % self._print(item)
++        else:
++            return self._print(item)
++
+     def _get_einsum_string(self, subranks, contraction_indices):
+         letters = self._get_letter_generator_for_einsum()
+         contraction_string = ""
+@@ -233,8 +243,8 @@ def _print_ComplexInfinity(self, expr):
+         return self._print_NaN(expr)
+ 
+     def _print_Mod(self, expr):
+-        PREC = precedence(expr)
+-        return ('{} % {}'.format(*map(lambda x: self.parenthesize(x, PREC), expr.args)))
++        PREC = PRECEDENCE["Mul"]
++        return ("{} % {}".format(*map(lambda x: self.parenthesize(x, PREC), expr.args)))
+ 
+     def _print_Piecewise(self, expr):
+         result = []

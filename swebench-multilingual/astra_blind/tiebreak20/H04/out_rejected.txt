@@ -1,0 +1,4 @@
+changed: 1
+a ['B object (1)']
+b ['B object (1)']
+c ['---------', 'B object (1)'] ['---------', 'B object (1)'] ['---------', 'B object (1)']

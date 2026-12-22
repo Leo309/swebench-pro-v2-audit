@@ -1,0 +1,15 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES "templates {\n between <<  >>\n}\n" => 1:"templates"/0 1:"{"/0 2:"between"/0 2:"<<"/0 2:">>"/0 3:"}"/0 
+RES "between << >>\nnext" => 1:"between"/0 1:"<<"/0 1:">>"/0 2:"next"/0 
+RES "a <<\tb" => 1:"a"/0 1:"<<"/0 1:"b"/0 
+RES "a << \nb" => 1:"a"/0 1:"<<"/0 2:"b"/0 
+RES "<<EOF SAME LINE\nx\nEOF" => ERR heredoc marker on line #1 must contain only alpha-numeric characters, dashes and underscores; got 'EOF SAME LINE'
+RES "<<EOF\n\tx\n\tEOF y" => 1:"x"/2 3:"y"/0 
+RES "a <<<EOF\nx\nEOF" => ERR too many '<' for heredoc on line #1; only use two, for example <<END
+RES "a \"<< x >>\" b" => 1:"a"/0 1:"<< x >>\" b"/0 
+RES "a `<< x >>` b" => 1:"a"/0 1:"<< x >>` b"/0 
+RES "a \\<<EOF b" => 1:"a"/0 1:"<<EOF"/0 1:"b"/0 
+RES "a <<\nx" => ERR heredoc marker on line #1 must contain only alpha-numeric characters, dashes and underscores; got ''
+ok  	github.com/caddyserver/caddy/v2/caddyconfig/caddyfile	0.715s
+ok  	github.com/caddyserver/caddy/v2/caddyconfig/caddyfile	0.021s

@@ -1,0 +1,226 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES ts false fp false GET /ping 200 
+RES ts false fp false POST /ping 200 
+RES ts false fp false GET /ping/ 404 
+RES ts false fp false POST /ping/ 404 
+RES ts false fp false GET /ping// 404 
+RES ts false fp false POST /ping// 404 
+RES ts false fp false GET /PING 404 
+RES ts false fp false POST /PING 404 
+RES ts false fp false GET /PING/ 404 
+RES ts false fp false POST /PING/ 404 
+RES ts false fp false GET //ping 404 
+RES ts false fp false POST //ping 404 
+RES ts false fp false GET //ping/ 404 
+RES ts false fp false POST //ping/ 404 
+RES ts false fp false GET /../ping 404 
+RES ts false fp false POST /../ping 404 
+RES ts false fp false GET /../ping/ 404 
+RES ts false fp false POST /../ping/ 404 
+RES ts false fp false GET /path2 404 
+RES ts false fp false POST /path2 404 
+RES ts false fp false GET /PATH2/ 404 
+RES ts false fp false POST /PATH2/ 404 
+RES ts false fp false GET /path3 404 
+RES ts false fp false POST /path3 404 
+RES ts false fp false GET /path4 404 
+RES ts false fp false POST /path4 404 
+RES ts false fp false GET /path4/ 404 
+RES ts false fp false POST /path4/ 404 
+RES ts false fp false GET /PATH4 404 
+RES ts false fp false POST /PATH4 404 
+RES ts false fp false GET /Path4 404 
+RES ts false fp false POST /Path4 404 
+RES ts false fp false GET /u/Ab 200 
+RES ts false fp false POST /u/Ab 200 
+RES ts false fp false GET /u/Ab/ 404 
+RES ts false fp false POST /u/Ab/ 404 
+RES ts false fp false GET /U/Ab 404 
+RES ts false fp false POST /U/Ab 404 
+RES ts false fp false GET /U/Ab/ 404 
+RES ts false fp false POST /U/Ab/ 404 
+RES ts false fp false GET /dir 404 
+RES ts false fp false POST /dir 404 
+RES ts false fp false GET /DIR 404 
+RES ts false fp false POST /DIR 404 
+RES ts false fp false GET /DIR/ 404 
+RES ts false fp false POST /DIR/ 404 
+RES ts false fp false GET /../dir 404 
+RES ts false fp false POST /../dir 404 
+RES ts false fp false GET /s 404 
+RES ts false fp false POST /s 404 
+RES ts false fp false GET /S/x 404 
+RES ts false fp false POST /S/x 404 
+RES ts false fp false GET /none 404 
+RES ts false fp false POST /none 404 
+RES ts false fp false GET /NONE/ 404 
+RES ts false fp false POST /NONE/ 404 
+RES ts true fp false GET /ping 200 
+RES ts true fp false POST /ping 200 
+RES ts true fp false GET /ping/ 301 /ping
+RES ts true fp false POST /ping/ 307 /ping
+RES ts true fp false GET /ping// 404 
+RES ts true fp false POST /ping// 404 
+RES ts true fp false GET /PING 404 
+RES ts true fp false POST /PING 404 
+RES ts true fp false GET /PING/ 404 
+RES ts true fp false POST /PING/ 404 
+RES ts true fp false GET //ping 404 
+RES ts true fp false POST //ping 404 
+RES ts true fp false GET //ping/ 404 
+RES ts true fp false POST //ping/ 404 
+RES ts true fp false GET /../ping 404 
+RES ts true fp false POST /../ping 404 
+RES ts true fp false GET /../ping/ 404 
+RES ts true fp false POST /../ping/ 404 
+RES ts true fp false GET /path2 404 
+RES ts true fp false POST /path2 404 
+RES ts true fp false GET /PATH2/ 404 
+RES ts true fp false POST /PATH2/ 404 
+RES ts true fp false GET /path3 404 
+RES ts true fp false POST /path3 404 
+RES ts true fp false GET /path4 404 
+RES ts true fp false POST /path4 404 
+RES ts true fp false GET /path4/ 404 
+RES ts true fp false POST /path4/ 404 
+RES ts true fp false GET /PATH4 404 
+RES ts true fp false POST /PATH4 404 
+RES ts true fp false GET /Path4 301 /Path4/
+RES ts true fp false POST /Path4 307 /Path4/
+RES ts true fp false GET /u/Ab 200 
+RES ts true fp false POST /u/Ab 200 
+RES ts true fp false GET /u/Ab/ 301 /u/Ab
+RES ts true fp false POST /u/Ab/ 307 /u/Ab
+RES ts true fp false GET /U/Ab 404 
+RES ts true fp false POST /U/Ab 404 
+RES ts true fp false GET /U/Ab/ 404 
+RES ts true fp false POST /U/Ab/ 404 
+RES ts true fp false GET /dir 301 /dir/
+RES ts true fp false POST /dir 307 /dir/
+RES ts true fp false GET /DIR 404 
+RES ts true fp false POST /DIR 404 
+RES ts true fp false GET /DIR/ 404 
+RES ts true fp false POST /DIR/ 404 
+RES ts true fp false GET /../dir 404 
+RES ts true fp false POST /../dir 404 
+RES ts true fp false GET /s 301 /s/
+RES ts true fp false POST /s 307 /s/
+RES ts true fp false GET /S/x 404 
+RES ts true fp false POST /S/x 404 
+RES ts true fp false GET /none 404 
+RES ts true fp false POST /none 404 
+RES ts true fp false GET /NONE/ 404 
+RES ts true fp false POST /NONE/ 404 
+RES ts false fp true GET /ping 200 
+RES ts false fp true POST /ping 200 
+RES ts false fp true GET /ping/ 301 /ping
+RES ts false fp true POST /ping/ 307 /ping
+RES ts false fp true GET /ping// 301 /ping
+RES ts false fp true POST /ping// 307 /ping
+RES ts false fp true GET /PING 301 /ping
+RES ts false fp true POST /PING 307 /ping
+RES ts false fp true GET /PING/ 301 /ping
+RES ts false fp true POST /PING/ 307 /ping
+RES ts false fp true GET //ping 301 /ping
+RES ts false fp true POST //ping 307 /ping
+RES ts false fp true GET //ping/ 301 /ping
+RES ts false fp true POST //ping/ 307 /ping
+RES ts false fp true GET /../ping 301 /ping
+RES ts false fp true POST /../ping 307 /ping
+RES ts false fp true GET /../ping/ 301 /ping
+RES ts false fp true POST /../ping/ 307 /ping
+RES ts false fp true GET /path2 301 /Path2
+RES ts false fp true POST /path2 307 /Path2
+RES ts false fp true GET /PATH2/ 301 /Path2
+RES ts false fp true POST /PATH2/ 307 /Path2
+RES ts false fp true GET /path3 301 /PATH3
+RES ts false fp true POST /path3 307 /PATH3
+RES ts false fp true GET /path4 301 /Path4/
+RES ts false fp true POST /path4 307 /Path4/
+RES ts false fp true GET /path4/ 301 /Path4/
+RES ts false fp true POST /path4/ 307 /Path4/
+RES ts false fp true GET /PATH4 301 /Path4/
+RES ts false fp true POST /PATH4 307 /Path4/
+RES ts false fp true GET /Path4 301 /Path4/
+RES ts false fp true POST /Path4 307 /Path4/
+RES ts false fp true GET /u/Ab 200 
+RES ts false fp true POST /u/Ab 200 
+RES ts false fp true GET /u/Ab/ 301 /u/Ab
+RES ts false fp true POST /u/Ab/ 307 /u/Ab
+RES ts false fp true GET /U/Ab 301 /u/Ab
+RES ts false fp true POST /U/Ab 307 /u/Ab
+RES ts false fp true GET /U/Ab/ 301 /u/Ab
+RES ts false fp true POST /U/Ab/ 307 /u/Ab
+RES ts false fp true GET /dir 301 /dir/
+RES ts false fp true POST /dir 307 /dir/
+RES ts false fp true GET /DIR 301 /dir/
+RES ts false fp true POST /DIR 307 /dir/
+RES ts false fp true GET /DIR/ 301 /dir/
+RES ts false fp true POST /DIR/ 307 /dir/
+RES ts false fp true GET /../dir 301 /dir/
+RES ts false fp true POST /../dir 307 /dir/
+RES ts false fp true GET /s 301 /s/
+RES ts false fp true POST /s 307 /s/
+RES ts false fp true GET /S/x 301 /s/x
+RES ts false fp true POST /S/x 307 /s/x
+RES ts false fp true GET /none 404 
+RES ts false fp true POST /none 404 
+RES ts false fp true GET /NONE/ 404 
+RES ts false fp true POST /NONE/ 404 
+RES ts true fp true GET /ping 200 
+RES ts true fp true POST /ping 200 
+RES ts true fp true GET /ping/ 301 /ping
+RES ts true fp true POST /ping/ 307 /ping
+RES ts true fp true GET /ping// 301 /ping
+RES ts true fp true POST /ping// 307 /ping
+RES ts true fp true GET /PING 301 /ping
+RES ts true fp true POST /PING 307 /ping
+RES ts true fp true GET /PING/ 301 /ping
+RES ts true fp true POST /PING/ 307 /ping
+RES ts true fp true GET //ping 301 /ping
+RES ts true fp true POST //ping 307 /ping
+RES ts true fp true GET //ping/ 301 /ping
+RES ts true fp true POST //ping/ 307 /ping
+RES ts true fp true GET /../ping 301 /ping
+RES ts true fp true POST /../ping 307 /ping
+RES ts true fp true GET /../ping/ 301 /ping
+RES ts true fp true POST /../ping/ 307 /ping
+RES ts true fp true GET /path2 301 /Path2
+RES ts true fp true POST /path2 307 /Path2
+RES ts true fp true GET /PATH2/ 301 /Path2
+RES ts true fp true POST /PATH2/ 307 /Path2
+RES ts true fp true GET /path3 301 /PATH3
+RES ts true fp true POST /path3 307 /PATH3
+RES ts true fp true GET /path4 301 /Path4/
+RES ts true fp true POST /path4 307 /Path4/
+RES ts true fp true GET /path4/ 301 /Path4/
+RES ts true fp true POST /path4/ 307 /Path4/
+RES ts true fp true GET /PATH4 301 /Path4/
+RES ts true fp true POST /PATH4 307 /Path4/
+RES ts true fp true GET /Path4 301 /Path4/
+RES ts true fp true POST /Path4 307 /Path4/
+RES ts true fp true GET /u/Ab 200 
+RES ts true fp true POST /u/Ab 200 
+RES ts true fp true GET /u/Ab/ 301 /u/Ab
+RES ts true fp true POST /u/Ab/ 307 /u/Ab
+RES ts true fp true GET /U/Ab 301 /u/Ab
+RES ts true fp true POST /U/Ab 307 /u/Ab
+RES ts true fp true GET /U/Ab/ 301 /u/Ab
+RES ts true fp true POST /U/Ab/ 307 /u/Ab
+RES ts true fp true GET /dir 301 /dir/
+RES ts true fp true POST /dir 307 /dir/
+RES ts true fp true GET /DIR 301 /dir/
+RES ts true fp true POST /DIR 307 /dir/
+RES ts true fp true GET /DIR/ 301 /dir/
+RES ts true fp true POST /DIR/ 307 /dir/
+RES ts true fp true GET /../dir 301 /dir/
+RES ts true fp true POST /../dir 307 /dir/
+RES ts true fp true GET /s 301 /s/
+RES ts true fp true POST /s 307 /s/
+RES ts true fp true GET /S/x 301 /s/x
+RES ts true fp true POST /S/x 307 /s/x
+RES ts true fp true GET /none 404 
+RES ts true fp true POST /none 404 
+RES ts true fp true GET /NONE/ 404 
+RES ts true fp true POST /NONE/ 404 

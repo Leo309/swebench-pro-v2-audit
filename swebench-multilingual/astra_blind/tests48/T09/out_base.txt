@@ -1,0 +1,15 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES a js T.T.TT.TT.T. cls=language-js
+RES a JS . cls=language-JS
+RES a php T.T.TT.T.TT.T. cls=language-php
+RES a PHP . cls=language-PHP
+RES a Php . cls=language-Php
+RES b none . cls=
+RES b prop T.TT cls=language-js
+RES b default T.TT cls=language-js
+RES a default JS . cls=language-JS
+RES c myLang T. cls=language-myLang
+RES c prism names with capitals 
+RES a config PHP PHP false
+RES a config php php true

@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "015",
+ "verdict": "NONE",
+ "input": "",
+ "does": "",
+ "should": "",
+ "basis": "helpers.ts: the inner function no longer shares the set/_set renaming path with the export; both issue examples trace correctly through babel-helpers/src/index.ts permuteHelperAST",
+ "confidence": 2
+}

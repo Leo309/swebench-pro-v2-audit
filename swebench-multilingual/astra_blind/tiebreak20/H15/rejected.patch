@@ -1,0 +1,49 @@
+diff --git a/packages/compiler-sfc/src/style/pluginScoped.ts b/packages/compiler-sfc/src/style/pluginScoped.ts
+index 6a588b567..6ac65e637 100644
+--- a/packages/compiler-sfc/src/style/pluginScoped.ts
++++ b/packages/compiler-sfc/src/style/pluginScoped.ts
+@@ -244,6 +244,15 @@ function rewriteSelector(
+       })
+       rule.prepend(hostRule)
+     }
++    if (!deep) {
++      // also wrap declarations inside at-rules (e.g. @media, @container)
++      // with & to ensure scoped selector is applied
++      rule.each(node => {
++        if (node.type === 'atrule') {
++          handleAtRule(node as AtRule)
++        }
++      })
++    }
+     shouldInject = deep
+   }
+ 
+@@ -282,6 +291,28 @@ function rewriteSelector(
+   }
+ }
+ 
++function handleAtRule(atrule: AtRule) {
++  const decls = atrule.nodes?.filter(
++    (node): node is import('postcss').Declaration => node.type === 'decl',
++  )
++  if (decls && decls.length) {
++    for (const decl of decls) {
++      atrule.removeChild(decl)
++    }
++    const hostRule = new Rule({
++      nodes: decls,
++      selector: '&',
++    })
++    atrule.prepend(hostRule)
++  }
++  // recursively handle nested at-rules
++  atrule.each(node => {
++    if (node.type === 'atrule') {
++      handleAtRule(node as AtRule)
++    }
++  })
++}
++
+ function isSpaceCombinator(node: selectorParser.Node) {
+   return node.type === 'combinator' && /^\s+$/.test(node.value)
+ }

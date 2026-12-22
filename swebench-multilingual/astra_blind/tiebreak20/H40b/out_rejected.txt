@@ -1,0 +1,19 @@
+0: 0
+4: 1
+2: 1
+larger 0: 0 
+larger 1: 0 
+larger 4: 0 
+symilar
+8 similar lines in 2 files
+==m1.py:[0:8]
+==m2.py:[0:8]
+   import os
+   def f(a):
+       b = a + 1
+       c = b + 2
+       d = c + 3
+       e = d + 4
+       print(b, c, d, e)
+       return os
+TOTAL lines=16 duplicates=8 percent=50.00

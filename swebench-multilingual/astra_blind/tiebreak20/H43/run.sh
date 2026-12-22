@@ -1,0 +1,2 @@
+(make -j4 MALLOC=libc BUILD_TLS=no 2>&1 | tail -1); ./src/redis-server --port 7001 --daemonize yes --save "" >/dev/null; sleep 1; r(){ ./src/redis-cli -p 7001 "$@" 2>&1; }
+r ACL SETUSER fresh >/dev/null; r ACL SETUSER ex >/dev/null; r ACL SETUSER ex reset >/dev/null; r ACL SETUSER sk skip-sanitize-payload on reset >/dev/null; r ACL SETUSER e1 sanitize-payload >/dev/null; r ACL SETUSER e2 skip-sanitize-payload >/dev/null; r ACL LIST | sort

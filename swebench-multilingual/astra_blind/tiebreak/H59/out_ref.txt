@@ -1,0 +1,7 @@
+=== H59 ref
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 4
+a-good PASS offense lines [], expected []
+a-bad PASS offense lines [4], expected [4]
+b FAIL offense lines [3], expected []
+c PASS offense lines [4], expected [4]

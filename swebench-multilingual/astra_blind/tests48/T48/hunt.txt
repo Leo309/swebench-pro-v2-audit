@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "055",
+ "verdict": "MAJOR",
+ "input": "2*Mod(x, 1/y), or just Mod(x, 1/y), lambdified with modules=[] at x=7.5, y=4 (likewise Mod(x, 1/sqrt(y)))",
+ "does": "The main issue example is fixed, but _print_Mod now parenthesizes at Mul level instead of Func/Atom level; Pow(y,-1) has precedence Pow, so no parens are added and it prints 'x % 1/y', which Python parses as (x % 1)/y = 0.125",
+ "should": "'x % (1/y)' = 0.0, which is what the unpatched printer emitted; regression to a silently wrong value",
+ "basis": "Issue: 'any function of structure like `expr * Mod(a, b)`'; patch.diff _print_Mod PREC = PRECEDENCE[\"Mul\"]; confirmed by running the printer. Not covered by an existing test",
+ "confidence": 2
+}

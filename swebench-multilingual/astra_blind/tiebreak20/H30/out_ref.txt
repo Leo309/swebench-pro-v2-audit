@@ -1,0 +1,5 @@
+changed: 4
+                        set the output directory path. [current: none]
+
+exit 1
+grep: classes.dot: No such file or directory

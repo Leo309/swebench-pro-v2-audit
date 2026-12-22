@@ -1,0 +1,1789 @@
+[
+{
+"id": "django__django-10999",
+"expectation": "A leading minus sign on the time part must apply to hours, minutes and seconds alike (e.g. '-15:30' is -15 min -30 s, also in PostgreSQL format).",
+"class": "NONE",
+"checked": [
+"Django 6.1.4",
+"Django 2.1.5"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 still asserts the same values. The pre-fix parse_duration docs name the PostgreSQL day-time interval format but say nothing about how a sign applies.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "django__django-11477",
+"expectation": "Unmatched optional named groups in re_path() must be left out of resolve() kwargs, not passed as None.",
+"class": "FOR_TEST",
+"checked": [
+"Django 6.1.4",
+"Django 2.2.2"
+],
+"still_same_in_latest": true,
+"quote": "* The keyword arguments are made up of any named parts matched by the",
+"file": "/home/user/ups/dl/django-2.2.2/Django-2.2.2/docs/topics/http/urls.txt",
+"url": "",
+"why": "Pre-fix URL dispatcher docs say keyword arguments consist of the named parts matched, so an unmatched group is not among them. This is an inference from general wording, which does not mention optional groups by name; 6.1.4 keeps the test.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "django__django-11820",
+"expectation": "Meta.ordering = ('parent__field1__field2',), where field1 is not a relation, must raise models.E015.",
+"class": "FOR_TEST",
+"checked": [
+"Django 6.1.4",
+"Django 2.2.2"
+],
+"still_same_in_latest": true,
+"quote": "* **models.E015**: ``ordering`` refers to the nonexistent field",
+"file": "/home/user/ups/dl/django-2.2.2/Django-2.2.2/docs/ref/checks.txt",
+"url": "",
+"why": "The pre-fix checks reference says E015 covers ordering that refers to a nonexistent field, and field2 does not exist under field1. The wording is generic and does not mention traversal through related fields, so this is weak support.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "django__django-12308",
+"expectation": "display_for_field on a JSONField must fall back to the plain representation when the value cannot be JSON-serialised (and show the empty display for None).",
+"class": "NONE",
+"checked": [
+"Django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 keeps the invalid-JSON case and only adds a non-ASCII case. No documentation before the fix says anything about admin display of JSONField.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "django__django-12406",
+"expectation": "ModelChoiceField with a RadioSelect widget must accept a blank argument and omit the blank choice when blank=False.",
+"class": "NONE",
+"checked": [
+"Django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 still asserts the same choices with blank=True/False. The blank argument was introduced by the fix, so no earlier documentation states it.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "django__django-13406",
+"expectation": "Assigning a pickled query from a values_list() queryset to another queryset must yield values()-style dicts.",
+"class": "NONE",
+"checked": [
+"Django 6.1.4",
+"Django 3.1.1"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 keeps the same test and comment. The pre-fix pickling docs say only in general that you can recreate the original QuerySet, which does not clearly endorse returning tuples.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "django__django-13513",
+"expectation": "For an implicit context exception without a traceback, get_traceback_frames() must still return the outer frame (1 frame) and the page must show the context message.",
+"class": "NONE",
+"checked": [
+"Django 6.1.4"
+],
+"still_same_in_latest": false,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 asserts 2 frames because it now also emits a placeholder frame for the traceback-less exception, which strengthens the demand rather than loosening it. The rejected patch file is empty (0 bytes), so it adopts no behaviour a later release could endorse.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "django__django-14534",
+"expectation": "BoundWidget.id_for_label must be None for a select option that has no id attribute.",
+"class": "NONE",
+"checked": [
+"Django 6.1.4",
+"Django 3.2.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 still returns self.data['attrs'].get('id') and asserts None. Pre-fix docs on id_for_label do not cover option subwidgets without ids.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "django__django-15037",
+"expectation": "inspectdb must emit to_field='people_unique_id' (the referenced DB column) for a foreign key to a non-primary-key column.",
+"class": "NONE",
+"checked": [
+"Django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 has the identical assertion. No documentation found that describes a different to_field value.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "django__django-15695",
+"expectation": "Re-applying RenameIndex for an unnamed index after the no-op backwards must succeed as a no-op.",
+"class": "NONE",
+"checked": [
+"Django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 keeps the same reapply step and assertion. No later loosening was found.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "django__django-16642",
+"expectation": "FileResponse must give Brotli-compressed files the Content-Type application/x-brotli.",
+"class": "NONE",
+"checked": [
+"Django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 still maps br to application/x-brotli and tests it. Nothing found that accepts application/x-br.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "django__django-16667",
+"expectation": "SelectDateWidget.value_from_datadict must return '0-0-0' when a date part overflows.",
+"class": "NONE",
+"checked": [
+"Django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 still returns '0-0-0', exempting only PyPy, which does not raise OverflowError there. That exemption does not loosen the CPython expectation.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "pydata__xarray-6938",
+"expectation": "IndexVariable.to_index_variable() must return a new object, so changing the copy's dims leaves the original's dims unchanged.",
+"class": "NONE",
+"checked": [
+"xarray 2026.12.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The same test is in the latest release, and IndexVariable.to_index_variable returns self.copy(deep=False). Nothing found favours fixing this only in swap_dims.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "pydata__xarray-6992",
+"expectation": "reset_index on a multi-index must also drop the dimension coordinate and its index instead of keeping it (test_reset_index and related tests).",
+"class": "NONE",
+"checked": [
+"xarray 2026.12.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest test_reset_index still demands the same coords and empty xindexes. No later loosening found.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "pytest-dev__pytest-10356",
+"expectation": "get_unpacked_marks(C) must return [c, a, b] (own mark first, then MRO order), and accept consider_mro=False.",
+"class": "FOR_PATCH",
+"checked": [
+"pytest 9.2.0"
+],
+"still_same_in_latest": false,
+"quote": "- `#10447 <https://github.com/pytest-dev/pytest/issues/10447>`_: Markers are now considered in the reverse mro order to ensure base  class markers are considered first -- this resolves a regression.",
+"file": "/home/user/ups/dl/pytest-9.2.0/pytest-9.2.0/doc/en/changelog.rst",
+"url": "",
+"why": "The demanded order was reversed to [b, a, c]; the 7.4.3 changelog entry #10447 calls the old order a regression, so this is about the order itself. Caveat: the rejected patch produces [a, b, c] and has no consider_mro, so it would still fail the latest test.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "pytest-dev__pytest-5840",
+"expectation": "The private dict conftest._conftestpath2mod must be keyed by a resolved pathlib.Path for conftest.py in test/tests subdirectories.",
+"class": "NONE",
+"checked": [
+"pytest 9.2.0"
+],
+"still_same_in_latest": false,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest test checks pm.has_plugin(str(key)) because the private dict no longer exists. This is an internal refactor; loading those conftests is still required, so it is not counted as evidence.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "sphinx-doc__sphinx-10614",
+"expectation": "SVG inheritance diagrams must link an intersphinx-resolved class to its external https://example.org URL (with correct relative links otherwise).",
+"class": "NONE",
+"checked": [
+"sphinx 9.2.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest test_inheritance_diagram_svg_html keeps the external-link and relative-link assertions. No documentation predating the fix was found that supports leaving external links broken.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "sphinx-doc__sphinx-7748",
+"expectation": "autoclass must read backslash-continued docstring signature lines and emit each signature without the backslash.",
+"class": "NONE",
+"checked": [
+"sphinx 9.2.0"
+],
+"still_same_in_latest": false,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest test still demands backslash continuation; its expected class signatures merely drop '-> None', which is unrelated to what the patch missed. Multi-signature support was not found documented before the fix.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "sympy__sympy-13852",
+"expectation": "polylog(2, 2) and other special values of polylog(2, z) must auto-evaluate to closed forms.",
+"class": "NONE",
+"checked": [
+"sympy 1.14.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The special-value assertions are unchanged in the latest release. Only the random numeric checks for s in {-1,0,1} were rewritten, which the patch did not fail on first.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "sympy__sympy-17318",
+"expectation": "The private helper _sqrt_match(4 + I) must return [].",
+"class": "FOR_PATCH",
+"checked": [
+"sympy 1.5",
+"sympy 1.6",
+"sympy 1.14.0"
+],
+"still_same_in_latest": false,
+"quote": "assert sqrtdenest((3 - sqrt(2)*sqrt(4 + 3*I) + 3*I)/2) == I",
+"file": "/home/user/ups/dl/sympy-1.6/sympy-1.6/sympy/simplify/tests/test_sqrtdenest.py",
+"url": "",
+"why": "Release 1.6 removed exactly this assertion from test_issue_12420, keeping only the public sqrtdenest checks (still so in 1.14.0). Caveat: the library code still has the upstream fix, and the patch was not run against the remaining assertions.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "sympy__sympy-18199",
+"expectation": "solveset must solve Mod equations with composite modulus (e.g. Mod(x**3, 8) - 1) and return ImageSets instead of ConditionSet.",
+"class": "NONE",
+"checked": [
+"sympy 1.14.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest test_solve_modular demands the same ImageSets. The rejected patch leaves composite moduli unimplemented.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "sympy__sympy-18763",
+"expectation": "latex(Subs(x*y, ...)) must wrap the product in parentheses: \\left. \\left(x y\\right) \\right|.",
+"class": "FOR_PATCH",
+"checked": [
+"sympy 1.6",
+"sympy 1.7",
+"sympy 1.9",
+"sympy 1.13.0",
+"sympy 1.14.0"
+],
+"still_same_in_latest": false,
+"quote": "assert latex(Subs(x*y, (x, y), (1, 2))) == r'\\left. x y \\right|_{\\substack{ x=1\\\\ y=2 }}'",
+"file": "/home/user/ups/dl/sympy-1.14.0/sympy-1.14.0/sympy/printing/tests/test_latex.py",
+"url": "",
+"why": "Every release checked from 1.6 to 1.14.0 asserts and prints 'x y' without parentheses, which is what the rejected patch outputs for a product. The parenthesised form the hidden test demands was not found in any of them.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "sympy__sympy-20916",
+"expectation": "split_super_sub must treat trailing Unicode digits such as the double-struck one as a subscript.",
+"class": "NONE",
+"checked": [
+"sympy 1.14.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The same assertions are in the latest release. The patch only accepts ASCII digits.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "sympy__sympy-21930",
+"expectation": "latex() of second-quantization tensors and creation operators must be wrapped in outer braces, e.g. {t^{ab}_{ij}}.",
+"class": "NONE",
+"checked": [
+"sympy 1.14.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest tests still demand the braces. The patch omitted them for the tensor.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "sympy__sympy-22080",
+"expectation": "C code from the expand-pow optimization must parenthesize negated products, e.g. -(x*x*x*x).",
+"class": "NONE",
+"checked": [
+"sympy 1.14.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest test_rewriting keeps the parenthesized strings. The patch only changed the Python printer.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "astropy__astropy-13033",
+"expectation": "Removing a required column must raise ValueError saying expected ['time', 'a'] as the first columns but found ['time', 'b'] (list-repr formatting).",
+"class": "NONE",
+"checked": [
+"astropy 8.0.3"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest release still asserts the same message with list-repr formatting. No changelog or documentation seen loosens it.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "astropy__astropy-14369",
+"expectation": "CDS.parse('km/s.Mpc-1') must raise ValueError.",
+"class": "NONE",
+"checked": [
+"astropy 8.0.3"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest test_cds_grammar_fail still lists this string. The CDS standard page at vizier.cds.unistra.fr was refused by the session proxy, so pre-fix documentation from CDS itself was not checked.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "matplotlib__matplotlib-23299",
+"expectation": "A backend set inside mpl.rc_context() must still be set after the context exits.",
+"class": "NONE",
+"checked": [
+"matplotlib 3.11.2"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest test is unchanged and the rc_context docstring states the backend is not reset. That sentence was added by the fix, so it does not count as prior documentation.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "matplotlib__matplotlib-24870",
+"expectation": "With bool z and no explicit levels, contour/tricontour must use levels [0.5] and contourf/tricontourf [0, 0.5, 1], including the tricontour functions.",
+"class": "NONE",
+"checked": [
+"matplotlib 3.11.2"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest test_bool_autolevel still asserts all of these, tricontour included. No later loosening was found.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "matplotlib__matplotlib-25479",
+"expectation": "Colormaps with the same lookup table but different names must compare equal, and a colormap registered under another name must be returned carrying the registered name.",
+"class": "NONE",
+"checked": [
+"matplotlib 3.11.2"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest __eq__ still ignores the name and register() still renames the stored copy. Both tests are unchanged.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "matplotlib__matplotlib-26466",
+"expectation": "Mutating the array passed as OffsetFrom's ref_coord after annotate must not move the annotation.",
+"class": "NONE",
+"checked": [
+"matplotlib 3.11.2"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest test is unchanged and OffsetFrom still copies ref_coord. No documentation says keeping a reference is acceptable.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "pylint-dev__pylint-4551",
+"expectation": "pylint.pyreverse.utils must provide get_annotation and infer_node with the tested type-hint labelling behaviour.",
+"class": "NONE",
+"checked": [
+"pylint 4.2.1"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest release still has both functions and tests them in tests/pyreverse/test_utils.py. The test file moved, but that is not a change of expectation.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "pylint-dev__pylint-4604",
+"expectation": "The test module imports pylint.constants.IS_PYPY, which the rejected patch did not add, so the whole module failed to import.",
+"class": "NONE",
+"checked": [
+"pylint 4.2.1"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "IS_PYPY still exists in the latest pylint.constants and is still imported by tests. No later release removed or loosened this.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "pylint-dev__pylint-4661",
+"expectation": "config.PYLINT_HOME must equal appdirs.user_cache_dir('pylint').",
+"class": "NONE",
+"checked": [
+"pylint 4.2.1"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest release uses platformdirs.user_cache_dir('pylint'), a library swap that keeps the cache directory. It did not adopt the rejected patch's XDG data directory.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "pylint-dev__pylint-4970",
+"expectation": "symilar.Run with --duplicates=0 must exit 0 and print nothing.",
+"class": "NONE",
+"checked": [
+"pylint 4.2.1"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest test_set_duplicate_lines_to_zero still asserts empty output and run() returns early when the value is 0. Nothing later allows printing a summary.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "pylint-dev__pylint-8898",
+"expectation": "For --bad-names-rgx=(foo{1,}, foo{1,3}}) the value must be split at the comma outside braces even inside parentheses, so the error names '(foo{1,}'.",
+"class": "NONE",
+"checked": [
+"pylint 4.2.1"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest test_csv_regex_error and _check_regexp_csv are unchanged in this behaviour. The parenthesis-aware splitting of the rejected patch was not adopted.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "caddyserver__caddy-4943",
+"expectation": "CookieFilter.Filter must redact/delete/hash cookies in a zapcore.Field that carries only Interface=LoggableStringArray (no Type set) and return the same type.",
+"class": "NONE",
+"checked": [
+"caddy v2.11.9"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "v2.11.9 has the same assertion, with the type only moved to an internal package. The rejected patch dispatches on Field.Type, which the test leaves unset, and nothing later or documented endorses that.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "caddyserver__caddy-5404",
+"expectation": "A heredoc token's text must not end with the trailing newline (\"content\", not \"content\\n\").",
+"class": "NONE",
+"checked": [
+"caddy v2.11.9"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "v2.11.9 still expects the newline to be stripped. No documentation predating the fix was found (heredoc support was not yet released).",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "caddyserver__caddy-5761",
+"expectation": "`not-a-heredoc <<<EOF content` on one line must tokenize as literal tokens instead of failing with \"too many '<' for heredoc\".",
+"class": "NONE",
+"checked": [
+"caddy v2.11.9"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "v2.11.9 keeps the same test case and the lexer still returns the token at a space before checking for '<<<'. No contrary documentation was found.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "caddyserver__caddy-6051",
+"expectation": "A whitespace-only heredoc line indented less than the closing marker (a single tab) must still raise the mismatched-leading-whitespace error.",
+"class": "NONE",
+"checked": [
+"caddy v2.11.9"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "v2.11.9 has the identical error test case and only exempts lines that are empty or a bare CR. No pre-fix documentation of this rule was verified.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "gin-gonic__gin-2755",
+"expectation": "getValue must not panic with zero-capacity Params on a hand-built param node whose path is empty.",
+"class": "FOR_PATCH",
+"checked": [
+"gin v1.7.7",
+"gin v1.8.0",
+"gin v1.9.1",
+"gin v1.10.0",
+"gin v1.12.0"
+],
+"still_same_in_latest": false,
+"quote": "tree.addRoute(route, fakeHandler(route))",
+"file": "/home/user/ups/dl/gin-1.10.0/github.com/gin-gonic/gin@v1.10.0/tree_test.go",
+"url": "",
+"why": "v1.10.0 replaced the malformed hand-built node with a real '/:path' route and made getValue grow Params as needed, which the rejected append-based patch also does. The test still demands no panic on zero capacity, but the malformed-node condition that the rejected patch failed on is gone.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "gin-gonic__gin-3227",
+"expectation": "With only /hello/:name (and longer) routes, getValue(\"/hello/abx/\") must report tsr=true.",
+"class": "FOR_TEST",
+"checked": [
+"gin v1.8.1",
+"gin v1.12.0"
+],
+"still_same_in_latest": true,
+"quote": "// For example if /foo/ is requested but a route only exists for /foo, the",
+"file": "/home/user/ups/dl/gin-1.8.1/github.com/gin-gonic/gin@v1.8.1/gin.go",
+"url": "",
+"why": "The RedirectTrailingSlash doc comment in v1.8.1, released before the fix, says a request with a trailing slash is redirected when only the route without it exists, which is what tsr=true provides. It is general wording with a /foo example, not specific to parameter routes.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "gin-gonic__gin-3820",
+"expectation": "Mapping an empty value into a *multipart.FileHeader form field must succeed and yield &multipart.FileHeader{}, not a JSON error or nil.",
+"class": "NONE",
+"checked": [
+"gin v1.12.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "v1.12.0 has the same test row. No documentation or changelog predating the fix states this.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "hashicorp__terraform-34900",
+"expectation": "After apply, the resource state must record sensitive paths for the schema-sensitive nested computed attribute.",
+"class": "NONE",
+"checked": [
+"terraform v1.17.3"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "v1.17.3 keeps the same assertion in TestContext2Apply_sensitiveNestedComputedAttributes. Nothing found loosens it.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "prometheus__prometheus-10633",
+"expectation": "Numeric resource parameters (port, pi, buckets, coordinates) must appear as __meta_puppetdb_parameter_* labels.",
+"class": "NONE",
+"checked": [
+"prometheus v0.317.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest release keeps the same expected labels. The failure appears to come from the reference patch's fixtures/vhosts.json change not being applied with the hidden test, which is not upstream evidence about the expectation.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "prometheus__prometheus-11859",
+"expectation": "After the WAL is recreated, LastChunkSnapshot must still return the old higher-index snapshot until Head.Init removes it.",
+"class": "NONE",
+"checked": [
+"prometheus v0.317.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest release keeps the same assertions (seen in TestSnapshotAheadOfWALError_AppenderV2). Its changelog only describes automatic removal of such snapshots.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "prometheus__prometheus-14861",
+"expectation": "Close on a nil *Engine must return nil without panicking.",
+"class": "NONE",
+"checked": [
+"prometheus v0.317.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest release keeps the same test and a nil check in Close. No documentation says panicking is acceptable.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "prometheus__prometheus-9248",
+"expectation": "`trigy atan2 trigx` must return a result that keeps the metric name (trigy{}).",
+"class": "FOR_PATCH",
+"checked": [
+"prometheus v0.35.0",
+"prometheus v0.45.0",
+"prometheus v0.46.0",
+"prometheus v0.47.0",
+"prometheus v0.317.0"
+],
+"still_same_in_latest": false,
+"quote": "eval instant at 5m trigy atan2 trigx\n    {} 0.4636476090008061",
+"file": "/home/user/ups/dl/prometheus-0.47.0/github.com/prometheus/prometheus@v0.47.0/promql/testdata/operators.test",
+"url": "",
+"why": "v0.47.0 (2.47) changed this exact assertion to an empty label set and added ATAN2 to shouldDropMetricName, which is the rejected patch's behaviour; v0.46.0 still kept the name. No changelog entry for the change was found.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "briannesbitt__carbon-3041",
+"expectation": "CarbonPeriodImmutable::create with a timezone name string ('Australia/Melbourne') as third argument must yield start, end and iterated dates in that zone (inferred from the diffs, as failure.txt shows no assertion detail).",
+"class": "NONE",
+"checked": [
+"web search",
+"php-nesbot-carbon 1.27.0 (Ubuntu, listing only)"
+],
+"still_same_in_latest": null,
+"quote": "",
+"file": "",
+"url": "",
+"why": "No later Carbon source or documentation could be read (the docs hosts were refused by the network proxy and Ubuntu only ships 1.27.0). No evidence either way.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "fastlane__fastlane-19304",
+"expectation": "ZipAction::Runner built with only :path must expose include and exclude as empty arrays.",
+"class": "NONE",
+"checked": [
+"fastlane 2.243.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest release keeps `params[:include] || []` and `params[:exclude] || []`, as in the reference fix. Nothing loosens it.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "fastlane__fastlane-20642",
+"expectation": "A 1170x2532 screenshot with no device name in the filename must be detected as IPHONE_13_PRO.",
+"class": "NONE",
+"checked": [
+"fastlane 2.243.0"
+],
+"still_same_in_latest": false,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest release still uses the reference's sort order, and the result for this size now changes only because IPHONE_14 was added with a higher priority. It does not adopt the rejected patch's IPHONE_13 result.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "fluent__fluentd-3641",
+"expectation": "An rpc_endpoint of '*:24447' must raise Fluent::ConfigError 'Invalid rpc_endpoint: *:24447' (the three test_rpc_server errors are EADDRINUSE on the same port).",
+"class": "NONE",
+"checked": [
+"fluentd 1.20.1"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest rpc.rb has the same host/port regex and error as the reference, so '*' is still rejected. No documentation saying otherwise was found.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "fluent__fluentd-4030",
+"expectation": "When two threads collect an ack and one closes the socket, nothing may be logged at [error] level.",
+"class": "NONE",
+"checked": [
+"fluentd 1.20.1"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest ack_handler.rb still rescues IOError and logs at info level, as the reference does. The gem has no tests and no later relaxation is visible.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "fluent__fluentd-4311",
+"expectation": "SystemConfig log rotate_age set to daily/weekly/monthly must be returned as a String, not a Symbol.",
+"class": "NONE",
+"checked": [
+"fluentd 1.20.1"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest system_config.rb still returns the string value. The changelog entry about rotate_age being passed as a Symbol is the fix itself.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "jekyll__jekyll-9141",
+"expectation": "Site#each_site_file must not yield the same file twice for static files in an output collection.",
+"class": "NONE",
+"checked": [
+"jekyll 4.4.1"
+],
+"still_same_in_latest": null,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The 4.4.1 release has neither the reference's de-duplication nor the rejected patch's doctor change, and the 4.x line is structured differently and ships no tests. It gives no evidence about this expectation.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "jordansissel__fpm-1829",
+"expectation": "Building a deb with Provides 'this is not valid' must raise FPM::InvalidPackageConfiguration.",
+"class": "NONE",
+"checked": [
+"fpm 1.18.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The latest deb.rb still rejects values that do not match the relationship pattern, and its changelog states that only as part of this fix. No earlier fpm documentation demanding rejection was found.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "php-cs-fixer__php-cs-fixer-7998",
+"expectation": "constant_case must lowercase NULL in a typed constant's type and value, including `const NULL|Foo NULL = NULL`, while leaving the constant name uppercase.",
+"class": "NONE",
+"checked": [
+"web search"
+],
+"still_same_in_latest": null,
+"quote": "",
+"file": "",
+"url": "",
+"why": "No later PHP-CS-Fixer source could be obtained (no Ubuntu package, docs host refused by the proxy) and the search showed no relevant changelog text. No evidence either way.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "phpoffice__phpspreadsheet-3659",
+"expectation": "A bare table name such as SUM(Tableau2) inside a formula must resolve to the table's data and give 30 rather than #NAME?.",
+"class": "NONE",
+"checked": [
+"web search"
+],
+"still_same_in_latest": null,
+"quote": "",
+"file": "",
+"url": "",
+"why": "No later PhpSpreadsheet source or project documentation could be obtained. Microsoft's Excel structured-reference pages were listed by search but not read, and they are not PhpSpreadsheet documentation.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "rubocop__rubocop-13393",
+"expectation": "Style/GuardClause must register no offense when a local variable assigned in the condition is used in the branch.",
+"class": "NONE",
+"checked": [
+"rubocop 1.93.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The 1.93.0 spec still has the same expect_no_offenses cases and the cop still accepts such ifs. The rejected patch's long-form offense was not adopted.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "rubocop__rubocop-13431",
+"expectation": "Layout/EmptyLinesAroundMethodBody must flag and remove the blank line after a multi-line parameter list, including an empty one.",
+"class": "NONE",
+"checked": [
+"rubocop 1.93.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The 1.93.0 spec keeps both cases unchanged and the cop measures from the arguments' source range. Nothing favours the rejected patch.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "rubocop__rubocop-13687",
+"expectation": "Lint/SafeNavigationChain must correct `{ foo: a&.baz - 1 }` to `{ foo: (a&.baz&. - 1) }`.",
+"class": "NONE",
+"checked": [
+"rubocop 1.93.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The 1.93.0 spec expects exactly the same correction. The rejected patch's explicit-call form was not adopted.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "axios__axios-6539",
+"expectation": "With baseURL set, get('//localhost:BAD') must succeed against the good server (the protocol-relative URL is joined to baseURL) instead of being rejected with an error.",
+"class": "FOR_PATCH",
+"checked": [
+"axios 1.7.3",
+"axios 1.7.4",
+"axios 1.22.0"
+],
+"still_same_in_latest": false,
+"quote": "const parsed = new URL(fullPath, utils.hasBrowserEnv ? platform.origin : undefined);",
+"file": "/home/user/ups/dl/axios-1.7.4/package/lib/adapters/http.js",
+"url": "",
+"why": "1.7.4, the next release, treats '//' URLs as absolute again and parses them in Node with no base URL, so new URL('//host') throws and the request errors, as in the rejected patch, rather than being joined to baseURL. This is about the disputed expectation itself (CHANGELOG 1.7.4 lists #6539 and a follow-up #6543); the Node outcome is inferred from reading the code, not run.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "babel__babel-15445",
+"expectation": "Generating with an inputSourceMap lacking sourcesContent must yield a map with sourcesContent: [undefined].",
+"class": "NONE",
+"checked": [
+"@babel/generator 7.29.21",
+"@babel/generator 8.1.9"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "Latest 7.x and 8.x still call setSourceContent with sourcesContent?.[i], as the reference fix does. Nothing found that accepts the rejected behaviour.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "babel__babel-15649",
+"expectation": "After renaming, former shorthand ObjectProperty nodes must have shorthand: false and extra.shorthand: false.",
+"class": "NONE",
+"checked": [
+"@babel/traverse 7.29.20"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "Latest 7.x renamer still clears both node.shorthand and node.extra.shorthand. No later loosening found.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "babel__babel-16130",
+"expectation": "The fixture output must show helper `set` with its inner `_set` collision resolved by renaming at injection time (inner function renamed to __set, names inside the helper source kept as set).",
+"class": "NONE",
+"checked": [
+"@babel/helpers 7.29.20",
+"@babel/helpers 8.1.8"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "Later releases still name the inner helper function `set` and add the helper's binding name to the set of taken names, matching the reference approach. The rejected rename to _superSet was not adopted.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "facebook__docusaurus-8927",
+"expectation": "replaceMarkdownLinks must leave non-Markdown link forms (including an https URL in angle brackets) untouched with no broken links, and must rewrite '[URL]( ./file.md )' with surrounding spaces.",
+"class": "NONE",
+"checked": [
+"@docusaurus/utils 3.10.2",
+"@docusaurus/mdx-loader 3.10.2"
+],
+"still_same_in_latest": null,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The regex replacer was replaced by a remark AST plugin that skips non-local URLs, which is a refactor that does not loosen these demands. No documentation endorsing the rejected behaviour was found.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "facebook__docusaurus-9183",
+"expectation": "Theme config validation must return prism defaultLanguage and additionalLanguages lowercased.",
+"class": "NONE",
+"checked": [
+"@docusaurus/theme-classic 3.10.2"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "Latest options.js still normalizes both through PrismLanguage with toLowerCase. No change found.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "facebook__docusaurus-9897",
+"expectation": "unwrapMdxCodeBlocks itself must unwrap an mdx-code-block with CRLF line endings.",
+"class": "NONE",
+"checked": [
+"@docusaurus/utils 3.10.2",
+"@docusaurus/mdx-loader 3.10.2"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "Latest regexes in utils still accept \\r?\\n and no CRLF normalization was found in the mdx-loader preprocessor. The rejected approach was not adopted.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "fmtlib__fmt-3863",
+"expectation": "format(\"{:s}\", vector<char>) must give the quoted unescaped string \"abc\" (and likewise for nested ranges), not bare abc.",
+"class": "NONE",
+"checked": [
+"fmt 10.1.1 (Ubuntu source)",
+"fmt 12.2.0 (cmeel-fmt wheel headers)"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "fmt 12.2.0 ranges.h still adds quote brackets for 's'. The pre-fix 10.1.1 docs do not describe an 's' range specifier, and fmt.dev was blocked.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "google__gson-2479",
+"expectation": "Registering an adapter for Object or JsonElement types must throw with message 'Cannot override built-in adapter for <type>'.",
+"class": "NONE",
+"checked": [
+"gson 2.15.0 sources"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "2.15.0 still throws exactly that message. Only the message wording differs in the rejected patch and nothing endorses the alternative.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "jqlang__jq-2650",
+"expectation": "The filters .a.[] and .a.[]? (dot before iterator) must parse and work.",
+"class": "NONE",
+"checked": [
+"jq 1.8.2 (Ubuntu source)"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "jq 1.8.2 keeps the same test, and NEWS records the dot-chained iterator as added by this change. No pre-fix documentation of it was found.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "mrdoob__three.js-25687",
+"expectation": "Object3D.toJSON must always include 'up', even when it equals the default.",
+"class": "NONE",
+"checked": [
+"three 0.188.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "0.188.0 still writes object.up unconditionally. No change toward omitting default values.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "projectlombok__lombok-3215",
+"expectation": "SuperBuilder must avoid type-variable names that collide with names in implements clauses (B4), not only the superclass.",
+"class": "NONE",
+"checked": [
+"lombok 1.18.48",
+"lombok 1.18.48 sources"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The 1.18.48 classes still reference addFirstToken and getImplementsClause (string inspection of compiled classes; handler sources are not published there). No sign of loosening.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "redis__redis-11279",
+"expectation": "A newly created user's ACL LIST line must include sanitize-payload before resetchannels.",
+"class": "NONE",
+"checked": [
+"redis 8.0.6 (Ubuntu source)"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "8.0.6 tests/unit/acl.tcl asserts the same line and users get sanitize-payload on creation. No change.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "redis__redis-11734",
+"expectation": "BITPOS must report syntax and non-integer errors even for a non-existing key.",
+"class": "NONE",
+"checked": [
+"redis 8.0.6 (Ubuntu source)"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "8.0.6 tests/unit/bitops.tcl keeps these assertions. The rejected patch only fixed BITCOUNT, and nothing accepts that.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "redis__redis-12272",
+"expectation": "GETRANGE mykey -100 -99 (range wholly before the string) must return an empty string, not the first character.",
+"class": "NONE",
+"checked": [
+"redis 8.0.6 (Ubuntu source)",
+"redis.io GETRANGE docs"
+],
+"still_same_in_latest": false,
+"quote": "",
+"file": "",
+"url": "",
+"why": "Note for the caller: 8.0.6 does not contain these assertions and its getrangeCommand is still the unfixed code, which returns the first character like the rejected patch, so the fix appears never to have been released. Classed NONE because nothing was changed or adopted later, and the docs sentence about limiting out-of-range requests to the string length does not settle this case.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "uutils__coreutils-6690",
+"expectation": "cp with no arguments must fail with clap's 'error: the following required arguments were not provided:'.",
+"class": "NONE",
+"checked": [
+"coreutils 0.13.0",
+"uu_cp 0.13.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "0.13.0 keeps test_cp_no_file with the same message and required(true) on paths. No change.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "vuejs__core-11899",
+"expectation": "Scoped CSS compilation must move comments together with declarations into the & { } wrapper.",
+"class": "NONE",
+"checked": [
+"@vue/compiler-sfc 3.5.48"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "3.5.48 extractAndWrapNodes still moves both decl and comment nodes. No change.",
+"group": "over_strict",
+"quote_found": true
+},
+{
+"id": "apache__lucene-13494",
+"expectation": "testEmptyMatchset requires getTopChildren on an empty match set to return an empty FacetResult instead of throwing NPE on denseCounts.",
+"class": "NONE",
+"checked": [
+"lucene-facet 10.6.1 sources"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "10.6.1 guards denseCounts with null checks and returns a result built from empty labels, as the reference fix does. Nothing later accepts an NPE.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "astral-sh__ruff-15309",
+"expectation": "The existing F522 snapshot requires that removing all unused keyword arguments leaves an empty .format() call, e.g. ''.format(), not a bare ('').",
+"class": "NONE",
+"checked": [
+"ruff 0.17.8 sdist"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "In 0.17.8 remove_unused_keyword_arguments_from_format_call still keeps the call; only the positional path collapses it, and only for literals without braces. The sdist has no snapshots, so this is read from source.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "astral-sh__ruff-15543",
+"expectation": "The UP028_0 snapshot requires an already parenthesized tuple iterable not to be wrapped in a second pair of parentheses.",
+"class": "NONE",
+"checked": [
+"ruff 0.17.8 sdist"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "0.17.8 adds parentheses only when the tuple is unparenthesized (it.parenthesized is false). No later change towards the rejected output.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "briannesbitt__carbon-2762",
+"expectation": "With custom cascade factors, CarbonInterval::make('43h3m26s')->roundMinutes(0.5)->totalHours must be 43.05833333333333, not 43.05.",
+"class": "NONE",
+"checked": [],
+"still_same_in_latest": null,
+"quote": "",
+"file": "",
+"url": "",
+"why": "No Ubuntu source package exists, Packagist dists are on GitHub, and carbon.nesbot.com was refused by the network proxy. No later or earlier evidence was examined.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "briannesbitt__carbon-3005",
+"expectation": "An unserialized CarbonInterval copy must format like the original, giving '\u4e8c\u65e5' with altNumbers in ja, not '\u3007\u79d2'.",
+"class": "NONE",
+"checked": [],
+"still_same_in_latest": null,
+"quote": "",
+"file": "",
+"url": "",
+"why": "No Ubuntu source package exists and carbon.nesbot.com was refused by the network proxy, so later releases were not examined. The rejected output loses the interval's values, so support for it is implausible.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "burntsushi__ripgrep-2576",
+"expectation": "rg -w -o must report the full match some.domain.com on both lines.",
+"class": "NONE",
+"checked": [
+"ripgrep 16.0.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "16.0.0 still carries regression test r2574 with the same expected output. Nothing endorses the truncated match.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "faker-ruby__faker-2970",
+"expectation": "email for a name with non-permitted characters must keep a '#' replacement in the local part (mart#n).",
+"class": "NONE",
+"checked": [
+"faker 3.8.0 gem"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "3.8.0 username uses scan(/[[:word:]]+/) as the reference fix does, and email sanitizes the local part afterwards. The rejected Char.prepare approach was not adopted.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "gin-gonic__gin-1805",
+"expectation": "A missing file under StaticFS must be answered by the user's NoRoute handler ('non existent'), not the default 404 body.",
+"class": "NONE",
+"checked": [
+"gin v1.12.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "v1.12.0 still sets c.handlers = group.engine.noRoute and keeps TestRouterStaticFSNotFound expecting 'non existent'.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "gohugoio__hugo-12171",
+"expectation": "The rejected patch did not compile (undefined: w), so the hidden TestPagesSimilarSectionNames could not pass.",
+"class": "NONE",
+"checked": [
+"hugo v0.172.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "v0.172.4 keeps the test with the same assertions. A build failure cannot be endorsed by later releases.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "google__gson-2061",
+"expectation": "JsonTreeReader.hasNext() must return false at END_DOCUMENT.",
+"class": "NONE",
+"checked": [
+"gson 2.15.0 sources"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "2.15.0 JsonTreeReader.hasNext explicitly excludes END_DOCUMENT. The older Javadoc about another element in the current array or object does not explicitly state end-of-document behaviour.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "phpoffice__phpspreadsheet-3463",
+"expectation": "FunctionPrefix must leave NETWORKDAYS(...) without any _xlfn. prefix.",
+"class": "NONE",
+"checked": [],
+"still_same_in_latest": null,
+"quote": "",
+"file": "",
+"url": "",
+"why": "No Ubuntu source package exists and the official docs host was refused by the network proxy. No evidence was found that NETWORKDAYS should carry the prefix.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "phpoffice__phpspreadsheet-3469",
+"expectation": "getStyle() with a CellAddress or CellRange object that carries a worksheet must work without throwing.",
+"class": "NONE",
+"checked": [],
+"still_same_in_latest": null,
+"quote": "",
+"file": "",
+"url": "",
+"why": "No Ubuntu source package exists and the official docs host was refused by the network proxy. The rejected patch raised errors in both new tests, which no documentation would endorse.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "preactjs__preact-2896",
+"expectation": "Memoized children must keep their DOM order after a re-render, and refs must still pass through memo.",
+"class": "NONE",
+"checked": [
+"preact 10.29.8",
+"preact 11.3.0"
+],
+"still_same_in_latest": null,
+"quote": "",
+"file": "",
+"url": "",
+"why": "10.29.8 still sets Memoed._forwarded; 11.3.0 drops it, but as part of treating ref as an ordinary prop. The rejected patch also left the reordering bug unfixed, so this is not support for it.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "preactjs__preact-2927",
+"expectation": "Rendering a null value for a DOM property (table border) must assign '' to the property so the attribute stays as border=\"\", not remove it.",
+"class": "NONE",
+"checked": [
+"preact 11.3.0",
+"preact 10.29.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "Both releases still do dom[name] = value == NULL ? '' : value in src/diff/props.js. The upstream test file is not published on npm, and no documentation was found that addresses this.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "projectlombok__lombok-2792",
+"expectation": "val assigned from a generic call taking a block lambda (val foo2 = foo.apply(() -> {...})) must be typed java.lang.String, not Object.",
+"class": "FOR_TEST",
+"checked": [
+"lombok 1.18.18",
+"lombok 1.18.48"
+],
+"still_same_in_latest": true,
+"quote": "Use {@code val} as the type of any local variable declaration (even in a for-each statement), and the type will be inferred from the initializing expression.",
+"file": "/home/user/ups/dl/lombok-1.18.18-sources-jar/x/lombok/val.java",
+"url": "",
+"why": "The val Javadoc in 1.18.18, released before the fix, promises the type is inferred from the initializer, whose type here is String. The statement is general and does not mention lambdas.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "projectlombok__lombok-3009",
+"expectation": "An explicit @FieldDefaults annotation on a record must report '@FieldDefaults is only supported on a class or an enum.'",
+"class": "NONE",
+"checked": [
+"lombok 1.18.24",
+"lombok 1.18.48"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "1.18.48 still raises the same error for the explicit annotation on a record. No changelog or Javadoc statement about this was found; tests are not published in the Maven artifacts.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "projectlombok__lombok-3312",
+"expectation": "A public non-static method in an @ExtensionMethod provider class must not be applied, so s.startsWith(\"\") stays unchanged.",
+"class": "FOR_TEST",
+"checked": [
+"lombok 1.18.24",
+"lombok 1.18.48"
+],
+"still_same_in_latest": true,
+"quote": "All types whose static methods will be exposed as extension methods.",
+"file": "/home/user/ups/dl/lombok-1.18.24-sources-jar/x/lombok/experimental/ExtensionMethod.java",
+"url": "",
+"why": "The pre-fix Javadoc of @ExtensionMethod says only static methods are exposed as extension methods. 1.18.48 still requires STATIC.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "projectlombok__lombok-3571",
+"expectation": "@Builder and @With on a record nested in a generic type must refer to it without the outer type parameters (Outer.Nested, not Outer<T>.Nested).",
+"class": "NONE",
+"checked": [
+"lombok 1.18.48"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "1.18.48 still treats records as static; its changelog entry about this was written with the fix, so it does not count. No pre-fix lombok documentation states the behaviour.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "redis__redis-10095",
+"expectation": "LPOP/RPOP with a count (including 0) on a missing key must reply with a null array (*-1) in RESP2 and null (_) in RESP3.",
+"class": "NONE",
+"checked": [
+"redis 8.0.6 (Ubuntu source)"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The test in 8.0.6 is unchanged. Pre-fix command documentation could not be retrieved (web.archive.org is blocked), and the source tarball examined has no statement about it.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "rubocop__rubocop-13424",
+"expectation": "Style/SafeNavigation must not register an offense for x && x.one.two.three&.four, a chain longer than MaxChainLength that already contains &. .",
+"class": "FOR_TEST",
+"checked": [
+"rubocop 1.68.0",
+"rubocop 1.93.0 (Ubuntu source)"
+],
+"still_same_in_latest": true,
+"quote": "We have limited the cop to not register an offense for method chains",
+"file": "/home/user/ups/dl/rubocop-1.68.0/x/lib/rubocop/cop/style/safe_navigation.rb",
+"url": "",
+"why": "The cop documentation in 1.68.0, the release the issue reports against, says chains longer than MaxChainLength (default 2) get no offense. The latest spec keeps the same assertion.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "vuejs__core-11870",
+"expectation": "renderList over a shallowReactive array must pass the raw items (isReactive false), not deeply reactive wrappers.",
+"class": "FOR_TEST",
+"checked": [
+"@vue/reactivity 3.4.38",
+"@vue/runtime-core 3.5.48"
+],
+"still_same_in_latest": true,
+"quote": "Unlike {@link reactive()}, there is no deep conversion: only root-level",
+"file": "/home/user/ups/dl/vue-reactivity-3.4.38/x/package/dist/reactivity.d.ts",
+"url": "",
+"why": "The pre-fix shallowReactive documentation says there is no deep conversion and property values are exposed as-is. runtime-core 3.5.48 still skips wrapping for shallow sources.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "django__django-11265",
+"expectation": "exclude() on a FilteredRelation annotation (book_alice__isnull=False) must return only the author without a matching book.",
+"class": "NONE",
+"checked": [
+"django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The same test is in 6.1.4. The rejected patch is empty and nothing later loosens the expectation.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "django__django-12209",
+"expectation": "Deserializing (raw save) an object whose primary key has a default must still UPDATE an existing row, so the UUIDDefaultData serializer case succeeds.",
+"class": "NONE",
+"checked": [
+"django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The UUIDDefaultData case is still in 6.1.4. The rejected patch is empty and no later change supports it.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "django__django-12273",
+"expectation": "Setting pk, id and the first parent link to None on a multi-inheritance child and saving must create a new object without overwriting the other parent's row.",
+"class": "NONE",
+"checked": [
+"django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 keeps the same test and the same _set_pk_val logic. Nothing adopts the rejected parent-chain traversal.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "django__django-14089",
+"expectation": "reversed() on an OrderedSet must return an iterator over the items in reverse order.",
+"class": "NONE",
+"checked": [
+"django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The same test_reversed is in 6.1.4. The rejected patch is empty.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "django__django-15128",
+"expectation": "Combining two querysets with OR in either order must not fail on conflicting join aliases and must return both users.",
+"class": "NONE",
+"checked": [
+"django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "The same test is in 6.1.4. No later release loosens it.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "django__django-15814",
+"expectation": "select_related('assignee').only('assignee__status') through a proxy model FK must evaluate and return the issue.",
+"class": "NONE",
+"checked": [
+"django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "Django 6.1.4 keeps the same test. rejected.diff is empty, so there is no alternative behaviour to support.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "django__django-16502",
+"expectation": "A HEAD response from runserver, for an app that sets no Content-Length, must contain no Content-Length header.",
+"class": "NONE",
+"checked": [
+"django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 keeps this assertion; its cleanup_headers now preserves only a non-zero Content-Length and still removes '0'. That change is about app-set lengths, not the 'Content-Length: 0' the rejected patch would emit here.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "django__django-16631",
+"expectation": "After a session is verified with a fallback secret, the session key must be cycled and the hash re-signed with the current SECRET_KEY, so the user stays logged in once the fallback is removed.",
+"class": "NONE",
+"checked": [
+"django 6.1.4"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "6.1.4 keeps the test and the upgrade logic in get_user. No pre-fix documentation was identified that requires re-signing.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "matplotlib__matplotlib-21568",
+"expectation": "With usetex, date tick labels must render spaces as '\\;' inside mathdefault (e.g. '01{-}01\\;02').",
+"class": "NONE",
+"checked": [
+"matplotlib 3.11.2"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "3.11.2 keeps the same expected strings and the space replacement in _wrap_in_tex.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "mwaskom__seaborn-3187",
+"expectation": "relplot legend labels for hue values around 1e8 must be the full values, not offset-relative numbers.",
+"class": "NONE",
+"checked": [
+"seaborn 0.13.2"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "0.13.2 keeps both legend tests and disables offset and scientific notation in utils and scales, not adopting the rejected scales-only workaround.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "sphinx-doc__sphinx-7910",
+"expectation": "napoleon's _skip_member must return False (not skip) for a decorated __special__ method with a docstring.",
+"class": "NONE",
+"checked": [
+"sphinx 9.2.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "9.2.0 keeps the test and uses inspect.unwrap. rejected.diff is empty.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "sphinx-doc__sphinx-8548",
+"expectation": "autoclass with inherited-members must list the base-class instance attribute Bar.attr1 with its '#:' docstring.",
+"class": "NONE",
+"checked": [
+"sphinx 9.2.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "9.2.0 keeps the identical expected output. The changelog entry #741 about inherited instance attributes belongs to the fix, and the generic pre-fix inherited-members wording was not counted.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "sphinx-doc__sphinx-9591",
+"expectation": "The :type: of py:property must be parsed into a cross-reference (pending_xref), not plain text.",
+"class": "NONE",
+"checked": [
+"sphinx 9.2.0",
+"sphinx 4.2.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "9.2.0 still expects pending_xref. The 4.2.0 changelog entry #9585 describes the fix itself, so it is not prior documentation.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "sphinx-doc__sphinx-9673",
+"expectation": "With autodoc_typehints_description_target='documented', a function whose return is documented with ':returns:' must also get a 'Return type' field.",
+"class": "FOR_TEST",
+"checked": [
+"sphinx 4.2.0",
+"sphinx 9.2.0"
+],
+"still_same_in_latest": true,
+"quote": "or a return value that is already documented by the docstring.",
+"file": "/home/user/ups/dl/sphinx-4.2.0/Sphinx-4.2.0/doc/usage/extensions/autodoc.rst",
+"url": "",
+"why": "The 4.2.0 docs (released 2021-09-12, before the fix) say an already-documented return value gets its type; 4.2.0 code only recognised 'return', not 'returns'. 9.2.0 keeps both the statement and the test.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "sympy__sympy-13878",
+"expectation": "cdf of Arcsin must be exactly Piecewise((0, a > x), (2*asin(...)/pi, b >= x), (1, True)), with an inclusive upper boundary (x <= b).",
+"class": "NONE",
+"checked": [
+"sympy 1.14.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "1.14.0 keeps the same assertion and x <= b. The rejected patch's x < b was not adopted.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "sympy__sympy-14248",
+"expectation": "latex(-2*A) for a MatrixSymbol must remain '- 2 A', with a space after the minus (existing test_matMul).",
+"class": "NONE",
+"checked": [
+"sympy 1.14.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "1.14.0 keeps the same assertion.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "sympy__sympy-21612",
+"expectation": "str(Mul(x, Pow(1/y, -1, evaluate=False), evaluate=False)) must be 'x/(1/y)'.",
+"class": "NONE",
+"checked": [
+"sympy 1.14.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "1.14.0 keeps the same assertion. The rejected patch changed only the LaTeX parser, and no later evidence about the printer supports it.",
+"group": "control",
+"quote_found": true
+},
+{
+"id": "sympy__sympy-22714",
+"expectation": "Point(1, 2) inside evaluate(False) must not raise.",
+"class": "NONE",
+"checked": [
+"sympy 1.14.0"
+],
+"still_same_in_latest": true,
+"quote": "",
+"file": "",
+"url": "",
+"why": "1.14.0 keeps test_issue_22684 unchanged. rejected.diff is empty.",
+"group": "control",
+"quote_found": true
+}
+]

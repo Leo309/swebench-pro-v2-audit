@@ -1,0 +1,43 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 0
+PHP 8.3.16 (cli) (built: Feb  4 2025 04:35:58) (NTS)
+
+RES a_issue lower class X { final public const string null = "null"; }
+RES a_nullable lower class X { public const ?int false = null; }
+RES a_true lower class X { const int true = 1; }
+RES a_union lower class X { const int|string null = 1; }
+RES b_attr lower #[A(null)] class X { #[A(true)] const string A = null; }
+RES b_const_body lower class X { const A = 1; public $p = null; function g() { $q = true; return [false, $q = null]; } }
+RES b_default_after_const lower class X { const A = self::B . null; const C = (true ? null : false) ; }
+RES b_enum lower enum E: int { case NULL = 1; case A = 2; const B = true; const E C = E::NULL; }
+RES b_exprs lower $a = null; $a[null] = true; $x = null == $a; f(true, false); $y = fn() => null; A::NULL; $o->TRUE; $o->FALSE = true; X::$TRUE = 1; new NULL_X; f(true: 1);
+RES b_list lower class X { const A = null, B = true, C = [null => true]; }
+RES b_match lower $r = match(true) { FALSE => null, default => TRUE };
+RES b_params lower function f($a = null, ?int $b = true, int|false $c = false): ?NULL { static $z = null; return $a === null ? true : false; }
+RES b_props lower class X { public ?string $a = null; private null|int $b = true; public const A = null; protected $c = true; }
+RES b_top_const lower const A = null; const NULLX = true; namespace\f(true);
+RES b_untyped lower class X { const NULL = 1; const TRUE = 2; }
+RES b_value lower class X { const string A = null; const B = true; const int|null C = null; const NULL|string D = false; }
+RES c_define lower define("X", null); const TRUE = 1;
+RES c_list_names lower class X { const A = 1, null = 2; }
+RES c_typed_list lower class X { const int A = 1, null = 2; const string true = "x", false = null; }
+
+RES a_issue upper class X { final public const string NULL = "null"; }
+RES a_nullable upper class X { public const ?int FALSE = NULL; }
+RES a_true upper class X { const int TRUE = 1; }
+RES a_union upper class X { const int|string NULL = 1; }
+RES b_attr upper #[A(NULL)] class X { #[A(TRUE)] const string A = NULL; }
+RES b_const_body upper class X { const A = 1; public $p = NULL; function g() { $q = TRUE; return [FALSE, $q = NULL]; } }
+RES b_default_after_const upper class X { const A = self::B . NULL; const C = (TRUE ? NULL : FALSE) ; }
+RES b_enum upper enum E: int { case NULL = 1; case A = 2; const B = TRUE; const E C = E::NULL; }
+RES b_exprs upper $a = NULL; $a[NULL] = TRUE; $x = NULL == $a; f(TRUE, FALSE); $y = fn() => NULL; A::NULL; $o->TRUE; $o->FALSE = TRUE; X::$TRUE = 1; new NULL_X; f(TRUE: 1);
+RES b_list upper class X { const A = NULL, B = TRUE, C = [NULL => TRUE]; }
+RES b_match upper $r = match(TRUE) { FALSE => NULL, default => TRUE };
+RES b_params upper function f($a = NULL, ?int $b = TRUE, int|FALSE $c = FALSE): ?NULL { static $z = NULL; return $a === NULL ? TRUE : FALSE; }
+RES b_props upper class X { public ?string $a = NULL; private NULL|int $b = TRUE; public const A = NULL; protected $c = TRUE; }
+RES b_top_const upper const A = NULL; const NULLX = TRUE; namespace\f(TRUE);
+RES b_untyped upper class X { const NULL = 1; const TRUE = 2; }
+RES b_value upper class X { const string A = NULL; const B = TRUE; const int|NULL C = NULL; const NULL|string D = FALSE; }
+RES c_define upper define("X", NULL); const TRUE = 1;
+RES c_list_names upper class X { const A = 1, NULL = 2; }
+RES c_typed_list upper class X { const int A = 1, NULL = 2; const string TRUE = "x", FALSE = NULL; }

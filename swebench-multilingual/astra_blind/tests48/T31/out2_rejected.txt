@@ -1,0 +1,59 @@
+changed: 1
+RES a values_annotate 'dict' [{'material': 'plastic', 't': 20}, {'material': 'wood', 't': 110}] | direct 'dict' [{'material': 'plastic', 't': 20}, {'material': 'wood', 't': 110}]
+RES a values 'dict' [{'name': 'foo', 'price': 10}, {'name': 'bar', 'price': 20}, {'name': 'baz', 'price': 100}] | direct 'dict' [{'name': 'foo', 'price': 10}, {'name': 'bar', 'price': 20}, {'name': 'baz', 'price': 100}]
+RES a values_expr 'dict' [{'p': 11}, {'p': 21}, {'p': 101}] | direct 'dict' [{'p': 11}, {'p': 21}, {'p': 101}]
+RES a annotate_values 'dict' [{'t': 1}, {'t': 1}, {'t': 1}] | direct 'dict' [{'t': 1}, {'t': 1}, {'t': 1}]
+RES a2 values_list 'tuple' [('foo', 10), ('bar', 20), ('baz', 100)] | direct 'tuple' [('foo', 10), ('bar', 20), ('baz', 100)]
+RES a2 flat 'str' ['foo', 'bar', 'baz'] | direct 'str' ['foo', 'bar', 'baz']
+RES a2 named 'Row' [Row(name='foo'), Row(name='bar'), Row(name='baz')] | direct 'Row' [Row(name='foo'), Row(name='bar'), Row(name='baz')]
+RES a2 vl_annotate 'tuple' [('plastic', 20), ('wood', 110)] | direct 'tuple' [('plastic', 20), ('wood', 110)]
+RES b direct values_annotate 'dict' [{'material': 'plastic', 't': 20}, {'material': 'wood', 't': 110}] | whole pickle 'dict' [{'material': 'plastic', 't': 20}, {'material': 'wood', 't': 110}] | count 2 | exists True
+RES b direct values 'dict' [{'name': 'foo', 'price': 10}, {'name': 'bar', 'price': 20}, {'name': 'baz', 'price': 100}] | whole pickle 'dict' [{'name': 'foo', 'price': 10}, {'name': 'bar', 'price': 20}, {'name': 'baz', 'price': 100}] | count 3 | exists True
+RES b direct values_expr 'dict' [{'p': 11}, {'p': 21}, {'p': 101}] | whole pickle 'dict' [{'p': 11}, {'p': 21}, {'p': 101}] | count 3 | exists True
+RES b direct annotate_values 'dict' [{'t': 1}, {'t': 1}, {'t': 1}] | whole pickle 'dict' [{'t': 1}, {'t': 1}, {'t': 1}] | count 3 | exists True
+RES b direct values_list 'tuple' [('foo', 10), ('bar', 20), ('baz', 100)] | whole pickle 'tuple' [('foo', 10), ('bar', 20), ('baz', 100)] | count 3 | exists True
+RES b direct flat 'str' ['foo', 'bar', 'baz'] | whole pickle 'str' ['foo', 'bar', 'baz'] | count 3 | exists True
+RES b direct named 'Row' [Row(name='foo'), Row(name='bar'), Row(name='baz')] | whole pickle ERR PicklingError | count 3 | exists True
+RES b direct vl_annotate 'tuple' [('plastic', 20), ('wood', 110)] | whole pickle 'tuple' [('plastic', 20), ('wood', 110)] | count 2 | exists True
+RES b direct all 'Toy' [(1, ['day', 'id', 'material', 'name', 'price']), (2, ['day', 'id', 'material', 'name', 'price']), (3, ['day', 'id', 'material', 'name', 'price'])] | whole pickle 'Toy' [(1, ['_django_version', 'day', 'id', 'material', 'name', 'price']), (2, ['_django_version', 'day', 'id', 'material', 'name', 'price']), (3, ['_django_version', 'day', 'id', 'material', 'name', 'price'])] | count 3 | exists True
+RES b direct filter 'Toy' [(2, ['day', 'id', 'material', 'name', 'price']), (3, ['day', 'id', 'material', 'name', 'price'])] | whole pickle 'Toy' [(2, ['_django_version', 'day', 'id', 'material', 'name', 'price']), (3, ['_django_version', 'day', 'id', 'material', 'name', 'price'])] | count 2 | exists True
+RES b direct only 'Toy' [(1, ['id', 'name']), (2, ['id', 'name']), (3, ['id', 'name'])] | whole pickle 'Toy' [(1, ['_django_version', 'id', 'name']), (2, ['_django_version', 'id', 'name']), (3, ['_django_version', 'id', 'name'])] | count 3 | exists True
+RES b direct defer 'Toy' [(1, ['day', 'id', 'material', 'price']), (2, ['day', 'id', 'material', 'price']), (3, ['day', 'id', 'material', 'price'])] | whole pickle 'Toy' [(1, ['_django_version', 'day', 'id', 'material', 'price']), (2, ['_django_version', 'day', 'id', 'material', 'price']), (3, ['_django_version', 'day', 'id', 'material', 'price'])] | count 3 | exists True
+RES b direct annotate 'Toy' [(1, ['day', 'id', 'material', 'name', 'price', 't']), (2, ['day', 'id', 'material', 'name', 'price', 't']), (3, ['day', 'id', 'material', 'name', 'price', 't'])] | whole pickle 'Toy' [(1, ['_django_version', 'day', 'id', 'material', 'name', 'price', 't']), (2, ['_django_version', 'day', 'id', 'material', 'name', 'price', 't']), (3, ['_django_version', 'day', 'id', 'material', 'name', 'price', 't'])] | count 3 | exists True
+RES b direct sliced 'Toy' [(2, ['day', 'id', 'material', 'name', 'price']), (3, ['day', 'id', 'material', 'name', 'price'])] | whole pickle 'Toy' [(2, ['_django_version', 'day', 'id', 'material', 'name', 'price']), (3, ['_django_version', 'day', 'id', 'material', 'name', 'price'])] | count 2 | exists True
+RES b direct distinct 'Toy' [(1, ['day', 'id', 'material', 'name', 'price']), (2, ['day', 'id', 'material', 'name', 'price']), (3, ['day', 'id', 'material', 'name', 'price'])] | whole pickle 'Toy' [(1, ['_django_version', 'day', 'id', 'material', 'name', 'price']), (2, ['_django_version', 'day', 'id', 'material', 'name', 'price']), (3, ['_django_version', 'day', 'id', 'material', 'name', 'price'])] | count 3 | exists True
+RES b direct extra 'Toy' [(1, ['day', 'id', 'material', 'name', 'price', 'z']), (2, ['day', 'id', 'material', 'name', 'price', 'z']), (3, ['day', 'id', 'material', 'name', 'price', 'z'])] | whole pickle 'Toy' [(1, ['_django_version', 'day', 'id', 'material', 'name', 'price', 'z']), (2, ['_django_version', 'day', 'id', 'material', 'name', 'price', 'z']), (3, ['_django_version', 'day', 'id', 'material', 'name', 'price', 'z'])] | count 3 | exists True
+RES b direct none None [] | whole pickle None [] | count 0 | exists False
+RES b direct union 'dict' [{'name': 'bar'}, {'name': 'baz'}, {'name': 'foo'}, {'name': 'plastic'}, {'name': 'wood'}] | whole pickle 'dict' [{'name': 'bar'}, {'name': 'baz'}, {'name': 'foo'}, {'name': 'plastic'}, {'name': 'wood'}] | count 5 | exists True
+RES b direct dates 'date' [datetime.date(2020, 5, 1), datetime.date(2020, 9, 1), datetime.date(2020, 11, 1)] | whole pickle 'date' [datetime.date(2020, 5, 1), datetime.date(2020, 9, 1), datetime.date(2020, 11, 1)] | count 3 | exists True
+RES b direct values_none None [] | whole pickle None [] | count 0 | exists False
+RES b direct values_no_fields 'dict' [{'id': 1, 'name': 'foo', 'material': 'wood', 'price': 10, 'day': datetime.date(2020, 11, 1)}, {'id': 2, 'name': 'bar', 'material': 'plastic', 'price': 20, 'day': datetime.date(2020, 9, 1)}, {'id': 3, 'name': 'baz', 'material': 'wood', 'price': 100, 'day': dat | whole pickle 'dict' [{'id': 1, 'name': 'foo', 'material': 'wood', 'price': 10, 'day': datetime.date(2020, 11, 1)}, {'id': 2, 'name': 'bar', 'material': 'plastic', 'price': 20, 'day': datetime.date(2020, 9, 1)}, {'id': 3, 'name': 'baz', 'material': 'wood', 'price': 100, 'day': dat | count 3 | exists True
+RES b direct values_filter 'dict' [{'name': 'foo'}] | whole pickle 'dict' [{'name': 'foo'}] | count 1 | exists True
+RES b direct sub 'dict' [{'name': 'foo', 'm': 10}, {'name': 'bar', 'm': 20}, {'name': 'baz', 'm': 100}] | whole pickle 'dict' [{'name': 'foo', 'm': 10}, {'name': 'bar', 'm': 20}, {'name': 'baz', 'm': 100}] | count 3 | exists True
+RES b direct in 'Toy' [(1, ['day', 'id', 'material', 'name', 'price']), (2, ['day', 'id', 'material', 'name', 'price'])] | whole pickle 'Toy' [(1, ['_django_version', 'day', 'id', 'material', 'name', 'price']), (2, ['_django_version', 'day', 'id', 'material', 'name', 'price'])] | count 2 | exists True
+RES b direct vl_after_values 'int' [10, 20, 100] | whole pickle 'int' [10, 20, 100] | count 3 | exists True
+RES b direct values_dates 'date' [datetime.date(2020, 5, 1), datetime.date(2020, 9, 1), datetime.date(2020, 11, 1)] | whole pickle 'date' [datetime.date(2020, 5, 1), datetime.date(2020, 9, 1), datetime.date(2020, 11, 1)] | count 3 | exists True
+RES b direct or 'dict' [{'name': 'foo'}, {'name': 'bar'}] | whole pickle 'dict' [{'name': 'foo'}, {'name': 'bar'}] | count 2 | exists True
+RES b onto all all 'Toy' [(1, ['day', 'id', 'material', 'name', 'price']), (2, ['day', 'id', 'material', 'name', 'price']), (3, ['day', 'id', 'material', 'name', 'price'])] | 'Toy' [(1, ['day', 'id', 'material', 'name', 'price']), (2, ['day', 'id', 'material', 'name', 'price']), (3, ['day', 'id', 'material', 'name', 'price'])]Creating test database for alias 'default'...
+OK
+RES b onto all filter 'Toy' [(2, ['day', 'id', 'material', 'name', 'price']), (3, ['day', 'id', 'material', 'name', 'price'])] | 'Toy' [(2, ['day', 'id', 'material', 'name', 'price']), (3, ['day', 'id', 'material', 'name', 'price'])]
+RES b onto all only 'Toy' [(1, ['id', 'name']), (2, ['id', 'name']), (3, ['id', 'name'])] | 'Toy' [(1, ['id', 'name']), (2, ['id', 'name']), (3, ['id', 'name'])]
+RES b onto all defer 'Toy' [(1, ['day', 'id', 'material', 'price']), (2, ['day', 'id', 'material', 'price']), (3, ['day', 'id', 'material', 'price'])] | 'Toy' [(1, ['day', 'id', 'material', 'price']), (2, ['day', 'id', 'material', 'price']), (3, ['day', 'id', 'material', 'price'])]
+RES b onto all annotate 'Toy' [(1, ['day', 'id', 'material', 'name', 'price', 't']), (2, ['day', 'id', 'material', 'name', 'price', 't']), (3, ['day', 'id', 'material', 'name', 'price', 't'])] | 'Toy' [(1, ['day', 'id', 'material', 'name', 'price', 't']), (2, ['day', 'id', 'material', 'name', 'price', 't']), (3, ['day', 'id', 'material', 'name', 'price', 't'])]
+RES b onto all sliced 'Toy' [(2, ['day', 'id', 'material', 'name', 'price']), (3, ['day', 'id', 'material', 'name', 'price'])] | 'Toy' [(2, ['day', 'id', 'material', 'name', 'price']), (3, ['day', 'id', 'material', 'name', 'price'])]
+RES b onto all distinct 'Toy' [(1, ['day', 'id', 'material', 'name', 'price']), (2, ['day', 'id', 'material', 'name', 'price']), (3, ['day', 'id', 'material', 'name', 'price'])] | 'Toy' [(1, ['day', 'id', 'material', 'name', 'price']), (2, ['day', 'id', 'material', 'name', 'price']), (3, ['day', 'id', 'material', 'name', 'price'])]
+RES b onto all extra 'Toy' [(1, ['day', 'id', 'material', 'name', 'price', 'z']), (2, ['day', 'id', 'material', 'name', 'price', 'z']), (3, ['day', 'id', 'material', 'name', 'price', 'z'])] | 'Toy' [(1, ['day', 'id', 'material', 'name', 'price', 'z']), (2, ['day', 'id', 'material', 'name', 'price', 'z']), (3, ['day', 'id', 'material', 'name', 'price', 'z'])]
+RES b onto all none None [] | None []
+RES b same shape target values_list 'tuple' [('foo', 10), ('bar', 20), ('baz', 100)]
+RES b same shape target vl_annotate 'tuple' [('plastic', 20), ('wood', 110)]
+RES b same shape flat 'str' ['foo', 'bar', 'baz']
+RES b same shape values 'dict' [{'material': 'plastic', 't': 20}, {'material': 'wood', 't': 110}]
+RES c values target, list query 'tuple' [('foo', 10), ('bar', 20), ('baz', 100)]
+RES c list target, values query 'dict' [{'name': 'foo', 'price': 10}, {'name': 'bar', 'price': 20}, {'name': 'baz', 'price': 100}]
+RES c values target, plain query 'dict' [{}, {}, {}]
+RES c continue 'dict' [{'name': 'foo'}] 'dict' [{'name': 'foo'}, {'name': 'baz'}, {'name': 'bar'}] 'int' [10, 20, 100] 'dict' [{'name': 'foo', 'z': 10}, {'name': 'bar', 'z': 20}, {'name': 'baz', 'z': 100}] 3
+RES b sql SELECT "zz_toy"."material", SUM("zz_toy"."price") AS "t" FROM "zz_toy" GROUP BY "zz_toy"."material"
+RES b update/delete 1 1
+RES b in_bulk/first/get {'name': 'bar'} baz {'name': 'bar'} [{'name': 'bar'}, {'name': 'baz'}]
+Ran 812 tests in 1.134s
+OK (skipped=22, expected failures=2)

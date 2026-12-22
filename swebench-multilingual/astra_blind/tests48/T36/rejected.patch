@@ -1,0 +1,35 @@
+diff --git a/lib/matplotlib/contour.py b/lib/matplotlib/contour.py
+index 144eadeae2..c0d4762b4a 100644
+--- a/lib/matplotlib/contour.py
++++ b/lib/matplotlib/contour.py
+@@ -1447,12 +1447,27 @@ class QuadContourSet(ContourSet):
+             fn = 'contour'
+         nargs = len(args)
+         if nargs <= 2:
+-            z = ma.asarray(args[0], dtype=np.float64)
++            z, *args = args
++            # Check if first positional arg is a boolean array and set
++            # default levels appropriately if no explicit levels were given.
++            # Boolean arrays require [0.5] for contour and [0, 0.5, 1] for
++            # contourf because contourf requires at least 2 levels.
++            # Only auto-set levels if user did not specify them via kwarg or
++            # positional arg.
++            if np.asarray(z).dtype == bool:
++                if self.levels is None and len(args) == 0:
++                    self.levels = [0.5] if not self.filled else [0, 0.5, 1]
++            z = ma.asarray(z, dtype=np.float64)
+             x, y = self._initialize_x_y(z)
+-            args = args[1:]
+         elif nargs <= 4:
+-            x, y, z = self._check_xyz(args[:3], kwargs)
++            x, y, z_arg = args[:3]
+             args = args[3:]
++            # Check if z is a boolean array and set default levels
++            # appropriately if no explicit levels were given.
++            if np.asarray(z_arg).dtype == bool:
++                if self.levels is None and len(args) == 0:
++                    self.levels = [0.5] if not self.filled else [0, 0.5, 1]
++            x, y, z = self._check_xyz((x, y, z_arg), kwargs)
+         else:
+             raise _api.nargs_error(fn, takes="from 1 to 4", given=nargs)
+         z = ma.masked_invalid(z, copy=False)

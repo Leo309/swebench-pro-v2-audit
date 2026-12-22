@@ -1,0 +1,1140 @@
+{
+"multilingual": [
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "fluent__fluentd-4030",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "hashicorp__terraform-35611",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "google__gson-2061",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "hashicorp__terraform-34900",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "astral-sh__ruff-15330",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "phpoffice__phpspreadsheet-3463",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "sharkdp__bat-2260",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "jekyll__jekyll-9141",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "vuejs__core-11870",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "facebook__docusaurus-8927",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fastlane__fastlane-21857",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fastlane__fastlane-19304",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "php-cs-fixer__php-cs-fixer-7523",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "sharkdp__bat-2201",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "babel__babel-16130",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "caddyserver__caddy-5404",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "caddyserver__caddy-5626",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "tokio-rs__tokio-6724",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "axios__axios-4738",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "fastlane__fastlane-20642",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "rubocop__rubocop-13431",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "caddyserver__caddy-5761",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "projectlombok__lombok-3215",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "babel__babel-13928",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "axios__axios-6539",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "facebook__docusaurus-9897",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "rubocop__rubocop-13579",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "fluent__fluentd-3631",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "phpoffice__phpspreadsheet-3659",
+"verdict": "NONE"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "sharkdp__bat-3108",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "jqlang__jq-2235",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "redis__redis-13115",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "jordansissel__fpm-1850",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "babel__babel-14532",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "google__gson-2479",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "jekyll__jekyll-8047",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "gin-gonic__gin-2755",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "babel__babel-15649",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "redis__redis-11734",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "prometheus__prometheus-11859",
+"verdict": "NONE"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "tokio-rs__axum-734",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "caddyserver__caddy-6115",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "rubocop__rubocop-13396",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "prometheus__prometheus-9248",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "gin-gonic__gin-3227",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "projectlombok__lombok-3312",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "jqlang__jq-2650",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "redis__redis-12472",
+"verdict": "NONE"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "apache__lucene-12212",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "briannesbitt__carbon-3005",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "prometheus__prometheus-10633",
+"verdict": "NONE"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_kimi-k2-5",
+"task": "valkey-io__valkey-790",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "mrdoob__three.js-25687",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "gohugoio__hugo-12448",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "caddyserver__caddy-4943",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "facebook__docusaurus-9183",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "fastlane__fastlane-19207",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "facebook__docusaurus-10309",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "vuejs__core-11899",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "preactjs__preact-2757",
+"verdict": "NONE"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "fastlane__fastlane-20975",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "php-cs-fixer__php-cs-fixer-7998",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "jordansissel__fpm-1829",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "preactjs__preact-3062",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "uutils__coreutils-6682",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fmtlib__fmt-3863",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "astral-sh__ruff-15626",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "phpoffice__phpspreadsheet-3469",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "redis__redis-11279",
+"verdict": "NONE"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_gpt-5-mini",
+"task": "micropython__micropython-13569",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "uutils__coreutils-6690",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "gin-gonic__gin-3741",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "fmtlib__fmt-3272",
+"verdict": "NONE"
+},
+{
+"arm": "L",
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "hashicorp__terraform-35543",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "preactjs__preact-3562",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-pro",
+"task": "jqlang__jq-2658",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "fluent__fluentd-4311",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260216_mini-v2.0.0a0_minimax-2-5",
+"task": "rubocop__rubocop-13424",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "rubocop__rubocop-13653",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "gin-gonic__gin-1805",
+"verdict": "NONE"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "preactjs__preact-3763",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "tokio-rs__tokio-6551",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "redis__redis-12272",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "briannesbitt__carbon-3041",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "caddyserver__caddy-6051",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "gohugoio__hugo-12562",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "rubocop__rubocop-13687",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "caddyserver__caddy-6288",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "babel__babel-15445",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_gpt-5-2-high",
+"task": "fluent__fluentd-3608",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "redis__redis-10764",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "nushell__nushell-13831",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-haiku",
+"task": "fluent__fluentd-3466",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fluent__fluentd-3917",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "prometheus__prometheus-14861",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "php-cs-fixer__php-cs-fixer-7663",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "gin-gonic__gin-3820",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "fluent__fluentd-3641",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-opus",
+"task": "rubocop__rubocop-13393",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-5-sonnet",
+"task": "prometheus__prometheus-15142",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_claude-4-6-opus",
+"task": "google__gson-2134",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "gin-gonic__gin-1957",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260213_mini-v2.0.0a0_gemini-3-flash",
+"task": "faker-ruby__faker-2970",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260213_mini-v2.0.0a0_deepseek-3-2",
+"task": "laravel__framework-46234",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260220_mini-v2.0.0_gpt-5-2-codex",
+"task": "gohugoio__hugo-12768",
+"verdict": "MAJOR"
+}
+],
+"verified": [
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+"task": "django__django-15572",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pylint-dev__pylint-8898",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "matplotlib__matplotlib-24870",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "pydata__xarray-6938",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-14500",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-5-haiku-high",
+"task": "django__django-14089",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "pylint-dev__pylint-4970",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "scikit-learn__scikit-learn-14629",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "sympy__sympy-13878",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "sphinx-doc__sphinx-9673",
+"verdict": "NONE"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_gpt-5-2-high",
+"task": "django__django-16263",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-17318",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sphinx-doc__sphinx-10614",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pylint-dev__pylint-4661",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "sphinx-doc__sphinx-9591",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-12209",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-16667",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pytest-dev__pytest-10356",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "pylint-dev__pylint-6528",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "django__django-16642",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pydata__xarray-7229",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "astropy__astropy-14369",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-12406",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-14351",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_glm-5-high",
+"task": "django__django-15732",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_kimi-k2-5-high",
+"task": "django__django-14631",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+"task": "sphinx-doc__sphinx-7910",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-14534",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_gpt-5-2-high",
+"task": "pytest-dev__pytest-5787",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-15503",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-13852",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-12308",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "matplotlib__matplotlib-26466",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+"task": "sphinx-doc__sphinx-9711",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-13031",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "sympy__sympy-22714",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-12273",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-11477",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-10999",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "scikit-learn__scikit-learn-11310",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260219_mini-v2.0.0_gpt-5-2-codex",
+"task": "django__django-15037",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "sympy__sympy-21930",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-15695",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sphinx-doc__sphinx-8548",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "matplotlib__matplotlib-25479",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-13964",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-5-haiku-high",
+"task": "django__django-16901",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-15022",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-13406",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_deepseek-3-2-high",
+"task": "django__django-11206",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+"task": "django__django-15268",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-14787",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sphinx-doc__sphinx-7748",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-5-haiku-high",
+"task": "psf__requests-1766",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-22080",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-16597",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "matplotlib__matplotlib-23299",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-20916",
+"verdict": "NONE"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "matplotlib__matplotlib-21568",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-16502",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-18763",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_deepseek-3-2-high",
+"task": "django__django-15128",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pytest-dev__pytest-5840",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-15629",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-14034",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-11265",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pylint-dev__pylint-4551",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-16256",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "sympy__sympy-14248",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-11734",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "sympy__sympy-21612",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "astropy__astropy-13033",
+"verdict": "NONE"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-15814",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-16631",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_minimax-2-5-high",
+"task": "mwaskom__seaborn-3187",
+"verdict": "MAJOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-6-opus",
+"task": "django__django-10097",
+"verdict": "MAJOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "scikit-learn__scikit-learn-14983",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "sympy__sympy-18199",
+"verdict": "NONE"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "pylint-dev__pylint-4604",
+"verdict": "MINOR"
+},
+{
+"arm": "P",
+"sub": "20260217_mini-v2.0.0_claude-4-5-haiku-high",
+"task": "pylint-dev__pylint-7080",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "pydata__xarray-6992",
+"verdict": "MINOR"
+},
+{
+"arm": "L",
+"sub": "20260217_mini-v2.0.0_gpt-5-mini",
+"task": "astropy__astropy-13398",
+"verdict": "MAJOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+"task": "django__django-11820",
+"verdict": "MINOR"
+},
+{
+"arm": "W",
+"sub": "20260217_mini-v2.0.0_gemini-3-flash-high",
+"task": "django__django-13513",
+"verdict": "NONE"
+}
+]
+}

@@ -1,0 +1,69 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 0
+RES a Object adapter com.google.gson.GsonBuilder@eed1f14
+RES a Object serializer com.google.gson.GsonBuilder@7291c18f
+RES a Object deserializer com.google.gson.GsonBuilder@34c45dca
+RES a adapter JsonElement com.google.gson.GsonBuilder@1b2c6ec2
+RES a hierarchy JsonElement com.google.gson.GsonBuilder@70177ecd
+RES a adapter JsonObject com.google.gson.GsonBuilder@66a29884
+RES a hierarchy JsonObject com.google.gson.GsonBuilder@4769b07b
+RES a adapter JsonArray com.google.gson.GsonBuilder@17a7cec2
+RES a hierarchy JsonArray com.google.gson.GsonBuilder@65b3120a
+RES a adapter JsonPrimitive com.google.gson.GsonBuilder@79fc0f2f
+RES a hierarchy JsonPrimitive com.google.gson.GsonBuilder@50040f0c
+RES a adapter JsonNull com.google.gson.GsonBuilder@5e9f23b4
+RES a hierarchy JsonNull com.google.gson.GsonBuilder@4783da3f
+RES b hierarchy Object "S:M$P@26a1ab54"
+RES b adapter String "A:v"
+RES b adapter String "S:v"
+RES b P with String {"i":1,"s":"S:x","o":3,"e":4,"l":["S:q"]}
+RES b adapter int "A:1"
+RES b adapter int "S:1"
+RES b P with int {"i":1,"s":"x","o":3,"e":4,"l":["q"]}
+RES b adapter Integer "A:2"
+RES b adapter Integer "S:2"
+RES b P with Integer {"i":"S:1","s":"x","o":"S:3","e":4,"l":["q"]}
+RES b adapter P "A:M$P@27f8302d"
+RES b adapter P "S:M$P@27f8302d"
+RES b P with P "S:M$P@4d76f3f8"
+RES b adapter List<String> "A:[a]"
+RES b adapter List<String> "S:[a]"
+RES b P with List<String> {"i":1,"s":"x","o":3,"e":4,"l":"S:[q]"}
+RES b adapter List<Object> "A:[1, a]"
+RES b adapter List<Object> "S:[1, a]"
+RES b P with List<Object> {"i":1,"s":"x","o":3,"e":4,"l":["q"]}
+RES b adapter List<JsonElement> "A:[1]"
+RES b adapter List<JsonElement> "S:[1]"
+RES b P with List<JsonElement> {"i":1,"s":"x","o":3,"e":4,"l":["q"]}
+RES b adapter Object[] "A:[Ljava.lang.Object;@4534b60d"
+RES b adapter Object[] "S:[Ljava.lang.Object;@4534b60d"
+RES b P with Object[] {"i":1,"s":"x","o":3,"e":4,"l":["q"]}
+RES b adapter JsonElement[] "A:[Lcom.google.gson.JsonElement;@3fa77460"
+RES b adapter JsonElement[] "S:[Lcom.google.gson.JsonElement;@3fa77460"
+RES b P with JsonElement[] {"i":1,"s":"x","o":3,"e":4,"l":["q"]}
+RES b adapter Map "A:{k\u003d1}"
+RES b adapter Map "S:{k\u003d1}"
+RES b P with Map {"i":1,"s":"x","o":3,"e":4,"l":["q"]}
+RES b adapter Number "A:5"
+RES b adapter Number "S:5"
+RES b P with Number {"i":1,"s":"x","o":3,"e":4,"l":["q"]}
+RES b adapter MyList "A:[]"
+RES b adapter MyList "S:[]"
+RES b P with MyList {"i":1,"s":"x","o":3,"e":4,"l":["q"]}
+RES b hierarchy Number {"i":"S:1","s":"x","o":"S:3","e":4,"l":["q"]}
+RES b hierarchy Collection {"i":1,"s":"x","o":3,"e":4,"l":"S:[q]"}
+RES b hierarchy CharSequence {"i":1,"s":"S:x","o":3,"e":4,"l":["S:q"]}
+RES b hierarchy Comparable {"i":"S:1","s":"S:x","o":"S:3","e":4,"l":["S:q"]}
+RES b hierarchy P "S:M$P@1ed6993a"
+RES b hierarchy Iterable {"i":1,"s":"x","o":3,"e":4,"l":"S:[q]"}
+RES b instance creator 5
+RES b null type THROWS NullPointerException null
+RES b null adapter THROWS IllegalArgumentException null
+RES b wrong adapter THROWS IllegalArgumentException null
+RES b h null type THROWS NullPointerException null
+RES b h wrong adapter THROWS IllegalArgumentException null
+RES b factory Object {"i":1,"s":"x","o":3,"e":4,"l":["q"]}
+RES b @JsonAdapter {"o":"A:z","e":"A:1"}
+RES b default {"i":1,"s":"x","o":3,"e":4,"l":["q"]}
+RES c instance creator Object com.google.gson.GsonBuilder@3f8f9dd6
+RES c instance creator JsonObject com.google.gson.GsonBuilder@58d25a40

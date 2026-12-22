@@ -1,0 +1,375 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+a iphone-13-pro
+b right iPad Pro 2048x2732 -> ipad-pro
+b right ipad-pro 2048x2732 -> ipad-pro
+b right iPad Pro 2732x2048 -> ipad-pro
+b right ipad-pro 2732x2048 -> ipad-pro
+b right iPad Pro (12.9-inch) (3rd generation) 2048x2732 -> ipadPro129
+b right ipadPro129 2048x2732 -> ipadPro129
+b right iPad Pro (12.9-inch) (3rd generation) 2732x2048 -> ipadPro129
+b right ipadPro129 2732x2048 -> ipadPro129
+b right iPad Pro (12.9-inch) (4th generation) 2048x2732 -> ipadPro129
+b right ipadPro129 2048x2732 -> ipadPro129
+b right iPad Pro (12.9-inch) (4th generation) 2732x2048 -> ipadPro129
+b right ipadPro129 2732x2048 -> ipadPro129
+b right iPad Pro (10.5-inch) 1668x2224 -> ipad105
+b right ipad105 1668x2224 -> ipad105
+b right iPad Pro (10.5-inch) 2224x1668 -> ipad105
+b right ipad105 2224x1668 -> ipad105
+b right iPad Pro (11-inch) 1668x2388 -> ipadPro11
+b right ipadPro11 1668x2388 -> ipadPro11
+b right iPad Pro (11-inch) 2388x1668 -> ipadPro11
+b right ipadPro11 2388x1668 -> ipadPro11
+b right Google Pixel 3 1080x2160 -> google-pixel-3
+b right google-pixel-3 1080x2160 -> google-pixel-3
+b right Google Pixel 3 2160x1080 -> google-pixel-3
+b right google-pixel-3 2160x1080 -> google-pixel-3
+b right Google Pixel 3 XL 1440x2960 -> google-pixel-3-xl
+b right google-pixel-3-xl 1440x2960 -> google-pixel-3-xl
+b right Google Pixel 3 XL 2960x1440 -> google-pixel-3-xl
+b right google-pixel-3-xl 2960x1440 -> google-pixel-3-xl
+b right Google Pixel 4 1080x2280 -> google-pixel-4
+b right google-pixel-4 1080x2280 -> google-pixel-4
+b right Google Pixel 4 2280x1080 -> google-pixel-4
+b right google-pixel-4 2280x1080 -> google-pixel-4
+b right Google Pixel 4 XL 1440x3040 -> google-pixel-4-xl
+b right google-pixel-4-xl 1440x3040 -> google-pixel-4-xl
+b right Google Pixel 4 XL 3040x1440 -> google-pixel-4-xl
+b right google-pixel-4-xl 3040x1440 -> google-pixel-4-xl
+b right Google Pixel 5 1080x2340 -> google-pixel-5
+b right google-pixel-5 1080x2340 -> google-pixel-5
+b right Google Pixel 5 2340x1080 -> google-pixel-5
+b right google-pixel-5 2340x1080 -> google-pixel-5
+b right HTC One A9 1080x1920 -> htc-one-a9
+b right htc-one-a9 1080x1920 -> htc-one-a9
+b right HTC One A9 1920x1080 -> htc-one-a9
+b right htc-one-a9 1920x1080 -> htc-one-a9
+b right HTC One M8 1080x1920 -> htc-one-m8
+b right htc-one-m8 1080x1920 -> htc-one-m8
+b right HTC One M8 1920x1080 -> htc-one-m8
+b right htc-one-m8 1920x1080 -> htc-one-m8
+b right Huawei P8 1080x1920 -> huawei-p8
+b right huawei-p8 1080x1920 -> huawei-p8
+b right Huawei P8 1920x1080 -> huawei-p8
+b right huawei-p8 1920x1080 -> huawei-p8
+b right Motorola Moto E 540x960 -> motorola-moto-e
+b right motorola-moto-e 540x960 -> motorola-moto-e
+b right Motorola Moto E 960x540 -> motorola-moto-e
+b right motorola-moto-e 960x540 -> motorola-moto-e
+b right Motorola Moto G 1080x1920 -> motorola-moto-g
+b right motorola-moto-g 1080x1920 -> motorola-moto-g
+b right Motorola Moto G 1920x1080 -> motorola-moto-g
+b right motorola-moto-g 1920x1080 -> motorola-moto-g
+b right Nexus 4 768x1280 -> nexus-4
+b right nexus-4 768x1280 -> nexus-4
+b right Nexus 4 1820x768 -> nexus-4
+b right nexus-4 1820x768 -> nexus-4
+b right Nexus 5X 1080x1920 -> nexus-5x
+b right nexus-5x 1080x1920 -> nexus-5x
+b right Nexus 5X 1920x1080 -> nexus-5x
+b right nexus-5x 1920x1080 -> nexus-5x
+b right Nexus 6P 1440x2560 -> nexus-6p
+b right nexus-6p 1440x2560 -> nexus-6p
+b right Nexus 6P 2560x1440 -> nexus-6p
+b right nexus-6p 2560x1440 -> nexus-6p
+b right Nexus 9 1536x2048 -> nexus-9
+b right nexus-9 1536x2048 -> nexus-9
+b right Nexus 9 2048x1536 -> nexus-9
+b right nexus-9 2048x1536 -> nexus-9
+b right Samsung Galaxy Grand Prime 540x960 -> samsung-galaxy-grand-prime
+b right samsung-galaxy-grand-prime 540x960 -> samsung-galaxy-grand-prime
+b right Samsung Galaxy Grand Prime 960x540 -> samsung-galaxy-grand-prime
+b right samsung-galaxy-grand-prime 960x540 -> samsung-galaxy-grand-prime
+b right Samsung Galaxy Note 5 1440x2560 -> samsung-galaxy-note-5
+b right samsung-galaxy-note-5 1440x2560 -> samsung-galaxy-note-5
+b right Samsung Galaxy Note 5 2560x1440 -> samsung-galaxy-note-5
+b right samsung-galaxy-note-5 2560x1440 -> samsung-galaxy-note-5
+b right Samsung Galaxy Note 10 1080x2280 -> samsung-galaxy-note-10
+b right samsung-galaxy-note-10 1080x2280 -> samsung-galaxy-note-10
+b right Samsung Galaxy Note 10 2280x1080 -> samsung-galaxy-note-10
+b right samsung-galaxy-note-10 2280x1080 -> samsung-galaxy-note-10
+b right Samsung Galaxy Note 10+ 1440x3040 -> samsung-galaxy-note-10-plus
+b right samsung-galaxy-note-10-plus 1440x3040 -> samsung-galaxy-note-10-plus
+b right Samsung Galaxy Note 10+ 3040x1440 -> samsung-galaxy-note-10-plus
+b right samsung-galaxy-note-10-plus 3040x1440 -> samsung-galaxy-note-10-plus
+b right Samsung Galaxy S Duos 480x800 -> samsung-galaxy-s-duos
+b right samsung-galaxy-s-duos 480x800 -> samsung-galaxy-s-duos
+b right Samsung Galaxy S Duos 800x480 -> samsung-galaxy-s-duos
+b right samsung-galaxy-s-duos 800x480 -> samsung-galaxy-s-duos
+b right Samsung Galaxy S3 720x1280 -> samsung-galaxy-s3
+b right samsung-galaxy-s3 720x1280 -> samsung-galaxy-s3
+b right Samsung Galaxy S3 1280x720 -> samsung-galaxy-s3
+b right samsung-galaxy-s3 1280x720 -> samsung-galaxy-s3
+b right Samsung Galaxy S5 1080x1920 -> samsung-galaxy-s5
+b right samsung-galaxy-s5 1080x1920 -> samsung-galaxy-s5
+b right Samsung Galaxy S5 1920x1080 -> samsung-galaxy-s5
+b right samsung-galaxy-s5 1920x1080 -> samsung-galaxy-s5
+b right Samsung Galaxy S7 1440x2560 -> samsung-galaxy-s7
+b right samsung-galaxy-s7 1440x2560 -> samsung-galaxy-s7
+b right Samsung Galaxy S7 2560x1440 -> samsung-galaxy-s7
+b right samsung-galaxy-s7 2560x1440 -> samsung-galaxy-s7
+b right Samsung Galaxy S8 1440x2960 -> samsung-galaxy-s8
+b right samsung-galaxy-s8 1440x2960 -> samsung-galaxy-s8
+b right Samsung Galaxy S8 2960x1440 -> samsung-galaxy-s8
+b right samsung-galaxy-s8 2960x1440 -> samsung-galaxy-s8
+b right Samsung Galaxy S9 1440x2960 -> samsung-galaxy-s9
+b right samsung-galaxy-s9 1440x2960 -> samsung-galaxy-s9
+b right Samsung Galaxy S9 2960x1440 -> samsung-galaxy-s9
+b right samsung-galaxy-s9 2960x1440 -> samsung-galaxy-s9
+b right Samsung Galaxy S10 1440x3040 -> samsung-galaxy-s10
+b right samsung-galaxy-s10 1440x3040 -> samsung-galaxy-s10
+b right Samsung Galaxy S10 3040x1440 -> samsung-galaxy-s10
+b right samsung-galaxy-s10 3040x1440 -> samsung-galaxy-s10
+b right Samsung Galaxy S10+ 1440x3040 -> samsung-galaxy-s10-plus
+b right samsung-galaxy-s10-plus 1440x3040 -> samsung-galaxy-s10-plus
+b right Samsung Galaxy S10+ 3040x1440 -> samsung-galaxy-s10-plus
+b right samsung-galaxy-s10-plus 3040x1440 -> samsung-galaxy-s10-plus
+b right Xiaomi Mi Mix Alpha 2088x2250 -> xiaomi-mi-mix-alpha
+b right xiaomi-mi-mix-alpha 2088x2250 -> xiaomi-mi-mix-alpha
+b right Xiaomi Mi Mix Alpha 2250x2088 -> xiaomi-mi-mix-alpha
+b right xiaomi-mi-mix-alpha 2250x2088 -> xiaomi-mi-mix-alpha
+b right iPhone 5s 640x1096 -> iphone-5s
+b right iphone-5s 640x1096 -> iphone-5s
+b right iPhone 5s 640x1136 -> iphone-5s
+b right iphone-5s 640x1136 -> iphone-5s
+b right iPhone 5s 1136x600 -> iphone-5s
+b right iphone-5s 1136x600 -> iphone-5s
+b right iPhone 5s 1136x640 -> iphone-5s
+b right iphone-5s 1136x640 -> iphone-5s
+b right MacBook 1280x800 -> mac
+b right mac 1280x800 -> mac
+b right MacBook 1440x900 -> mac
+b right mac 1440x900 -> mac
+b right MacBook 2560x1600 -> mac
+b right mac 2560x1600 -> mac
+b right MacBook 2880x1800 -> mac
+b right mac 2880x1800 -> mac
+b right iPhone 5c 640x1136 -> iphone-5c
+b right iphone-5c 640x1136 -> iphone-5c
+b right iPhone 5c 1136x640 -> iphone-5c
+b right iphone-5c 1136x640 -> iphone-5c
+b right iPhone SE 640x1096 -> iphone-se
+b right iphone-se 640x1096 -> iphone-se
+b right iPhone SE 640x1136 -> iphone-se
+b right iphone-se 640x1136 -> iphone-se
+b right iPhone SE 1136x600 -> iphone-se
+b right iphone-se 1136x600 -> iphone-se
+b right iPhone SE 1136x640 -> iphone-se
+b right iphone-se 1136x640 -> iphone-se
+b right iPhone 6s 750x1334 -> iphone-6s
+b right iphone-6s 750x1334 -> iphone-6s
+b right iPhone 6s 1334x750 -> iphone-6s
+b right iphone-6s 1334x750 -> iphone-6s
+b right iPhone 6s Plus 1242x2208 -> iphone-6s-plus
+b right iphone-6s-plus 1242x2208 -> iphone-6s-plus
+b right iPhone 6s Plus 2208x1242 -> iphone-6s-plus
+b right iphone-6s-plus 2208x1242 -> iphone-6s-plus
+b right iPhone 7 750x1334 -> iphone-7
+b right iphone-7 750x1334 -> iphone-7
+b right iPhone 7 1334x750 -> iphone-7
+b right iphone-7 1334x750 -> iphone-7
+b right iPhone 7 Plus 1242x2208 -> iphone-7-plus
+b right iphone-7-plus 1242x2208 -> iphone-7-plus
+b right iPhone 7 Plus 2208x1242 -> iphone-7-plus
+b right iphone-7-plus 2208x1242 -> iphone-7-plus
+b right iPhone 8 750x1334 -> iphone-8
+b right iphone-8 750x1334 -> iphone-8
+b right iPhone 8 1334x750 -> iphone-8
+b right iphone-8 1334x750 -> iphone-8
+b right iPhone 8 Plus 1242x2208 -> iphone-8-plus
+b right iphone-8-plus 1242x2208 -> iphone-8-plus
+b right iPhone 8 Plus 2208x1242 -> iphone-8-plus
+b right iphone-8-plus 2208x1242 -> iphone-8-plus
+b right iPhone X 1125x2436 -> iphone-X
+b right iphone-X 1125x2436 -> iphone-X
+b right iPhone X 2436x1125 -> iphone-X
+b right iphone-X 2436x1125 -> iphone-X
+b right iPhone XS 1125x2436 -> iphone-XS
+b right iphone-XS 1125x2436 -> iphone-XS
+b right iPhone XS 2436x1125 -> iphone-XS
+b right iphone-XS 2436x1125 -> iphone-XS
+b right iPhone XR 828x1792 -> iphone-XR
+b right iphone-XR 828x1792 -> iphone-XR
+b right iPhone XR 1792x828 -> iphone-XR
+b right iphone-XR 1792x828 -> iphone-XR
+b right iPhone XS Max 1242x2688 -> iphone-XS-Max
+b right iphone-XS-Max 1242x2688 -> iphone-XS-Max
+b right iPhone XS Max 2688x1242 -> iphone-XS-Max
+b right iphone-XS-Max 2688x1242 -> iphone-XS-Max
+b right iPhone 11 828x1792 -> iphone-11
+b right iphone-11 828x1792 -> iphone-11
+b right iPhone 11 1792x828 -> iphone-11
+b right iphone-11 1792x828 -> iphone-11
+b right iPhone 11 Pro 1125x2436 -> iphone-11-pro
+b right iphone-11-pro 1125x2436 -> iphone-11-pro
+b right iPhone 11 Pro 2436x1125 -> iphone-11-pro
+b right iphone-11-pro 2436x1125 -> iphone-11-pro
+b right iPhone 11 Pro Max 1242x2688 -> iphone11-pro-max
+b right iphone11-pro-max 1242x2688 -> iphone11-pro-max
+b right iPhone 11 Pro Max 2688x1242 -> iphone11-pro-max
+b right iphone11-pro-max 2688x1242 -> iphone11-pro-max
+b right iPhone 12 1170x2532 -> iphone-12
+b right iphone-12 1170x2532 -> iphone-12
+b right iPhone 12 2532x1170 -> iphone-12
+b right iphone-12 2532x1170 -> iphone-12
+b right iPhone 12 Pro 1170x2532 -> iphone-12-pro
+b right iphone-12-pro 1170x2532 -> iphone-12-pro
+b right iPhone 12 Pro 2532x1170 -> iphone-12-pro
+b right iphone-12-pro 2532x1170 -> iphone-12-pro
+b right iPhone 12 Pro Max 1284x2778 -> iphone12-pro-max
+b right iphone12-pro-max 1284x2778 -> iphone12-pro-max
+b right iPhone 12 Pro Max 2778x1284 -> iphone12-pro-max
+b right iphone12-pro-max 2778x1284 -> iphone12-pro-max
+b right iPhone 12 Mini 1125x2436 -> iphone-12-mini
+b right iphone-12-mini 1125x2436 -> iphone-12-mini
+b right iPhone 12 Mini 2436x1125 -> iphone-12-mini
+b right iphone-12-mini 2436x1125 -> iphone-12-mini
+b right iPhone 13 1170x2532 -> iphone-13
+b right iphone-13 1170x2532 -> iphone-13
+b right iPhone 13 2532x1170 -> iphone-13
+b right iphone-13 2532x1170 -> iphone-13
+b right iPhone 13 Pro 1170x2532 -> iphone-13-pro
+b right iphone-13-pro 1170x2532 -> iphone-13-pro
+b right iPhone 13 Pro 2532x1170 -> iphone-13-pro
+b right iphone-13-pro 2532x1170 -> iphone-13-pro
+b right iPhone 13 Pro Max 1284x2778 -> iphone13-pro-max
+b right iphone13-pro-max 1284x2778 -> iphone13-pro-max
+b right iPhone 13 Pro Max 2778x1284 -> iphone13-pro-max
+b right iphone13-pro-max 2778x1284 -> iphone13-pro-max
+b right iPhone 13 Mini 1080x2340 -> iphone-13-mini
+b right iphone-13-mini 1080x2340 -> iphone-13-mini
+b right iPhone 13 Mini 2340x1080 -> iphone-13-mini
+b right iphone-13-mini 2340x1080 -> iphone-13-mini
+b right iPad 10.2 1620x2160 -> ipad-10-2
+b right ipad-10-2 1620x2160 -> ipad-10-2
+b right iPad 10.2 2160x1620 -> ipad-10-2
+b right ipad-10-2 2160x1620 -> ipad-10-2
+b right iPad Air 2 1536x2048 -> ipad-air-2
+b right ipad-air-2 1536x2048 -> ipad-air-2
+b right iPad Air 2 2048x1536 -> ipad-air-2
+b right ipad-air-2 2048x1536 -> ipad-air-2
+b right iPad Air (2019) 1668x2224 -> ipad-air-2019
+b right ipad-air-2019 1668x2224 -> ipad-air-2019
+b right iPad Air (2019) 2224x1668 -> ipad-air-2019
+b right ipad-air-2019 2224x1668 -> ipad-air-2019
+b right iPad Mini 4 1536x2048 -> ipad-mini-4
+b right ipad-mini-4 1536x2048 -> ipad-mini-4
+b right iPad Mini 4 2048x1536 -> ipad-mini-4
+b right ipad-mini-4 2048x1536 -> ipad-mini-4
+b right iPad Mini (2019) 1536x2048 -> ipad-mini-2019
+b right ipad-mini-2019 1536x2048 -> ipad-mini-2019
+b right iPad Mini (2019) 2048x1536 -> ipad-mini-2019
+b right ipad-mini-2019 2048x1536 -> ipad-mini-2019
+c 2048x2732 IOS -> ipadPro129
+c 2048x2732 ANDROID -> ERR
+c 2732x2048 IOS -> ipadPro129
+c 2732x2048 ANDROID -> ERR
+c 1668x2224 IOS -> ipad-air-2019
+c 1668x2224 ANDROID -> ERR
+c 2224x1668 IOS -> ipad-air-2019
+c 2224x1668 ANDROID -> ERR
+c 1668x2388 IOS -> ipadPro11
+c 1668x2388 ANDROID -> ERR
+c 2388x1668 IOS -> ipadPro11
+c 2388x1668 ANDROID -> ERR
+c 1080x2160 IOS -> ERR
+c 1080x2160 ANDROID -> google-pixel-3
+c 2160x1080 IOS -> ERR
+c 2160x1080 ANDROID -> google-pixel-3
+c 1440x2960 IOS -> ERR
+c 1440x2960 ANDROID -> google-pixel-3-xl
+c 2960x1440 IOS -> ERR
+c 2960x1440 ANDROID -> google-pixel-3-xl
+c 1080x2280 IOS -> ERR
+c 1080x2280 ANDROID -> google-pixel-4
+c 2280x1080 IOS -> ERR
+c 2280x1080 ANDROID -> google-pixel-4
+c 1440x3040 IOS -> ERR
+c 1440x3040 ANDROID -> google-pixel-4-xl
+c 3040x1440 IOS -> ERR
+c 3040x1440 ANDROID -> google-pixel-4-xl
+c 1080x2340 IOS -> iphone-13-mini
+c 1080x2340 ANDROID -> google-pixel-5
+c 2340x1080 IOS -> iphone-13-mini
+c 2340x1080 ANDROID -> google-pixel-5
+c 1080x1920 IOS -> ERR
+c 1080x1920 ANDROID -> nexus-5x
+c 1920x1080 IOS -> ERR
+c 1920x1080 ANDROID -> nexus-5x
+c 540x960 IOS -> ERR
+c 540x960 ANDROID -> samsung-galaxy-grand-prime
+c 960x540 IOS -> ERR
+c 960x540 ANDROID -> samsung-galaxy-grand-prime
+c 768x1280 IOS -> ERR
+c 768x1280 ANDROID -> nexus-4
+c 1820x768 IOS -> ERR
+c 1820x768 ANDROID -> nexus-4
+c 1440x2560 IOS -> ERR
+c 1440x2560 ANDROID -> nexus-6p
+c 2560x1440 IOS -> ERR
+c 2560x1440 ANDROID -> nexus-6p
+c 1536x2048 IOS -> ipad-mini-2019
+c 1536x2048 ANDROID -> nexus-9
+c 2048x1536 IOS -> ipad-mini-2019
+c 2048x1536 ANDROID -> nexus-9
+c 480x800 IOS -> ERR
+c 480x800 ANDROID -> samsung-galaxy-s-duos
+c 800x480 IOS -> ERR
+c 800x480 ANDROID -> samsung-galaxy-s-duos
+c 720x1280 IOS -> ERR
+c 720x1280 ANDROID -> samsung-galaxy-s3
+c 1280x720 IOS -> ERR
+c 1280x720 ANDROID -> samsung-galaxy-s3
+c 2088x2250 IOS -> ERR
+c 2088x2250 ANDROID -> xiaomi-mi-mix-alpha
+c 2250x2088 IOS -> ERR
+c 2250x2088 ANDROID -> xiaomi-mi-mix-alpha
+c 640x1096 IOS -> iphone-se
+c 640x1096 ANDROID -> ERR
+c 640x1136 IOS -> iphone-se
+c 640x1136 ANDROID -> ERR
+c 1136x600 IOS -> iphone-se
+c 1136x600 ANDROID -> ERR
+c 1136x640 IOS -> iphone-se
+c 1136x640 ANDROID -> ERR
+c 1280x800 IOS -> mac
+c 1280x800 ANDROID -> ERR
+c 1440x900 IOS -> mac
+c 1440x900 ANDROID -> ERR
+c 2560x1600 IOS -> mac
+c 2560x1600 ANDROID -> ERR
+c 2880x1800 IOS -> mac
+c 2880x1800 ANDROID -> ERR
+c 750x1334 IOS -> iphone-8
+c 750x1334 ANDROID -> ERR
+c 1334x750 IOS -> iphone-8
+c 1334x750 ANDROID -> ERR
+c 1242x2208 IOS -> iphone-8-plus
+c 1242x2208 ANDROID -> ERR
+c 2208x1242 IOS -> iphone-8-plus
+c 2208x1242 ANDROID -> ERR
+c 1125x2436 IOS -> iphone-12-mini
+c 1125x2436 ANDROID -> ERR
+c 2436x1125 IOS -> iphone-12-mini
+c 2436x1125 ANDROID -> ERR
+c 828x1792 IOS -> iphone-11
+c 828x1792 ANDROID -> ERR
+c 1792x828 IOS -> iphone-11
+c 1792x828 ANDROID -> ERR
+c 1242x2688 IOS -> iphone11-pro-max
+c 1242x2688 ANDROID -> ERR
+c 2688x1242 IOS -> iphone11-pro-max
+c 2688x1242 ANDROID -> ERR
+c 1170x2532 IOS -> iphone-13
+c 1170x2532 ANDROID -> ERR
+c 2532x1170 IOS -> iphone-13
+c 2532x1170 ANDROID -> ERR
+c 1284x2778 IOS -> iphone13-pro-max
+c 1284x2778 ANDROID -> ERR
+c 2778x1284 IOS -> iphone13-pro-max
+c 2778x1284 ANDROID -> ERR
+c 1620x2160 IOS -> ipad-10-2
+c 1620x2160 ANDROID -> ERR
+c 2160x1620 IOS -> ipad-10-2
+c 2160x1620 ANDROID -> ERR

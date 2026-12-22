@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "037",
+ "verdict": "NONE",
+ "input": "CreateTestContext, then GET /hello/:name, then HandleContext with /hello/something",
+ "does": "append grows the zero-capacity params slice, so there is no panic and the param is set; both wildcard branches (param, catchAll) are covered",
+ "should": "same",
+ "basis": "tree.go getValue param and catchAll cases; context.go:100",
+ "confidence": 3
+}

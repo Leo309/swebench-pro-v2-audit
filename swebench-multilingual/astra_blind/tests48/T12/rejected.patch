@@ -1,0 +1,12 @@
+diff --git a/lib/fluent/supervisor.rb b/lib/fluent/supervisor.rb
+index 5c1018c9..9e611a4b 100644
+--- a/lib/fluent/supervisor.rb
++++ b/lib/fluent/supervisor.rb
+@@ -691,6 +691,7 @@ module Fluent
+       # TODO: we should remove this logic. This merging process should be done
+       # in `build_system_config()`.
+       @log_rotate_age ||= system_config.log.rotate_age
++      @log_rotate_age = @log_rotate_age.to_s if @log_rotate_age.is_a?(Symbol)
+       @log_rotate_size ||= system_config.log.rotate_size
+ 
+       rotate = @log_rotate_age || @log_rotate_size

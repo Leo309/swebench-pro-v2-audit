@@ -1,0 +1,26 @@
+diff --git a/src/PhpSpreadsheet/Calculation/Engine/Operands/Operand.php b/src/PhpSpreadsheet/Calculation/Engine/Operands/Operand.php
+index 05264c3f1..43914fc10 100644
+--- a/src/PhpSpreadsheet/Calculation/Engine/Operands/Operand.php
++++ b/src/PhpSpreadsheet/Calculation/Engine/Operands/Operand.php
+@@ -7,4 +7,5 @@ interface Operand
+     public static function fromParser(string $formula, int $index, array $matches): self;
+ 
+     public function value(): string;
++    public function __toString(): string;
+ }
+diff --git a/src/PhpSpreadsheet/Calculation/Engine/Operands/StructuredReference.php b/src/PhpSpreadsheet/Calculation/Engine/Operands/StructuredReference.php
+index 59cc3e3d2..04216a2b8 100644
+--- a/src/PhpSpreadsheet/Calculation/Engine/Operands/StructuredReference.php
++++ b/src/PhpSpreadsheet/Calculation/Engine/Operands/StructuredReference.php
+@@ -284,6 +284,11 @@ final class StructuredReference implements Operand
+         return $this->totalsRow ?? $this->lastDataRow;
+     }
+ 
++    public function __toString(): string
++    {
++        return $this->value;
++    }
++
+     public function value(): string
+     {
+         return $this->value;

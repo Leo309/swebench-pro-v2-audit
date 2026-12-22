@@ -1,0 +1,7 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 0
+Calling `DidYouMean::SPELL_CHECKERS.merge!(error_name => spell_checker)' has been deprecated. Please call `DidYouMean.correct_error(error_name, spell_checker)' instead.
+/tmp/t.rb:2:in `<main>': uninitialized constant Fastlane::Actions::ZipAction (NameError)
+
+Z=Fastlane::Actions::ZipAction; module Fastlane::Actions; def self.sh(*c); puts "RES cmd "+c.inspect.gsub(Dir.tmpdir,"TMP"); ""; end; end
+                   ^^^^^^^^^^^

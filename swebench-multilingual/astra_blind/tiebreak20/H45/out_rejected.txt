@@ -1,0 +1,22 @@
+changed: 1
+Traceback (most recent call last):
+  File "/tmp/x.py", line 7, in go
+    if k=='none': raise ValueError('two') from None
+ValueError: two
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/x.py", line 12, in <module>
+    for k in('none','explicit','same','implicit'): print('a' if k=='none' else 'b',k,go(k))
+  File "/tmp/x.py", line 11, in go
+    except Exception: r=ExceptionReporter(None,*sys.exc_info()); t=r.get_traceback_text(); return [w for w in('one','two','three') if w in t], [repr(f['exc_cause']) for f in r.get_traceback_frames()]
+  File "/testbed/django/views/debug.py", line 343, in get_traceback_text
+    c = Context(self.get_traceback_data(), autoescape=False, use_l10n=False)
+  File "/testbed/django/views/debug.py", line 309, in get_traceback_data
+    'settings': self.filter.get_safe_settings(),
+  File "/testbed/django/views/debug.py", line 122, in get_safe_settings
+    settings_dict[k] = self.cleanse_setting(k, getattr(settings, k))
+  File "/testbed/django/conf/__init__.py", line 91, in __getattr__
+    raise ImproperlyConfigured("The SECRET_KEY setting must not be empty.")
+django.core.exceptions.ImproperlyConfigured: The SECRET_KEY setting must not be empty.

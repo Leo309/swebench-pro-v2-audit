@@ -1,0 +1,65 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+701:Term '.' '[' Exp ']' '?' {
+702-  $$ = gen_index_opt($1, $4);
+703-} |
+704:Term '.' '[' Exp ']' %prec NONOPT {
+705-  $$ = gen_index($1, $4);
+706-} |
+error: patch failed: src/parser.y:688
+Applying patch src/parser.y with 1 reject...
+Rejected hunk #1.
+---
+patching file src/parser.y
+Reversed (or previously applied) patch detected!  Assuming -R.
+Hunk #1 succeeded at 698 (offset 10 lines).
+ modules/oniguruma | 0
+ src/parser.y      | 6 ------
+ 2 files changed, 6 deletions(-)
+diff --git a/src/parser.y b/src/parser.y
+index a216f70..8dc46b6 100644
+--- a/src/parser.y
++++ b/src/parser.y
+@@ -698,12 +698,6 @@ Term '[' Exp ']' '?' {
+ Term '[' Exp ']' %prec NONOPT {
+   $$ = gen_index($1, $3);
+ } |
+-Term '.' '[' Exp ']' '?' {
+-  $$ = gen_index_opt($1, $4);
+-} |
+-Term '.' '[' Exp ']' %prec NONOPT {
+-  $$ = gen_index($1, $4);
+-} |
+ Term '[' ']' '?' {
+   $$ = block_join($1, gen_op_simple(EACH_OPT));
+ } |
+make[1]: Leaving directory '/testbed'
+ M modules/oniguruma
+ M src/parser.c
+ M src/parser.y
+?? src/parser.y.orig
+?? src/parser.y.rej
+a [{title, credits: .["media:content"].["media:credits"]}] jq: error: syntax error, unexpected '[', expecting FORMAT or QQSTRING_START (Unix shell quoting issues?) at <top-level>, line 1: {title, credits: .["media:content"].["media:credits"]}                                     
+a [{title, credits: .content.["credits"]}] jq: error: syntax error, unexpected '[', expecting FORMAT or QQSTRING_START (Unix shell quoting issues?) at <top-level>, line 1: {title, credits: .content.["credits"]}                           
+a [{title, credits: .["content"].["credits"]}] jq: error: syntax error, unexpected '[', expecting FORMAT or QQSTRING_START (Unix shell quoting issues?) at <top-level>, line 1: {title, credits: .["content"].["credits"]}                               
+c [.a.b[0]] 1 
+c [.a["b"]] [1,2,{"c":3}] 
+c [.a.b[]?] 1 2 
+c [.a.b[1:]] [2,{"c":3}] 
+c [..|numbers] 1 2 
+c [.a|.["b"]|.[2].c] 3 
+c [.a.b[2]."c"] 3 
+c [.a."b"] [1,2,{"c":3}] 
+c [.["a"]["b"][0]] 1 
+c [[.a.b[]|numbers]] [1,2] 
+c [1.5] 1.5 
+c [[1,2][0]] 1 
+c [.a as {b:$x}|$x] [1,2,{"c":3}] 
+c [.a.b|.[1:][0]] 2 
+c [reduce .a.b[0,1] as $i (0;.+$i)] 3 
+c [.a?.b] [1,2,{"c":3}] 
+c [.a.b[0]?] 1 
+c [.x.y?] null 
+c [. as [$q]?//1] jq: error: syntax error, unexpected LITERAL, expecting '$' or '[' or '{' (Unix shell quoting issues?) at <top-level>, line 1: . as [$q]?//1             
+c ["\(.a.b[0])"] "1" 
+Test #373: '. |= try . catch .' at line number 1764
+373 of 373 tests passed (0 malformed, 0 skipped)

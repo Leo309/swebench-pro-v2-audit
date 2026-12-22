@@ -1,0 +1,9 @@
+SAME PATCH {
+ "n": "004",
+ "verdict": "MINOR",
+ "input": "No failing input found (traced set nested block, nested set attribute, empty set, set inside list)",
+ "does": "Behaviour looks correct: schema marks land on the set itself, matching the marks restored from state. The patch adds no tests for sets.",
+ "should": "Add NestingSet cases to TestBlockValueMarks",
+ "basis": "missing tests only; src/internal/configs/configschema/marks_test.go has no set case",
+ "confidence": 2
+}

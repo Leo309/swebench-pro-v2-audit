@@ -1,0 +1,55 @@
+/root/.bashrc: line 1: /opt/miniconda3/etc/profile.d/conda.sh: No such file or directory
+changed: 1
+RES a 1:"heredoc"/0 1:"�\n"/2 
+RES a 1:"��\n"/2 
+RES a ERR heredoc marker on line #1 must contain only alpha-numeric characters, dashes and underscores; got '�'
+RES a ERR mismatched leading whitespace in heredoc <<EOF on line #2 [��], expected whitespace [  ] to match the closing marker
+RES c 1:"respond"/0 1:"héllo 世界\n  in é\n"/3 4:"200"/0 5:"next"/0 5:"line"/0 
+RES c ERR heredoc marker on line #1 must contain only alpha-numeric characters, dashes and underscores; got '世'
+RES b panics ascii 0 non-ascii 0
+ok  	github.com/caddyserver/caddy/v2/caddyconfig/caddyfile	0.412s
+go: downloading github.com/smallstep/certificates v0.23.2
+go: downloading github.com/smallstep/truststore v0.12.1
+go: downloading go.step.sm/crypto v0.23.2
+go: downloading github.com/tailscale/tscert v0.0.0-20230124224810-c6dc1f4049b2
+go: downloading gopkg.in/natefinch/lumberjack.v2 v2.2.1
+go: downloading github.com/spf13/pflag v1.0.5
+go: downloading github.com/aryann/difflib v0.0.0-20210328193216-ff5ff6dc229b
+cmd/commandfuncs.go:34:2: github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b: Get "https://proxy.golang.org/github.com/aryann/difflib/@v/v0.0.0-20210328193216-ff5ff6dc229b.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+caddyconfig/httpcaddyfile/serveroptions.go:25:2: github.com/dustin/go-humanize@v1.0.1: Get "https://proxy.golang.org/github.com/dustin/go-humanize/@v/v1.0.1.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddyhttp/celmatcher.go:30:2: github.com/google/cel-go@v0.13.0: Get "https://proxy.golang.org/github.com/google/cel-go/@v/v0.13.0.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddyhttp/celmatcher.go:31:2: github.com/google/cel-go@v0.13.0: Get "https://proxy.golang.org/github.com/google/cel-go/@v/v0.13.0.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddyhttp/celmatcher.go:32:2: github.com/google/cel-go@v0.13.0: Get "https://proxy.golang.org/github.com/google/cel-go/@v/v0.13.0.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddyhttp/celmatcher.go:33:2: github.com/google/cel-go@v0.13.0: Get "https://proxy.golang.org/github.com/google/cel-go/@v/v0.13.0.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddyhttp/celmatcher.go:34:2: github.com/google/cel-go@v0.13.0: Get "https://proxy.golang.org/github.com/google/cel-go/@v/v0.13.0.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddyhttp/celmatcher.go:35:2: github.com/google/cel-go@v0.13.0: Get "https://proxy.golang.org/github.com/google/cel-go/@v/v0.13.0.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddyhttp/celmatcher.go:36:2: github.com/google/cel-go@v0.13.0: Get "https://proxy.golang.org/github.com/google/cel-go/@v/v0.13.0.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddyhttp/celmatcher.go:37:2: github.com/google/cel-go@v0.13.0: Get "https://proxy.golang.org/github.com/google/cel-go/@v/v0.13.0.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddyhttp/celmatcher.go:38:2: github.com/google/cel-go@v0.13.0: Get "https://proxy.golang.org/github.com/google/cel-go/@v/v0.13.0.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddyhttp/celmatcher.go:39:2: github.com/google/cel-go@v0.13.0: Get "https://proxy.golang.org/github.com/google/cel-go/@v/v0.13.0.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddypki/ca.go:30:2: github.com/smallstep/certificates@v0.23.2: Get "https://proxy.golang.org/github.com/smallstep/certificates/@v/v0.23.2.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddytls/internalissuer.go:28:2: github.com/smallstep/certificates@v0.23.2: Get "https://proxy.golang.org/github.com/smallstep/certificates/@v/v0.23.2.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddypki/ca.go:31:2: github.com/smallstep/certificates@v0.23.2: Get "https://proxy.golang.org/github.com/smallstep/certificates/@v/v0.23.2.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddypki/ca.go:32:2: github.com/smallstep/truststore@v0.12.1: Get "https://proxy.golang.org/github.com/smallstep/truststore/@v/v0.12.1.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+cmd/cobra.go:4:2: github.com/spf13/cobra@v1.6.1: Get "https://proxy.golang.org/github.com/spf13/cobra/@v/v1.6.1.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+cmd/commands.go:26:2: github.com/spf13/cobra@v1.6.1: Get "https://proxy.golang.org/github.com/spf13/cobra/@v/v1.6.1.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+cmd/main.go:36:2: github.com/spf13/pflag@v1.0.5: Get "https://proxy.golang.org/github.com/spf13/pflag/@v/v1.0.5.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddytls/certmanagers.go:15:2: github.com/tailscale/tscert@v0.0.0-20230124224810-c6dc1f4049b2: Get "https://proxy.golang.org/github.com/tailscale/tscert/@v/v0.0.0-20230124224810-c6dc1f4049b2.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddypki/certificates.go:22:2: go.step.sm/crypto@v0.23.2: Get "https://proxy.golang.org/go.step.sm/crypto/@v/v0.23.2.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddypki/certificates.go:23:2: go.step.sm/crypto@v0.23.2: Get "https://proxy.golang.org/go.step.sm/crypto/@v/v0.23.2.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+modules/caddyhttp/celmatcher.go:41:2: google.golang.org/genproto@v0.0.0-20230202175211-008b39050e57: Get "https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20230202175211-008b39050e57.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+go: downloading github.com/klauspost/compress v1.15.15
+go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.39.0
+go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.4.0
+go: downloading go.opentelemetry.io/otel v1.13.0
+go: downloading go.opentelemetry.io/otel/sdk v1.13.0
+go: downloading github.com/BurntSushi/toml v1.2.1
+go: downloading github.com/Masterminds/sprig/v3 v3.2.3
+go: downloading github.com/alecthomas/chroma/v2 v2.5.0
+go: downloading github.com/yuin/goldmark v1.5.4
+go: downloading github.com/yuin/goldmark-highlighting/v2 v2.0.0-20220924101305-151362477c87
+go: downloading gopkg.in/yaml.v3 v3.0.1
+# github.com/caddyserver/caddy/v2/caddytest/integration
+modules/caddyhttp/templates/frontmatter.go:9:2: github.com/BurntSushi/toml@v1.2.1: Get "https://proxy.golang.org/github.com/%21burnt%21sushi/toml/@v/v1.2.1.zip": dial tcp: lookup proxy.golang.org on 10.255.255.53:53: dial udp 10.255.255.53:53: connect: network is unreachable
+FAIL	github.com/caddyserver/caddy/v2/caddytest/integration [setup failed]
+FAIL
